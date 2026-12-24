@@ -57,11 +57,12 @@ camera_mount:
   cradle_length_mm: 30.0             # 与 30mm 机身齐平，绝不遮挡 Ø36+ mm 大外径 C-mount 镜头
 
 laser_650nm:
-  # [待实物测量] 650nm 5mW 圆柱形一字线激光器实际尺寸（请游标卡尺实测后修改并重生成）
-  diameter_mm: 12.0                  # [待实物测量] 常见 Ø12 mm 或 Ø16 mm
-  length_mm: 40.0                    # [待实物测量] 筒体长度
-  cable_exit_diameter_mm: 6.0        # [待实物测量] 尾部出线护套直径
-  cable_exit_direction: "rear_axial" # 尾部轴向出线（套筒后端全开放）
+  # 已核实：φ12mm 氧化黑铝壳，5V 供电，前端带滚花调焦环，尾部轴向直出线
+  diameter_mm: 12.0                  # [已核实] φ12mm 氧化黑（套筒内径 12.25mm + 2mm 开口缝可锁紧）
+  length_mm: 40.0                    # 常见 35–45mm；套筒夹持段 26mm 留出前端调焦环可自由旋调
+  voltage_v: 5.0                     # 5V 供电（后续阶段三由 STM32 控制双路 5V MOS 交替开关）
+  cable_exit_diameter_mm: 6.0        # 尾部护套直出线
+  cable_exit_direction: "rear_axial" # [已核实] 尾部轴向出线（套筒后端全开放）
 
 laser_mount:
   initial_pitch_deg: 45.0            # 任务书初始俯视角

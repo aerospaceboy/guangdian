@@ -719,6 +719,152 @@ def build_calib_board_jaw(builder: ParametricPartBuilder, params: dict[str, Any]
     }
 
 
+def build_printable_2040_beam(
+    builder: ParametricPartBuilder,
+    params: dict[str, Any],
+    length_mm: float = 240.0,
+) -> dict[str, Any]:
+    """Part 3B: 100% 3D-printable PLA 2040-compatible structural beam (prints flat, 0 supports).
+
+    Uses twin 6.2 mm x 2.0 mm alignment grooves (matching B1_01/B1_04 anti-rotation ribs)
+    plus segmented M5 through-slots (with solid stiffening bridges) so standard M5x30 bolts
+    + nuts clamp anywhere without needing fragile printed T-slot overhangs or T-nuts.
+    """
+    tol = params["fdm_tolerances"]
+    ext = params["extrusion_2040"]
+
+    w_y = float(ext["width_mm"])  # 40.0 mm
+    t_z = float(ext["thickness_mm"])  # 20.0 mm
+    slot_y = float(ext["slot_center_pitch_mm"]) / 2.0  # +/- 10.0 mm
+    groove_w = float(ext["slot_opening_width_mm"]) + 0.2  # 6.2 mm (clear slip for 5.6 mm ribs)
+    groove_d = 2.0
+    m5_d = float(ext["fastener_bolt_d_mm"]) + float(tol["through_hole_clearance_mm"])
+
+    # 1. Main 240 x 40 x 20 mm solid beam (Z in [0, 20])
+    builder.add_box(length_mm, w_y, t_z, center_xy_mm=(0.0, 0.0), z_start_mm=0.0)
+
+    # 2. Top-face twin 6.2 mm x 2.0 mm alignment grooves along X (Z in [18, 20])
+    for sy in (-slot_y, slot_y):
+        builder.add_groove(length_mm + 2.0, groove_w, depth_mm=groove_d, center_xy_mm=(0.0, sy), z_top_mm=t_z)
+
+    # 3. Segmented M5 through-slots along X on both Y = +/-10 mm tracks
+    #    3 segments leave solid stiffening bridges at X = +/-47.5 mm and both ends for high torsional rigidity
+    half_l = length_mm / 2.0
+    end_margin = 14.0
+    seg_slots: list[tuple[tuple[float, float], tuple[float, float]]] = []
+    for sy in (-slot_y, slot_y):
+        seg_slots.extend(
+            [
+                ((-half_l + end_margin, sy), (-56.0, sy)),
+                ((-40.0, sy), (40.0, sy)),
+                ((56.0, sy), (half_l - end_margin, sy)),
+            ]
+        )
+    builder.add_straight_slot_cut_on_plane(
+        "XY",
+        offset_mm=t_z,
+        slots_mm=seg_slots,
+        slot_width_mm=m5_d,
+        through_all=True,
+    )
+
+    # 4. End M5 holes on both +/- X ends for vertical foot socket clamping (X = +/- (half_l - 22))
+    #    Already accessible through the outer slot segment [-106, -56] & [56, 106]!
+    #    Add gentle 1.0 mm chamfers on the 4 longitudinal edges for comfortable handling & clean first layer
+    builder.add_chamfer(
+        1.0,
+        edge_points_mm=[
+            (0.0, -w_y / 2.0, t_z),
+            (0.0, w_y / 2.0, t_z),
+        ],
+        angle_deg=45.0,
+    )
+
+    builder.rebuild()
+    return {
+        "part_name": "B1_08_Printable_2040_Beam_240mm_Proto",
+        "expected_size_xyz_mm": (length_mm, w_y, t_z),
+    }
+
+
+def build_printable_2040_corner_bracket(builder: ParametricPartBuilder, params: dict[str, Any]) -> dict[str, Any]:
+    """Part 3C: Heavy-duty gusseted 90-deg L-corner bracket for 3D-printable 2040 beams (0 supports)."""
+    tol = params["fdm_tolerances"]
+    ext = params["extrusion_2040"]
+
+    w_y = float(ext["width_mm"])  # 40.0 mm
+    slot_y = float(ext["slot_center_pitch_mm"]) / 2.0  # +/- 10.0 mm
+    m5_d = float(ext["fastener_bolt_d_mm"]) + float(tol["through_hole_clearance_mm"])
+    arm = 56.0  # 56 x 56 mm L-arms
+    thick = 8.0
+    gusset_t = 5.0
+
+    # L-bracket in XZ plane:
+    # - Horizontal flange: X in [0, arm], Z in [0, thick], Y in [-20, +20]
+    # - Vertical flange  : X in [0, thick], Z in [0, arm], Y in [-20, +20]
+    # 1. Horizontal arm
+    builder.add_box_on_plane(
+        "XY",
+        offset_mm=0.0,
+        a_min_mm=0.0,
+        a_max_mm=arm,
+        b_min_mm=-w_y / 2.0,
+        b_max_mm=w_y / 2.0,
+        depth_mm=thick,
+        flip_dir=False,
+    )
+
+    # 2. Vertical arm
+    builder.add_box_on_plane(
+        "XY",
+        offset_mm=thick,
+        a_min_mm=0.0,
+        a_max_mm=thick,
+        b_min_mm=-w_y / 2.0,
+        b_max_mm=w_y / 2.0,
+        depth_mm=arm - thick,
+        flip_dir=False,
+    )
+
+    # 3. Twin outer triangular stiffening gussets (at Y = -20..-15 and Y = +15..+20, leaving center open for bolts!)
+    for y_start in (-w_y / 2.0, w_y / 2.0 - gusset_t):
+        builder.add_polygon_boss_on_plane(
+            "XZ",
+            offset_mm=y_start,
+            points_mm=[(thick, thick), (arm - 2.0, thick), (thick, arm - 2.0)],
+            depth_mm=gusset_t,
+            flip_dir=False,
+        )
+
+    # 4. Twin M5 through-slots on horizontal arm (X in [22, 44], Y = +/-10 mm)
+    builder.add_straight_slot_cut_on_plane(
+        "XY",
+        offset_mm=thick + 1.0,
+        slots_mm=[((22.0, -slot_y), (44.0, -slot_y)), ((22.0, slot_y), (44.0, slot_y))],
+        slot_width_mm=m5_d,
+        through_all=True,
+    )
+
+    # 5. Twin M5 through-slots on vertical arm (Z in [22, 44], Y = +/-10 mm)
+    builder.add_straight_slot_cut_on_plane(
+        "YZ",
+        offset_mm=thick + 1.0,
+        slots_mm=[((-slot_y, 22.0), (-slot_y, 44.0)), ((slot_y, 22.0), (slot_y, 44.0))],
+        slot_width_mm=m5_d,
+        through_all=True,
+        cut_negative_normal=True,
+    )
+
+    # 6. Outer corner fillet along the 90-deg spine (X=0, Z=0)
+    builder.add_fillet(3.0, edge_points_mm=[(0.0, 0.0, 0.0)])
+
+    builder.rebuild()
+    return {
+        "part_name": "B1_09_Printable_2040_Corner_Bracket_Proto",
+        "expected_size_xyz_mm": (arm, w_y, arm),
+    }
+
+
 def build_ref_2040_beam(builder: ParametricPartBuilder, length_mm: float = 300.0) -> dict[str, Any]:
     """Reference 2040 EU aluminum extrusion envelope (with twin 6 mm top/bottom T-slot channels)."""
     builder.add_box(length_mm, 40.0, 20.0, center_xy_mm=(0.0, 0.0), z_start_mm=-20.0)

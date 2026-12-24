@@ -1,0 +1,39 @@
+{
+  "parts": {
+    "B1_08_Printable_2040_Beam_240mm_Proto": {
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_08_Printable_2040_Beam_240mm_Proto.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_08_Printable_2040_Beam_240mm_Proto.STEP",
+      "stl": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_08_Printable_2040_Beam_240mm_Proto.STL",
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_08_Printable_2040_Beam_240mm_Proto.png",
+      "size_xyz_mm": [
+        240.0,
+        40.0,
+        20.0
+      ],
+      "volume_mm3": 149081.3,
+      "pla_mass_est_g": 96.9
+    },
+    "B1_09_Printable_2040_Corner_Bracket_Proto": {
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_09_Printable_2040_Corner_Bracket_Proto.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_09_Printable_2040_Corner_Bracket_Proto.STEP",
+      "stl": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_09_Printable_2040_Corner_Bracket_Proto.STL",
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_09_Printable_2040_Corner_Bracket_Proto.png",
+      "size_xyz_mm": [
+        56.0,
+        40.0,
+        56.0
+      ],
+      "volume_mm3": 39345.6,
+      "pla_mass_est_g": 25.6
+    }
+  },
+  "assembly": {
+    "assembly_path": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_Full_Printable_Desktop_Rig_Proto.SLDASM",
+    "step_path": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_Full_Printable_Desktop_Rig_Proto.STEP",
+    "screenshot_bmp": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_Full_Printable_Desktop_Rig_Proto.bmp",
+    "component_count": 14,
+    "interference_count": 0,
+    "interferences": [],
+    "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_Full_Printable_Desktop_Rig_Proto.png"
+  }
+}
