@@ -4,7 +4,7 @@ preprocessing:
   # - "red_channel": 仅取 R 通道做开关差分（适合静态场景、环境光恒定）
   # - "red_dominance": R - alpha * max(G, B)，在无滤光片时抑制白光背景干扰
   channel_mode: "red_dominance"
-  red_dominance_alpha: 0.5
+  red_dominance_alpha: 0.9
   gaussian_ksize: 5
   gaussian_sigma: 1.2
 
