@@ -14,6 +14,7 @@ from opto3d.cad.sw_constants import (
     SW_DEFAULT_TEMPLATE_ASSEMBLY,
     SW_DEFAULT_TEMPLATE_DRAWING,
     SW_DEFAULT_TEMPLATE_PART,
+    SW_DOC_ASSEMBLY,
     SW_DOC_PART,
     SW_EXPORT_STL_UNITS,
     SW_LENGTH_UNIT_MM,
@@ -130,6 +131,19 @@ class SolidWorksSession:
                 return cand
         raise SolidWorksError(f"No valid SolidWorks part template (.prtdot) found. Checked: {candidates}")
 
+    def resolve_assembly_template(self, override_template: str | Path | None = None) -> Path:
+        """Return a valid .asmdot template path."""
+        candidates: list[Path] = []
+        if override_template:
+            candidates.append(Path(override_template))
+        default_tpl = str(self.app.GetUserPreferenceStringValue(SW_DEFAULT_TEMPLATE_ASSEMBLY))
+        if default_tpl:
+            candidates.append(Path(default_tpl))
+        for cand in candidates:
+            if cand.exists():
+                return cand
+        raise SolidWorksError(f"No valid SolidWorks assembly template (.asmdot) found. Checked: {candidates}")
+
     def new_part(self, template_path: str | Path | None = None) -> Any:
         """Create a brand-new empty Part document without modifying any existing open document."""
         tpl = self.resolve_part_template(template_path)
@@ -138,21 +152,62 @@ class SolidWorksSession:
             raise SolidWorksError(f"NewDocument failed using template: {tpl}")
         return doc
 
+    def new_assembly(self, template_path: str | Path | None = None) -> Any:
+        """Create a brand-new empty Assembly document without modifying any existing open document."""
+        tpl = self.resolve_assembly_template(template_path)
+        doc = self.app.NewDocument(str(tpl), 0, 0.0, 0.0)
+        if doc is None:
+            raise SolidWorksError(f"NewDocument failed using assembly template: {tpl}")
+        return doc
+
     def open_part(self, file_path: str | Path, silent: bool = True) -> Any:
         """Open an existing .SLDPRT document via OpenDoc6."""
+        return self.open_document(file_path, doc_type=SW_DOC_PART, silent=silent)
+
+    def open_assembly(self, file_path: str | Path, silent: bool = True) -> Any:
+        """Open an existing .SLDASM document via OpenDoc6."""
+        return self.open_document(file_path, doc_type=SW_DOC_ASSEMBLY, silent=silent)
+
+    def open_document(self, file_path: str | Path, doc_type: int = SW_DOC_PART, silent: bool = True) -> Any:
+        """Open an existing SolidWorks document via OpenDoc6."""
         path = Path(file_path).resolve()
         if not path.exists():
-            raise FileNotFoundError(f"SLDPRT file not found: {path}")
+            raise FileNotFoundError(f"SolidWorks file not found: {path}")
 
         options = SW_OPEN_DOC_SILENT if silent else 0
         errors = vt_byref_long(0)
         warnings = vt_byref_long(0)
-        doc = self.app.OpenDoc6(str(path), SW_DOC_PART, options, "", errors, warnings)
+        doc = self.app.OpenDoc6(str(path), int(doc_type), options, "", errors, warnings)
         if doc is None:
             raise SolidWorksError(
                 f"OpenDoc6 failed for {path} (errors={errors.value}, warnings={warnings.value})"
             )
         return doc
+
+    def save_viewport_screenshot(
+        self,
+        doc: Any,
+        output_bmp_path: str | Path,
+        width: int = 1280,
+        height: int = 960,
+        view_name: str = "*Isometric",
+        view_id: int = 7,
+    ) -> Path:
+        """Render the actual SolidWorks 3D viewport directly via official IModelDoc2.SaveBMP API."""
+        path = Path(output_bmp_path).resolve()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            doc.ClearSelection2(True)
+            # Hide reference planes (swDisplayPlanes = 5) for clean engineering screenshots
+            doc.SetUserPreferenceToggle(5, False)
+            doc.ShowNamedView2(view_name, int(view_id))
+            doc.ViewZoomtofit2()
+        except Exception:
+            pass
+        ok = doc.SaveBMP(str(path), int(width), int(height))
+        if not ok or not path.exists():
+            raise SolidWorksError(f"SaveBMP failed for '{path}'.")
+        return path
 
     def configure_stl_export_mm(self, binary: bool = True) -> None:
         """Configure SolidWorks STL export preferences for 3D printing (millimeters, silent, fine mesh)."""

@@ -44,7 +44,7 @@ from opto3d.cad.sw_session import SolidWorksError, SolidWorksSession, sw_get, vt
 
 @dataclass(frozen=True)
 class ModelVerification:
-    """Geometric metrics extracted directly from a reopened SolidWorks part."""
+    """Geometric and rebuild-health metrics extracted directly from a reopened SolidWorks part."""
 
     title: str
     solid_body_count: int
@@ -54,10 +54,12 @@ class ModelVerification:
     volume_mm3: float
     surface_area_mm2: float
     center_of_mass_mm: tuple[float, float, float]
+    feature_error_count: int = 0
+    feature_errors: tuple[str, ...] = ()
 
 
 class ParametricPartBuilder:
-    """High-level parametric part builder (XY sketch planes stacked along Z in mm)."""
+    """High-level parametric part builder supporting XY (Front), XZ (Top), and YZ (Right) planes in mm."""
 
     def __init__(self, session: SolidWorksSession, doc: Any) -> None:
         self._session = session
@@ -65,11 +67,13 @@ class ParametricPartBuilder:
         self._ext = doc.Extension
         self._fm = doc.FeatureManager
         self._sm = doc.SketchManager
-        self._plane_cache: dict[float, str] = {}
+        self._plane_cache: dict[tuple[str, float], str] = {}
 
         # Discover standard Front (XY), Top (XZ), Right (YZ) plane names regardless of UI language
         self._front_plane, self._top_plane, self._right_plane = self._discover_standard_planes()
-        self._plane_cache[0.0] = self._front_plane
+        self._plane_cache[("XY", 0.0)] = self._front_plane
+        self._plane_cache[("XZ", 0.0)] = self._top_plane
+        self._plane_cache[("YZ", 0.0)] = self._right_plane
 
     @property
     def doc(self) -> Any:
@@ -96,45 +100,72 @@ class ParametricPartBuilder:
             raise SolidWorksError(f"Could not locate 3 standard reference planes (found: {ref_planes}).")
         return ref_planes[0], ref_planes[1], ref_planes[2]
 
-    def get_or_create_xy_plane(self, z_mm: float) -> str:
-        """Return the Front Plane (z=0) or an offset XY reference plane at z = z_mm."""
-        key = round(float(z_mm), 4)
+    def get_or_create_plane(self, plane_type: str, offset_mm: float = 0.0) -> str:
+        """Return a standard ('XY'=Front, 'XZ'=Top, 'YZ'=Right) or offset reference plane."""
+        ptype = plane_type.upper()
+        base_map = {"XY": self._front_plane, "XZ": self._top_plane, "YZ": self._right_plane}
+        if ptype not in base_map:
+            raise ValueError(f"Unsupported plane_type '{plane_type}'. Expected 'XY', 'XZ', or 'YZ'.")
+
+        key = (ptype, round(float(offset_mm), 4))
         if key in self._plane_cache:
             return self._plane_cache[key]
 
+        base_name = base_map[ptype]
         self._doc.ClearSelection2(True)
-        ok = self._ext.SelectByID2(
-            self._front_plane, "PLANE", 0.0, 0.0, 0.0, False, 0, vt_null_dispatch(), 0
-        )
+        ok = self._ext.SelectByID2(base_name, "PLANE", 0.0, 0.0, 0.0, False, 0, vt_null_dispatch(), 0)
         if not ok:
-            raise SolidWorksError(f"Failed to select base plane '{self._front_plane}'.")
+            raise SolidWorksError(f"Failed to select base plane '{base_name}'.")
 
         constraint = SW_REF_PLANE_CONSTRAINT_DISTANCE
-        if key < 0.0:
+        if key[1] < 0.0:
             constraint |= SW_REF_PLANE_CONSTRAINT_FLIP
-        plane_feat = self._fm.InsertRefPlane(constraint, mm_to_m(abs(key)), 0, 0.0, 0, 0.0)
+        plane_feat = self._fm.InsertRefPlane(constraint, mm_to_m(abs(key[1])), 0, 0.0, 0, 0.0)
         if plane_feat is None:
-            raise SolidWorksError(f"InsertRefPlane failed at z={key} mm.")
+            raise SolidWorksError(f"InsertRefPlane failed for {ptype} offset={key[1]} mm.")
 
         plane_name = str(sw_get(plane_feat, "Name"))
         self._plane_cache[key] = plane_name
         self._doc.ClearSelection2(True)
         return plane_name
 
-    def _begin_sketch_on_z(self, z_mm: float) -> str:
-        plane_name = self.get_or_create_xy_plane(z_mm)
+    def get_or_create_xy_plane(self, z_mm: float) -> str:
+        """Return the Front Plane (z=0) or an offset XY reference plane at z = z_mm."""
+        return self.get_or_create_plane("XY", z_mm)
+
+    def _begin_sketch_on_plane(self, plane_type: str, offset_mm: float = 0.0) -> str:
+        plane_name = self.get_or_create_plane(plane_type, offset_mm)
         self._doc.ClearSelection2(True)
         ok = self._ext.SelectByID2(plane_name, "PLANE", 0.0, 0.0, 0.0, False, 0, vt_null_dispatch(), 0)
         if not ok:
-            raise SolidWorksError(f"Failed to select sketch plane '{plane_name}' (z={z_mm} mm).")
+            raise SolidWorksError(f"Failed to select sketch plane '{plane_name}' ({plane_type} @ {offset_mm} mm).")
         self._sm.InsertSketch(True)
-        # Prevent auto-display/auto-inference popups during headless sketch generation
         try:
             self._sm.AddToDB = True
             self._sm.DisplayWhenAdded = False
         except Exception:
             pass
         return plane_name
+
+    def _begin_sketch_on_z(self, z_mm: float) -> str:
+        return self._begin_sketch_on_plane("XY", z_mm)
+
+    @staticmethod
+    def _world_pair_to_sketch_uv(plane_type: str, a_mm: float, b_mm: float) -> tuple[float, float]:
+        """Map intuitive model coordinates on each plane to SolidWorks sketch (u, v) in meters.
+
+        - 'XY' (Front): input (x_mm, y_mm) -> sketch (u=+x, v=+y), normal=+Z
+        - 'XZ' (Top)  : input (x_mm, z_mm) -> sketch (u=+x, v=-z), normal=+Y
+        - 'YZ' (Right): input (y_mm, z_mm) -> sketch (u=-z, v=+y), normal=+X
+        """
+        ptype = plane_type.upper()
+        if ptype == "XY":
+            return mm_to_m(a_mm), mm_to_m(b_mm)
+        if ptype == "XZ":
+            return mm_to_m(a_mm), mm_to_m(-b_mm)
+        if ptype == "YZ":
+            return mm_to_m(-b_mm), mm_to_m(a_mm)
+        raise ValueError(f"Unsupported plane_type '{plane_type}'.")
 
     def _finish_sketch_options(self) -> None:
         try:
@@ -464,6 +495,165 @@ class ParametricPartBuilder:
         self._doc.ClearSelection2(True)
         return feat
 
+    # ------------------------------------------------------------------
+    # Multi-plane Primitives (Gussets, Slots, Side Holes, Rings on XY/XZ/YZ)
+    # ------------------------------------------------------------------
+    def add_polygon_boss_on_plane(
+        self,
+        plane_type: str,
+        offset_mm: float,
+        points_mm: Iterable[tuple[float, float]],
+        depth_mm: float,
+        flip_dir: bool = False,
+        merge: bool = True,
+    ) -> Any:
+        """Extrude a closed polygon (e.g., triangular gusset rib / L-bracket) on XY, XZ, or YZ plane."""
+        pts = list(points_mm)
+        if len(pts) < 3:
+            raise ValueError("Polygon requires at least 3 vertices.")
+        self._begin_sketch_on_plane(plane_type, offset_mm)
+        uv = [self._world_pair_to_sketch_uv(plane_type, a, b) for a, b in pts]
+        for i in range(len(uv)):
+            u1, v1 = uv[i]
+            u2, v2 = uv[(i + 1) % len(uv)]
+            self._sm.CreateLine(u1, v1, 0.0, u2, v2, 0.0)
+        return self._extrude_boss(depth_mm, flip_dir=flip_dir, merge=merge)
+
+    def add_box_on_plane(
+        self,
+        plane_type: str,
+        offset_mm: float,
+        a_min_mm: float,
+        a_max_mm: float,
+        b_min_mm: float,
+        b_max_mm: float,
+        depth_mm: float,
+        flip_dir: bool = False,
+        merge: bool = True,
+    ) -> Any:
+        """Extrude a rectangle defined by explicit coordinate bounds on XY, XZ, or YZ."""
+        u1, v1 = self._world_pair_to_sketch_uv(plane_type, a_min_mm, b_min_mm)
+        u2, v2 = self._world_pair_to_sketch_uv(plane_type, a_max_mm, b_max_mm)
+        self._begin_sketch_on_plane(plane_type, offset_mm)
+        self._sm.CreateCornerRectangle(u1, v1, 0.0, u2, v2, 0.0)
+        return self._extrude_boss(depth_mm, flip_dir=flip_dir, merge=merge)
+
+    def add_rect_cut_on_plane(
+        self,
+        plane_type: str,
+        offset_mm: float,
+        a_min_mm: float,
+        a_max_mm: float,
+        b_min_mm: float,
+        b_max_mm: float,
+        depth_mm: float | None = None,
+        through_all: bool = False,
+        cut_negative_normal: bool = True,
+    ) -> Any:
+        """Cut a rectangular slot/gap/pocket on XY, XZ, or YZ plane."""
+        u1, v1 = self._world_pair_to_sketch_uv(plane_type, a_min_mm, b_min_mm)
+        u2, v2 = self._world_pair_to_sketch_uv(plane_type, a_max_mm, b_max_mm)
+        self._begin_sketch_on_plane(plane_type, offset_mm)
+        self._sm.CreateCornerRectangle(u1, v1, 0.0, u2, v2, 0.0)
+        return self._extrude_cut(depth_mm=depth_mm, through_all=through_all, cut_downward=cut_negative_normal)
+
+    def add_circle_boss_on_plane(
+        self,
+        plane_type: str,
+        offset_mm: float,
+        center_mm: tuple[float, float],
+        diameter_mm: float,
+        depth_mm: float,
+        inner_diameter_mm: float | None = None,
+        flip_dir: bool = False,
+        merge: bool = True,
+    ) -> Any:
+        """Extrude a solid cylinder or hollow ring on XY, XZ, or YZ plane."""
+        u, v = self._world_pair_to_sketch_uv(plane_type, center_mm[0], center_mm[1])
+        self._begin_sketch_on_plane(plane_type, offset_mm)
+        self._sm.CreateCircleByRadius(u, v, 0.0, mm_to_m(diameter_mm / 2.0))
+        if inner_diameter_mm is not None and inner_diameter_mm > 0:
+            self._sm.CreateCircleByRadius(u, v, 0.0, mm_to_m(inner_diameter_mm / 2.0))
+        return self._extrude_boss(depth_mm, flip_dir=flip_dir, merge=merge)
+
+    def add_circle_cut_on_plane(
+        self,
+        plane_type: str,
+        offset_mm: float,
+        centers_mm: Iterable[tuple[float, float]],
+        diameter_mm: float,
+        depth_mm: float | None = None,
+        through_all: bool = True,
+        cut_negative_normal: bool = True,
+    ) -> Any:
+        """Cut one or more circular holes on XY, XZ, or YZ plane."""
+        centers = list(centers_mm)
+        if not centers:
+            raise ValueError("centers_mm must not be empty.")
+        r = mm_to_m(diameter_mm / 2.0)
+        self._begin_sketch_on_plane(plane_type, offset_mm)
+        for a, b in centers:
+            u, v = self._world_pair_to_sketch_uv(plane_type, a, b)
+            self._sm.CreateCircleByRadius(u, v, 0.0, r)
+        return self._extrude_cut(depth_mm=depth_mm, through_all=through_all, cut_downward=cut_negative_normal)
+
+    def add_straight_slot_cut_on_plane(
+        self,
+        plane_type: str,
+        offset_mm: float,
+        slots_mm: Iterable[tuple[tuple[float, float], tuple[float, float]]],
+        slot_width_mm: float,
+        depth_mm: float | None = None,
+        through_all: bool = True,
+        cut_negative_normal: bool = True,
+    ) -> Any:
+        """Cut one or more rounded straight adjustment slots (长腰孔) on XY, XZ, or YZ plane."""
+        slot_list = list(slots_mm)
+        if not slot_list:
+            raise ValueError("slots_mm must not be empty.")
+        w_m = mm_to_m(slot_width_mm)
+        self._begin_sketch_on_plane(plane_type, offset_mm)
+        for (a1, b1), (a2, b2) in slot_list:
+            u1, v1 = self._world_pair_to_sketch_uv(plane_type, a1, b1)
+            u2, v2 = self._world_pair_to_sketch_uv(plane_type, a2, b2)
+            # SlotCreationType=0 (swSketchSlotCreationType_line), SlotLengthType=0 (center-to-center)
+            self._sm.CreateSketchSlot(0, 0, w_m, u1, v1, 0.0, u2, v2, 0.0, 0.0, 0.0, 0.0, 1, False)
+        return self._extrude_cut(depth_mm=depth_mm, through_all=through_all, cut_downward=cut_negative_normal)
+
+    def add_arc_slot_cut_on_plane(
+        self,
+        plane_type: str,
+        offset_mm: float,
+        center_mm: tuple[float, float],
+        radius_mm: float,
+        start_deg: float,
+        end_deg: float,
+        slot_width_mm: float,
+        depth_mm: float | None = None,
+        through_all: bool = True,
+        cut_negative_normal: bool = True,
+    ) -> Any:
+        """Cut a curved 3-point arc slot (弧形俯仰锁紧槽) on XY, XZ, or YZ plane with zero direction ambiguity."""
+        ca, cb = center_mm
+        mid_deg = 0.5 * (start_deg + end_deg)
+        a1 = ca + radius_mm * math.cos(math.radians(start_deg))
+        b1 = cb + radius_mm * math.sin(math.radians(start_deg))
+        a2 = ca + radius_mm * math.cos(math.radians(end_deg))
+        b2 = cb + radius_mm * math.sin(math.radians(end_deg))
+        am = ca + radius_mm * math.cos(math.radians(mid_deg))
+        bm = cb + radius_mm * math.sin(math.radians(mid_deg))
+
+        u1, v1 = self._world_pair_to_sketch_uv(plane_type, a1, b1)
+        u2, v2 = self._world_pair_to_sketch_uv(plane_type, a2, b2)
+        um, vm = self._world_pair_to_sketch_uv(plane_type, am, bm)
+
+        self._begin_sketch_on_plane(plane_type, offset_mm)
+        # swSketchSlotCreationType_3pointarc = 3 (start, end, midpoint on arc -> unambiguous short arc!)
+        self._sm.CreateSketchSlot(
+            3, 0, mm_to_m(slot_width_mm), u1, v1, 0.0, u2, v2, 0.0, um, vm, 0.0, 1, False
+        )
+        return self._extrude_cut(depth_mm=depth_mm, through_all=through_all, cut_downward=cut_negative_normal)
+
     def rebuild(self) -> None:
         """Force full geometric rebuild."""
         self._doc.ForceRebuild3(False)
@@ -472,10 +662,30 @@ class ParametricPartBuilder:
     # Verification & Inspection (works on freshly opened documents too)
     # ------------------------------------------------------------------
     @staticmethod
+    def check_feature_errors(doc: Any) -> list[str]:
+        """Walk every feature in the FeatureManager tree and report any rebuild errors."""
+        errors: list[str] = []
+        feat = sw_get(doc, "FirstFeature")
+        while feat is not None:
+            try:
+                res = feat.GetErrorCode2(False)
+                # GetErrorCode2 returns errorCode (int) or (errorCode, isWarning) depending on binding
+                err_code = res[0] if isinstance(res, tuple) else int(res)
+                if err_code != 0:
+                    fname = str(sw_get(feat, "Name"))
+                    ftype = str(sw_get(feat, "GetTypeName2"))
+                    errors.append(f"{fname} ({ftype}): error_code={err_code}")
+            except Exception:
+                pass
+            feat = sw_get(feat, "GetNextFeature")
+        return errors
+
+    @staticmethod
     def verify_part_document(doc: Any) -> ModelVerification:
-        """Query solid body count, bounding box (mm), volume (mm^3), and center of mass via API."""
+        """Query solid body count, bounding box (mm), volume (mm^3), COM, and feature errors via API."""
         doc.ForceRebuild3(False)
         title = str(sw_get(doc, "GetTitle"))
+        feat_errors = ParametricPartBuilder.check_feature_errors(doc)
 
         bodies = doc.GetBodies2(SW_SOLID_BODY, True)
         body_count = len(bodies) if bodies is not None else 0
@@ -511,4 +721,6 @@ class ParametricPartBuilder:
             volume_mm3=vol_mm3,
             surface_area_mm2=area_mm2,
             center_of_mass_mm=com_mm,
+            feature_error_count=len(feat_errors),
+            feature_errors=tuple(feat_errors),
         )

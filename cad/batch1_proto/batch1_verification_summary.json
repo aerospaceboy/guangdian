@@ -1,0 +1,233 @@
+{
+  "parts": [
+    {
+      "part_name": "B1_01_Cam_2040_Base_Proto",
+      "status": "PROTOTYPE_VERIFIED",
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_01_Cam_2040_Base_Proto.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_01_Cam_2040_Base_Proto.STEP",
+      "stl": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_01_Cam_2040_Base_Proto.STL",
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_01_Cam_2040_Base_Proto.png",
+      "solid_body_count": 1,
+      "feature_error_count": 0,
+      "measured_size_xyz_mm": [
+        68.0,
+        40.0,
+        61.6
+      ],
+      "volume_mm3": 49988.75,
+      "pla_mass_print_est_g": 32.5,
+      "meta": {}
+    },
+    {
+      "part_name": "B1_02_Cam_MV_CS016_Cradle_Proto",
+      "status": "PROTOTYPE_VERIFIED",
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_02_Cam_MV_CS016_Cradle_Proto.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_02_Cam_MV_CS016_Cradle_Proto.STEP",
+      "stl": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_02_Cam_MV_CS016_Cradle_Proto.STL",
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_02_Cam_MV_CS016_Cradle_Proto.png",
+      "solid_body_count": 1,
+      "feature_error_count": 0,
+      "feature_errors": [],
+      "expected_size_xyz_mm": [
+        39.6,
+        30.0,
+        34.0
+      ],
+      "measured_size_xyz_mm": [
+        39.6,
+        30.0,
+        34.0
+      ],
+      "volume_mm3": 14812.82,
+      "surface_area_mm2": 7406.3,
+      "pla_mass_solid_g": 18.4,
+      "pla_mass_print_est_g": 9.6,
+      "meta": {
+        "part_name": "B1_02_Cam_MV_CS016_Cradle_Proto",
+        "expected_size_xyz_mm": [
+          39.6,
+          30.0,
+          34.0
+        ],
+        "pivot_z_mm": 26.0,
+        "lock_z_mm": 11.0
+      }
+    },
+    {
+      "part_name": "B1_03_Laser_Split_Collar_Proto",
+      "status": "PROTOTYPE_VERIFIED",
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_03_Laser_Split_Collar_Proto.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_03_Laser_Split_Collar_Proto.STEP",
+      "stl": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_03_Laser_Split_Collar_Proto.STL",
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_03_Laser_Split_Collar_Proto.png",
+      "solid_body_count": 1,
+      "feature_error_count": 0,
+      "measured_size_xyz_mm": [
+        27.2,
+        26.0,
+        58.0
+      ],
+      "volume_mm3": 21849.54,
+      "pla_mass_print_est_g": 14.2,
+      "meta": {}
+    },
+    {
+      "part_name": "B1_04_Laser_2040_Yoke_Proto",
+      "status": "PROTOTYPE_VERIFIED",
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_04_Laser_2040_Yoke_Proto.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_04_Laser_2040_Yoke_Proto.STEP",
+      "stl": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_04_Laser_2040_Yoke_Proto.STL",
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_04_Laser_2040_Yoke_Proto.png",
+      "solid_body_count": 1,
+      "feature_error_count": 0,
+      "measured_size_xyz_mm": [
+        56.0,
+        40.0,
+        54.6
+      ],
+      "volume_mm3": 36815.42,
+      "pla_mass_print_est_g": 23.9,
+      "meta": {}
+    },
+    {
+      "part_name": "B1_05_Temp_Rig_2040_Foot_Proto",
+      "status": "PROTOTYPE_VERIFIED",
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_05_Temp_Rig_2040_Foot_Proto.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_05_Temp_Rig_2040_Foot_Proto.STEP",
+      "stl": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_05_Temp_Rig_2040_Foot_Proto.STL",
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_05_Temp_Rig_2040_Foot_Proto.png",
+      "solid_body_count": 1,
+      "feature_error_count": 0,
+      "measured_size_xyz_mm": [
+        110.0,
+        60.0,
+        50.0
+      ],
+      "volume_mm3": 108797.6,
+      "pla_mass_print_est_g": 70.7,
+      "meta": {}
+    },
+    {
+      "part_name": "B1_06_Calib_Board_Base_Proto",
+      "status": "PROTOTYPE_VERIFIED",
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_06_Calib_Board_Base_Proto.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_06_Calib_Board_Base_Proto.STEP",
+      "stl": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_06_Calib_Board_Base_Proto.STL",
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_06_Calib_Board_Base_Proto.png",
+      "solid_body_count": 1,
+      "feature_error_count": 0,
+      "measured_size_xyz_mm": [
+        110.0,
+        70.0,
+        48.0
+      ],
+      "volume_mm3": 102366.03,
+      "pla_mass_print_est_g": 66.5,
+      "meta": {}
+    },
+    {
+      "part_name": "B1_07_Calib_Board_Jaw_Proto",
+      "status": "PROTOTYPE_VERIFIED",
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_07_Calib_Board_Jaw_Proto.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_07_Calib_Board_Jaw_Proto.STEP",
+      "stl": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_07_Calib_Board_Jaw_Proto.STL",
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_07_Calib_Board_Jaw_Proto.png",
+      "solid_body_count": 1,
+      "feature_error_count": 0,
+      "measured_size_xyz_mm": [
+        71.2,
+        20.0,
+        38.0
+      ],
+      "volume_mm3": 48407.62,
+      "pla_mass_print_est_g": 31.5,
+      "meta": {}
+    }
+  ],
+  "reference_parts": [
+    {
+      "part_name": "B1_Ref_2040_Beam_300mm",
+      "status": "PROTOTYPE_VERIFIED",
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\ref\\B1_Ref_2040_Beam_300mm.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\ref\\B1_Ref_2040_Beam_300mm.STEP",
+      "stl": null,
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_Ref_2040_Beam_300mm.png",
+      "solid_body_count": 1,
+      "feature_error_count": 0,
+      "feature_errors": [],
+      "expected_size_xyz_mm": [
+        300.0,
+        40.0,
+        20.0
+      ],
+      "measured_size_xyz_mm": [
+        300.0,
+        40.0,
+        20.0
+      ],
+      "volume_mm3": 231000.0,
+      "surface_area_mm2": 40540.0,
+      "pla_mass_solid_g": 286.4,
+      "pla_mass_print_est_g": 150.2,
+      "meta": {
+        "part_name": "B1_Ref_2040_Beam_300mm",
+        "expected_size_xyz_mm": [
+          300.0,
+          40.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "part_name": "B1_Ref_Camera_MV_CS016_Envelope",
+      "status": "PROTOTYPE_VERIFIED",
+      "sldprt": "F:\\光电设计大赛\\cad\\batch1_proto\\ref\\B1_Ref_Camera_MV_CS016_Envelope.SLDPRT",
+      "step": "F:\\光电设计大赛\\cad\\batch1_proto\\ref\\B1_Ref_Camera_MV_CS016_Envelope.STEP",
+      "stl": null,
+      "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_Ref_Camera_MV_CS016_Envelope.png",
+      "solid_body_count": 1,
+      "feature_error_count": 0,
+      "feature_errors": [],
+      "expected_size_xyz_mm": [
+        36.0,
+        68.0,
+        36.0
+      ],
+      "measured_size_xyz_mm": [
+        36.0,
+        68.0,
+        36.0
+      ],
+      "volume_mm3": 63909.29,
+      "surface_area_mm2": 9866.32,
+      "pla_mass_solid_g": 79.2,
+      "pla_mass_print_est_g": 41.5,
+      "meta": {
+        "part_name": "B1_Ref_Camera_MV_CS016_Envelope",
+        "expected_size_xyz_mm": [
+          36.0,
+          68.0,
+          36.0
+        ]
+      }
+    }
+  ],
+  "assembly": {
+    "assembly_path": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_Camera_Laser_Beam_Assembly_Proto.SLDASM",
+    "step_path": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_Camera_Laser_Beam_Assembly_Proto.STEP",
+    "screenshot_bmp": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_Camera_Laser_Beam_Assembly_Proto.bmp",
+    "component_count": 8,
+    "interference_count": 0,
+    "interferences": [],
+    "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_Camera_Laser_Beam_Assembly_Proto.png"
+  },
+  "calib_stand_assembly": {
+    "assembly_path": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_Calib_Stand_Assembly_Proto.SLDASM",
+    "step_path": "F:\\光电设计大赛\\cad\\batch1_proto\\B1_Calib_Stand_Assembly_Proto.STEP",
+    "screenshot_bmp": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_Calib_Stand_Assembly_Proto.bmp",
+    "component_count": 2,
+    "interference_count": 0,
+    "interferences": [],
+    "screenshot_png": "F:\\光电设计大赛\\cad\\batch1_proto\\screenshots\\B1_Calib_Stand_Assembly_Proto.png"
+  }
+}

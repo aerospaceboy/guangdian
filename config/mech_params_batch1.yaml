@@ -1,0 +1,105 @@
+# ==============================================================================
+# 全国大学生光电设计竞赛（赛题二）— 第一批机械结构统一参数表 (v0.1-proto)
+# 单位：长度 mm，角度 deg
+# 注意：标注 [待实物测量] 的参数在用户使用游标卡尺复核前，零件一律标记为原型版本 (Proto)
+# ==============================================================================
+
+meta:
+  version: "0.1-proto"
+  material: "PLA (FDM 3D Print)"
+  status: "PROTOTYPE_PENDING_PHYSICAL_CHECK"
+
+fdm_tolerances:
+  # FDM PLA 打印通用公差（建议打印前先用小试件校验本机收缩率）
+  through_hole_clearance_mm: 0.30    # M3->3.3mm, M5->5.3mm
+  sliding_fit_clearance_mm: 0.40     # 装配滑配双边单侧余量（耳板配合/型材承插）
+  slot_rib_clearance_mm: 0.40        # 2040 6mm 槽防转凸筋做 5.6mm 宽
+  clamp_bore_clearance_mm: 0.25      # 开口式夹紧套筒内孔名义余量
+  min_wall_thickness_mm: 4.0
+
+extrusion_2040:
+  # 2040 欧标铝型材标准尺寸（已核实）
+  width_mm: 40.0
+  thickness_mm: 20.0
+  slot_opening_width_mm: 6.0
+  slot_center_pitch_mm: 20.0         # 双槽中心距（Y = ±10 mm）
+  rib_height_mm: 1.6                 # 嵌入型材槽内的防转凸筋高度
+  fastener_bolt_d_mm: 5.0            # M5 T型螺母 + 内六角圆柱头螺钉
+
+camera_mv_cs016_10uc:
+  # 海康机器人 MV-CS016-10UC（官方外形已核实：29×29×30 mm，C-mount，M3 安装孔）
+  body_width_mm: 29.0
+  body_height_mm: 29.0
+  body_length_mm: 30.0
+  # [待实物测量] 底面/侧面 M3 安装孔精确孔距与前缘偏移，请按实物游标卡尺或官方PDF核对
+  mount_hole_thread_mm: 3.0
+  mount_hole_pitch_x_mm: 20.0        # [待实物测量] 横向两孔中心距
+  mount_hole_pitch_y_mm: 20.0        # [待实物测量] 纵向两孔中心距
+  # [待实物测量] 镜头最大外径与总长、尾部USB3.0插头折弯所需空间
+  lens_outer_diameter_mm: 36.0       # [待实物测量]
+  lens_length_mm: 38.0               # [待实物测量]
+  rear_connector_clearance_mm: 45.0  # [待实物测量]
+
+camera_mount:
+  initial_pitch_deg: 50.0            # 任务书初始俯视角
+  pitch_min_deg: 30.0
+  pitch_max_deg: 70.0
+  base_length_x_mm: 68.0             # 沿 2040 型材长度方向
+  base_width_y_mm: 40.0              # 贴合 2040 宽面
+  base_thickness_mm: 8.0
+  micro_adjust_travel_mm: 16.0       # 沿型材总微调行程 (±8 mm)
+  ear_thickness_mm: 7.0
+  ear_inner_span_mm: 40.4            # 容纳托架外宽 (39.6 mm) + 0.8 mm 总余量
+  pivot_height_z_mm: 46.0            # 俯仰枢轴距底面高度（保证50°下倾不碰型材）
+  lock_arc_radius_mm: 20.0           # 俯仰锁紧弧形槽半径
+  cradle_wall_mm: 5.0
+  cradle_bottom_mm: 6.0              # 配合 M3×10 螺丝，旋入机身约 4 mm 不顶底
+  cradle_length_mm: 30.0             # 与 30mm 机身齐平，绝不遮挡 Ø36+ mm 大外径 C-mount 镜头
+
+laser_650nm:
+  # [待实物测量] 650nm 5mW 圆柱形一字线激光器实际尺寸（请游标卡尺实测后修改并重生成）
+  diameter_mm: 12.0                  # [待实物测量] 常见 Ø12 mm 或 Ø16 mm
+  length_mm: 40.0                    # [待实物测量] 筒体长度
+  cable_exit_diameter_mm: 6.0        # [待实物测量] 尾部出线护套直径
+  cable_exit_direction: "rear_axial" # 尾部轴向出线（套筒后端全开放）
+
+laser_mount:
+  initial_pitch_deg: 45.0            # 任务书初始俯视角
+  pitch_min_deg: 25.0
+  pitch_max_deg: 65.0
+  collar_outer_diameter_mm: 24.0
+  collar_length_mm: 26.0
+  collar_split_gap_mm: 2.0           # 开口式夹紧压缩缝宽度
+  collar_clamp_ear_height_mm: 12.0   # 顶部 M3 夹紧耳高度
+  collar_clamp_ear_width_mm: 12.0    # 顶部夹紧耳总宽（含缝）
+  yoke_base_length_x_mm: 56.0
+  yoke_base_width_y_mm: 40.0
+  yoke_base_thickness_mm: 8.0
+  yoke_micro_adjust_travel_mm: 14.0
+  yoke_ear_thickness_mm: 6.0
+  yoke_inner_span_mm: 28.0           # 容纳套筒外径 24mm + 两侧凸台/垫片余量
+  yoke_pivot_height_z_mm: 42.0
+  yoke_lock_arc_radius_mm: 18.0
+
+temp_rig:
+  beam_length_mm: 300.0              # 临时实验横梁 2040 型材长度（支持左右 ±70~100mm 调间距）
+  camera_laser_nominal_dx_mm: 70.0   # 任务书初始相机-激光横向间距
+  foot_base_x_mm: 110.0
+  foot_base_y_mm: 60.0
+  foot_base_z_mm: 10.0
+  foot_socket_height_mm: 40.0
+  foot_socket_wall_mm: 6.0
+
+calib_board_holder:
+  # [待实物测量] 实际标定板外形与厚度（请测量后更新）
+  board_width_mm: 150.0              # [待实物测量]
+  board_height_mm: 120.0             # [待实物测量]
+  board_thickness_mm: 3.0            # [待实物测量] 常见 2–5 mm 亚克力/铝塑板/玻璃背板
+  base_x_mm: 110.0
+  base_y_mm: 70.0
+  base_z_mm: 10.0
+  clamp_jaw_length_mm: 90.0
+  clamp_jaw_height_mm: 14.0          # 仅夹持标定板底部边缘，绝不遮挡有效角点区
+  clamp_slot_depth_mm: 10.0
+  tilt_min_deg: 0.0
+  tilt_max_deg: 45.0
