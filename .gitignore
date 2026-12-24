@@ -1,0 +1,31 @@
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+.venv/
+venv/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime data & logs (keep directory structure via .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/results/*
+!data/results/.gitkeep
+data/logs/*
+!data/logs/.gitkeep
+data/calibration/*.png
+data/calibration/*.bmp
+data/calibration/*.ply
+data/calibration/*.pcd
+!data/calibration/.gitkeep

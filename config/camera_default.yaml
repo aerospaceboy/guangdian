@@ -1,0 +1,32 @@
+# 海康工业相机 MV-CS016-10UC 阶段一默认配置
+sdk:
+  # 若为空，则自动从环境变量 MVCAM_COMMON_RUNENV 解析 Samples/Python/MvImport
+  mv_import_dir: ""
+  bayer_cvt_quality: 1  # 0: 快速, 1: 均衡, 2: 最优
+
+camera:
+  device_index: 0
+  expected_model: "MV-CS016-10UC"
+  width: 1440
+  height: 1080
+  pixel_format: "BayerRG8"
+  # 阶段一默认手动固定曝光与增益，禁用自动曝光/自动增益以保证差分一致性
+  exposure_auto: false
+  gain_auto: false
+  exposure_time_us: 10000.0
+  exposure_min_us: 50.0
+  exposure_max_us: 200000.0
+  exposure_step_us: 1000.0
+  gain_db: 0.0
+  gain_min_db: 0.0
+  gain_max_db: 15.0
+  gain_step_db: 1.0
+  acquisition_frame_rate_enable: false
+  acquisition_frame_rate: 60.0
+  grab_timeout_ms: 1000
+
+capture:
+  output_dir: "data/raw"
+  default_format: "png"  # 支持 png 或 bmp（均为无损格式）
+  save_metadata_json: true
+  display_scale: 0.75

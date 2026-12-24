@@ -1,0 +1,35 @@
+# 阶段一：650nm 红光一字线激光开关差分与中心线提取配置
+preprocessing:
+  # 色彩通道模式:
+  # - "red_channel": 仅取 R 通道做开关差分（适合静态场景、环境光恒定）
+  # - "red_dominance": R - alpha * max(G, B)，在无滤光片时抑制白光背景干扰
+  channel_mode: "red_dominance"
+  red_dominance_alpha: 0.5
+  gaussian_ksize: 5
+  gaussian_sigma: 1.2
+
+threshold:
+  # 低于 min_abs_threshold 的像素直接视为背景噪声
+  min_abs_threshold: 20.0
+  # 自适应阈值 = max(min_abs_threshold, otsu_scale * otsu_val)
+  use_otsu: true
+  otsu_scale: 0.8
+  min_component_area: 15
+
+extraction:
+  # 扫描方向:
+  # - "horizontal_scan": 激光线大致竖直（每行提取一个亚像素列坐标 x(y)）
+  # - "vertical_scan": 激光线大致水平（每列提取一个亚像素行坐标 y(x)）
+  scan_axis: "horizontal_scan"
+  # 方法: "steger" 或 "centroid"
+  method: "steger"
+  steger_sigma: 1.8
+  steger_min_response: 2.0
+  centroid_half_window: 5
+  min_peak_intensity: 25.0
+
+output:
+  results_dir: "data/results"
+  save_overlay_png: true
+  save_debug_panel_png: true
+  save_points_csv: true
