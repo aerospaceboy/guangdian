@@ -1,0 +1,42 @@
+# ==============================================================================
+# 阶段二：相机内参标定、光平面标定与单截面三维重建配置
+# 拿到高精度光学标定板后，只需按实物修改 target 中的 pattern / cols / rows / square_size_mm
+# ==============================================================================
+
+sensor:
+  # 海康 MV-CS016-10UC (Sony IMX273) 官方像元尺寸 3.45 um，用于自动反算真实镜头焦距(mm)和视场角
+  pixel_pitch_um: 3.45
+
+target:
+  # 支持: "chessboard" (棋盘格), "circles_symmetric" (对称圆点), "circles_asymmetric" (非对称圆点)
+  pattern: "chessboard"
+  # 内角点列数 x 行数（棋盘格注意是内角点数，不是黑白格数；例如 12x9 格子对应 11x8 内角点）
+  cols: 11
+  rows: 8
+  # 相邻内角点 / 圆心物理间距 (mm)，务必按标定板出厂高精度标称值填写
+  square_size_mm: 10.0
+
+camera_calibration:
+  images_dir: "data/calibration/camera"
+  output_yaml: "config/calib_camera.yaml"
+  min_images: 12
+  max_reproj_error_px: 0.25         # 单张重投影误差预警阈值
+  target_rms_error_px: 0.20         # 整体标定合格目标 (< 0.20 px)
+  use_rational_model: false         # 常规定焦工业镜头优先用 5 参标准 Brown-Conrady 模型
+
+laser_plane_calibration:
+  laser_id: "laser_a"
+  pairs_dir: "data/calibration/laser_a"
+  output_yaml: "config/calib_laser_a.yaml"
+  min_poses: 5
+  max_pnp_reproj_error_px: 0.40     # 标定板 PnP 重投影误差上限
+  board_inner_margin_px: 8.0        # 仅保留位于标定板有效角点凸包内部（内缩 margin）的激光点
+  ransac_iterations: 800
+  ransac_inlier_threshold_mm: 0.25  # RANSAC 内点正交距离阈值 (mm)
+  target_plane_rmse_mm: 0.10        # 光平面拟合合格目标 (< 0.10 mm)
+
+triangulation:
+  z_min_mm: 50.0
+  z_max_mm: 1200.0
+  min_ray_plane_angle_deg: 10.0     # 过滤视线与光平面近乎平行的退化点
+  output_dir: "data/results/stage2"
