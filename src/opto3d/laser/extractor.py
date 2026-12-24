@@ -257,7 +257,12 @@ def _extract_steger(
     cand_resp = -lam_min[keep]
     cand_int = peak_intensity[keep]
 
-    # Deduplicate to one strongest ridge center per scanline for clean single-stripe profile
+    if config.scan_axis == "all_ridge":
+        order = np.lexsort((cand_x, cand_y))
+        points = np.column_stack((cand_x[order], cand_y[order]))
+        return points.astype(np.float64), cand_int[order].astype(np.float64)
+
+    # Deduplicate to one strongest ridge center per scanline for single-stripe profile
     scan_keys = ys[keep] if config.scan_axis == "horizontal_scan" else xs[keep]
     best_by_scan: dict[int, tuple[float, float, float, float]] = {}
     for k, x_val, y_val, resp_val, int_val in zip(scan_keys, cand_x, cand_y, cand_resp, cand_int):
@@ -299,15 +304,15 @@ def extract_laser_centerline(
     )
 
 
-def render_overlay(laser_on_bgr: np.ndarray, result: LaserExtractionResult) -> np.ndarray:
+def render_overlay(laser_on_bgr: np.ndarray, result: LaserExtractionResult, label_y: int = 30) -> np.ndarray:
     """Draw extracted subpixel laser centerline onto a copy of the source image."""
     overlay = laser_on_bgr.copy() if laser_on_bgr.ndim == 3 else cv2.cvtColor(laser_on_bgr, cv2.COLOR_GRAY2BGR)
     for x, y in result.points_xy:
         cv2.circle(overlay, (int(round(x)), int(round(y))), 1, (0, 255, 0), -1)
 
     label = f"Method: {result.method} | Points: {len(result.points_xy)} | Thresh: {result.threshold_used:.1f}"
-    cv2.putText(overlay, label, (14, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (0, 0, 0), 4, cv2.LINE_AA)
-    cv2.putText(overlay, label, (14, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (0, 255, 0), 2, cv2.LINE_AA)
+    cv2.putText(overlay, label, (14, label_y), cv2.FONT_HERSHEY_SIMPLEX, 0.72, (0, 0, 0), 4, cv2.LINE_AA)
+    cv2.putText(overlay, label, (14, label_y), cv2.FONT_HERSHEY_SIMPLEX, 0.72, (0, 255, 0), 2, cv2.LINE_AA)
     return overlay
 
 
@@ -317,7 +322,7 @@ def render_debug_panel(laser_on_bgr: np.ndarray, result: LaserExtractionResult, 
     diff_u8 = np.clip(result.diff_map, 0.0, 255.0).astype(np.uint8)
     diff_heat = cv2.applyColorMap(diff_u8, cv2.COLORMAP_JET)
     mask_bgr = cv2.cvtColor(result.mask, cv2.COLOR_GRAY2BGR)
-    overlay = render_overlay(src, result)
+    overlay = render_overlay(src, result, label_y=60)
 
     def tag(img: np.ndarray, title: str) -> np.ndarray:
         out = img.copy()

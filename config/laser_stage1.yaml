@@ -18,15 +18,17 @@ threshold:
 
 extraction:
   # 扫描方向:
+  # - "all_ridge": 旋转不变二维 Steger（推荐，适合任意倾角与阶跃激光线）
   # - "horizontal_scan": 激光线大致竖直（每行提取一个亚像素列坐标 x(y)）
   # - "vertical_scan": 激光线大致水平（每列提取一个亚像素行坐标 y(x)）
-  scan_axis: "horizontal_scan"
+  scan_axis: "all_ridge"
   # 方法: "steger" 或 "centroid"
   method: "steger"
-  steger_sigma: 1.8
-  steger_min_response: 2.0
-  centroid_half_window: 5
-  min_peak_intensity: 25.0
+  # Steger 尺度参数需满足 sigma >= w / sqrt(3)（w为光条半宽），实测 2000us 下 3.0 兼顾近距宽条纹与远距细条纹
+  steger_sigma: 3.0
+  steger_min_response: 1.5
+  centroid_half_window: 7
+  min_peak_intensity: 20.0
 
 output:
   results_dir: "data/results"

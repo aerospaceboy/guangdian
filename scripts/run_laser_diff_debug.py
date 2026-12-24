@@ -27,6 +27,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--off", default=None, help="Optional path to laser-OFF lossless image (PNG/BMP).")
     parser.add_argument("--config", default="config/laser_stage1.yaml", help="Laser extraction YAML config.")
     parser.add_argument("--method", choices=["steger", "centroid"], default=None, help="Override extraction method.")
+    parser.add_argument(
+        "--scan-axis",
+        choices=["horizontal_scan", "vertical_scan", "all_ridge"],
+        default=None,
+        help="Override scan axis (all_ridge is rotation-invariant for Steger).",
+    )
     parser.add_argument("--prefix", default=None, help="Output file name prefix.")
     return parser.parse_args()
 
@@ -39,6 +45,8 @@ def main() -> int:
     cfg = LaserExtractionConfig.from_dict(cfg_raw)
     if args.method:
         cfg.method = args.method
+    if args.scan_axis:
+        cfg.scan_axis = args.scan_axis
 
     on_path = Path(args.on)
     img_on = load_image(on_path)
