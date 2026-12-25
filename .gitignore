@@ -26,6 +26,9 @@ data/results/*
 !data/results/.gitkeep
 data/logs/*
 !data/logs/.gitkeep
+data/calibration/**/*.png
+data/calibration/**/*.bmp
+data/calibration/**/*.json
 data/calibration/*.png
 data/calibration/*.bmp
 data/calibration/*.ply

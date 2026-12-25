@@ -8,13 +8,14 @@ sensor:
   pixel_pitch_um: 3.45
 
 target:
+  # 实物标定板型号: DFvision Q12-240-15 (12×9 黑白格 = 11×8 内角点, 单格 15.0 mm, 外廓约 240×180 mm 哑光板)
   # 支持: "chessboard" (棋盘格), "circles_symmetric" (对称圆点), "circles_asymmetric" (非对称圆点)
   pattern: "chessboard"
-  # 内角点列数 x 行数（棋盘格注意是内角点数，不是黑白格数；例如 12x9 格子对应 11x8 内角点）
+  # 内角点列数 x 行数（棋盘格注意是内角点数，不是黑白格数；12x9 格子对应 11x8 内角点，奇偶非对称无180°歧义）
   cols: 11
   rows: 8
-  # 相邻内角点 / 圆心物理间距 (mm)，务必按标定板出厂高精度标称值填写
-  square_size_mm: 10.0
+  # 相邻内角点物理间距 (mm) — DFvision Q12-240-15 标称 15.0 mm
+  square_size_mm: 15.0
 
 camera_calibration:
   images_dir: "data/calibration/camera"

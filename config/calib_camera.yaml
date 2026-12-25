@@ -1,0 +1,27 @@
+calibrated_at: '2026-12-25T19:04:12'
+source_image_count: 21
+image_width: 1440
+image_height: 1080
+pixel_pitch_um: 3.45
+rms_reproj_error_px: 0.103114
+estimated_focal_mm: 4.196
+fov_deg:
+  horizontal: 61.247
+  vertical: 47.885
+recommended_wd_for_200mm_target_mm: 288.7
+camera_matrix:
+- - 1216.3122270751128
+  - 0.0
+  - 720.2628883686078
+- - 0.0
+  - 1216.1322049518874
+  - 516.7580825202801
+- - 0.0
+  - 0.0
+  - 1.0
+dist_coeffs:
+- -0.08900591390043538
+- 0.12367560624992846
+- -0.002304244550016202
+- -0.0006657096586175335
+- -0.0525873143211243
