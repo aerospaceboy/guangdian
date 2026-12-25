@@ -1,5 +1,5 @@
 {
-  "title": "FX33_T01_Bearing.SLDPRT",
+  "title": "FX35_T01_Bearing.SLDPRT",
   "solid_body_count": 1,
   "bbox_min_mm": [
     -14.0,
@@ -26,7 +26,7 @@
   "feature_error_count": 0,
   "feature_errors": [],
   "source": {
-    "title": "6001 标准深沟球轴承",
+    "title": "S6001-2Z 标准深沟球轴承",
     "mat": "Bearing",
     "ops": [
       [

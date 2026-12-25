@@ -322,11 +322,16 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
             ("A04_Lip", 128, 128),
         ],
         "04_V35_Drive_Core_Pillars": [
-            ("T06_Seat", 48, 52), ("T14_Tension", 132, 48), ("T03_Hub", 206, 48), ("T07_Retainer", 206, 102),
+            ("T06_Seat", 48, 52), ("T14_Tension", 132, 48), ("T03_Hub", 206, 48), ("T07_Retainer", 206, 102), ("T19_Shim", 152, 102), ("T19_Shim", 152, 128),
             ("T15_Pillar", 28, 122), ("T15_Pillar", 54, 122), ("T15_Pillar", 80, 122), ("T15_Pillar", 106, 122),
             ("A03_Standoff", 28, 154), ("A03_Standoff", 54, 154), ("A03_Standoff", 80, 154), ("A03_Standoff", 106, 154),
             ("A07_Splice", 34, 192), ("A07_Splice", 76, 192), ("A07_Splice", 118, 192), ("A07_Splice", 160, 192),
             ("A07_Splice", 34, 222), ("A07_Splice", 76, 222), ("A07_Splice", 118, 222), ("A07_Splice", 160, 222),
+        ],
+        "04B_V35_15mmAF_Patch": [
+            ("T06_Seat", 60, 80),
+            ("T15_Pillar", 130, 56), ("T15_Pillar", 160, 56), ("T15_Pillar", 130, 90), ("T15_Pillar", 160, 90),
+            ("T19_Shim", 195, 56), ("T19_Shim", 195, 90),
         ],
         "05_V35_Base_FR_Big": [
             ("A01_Base_FR", 128, 128),
@@ -375,7 +380,7 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
 
     # Verify every non-extra PLA part count matches assembly exactly!
     asm_pla = Counter(it["k"] for it in items if spec[it["k"]]["mat"] == "PLA")
-    plated = Counter(k for pname, pl in plate_defs.items() if not pname.startswith("15_") for k, _, _ in pl if k not in ("X02_HoleSlotGauge", "X03_FreeformTest"))
+    plated = Counter(k for pname, pl in plate_defs.items() if not pname.startswith(("15_", "04B_")) for k, _, _ in pl if k not in ("X02_HoleSlotGauge", "X03_FreeformTest", "T19_Shim"))
     for k, need in asm_pla.items():
         assert plated[k] == need, f"3MF count mismatch for {k}: plated={plated[k]} vs needed={need}"
     print(f"  3MF Part-Count Audit PASSED: all {sum(asm_pla.values())} PLA assembly instances accounted for across 14 main plates!")

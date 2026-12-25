@@ -121,12 +121,12 @@ for _ in range(60):
         hi = mid
 C = round(mid, 5)  # 123.08445 mm
 
-# Dual stock 6001 bearings: Z=-38..-30 and Z=-84..-76 (exact 46.0 mm center-to-center span!)
-add("T01_Bearing", "6001 标准深沟球轴承", "Bearing", [ring(28, shaft, 8)], (0, 0, -38.0))
-place("T01_Bearing", (0, 0, -84.0))
+# Dual stock S6001-2Z bearings: Z=-42..-34 and Z=-88..-80 (exact 46.0 mm center-to-center span preserved!)
+add("T01_Bearing", "S6001-2Z 标准深沟球轴承", "Bearing", [ring(28, shaft, 8)], (0, 0, -42.0))
+place("T01_Bearing", (0, 0, -88.0))
 
-# Stock Ø12 ground steel shaft (Z=-92..-5, shoulder Ø17×3.5 at Z=-30..-26.5; standard shaft + retaining collar/step)
-add("T02_Spindle", "Ø12 光轴主轴及定位肩", st, [cy(shaft, 87.0, -92.0), cy(17, 3.5, -30.0)], g="spin")
+# Real purchased GCr15 Ø12×100mm shaft (Z=-105..-5; shoulder ring Ø18×2.0 at Z=-34..-32 represents T19_Shim washer!)
+add("T02_Spindle", "GCr15 Ø12×100 双头内牙光轴(含2mm垫圈位)", st, [cy(shaft, 100.0, -105.0), cy(18, 2.0, -34.0)], g="spin")
 
 # 3D-Printed reinforced PLA upper flange hub (Z=-14..-5)
 add(
@@ -152,35 +152,39 @@ add(
     g="spin",
 )
 
-# Stock 72T 3M Aluminum driven pulley (Z=-26.5..-16.5, collar -16.5..-15.7)
+# Real purchased 3M72-11AF-P12 flat pulley (15.0mm total thickness, Ø75 flanges, Z=-32.0..-17.0, 1.5mm clear below deck!)
 add(
     "T05_Pulley",
-    "市售72T 3M同步轮 节径包络",
+    "实购 3M72-11AF-P12 同步轮(15mm厚)",
     al,
     [
-        ring(2 * u_pul, shaft, 10.0, -26.5),
-        ring(24, shaft, 0.8, -16.5),
+        ring(2 * u_pul, shaft, 15.0, -32.0),
+        ring(75.0, 2 * u_pul - 1.0, 2.0, -32.0),
+        ring(75.0, 2 * u_pul - 1.0, 2.0, -19.0),
         drill(14.0, circle(22, 6, 0), -14.0),
     ],
     g="spin",
 )
 
-# 3D-Printed Reinforced Dual-6001 Bearing Cartridge (Ø44/Ø20 thick walls, Ø74×10 flange at Z=-109..-99)
+# 3D-Printed Reinforced Dual-6001 Bearing Cartridge (upper bore lowered 4mm to Z=-42..-34 for 15mm AF pulley!)
 add(
     "T06_Seat",
-    "3D打印加强双6001轴承座(PLA+)",
+    "3D打印加强双6001轴承座(适配15mm AF轮)",
     p,
     [
-        ring(44, 20, 69, -99.0),
-        ("fblind", "XY", -30.0, [(0, 0)], 28, 8),
-        ("fup", "XY", -99.0, [(0, 0)], 28, 23),
+        ring(44, 20, 65, -99.0),
+        ("fblind", "XY", -34.0, [(0, 0)], 28, 8),
+        ("fup", "XY", -99.0, [(0, 0)], 28, 19),
         ring(74, 34, 10, -109.0),
         drill(5.4, circle(28, 4, 45), -96.0),
     ],
     g="drive",
 )
-add("T07_Retainer", "3D打印轴承下压环(PLA+)", p, [ring(27.9, 20, 8, -92.0)])
-add("T17_Collar", "市售Ø12主轴止动环", st, [ring(19, shaft, 6)], (0, 0, -92.0), "spin")
+add("T07_Retainer", "3D打印轴承下压环(PLA+)", p, [ring(27.9, 20, 8, -96.0)])
+# Real purchased SCCAW-Φ12×20×8 collar at Z=-104..-96 (inside Ø34 cavity, 5mm clear above base!)
+add("T17_Collar", "实购 SCCAW-Φ12×20×8 止动环", st, [ring(20, shaft, 8)], (0, 0, -104.0), "spin")
+# Extra 2.0mm printable spacer ring for upper 6001 inner race -> 72T pulley (Z=-34..-32, exported for 04 plate!)
+add("T19_Shim", "3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间)", p, [ring(18.0, 12.3, 2.0)], extra=True)
 for x, y in circle(19, 4, 45):
     add("S09_Table", "台面低头 M4×8", st, bolt_ops(4, 8, 7.6, 2.4), (x, y, -2.4), "spin")
 
@@ -195,17 +199,17 @@ add(
     (0, 82, -12.5),
 )
 
-# Motor sub-assembly built along +X at (C, 0), rotated -90 deg -> lands cleanly on -Y at (0, -C)!
+# Motor sub-assembly lowered 4.0mm (bridge Z=-38.5..-32.5) for real 15.0mm 3M16-11AF pulley!
 motor_start = len(items)
 add(
     "T11_Emm42",
     "张大头 42 Emm_V5.0 机身暂定",
     "Motor",
     [
-        box(42, 42, cfg["motor_L"], -34.5 - cfg["motor_L"]),
-        cy(22, 2, -34.5),
-        ("fblind", "XY", -34.5, grid([-15.5, 15.5], [-15.5, 15.5]), 3, 4),
-        drill(5, [(0, 0)], -32.5),
+        box(42, 42, cfg["motor_L"], -38.5 - cfg["motor_L"]),
+        cy(22, 2, -38.5),
+        ("fblind", "XY", -38.5, grid([-15.5, 15.5], [-15.5, 15.5]), 3, 4),
+        drill(5, [(0, 0)], -36.5),
     ],
     (C, 0, 0),
 )
@@ -214,11 +218,17 @@ add(
     "Emm V5.0 尾板与侧插包络",
     "Driver",
     [box(44, 44, cfg["motor_driver"]), box(14, 20, 10, 4, 29)],
-    (C, 0, -34.5 - cfg["motor_L"] - cfg["motor_driver"]),
+    (C, 0, -38.5 - cfg["motor_L"] - cfg["motor_driver"]),
 )
-add("T12_Axis", "电机轴参考", st, [cy(5, 18.0, -34.5)], (C, 0, 0))
-add("T13_Pin", "市售16T 3M主动轮节径包络", al, [ring(2 * r_pul, 5, 10.0, -26.5), ring(13, 5, 2.0, -28.5)], (C, 0, 0))
-# 3D-Printed Reinforced 6mm PLA+ Motor Tension Bridge (Z=-34.5..-28.5)
+add("T12_Axis", "电机轴参考", st, [cy(5, 21.5, -38.5)], (C, 0, 0))
+add(
+    "T13_Pin",
+    "实购 3M16-11AF-孔5 主动轮(15mm厚)",
+    al,
+    [ring(2 * r_pul, 5, 15.0, -32.0), ring(20.0, 2 * r_pul - 1.0, 2.0, -32.0), ring(20.0, 2 * r_pul - 1.0, 2.0, -19.0)],
+    (C, 0, 0),
+)
+# 3D-Printed Reinforced 6mm PLA+ Motor Tension Bridge (Z=-38.5..-32.5)
 add(
     "T14_Tension",
     "3D打印加强电机张紧桥板 6mm(PLA+)",
@@ -229,14 +239,14 @@ add(
         slot("XY", 6.0, [((x - 4, y), (x + 4, y)) for x, y in grid([-15.5, 15.5], [-15.5, 15.5])], 3.6),
         drill(4.5, grid([-29, 29], [-25, 25]), 6.0),
     ],
-    (C, 0, -34.5),
+    (C, 0, -38.5),
 )
-# 4× 3D-Printed Thick-Walled PLA+ Sleeves around M4×95 Steel Tie Rods (Z=-109..-34.5, L=74.5)
+# 4× 3D-Printed Thick-Walled PLA+ Sleeves around M4×95 Steel Tie Rods (Z=-109..-38.5, L=70.5mm for 15mm AF pulleys!)
 for x, y in grid([-29, 29], [-25, 25]):
-    add("T15_Pillar", "3D打印桥板隔柱套筒 Ø14(PLA+)", p, [ring(14, 4.5, 74.5)], (C + x, y, -109.0))
-add("T16_Belt", "384-3M-9 同步带外包络", "Belt", [("belt", u_pul, r_pul, C, 1.8, 9.0)], (0, 0, -25.5))
+    add("T15_Pillar", "3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮)", p, [ring(14, 4.5, 70.5)], (C + x, y, -109.0))
+add("T16_Belt", "实购 盖茨 384-3M-9 同步带", "Belt", [("belt", u_pul, r_pul, C, 1.8, 9.0)], (0, 0, -29.0))
 for x, y in grid([-15.5, 15.5], [-15.5, 15.5]):
-    add("S12_Motor", "电机低头锁紧 M3×10", st, bolt_ops(3, 9.8, 5.5, 2.4), (C + x, y, -28.5), "bolt")
+    add("S12_Motor", "电机低头锁紧 M3×10", st, bolt_ops(3, 9.8, 5.5, 2.4), (C + x, y, -32.5), "bolt")
 
 for it in items[motor_start:]:
     ox, oy = it["pos"][0], it["pos"][1]

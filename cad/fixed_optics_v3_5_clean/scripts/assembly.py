@@ -155,9 +155,9 @@ def make_asm(sw, name: str, inst: list[dict]):
             a_b = comps["T01_Bearing"]
             rot = comps["ROTOR"]
             b_sp = next(ch for ch in sw_get(rot, "GetChildren") if "T02_Spindle" in str(sw_get(ch, "Name2")))
-            # Concentric on Ø12 shaft (r=6), Coincident on bearing top Z=8 (-30 world) vs spindle shoulder Z=-30
+            # Concentric on Ø12 shaft (r=6), Coincident on bearing top Z=8 (-34 world) vs spindle shoulder Z=-34
             mate(d, 1, face(a_b, "r", 6.0), face(b_sp, "r", 6.0))
-            mate(d, 0, face(a_b, "z", 8.0), face(b_sp, "z", -30.0))
+            mate(d, 0, face(a_b, "z", 8.0), face(b_sp, "z", -34.0))
         d.ForceRebuild3(False)
         status = {"count": len(inst), "interference": idcheck(d), "issues": PB.check_feature_errors(d)}
         print(f"  [{name}] RESULT: count={status['count']} interferences={len(status['interference'])} issues={len(status['issues'])}", flush=True)
