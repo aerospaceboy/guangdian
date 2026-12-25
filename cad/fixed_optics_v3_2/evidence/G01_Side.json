@@ -1,0 +1,44 @@
+{
+  "title": "FX32_G01_Side.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -0.25,
+    -189.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    0.25,
+    189.0,
+    467.0
+  ],
+  "size_xyz_mm": [
+    0.5,
+    378.0,
+    467.0
+  ],
+  "volume_mm3": 88263.00000000001,
+  "surface_area_mm2": 353897.0,
+  "center_of_mass_mm": [
+    -9.371770872880227e-18,
+    -9.596693373829352e-15,
+    233.49999999999997
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "侧面消光铝遮光板 0.5mm",
+    "mat": "Shade",
+    "ops": [
+      [
+        "boss",
+        "YZ",
+        -0.25,
+        -189.0,
+        189.0,
+        0,
+        467.0,
+        0.5
+      ]
+    ]
+  }
+}

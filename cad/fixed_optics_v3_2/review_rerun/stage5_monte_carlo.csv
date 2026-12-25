@@ -1,0 +1,7 @@
+﻿system,tier,mm_per_px,tri_deg,mean_abs_vol_err_pct,p50_vol_err_pct,p95_vol_err_pct,p99_vol_err_pct,blind_slot_vol_impact_pct
+V3.0_4mm,Tier1_WellCalibrated,0.2407,25.87,0.379,0.315,0.963,1.262,0.011
+V3.0_4mm,Tier2_NominalContest,0.2407,25.87,0.742,0.654,1.769,2.356,0.011
+V3.0_4mm,Tier3_Conservative,0.2407,25.87,1.406,1.21,3.44,4.354,0.011
+V2.3_6mm,Tier1_WellCalibrated,0.2099,27.2,0.324,0.271,0.811,1.07,0.011
+V2.3_6mm,Tier2_NominalContest,0.2099,27.2,0.645,0.547,1.579,2.08,0.011
+V2.3_6mm,Tier3_Conservative,0.2099,27.2,1.295,1.122,3.112,4.133,0.011

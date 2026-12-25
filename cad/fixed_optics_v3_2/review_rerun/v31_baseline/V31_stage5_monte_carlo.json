@@ -1,0 +1,108 @@
+{
+  "mc": [
+    {
+      "system": "V3.0_4mm",
+      "tier": "Tier1_WellCalibrated",
+      "mm_per_px": 0.2387,
+      "tri_deg": 26.08,
+      "mean_abs_vol_err_pct": 0.375,
+      "p50_vol_err_pct": 0.312,
+      "p95_vol_err_pct": 0.954,
+      "p99_vol_err_pct": 1.25,
+      "blind_slot_vol_impact_pct": 0.011
+    },
+    {
+      "system": "V3.0_4mm",
+      "tier": "Tier2_NominalContest",
+      "mm_per_px": 0.2387,
+      "tri_deg": 26.08,
+      "mean_abs_vol_err_pct": 0.737,
+      "p50_vol_err_pct": 0.65,
+      "p95_vol_err_pct": 1.754,
+      "p99_vol_err_pct": 2.341,
+      "blind_slot_vol_impact_pct": 0.011
+    },
+    {
+      "system": "V3.0_4mm",
+      "tier": "Tier3_Conservative",
+      "mm_per_px": 0.2387,
+      "tri_deg": 26.08,
+      "mean_abs_vol_err_pct": 1.397,
+      "p50_vol_err_pct": 1.204,
+      "p95_vol_err_pct": 3.416,
+      "p99_vol_err_pct": 4.321,
+      "blind_slot_vol_impact_pct": 0.011
+    },
+    {
+      "system": "V2.3_6mm",
+      "tier": "Tier1_WellCalibrated",
+      "mm_per_px": 0.2099,
+      "tri_deg": 27.2,
+      "mean_abs_vol_err_pct": 0.324,
+      "p50_vol_err_pct": 0.271,
+      "p95_vol_err_pct": 0.811,
+      "p99_vol_err_pct": 1.07,
+      "blind_slot_vol_impact_pct": 0.011
+    },
+    {
+      "system": "V2.3_6mm",
+      "tier": "Tier2_NominalContest",
+      "mm_per_px": 0.2099,
+      "tri_deg": 27.2,
+      "mean_abs_vol_err_pct": 0.645,
+      "p50_vol_err_pct": 0.547,
+      "p95_vol_err_pct": 1.579,
+      "p99_vol_err_pct": 2.08,
+      "blind_slot_vol_impact_pct": 0.011
+    },
+    {
+      "system": "V2.3_6mm",
+      "tier": "Tier3_Conservative",
+      "mm_per_px": 0.2099,
+      "tri_deg": 27.2,
+      "mean_abs_vol_err_pct": 1.295,
+      "p50_vol_err_pct": 1.122,
+      "p95_vol_err_pct": 3.112,
+      "p99_vol_err_pct": 4.133,
+      "blind_slot_vol_impact_pct": 0.011
+    }
+  ],
+  "sensitivity": [
+    [
+      "机械结构/PLA蠕变漂移 (0.12mm)",
+      0.44999999999999996
+    ],
+    [
+      "激光平面法向标定误差 (0.06°)",
+      0.39303345285403235
+    ],
+    [
+      "4mm广角残余畸变 (0.22px)",
+      0.35835486853098875
+    ],
+    [
+      "相机内参标定误差 (0.20px)",
+      0.35292524931082225
+    ],
+    [
+      "转轴中心标定偏差 (0.10mm)",
+      0.14
+    ],
+    [
+      "Steger亚像素随机噪声 (0.25px)",
+      0.08762010339980225
+    ],
+    [
+      "主轴径向/端面跳动 (0.05mm)",
+      0.0875
+    ],
+    [
+      "同步带回差与转角误差 (0.08°)",
+      0.06283185307179587
+    ],
+    [
+      "极限方槽4%底面盲区影响",
+      0.011
+    ]
+  ]
+}

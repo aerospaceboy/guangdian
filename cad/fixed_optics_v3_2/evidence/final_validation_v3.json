@@ -1,0 +1,38 @@
+{
+  "solidworks_parts_verified": 65,
+  "solidworks_full_interference_count": 0,
+  "solidworks_check_R_interference_count": 0,
+  "solidworks_full_bbox_mm": [
+    339.0,
+    379.0,
+    472.0
+  ],
+  "solidworks_motion_poses_verified": 10,
+  "solidworks_motion_max_angle_err_deg": 0.0,
+  "stl_count": 65,
+  "stl_watertight_count": 65,
+  "step_count": 69,
+  "step_valid_count": 69,
+  "sightlines": {
+    "camera": {
+      "samples": 600,
+      "hits": {}
+    },
+    "A": {
+      "samples": 175,
+      "hits": {}
+    },
+    "B": {
+      "samples": 175,
+      "hits": {}
+    }
+  },
+  "mass_budget": {
+    "cad_mass_kg": 5.862,
+    "aux_mass_kg": 0.825,
+    "total_mass_kg": 6.687,
+    "al_mass_kg": 4.245,
+    "pla_mass_kg": 0.376
+  },
+  "plates_3mf_items": 22
+}

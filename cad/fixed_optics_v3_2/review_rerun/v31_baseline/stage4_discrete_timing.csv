@@ -1,0 +1,4 @@
+﻿step_deg,positions_per_rev,arc_spacing_R60_mm,arc_spacing_R85_mm,stop_go_1obj_s,stop_go_3obj_plus_swap_s,continuous_1obj_s,continuous_3obj_plus_swap_s,fits_600s_limit
+0.25,1440,0.262,0.37,91.2,333.6,43.7,191.0,True
+0.5,720,0.524,0.74,51.6,214.8,27.8,143.5,True
+1.0,360,1.047,1.481,31.8,155.4,19.9,119.8,True
