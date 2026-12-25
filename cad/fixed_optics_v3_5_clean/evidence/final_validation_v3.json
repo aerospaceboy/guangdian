@@ -32,8 +32,8 @@
   },
   "mass_budget": {
     "cad_mass_kg": 5.098,
-    "aux_mass_kg": 0.956,
-    "total_mass_kg": 6.054,
+    "aux_mass_kg": 0.918,
+    "total_mass_kg": 6.016,
     "al_mass_kg": 2.092,
     "pla_mass_kg": 1.75
   },

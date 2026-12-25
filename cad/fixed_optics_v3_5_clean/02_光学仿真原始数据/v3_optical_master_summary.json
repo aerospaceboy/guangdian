@@ -1,4 +1,56 @@
 {
+  "v35_active_optics": {
+    "note": "Active V3.5 / V3.2 Candidate C+ optical geometry (verified by independent re-simulation & real camera calibration); legacy v3.0 benchmark fields retained below for reference.",
+    "camera_xyz_mm": [
+      0.0,
+      -200.0,
+      315.0
+    ],
+    "camera_pitch_deg": 51.892,
+    "camera_roll_deg": 0.0,
+    "real_calibrated_lens": {
+      "f_mm": 4.196,
+      "rms_reproj_px": 0.1031,
+      "valid_images": 21,
+      "fov_margin_ecc0_5_10_pct": [
+        14.1,
+        11.9,
+        9.8
+      ]
+    },
+    "laser_A_xyz_mm": [
+      -82.0244,
+      -82.0244,
+      326.0
+    ],
+    "laser_B_xyz_mm": [
+      82.0244,
+      -82.0244,
+      326.0
+    ],
+    "laser_R_mm": [
+      116.0,
+      116.0
+    ],
+    "laser_azimuth_deg": [
+      -45.0,
+      45.0
+    ],
+    "laser_pitch_deg": 66.438,
+    "coverage_400_single_pass": {
+      "circle_min_pct": 99.05,
+      "slot_min_pct": 96.19,
+      "sidewall_pct": 100.0,
+      "sidewall_min_grazing_deg": 3.042,
+      "required_fan_deg": 44.44
+    },
+    "coverage_400_two_pass": {
+      "circle_min_pct": 99.2,
+      "slot_min_pct": 96.68,
+      "roll_A_deg": 19.0,
+      "roll_B_deg": -21.0
+    }
+  },
   "cam": {
     "R": 170.0,
     "Z": 305.0,
