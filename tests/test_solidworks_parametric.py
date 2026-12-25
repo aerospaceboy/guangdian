@@ -11,6 +11,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+pytest.importorskip("pythoncom", reason="Run CAD tests with the separate SolidWorks Python environment")
+
 from opto3d.cad.competition_parts import TestMountSpec, build_competition_test_mount
 from opto3d.cad.sw_constants import deg_to_rad, m3_to_mm3, m_to_mm, mm_to_m
 

@@ -1,0 +1,36 @@
+{
+  "patch": {
+    "T06_Seat": 1,
+    "T03_Hub": 1,
+    "T15_Pillar": 4,
+    "T19_Shim": 2
+  },
+  "retained": {
+    "T14_Tension": 1,
+    "T07_Retainer": 1,
+    "A03_Standoff": 4,
+    "A07_Splice": 8
+  },
+  "upper": {
+    "edges": 144,
+    "inscribed_d_mm": 28.093179
+  },
+  "lower": {
+    "edges": 144,
+    "inscribed_d_mm": 28.093179
+  },
+  "hub": {
+    "edges": 138,
+    "inscribed_d_mm": 12.097042
+  },
+  "X02_HoleSlotGauge": {
+    "sw_mm3": 598793.6436215958,
+    "mesh_mm3": 598714.7588819548,
+    "abs_error_pct": 0.013173944059241549
+  },
+  "X03_FreeformTest": {
+    "sw_mm3": 395202.93104363524,
+    "mesh_mm3": 395144.285666555,
+    "abs_error_pct": 0.014839307220060327
+  }
+}

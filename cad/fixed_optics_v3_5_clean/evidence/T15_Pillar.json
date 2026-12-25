@@ -25,6 +25,9 @@
   ],
   "feature_error_count": 0,
   "feature_errors": [],
+  "stl_quality": 3,
+  "export_deviation_mm": 0.0040014964801985695,
+  "export_angle_rad": 0.0436332313,
   "source": {
     "title": "3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮)",
     "mat": "PLA",

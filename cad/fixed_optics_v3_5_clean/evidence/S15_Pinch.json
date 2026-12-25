@@ -1,0 +1,57 @@
+{
+  "title": "FX35_S15_Pinch.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -3.5,
+    -3.5,
+    -16.0
+  ],
+  "bbox_max_mm": [
+    3.5,
+    3.5,
+    2.8000000000000003
+  ],
+  "size_xyz_mm": [
+    7.0,
+    7.0,
+    18.8
+  ],
+  "volume_mm3": 308.81855784787666,
+  "surface_area_mm2": 339.6061658530566,
+  "center_of_mass_mm": [
+    6.1172357783192e-17,
+    1.7280157312365516e-32,
+    -4.72004069175992
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "stl_quality": 2,
+  "export_deviation_mm": 0.009746384152087582,
+  "export_angle_rad": 0.17453292519943336,
+  "source": {
+    "title": "M4×16 侧锁螺钉 Ø7低头",
+    "mat": "Steel",
+    "ops": [
+      [
+        "c",
+        4,
+        16,
+        [
+          0,
+          0
+        ],
+        -16
+      ],
+      [
+        "c",
+        7,
+        2.8,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

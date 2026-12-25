@@ -21,6 +21,7 @@ from opto3d.cad.sw_constants import (
     SW_STL_BINARY_FORMAT,
     SW_STL_DONT_TRANSLATE_POSITIVE,
     SW_STL_QUALITY,
+    SW_STL_QUALITY_FINE,
     SW_STL_SHOW_INFO_ON_SAVE,
 )
 from opto3d.cad.sw_session import SolidWorksSession, sw_get
@@ -107,7 +108,10 @@ def generate_one(sw, k: str):
     a = spec[k]
     path = npart(k)
     ver = R / "evidence" / (k + ".json")
-    if ver.exists() and path.exists():
+    sw.precision_stl = k in {"T03_Hub", "T04_Table", "T06_Seat", "T15_Pillar", "T19_Shim",
+                            "X02_HoleSlotGauge", "X03_FreeformTest"}
+    if ver.exists() and path.exists() and "--force" not in sys.argv and (R/"stl_all"/(stem(k)+".STL")).exists() and (
+            not sw.precision_stl or json.loads(ver.read_text("utf-8")).get("stl_quality") == 3):
         if json.loads(ver.read_text(encoding="utf-8")).get("source") == json.loads(json.dumps(a)):
             return
     doc = sw.new_part()
@@ -152,6 +156,9 @@ def generate_one(sw, k: str):
         if k in ("P01_CamCage", "P02_LaserCollar", "P03_Fork2020_R", "A01_Base_FR", "A01_Base_RL", "A06_Brace_R", "T04_Table", "T06_Seat", "T14_Tension", "X02_HoleSlotGauge", "X03_FreeformTest"):
             shot_part(sw, d, stem(k))
 
+        rec["stl_quality"] = sw.app.GetUserPreferenceIntegerValue(SW_STL_QUALITY)
+        rec["export_deviation_mm"] = sw.app.GetUserPreferenceDoubleValue(2)*1000
+        rec["export_angle_rad"] = sw.app.GetUserPreferenceDoubleValue(3)
         rec["source"] = a
         ver.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
     finally:
@@ -167,9 +174,14 @@ if __name__ == "__main__":
         iv = [SW_EXPORT_STL_UNITS, SW_STL_QUALITY]
         bv = [SW_STL_BINARY_FORMAT, SW_STL_SHOW_INFO_ON_SAVE, SW_STL_DONT_TRANSLATE_POSITIVE]
         old = [app.GetUserPreferenceIntegerValue(v) for v in iv] + [app.GetUserPreferenceToggle(v) for v in bv]
+        doubles = {p: app.GetUserPreferenceDoubleValue(p) for p in (2,3)}
         failed = []
         try:
+            if sw_get(app, "GetDocumentCount"):
+                raise RuntimeError("Use an empty SolidWorks session for export")
             app.CommandInProgress = True
+            app.SetUserPreferenceIntegerValue(SW_STL_QUALITY, SW_STL_QUALITY_FINE)
+            assert app.GetUserPreferenceIntegerValue(SW_STL_QUALITY) == SW_STL_QUALITY_FINE
             app.SetUserPreferenceToggle(bv[-1], True)
             for k in spec:
                 if len(sys.argv) > 1 and k not in sys.argv[1:]:
@@ -180,6 +192,8 @@ if __name__ == "__main__":
                     traceback.print_exc()
                     failed.append(k)
         finally:
+            for pref, original in doubles.items():
+                app.SetUserPreferenceDoubleValue(pref, original)
             for v, orig in zip(iv, old):
                 app.SetUserPreferenceIntegerValue(v, orig)
             for v, orig in zip(bv, old[2:]):
@@ -190,5 +204,5 @@ if __name__ == "__main__":
         if failed:
             print("FAILED PARTS:", failed, flush=True)
             sys.exit(1)
-        print(f"ALL {len(spec)} V3.5 PARTS GENERATED & VERIFIED SUCCESSFULLY!", flush=True)
+        print("Requested V3.5 part export complete", flush=True)
 

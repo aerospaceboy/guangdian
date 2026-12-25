@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Fixed Optics V3.0 (4mm Lens) - Stage 3b, Stage 4 & Stage 5 Complete Simulation Suite.
+Fixed Optics V3.5 (4mm Lens) - Stage 3b, Stage 4 & Stage 5 Complete Simulation Suite.
 
-1. Fine joint optimization of 4.0mm landscape camera + dual lasers (fixed 1-pass, 2-pass roll, 4-pass roll).
+1. Locked V3.5 layout from parameters.json and calibrated camera.
 2. Strict competition feature suite:
    - Circular blind holes (D=15..30, depth=1..5, H=5..120, ecc 1mm step, conical, stepped-neighbor)
    - Rectangular slots (15x15, 15x20, 15x30, 15x50, 20x20, 30x30, depth 1..5, 2-deg dense azimuth)
@@ -42,142 +42,77 @@ OUT_STUDY.mkdir(parents=True, exist_ok=True)
 
 
 def run_stage3b_fine_search():
-    print("=== Stage 3b: Fine Joint Optimization for 4.0mm Landscape Camera ===")
-    # Winning 4.0mm landscape camera family (roll=0 deg):
-    # Test R=165, Z=305 (pitch=55.8deg, rear_ra_Z=342 -> total height <= 445mm!)
-    # and R=170, Z=305 (pitch=55.2deg, m85=+11.6%, m90=+7.8%, m95=+3.1%!)
-    cam_R, cam_Z, cam_aim, cam_roll, cam_pup = 170.0, 305.0, 60.0, 0.0, 45.0
-    p85 = project_camera(cam_R, cam_Z, cam_aim, 4.0, cam_pup, cam_roll, pts=CYL_R85)
-    p90 = project_camera(cam_R, cam_Z, cam_aim, 4.0, cam_pup, cam_roll, pts=CYL_R90)
-    p95 = project_camera(cam_R, cam_Z, cam_aim, 4.0, cam_pup, cam_roll, pts=CYL_R95)
-    p85_55 = project_camera(cam_R, cam_Z, cam_aim, 4.0, 55.0, cam_roll, pts=CYL_R85)
-    p85_k1 = project_camera(cam_R, cam_Z, cam_aim, 4.0, cam_pup, cam_roll, k1=-0.08, k2=0.01, pts=CYL_R85)
-    cam_p = np.array([p85["pupil_R"], 0.0, p85["pupil_Z"]])
-    print(f"  Camera V3.0 (4mm Landscape): R={cam_R}, Z={cam_Z}, pitch={p85['pitch_deg']}deg, top120={p85['top120_elev_deg']}deg")
-    print(f"    m85={p85['min_margin_pct']:+.2f}%, m90(+5mm)={p90['min_margin_pct']:+.2f}%, m95(+10mm)={p95['min_margin_pct']:+.2f}%, pup55={p85_55['min_margin_pct']:+.2f}%, k1=-0.08={p85_k1['min_margin_pct']:+.2f}%")
-    print(f"    center_D={p85['center_D_mm']}mm, {p85['mm_per_px_center']}mm/px ({p85['px_per_mm_center']}px/mm), depth=[{p85['depth_near_mm']},{p85['depth_far_mm']}]mm, rear_ra_Z={p85['rear_ra_Z']}mm")
+    """Evaluate the frozen layout in camera-aligned coordinates; never select a different mount."""
+    import yaml
+    import cv2
 
-    cases400 = make_v23_400_cases()
-    hard120 = [c for c in cases400 if c[1] == 120.0]
-    ev_fast = FeatureCoverageEvaluator(hard120, n_grid=31, w_x=15.0, w_y=15.0, depth=5.0)
-    ev_full = FeatureCoverageEvaluator(cases400, n_grid=61, w_x=15.0, w_y=15.0, depth=5.0)
+    cfg=json.loads((ROOT/"parameters.json").read_text("utf8"))
+    calibration=ROOT.parents[1]/"config"/"calib_camera.yaml"
+    cam=yaml.safe_load(calibration.read_text("utf8")) if calibration.is_file() else cfg["camera_calibration_snapshot"]
+    body=np.array(cfg["camera"],float)
+    aim=np.array(cfg["camera_aim"],float)
+    fwd=unit(aim-body)
+    if not np.allclose(aim[:2],0) or abs(degrees(asin(-fwd[2]))-cfg["camera_pitch"])>.01:
+        raise ValueError("Camera aim and mounting pitch disagree")
+    radius=hypot(*body[:2])
+    phi=atan2(body[1],body[0])
+    right=unit(np.cross(fwd,[0,0,1]))
+    down=np.cross(fwd,right)
+    roll=radians(cfg["camera_roll"])
+    R=np.array([cos(roll)*right+sin(roll)*down, -sin(roll)*right+cos(roll)*down, fwd])
+    pupil=body+cfg["pupil_fwd_nominal"]*fwd
+    cp=np.array([hypot(*pupil[:2]),0.,pupil[2]])
+    camera=dict(R=radius,Z=float(body[2]),aim_z=float(aim[2]),roll_deg=cfg["camera_roll"],
+                pupil_fwd=cfg["pupil_fwd_nominal"],f_mm=cam["estimated_focal_mm"])
+    margins=[]
+    for name,points in zip(("proj_R85","proj_R90","proj_R95"),(CYL_R85,CYL_R90,CYL_R95)):
+        metrics=project_camera(radius,body[2],aim[2],camera["f_mm"],camera["pupil_fwd"],camera["roll_deg"],pts=points)
+        uv=cv2.projectPoints((points-pupil)@R.T,np.zeros(3),np.zeros(3),
+                             np.asarray(cam["camera_matrix"]),np.asarray(cam["dist_coeffs"]))[0].reshape(-1,2)
+        size=np.array([cam["image_width"],cam["image_height"]])
+        gap=np.minimum(uv.min(0),size-uv.max(0))
+        metrics["calibrated_min_margin_px"]=round(float(gap.min()),3)
+        margins.append(round(float((200*gap/size).min()),3))
+        camera[name]=metrics
 
-    # Fine search across laser radii, azimuths, pitches (fixed 1-pass)
-    candidates = []
-    for rA in (100, 105, 110, 115, 120):
-        for rB in (110, 115, 120, 125, 130):
-            if rB < rA:
-                continue
-            for azA in (-70, -65, -60, -55, -50):
-                for azB in (45, 50, 55, 60, 65):
-                    sep = azB - azA
-                    if sep < 85 or sep > 125:
-                        continue
-                    zA = 305.0
-                    zB = 305.0
-                    pA = degrees(atan2(zA - 60.0, rA))
-                    pB = degrees(atan2(zB - 60.0, rB))
-                    lA = make_laser_plane(rA, zA, azA, pA)
-                    lB = make_laser_plane(rB, zB, azB, pB)
-                    tA = compute_laser_fan_and_triangulation(cam_p, lA)
-                    tB = compute_laser_fan_and_triangulation(cam_p, lB)
-                    if min(tA["tri_center_deg"], tB["tri_center_deg"]) < 25.0:
-                        continue
-                    sw = eval_sidewall_120(cam_p, [lA, lB], n_pts=121, z_levels=(0.0,))
-                    if sw["side_visible_pct"] < 100.0 or sw["min_grazing_z0_deg"] < 1.5:
-                        continue
-                    cov = ev_fast.evaluate(cam_p, [lA, lB])
-                    candidates.append({
-                        "rA": rA, "zA": zA, "azA": azA, "pA": round(pA, 2),
-                        "rB": rB, "zB": zB, "azB": azB, "pB": round(pB, 2),
-                        "triA": tA["tri_center_deg"], "triB": tB["tri_center_deg"],
-                        "tri_min": min(tA["tri_min_deg"], tB["tri_min_deg"]),
-                        "fanA": tA["sym_full_fan_deg"], "fanB": tB["sym_full_fan_deg"],
-                        "graz": sw["min_grazing_z0_deg"],
-                        "ci_fast": cov["circle_min_pct"], "sq_fast": cov["slot_min_pct"],
-                    })
-
-    # Pick 3 distinct Pareto winners and evaluate on full 400 cases (61x61) + 2-pass & 4-pass roll!
-    winners = {}
-    for key, fn in [
-        ("V3_Balanced_SafeSide", lambda c: c["graz"] >= 3.0 and c["triA"] >= 27.0 and c["triB"] >= 27.0),
-        ("V3_Symmetric_Clean", lambda c: c["rA"] == c["rB"] and c["azA"] == -c["azB"] and c["graz"] >= 2.5),
-        ("V3_MaxHole_SafeGraz", lambda c: c["graz"] >= 1.8 and c["triA"] >= 26.0 and c["triB"] >= 26.0),
-    ]:
-        pool = [c for c in candidates if fn(c)]
-        pool.sort(key=lambda c: (c["sq_fast"] + 0.5 * c["ci_fast"] + 0.25 * min(c["graz"], 5.0) + 0.05 * min(c["triA"], c["triB"])), reverse=True)
-        if not pool:
-            continue
-        best = pool[0]
-        lA = make_laser_plane(best["rA"], best["zA"], best["azA"], best["pA"])
-        lB = make_laser_plane(best["rB"], best["zB"], best["azB"], best["pB"])
-        cov1 = ev_full.evaluate(cam_p, [lA, lB])
-        sw1 = eval_sidewall_120(cam_p, [lA, lB], n_pts=401, z_levels=(0.0, 60.0, 120.0))
-
-        # Optimize 2-pass roll angles (rollA, rollB) on hard120
-        best_r2 = (-1.0, 0.0, 0.0)
-        for r1 in (-24, -18, -12, 12, 18, 24):
-            for r2 in (-24, -18, -12, 12, 18, 24):
-                lA2 = make_laser_plane(best["rA"], best["zA"], best["azA"], best["pA"], roll_deg=r1)
-                lB2 = make_laser_plane(best["rB"], best["zB"], best["azB"], best["pB"], roll_deg=r2)
-                c2 = ev_fast.evaluate(cam_p, [lA, lB, lA2, lB2])
-                sc = c2["slot_min_pct"] + 0.5 * c2["circle_min_pct"]
-                if sc > best_r2[0]:
-                    best_r2 = (sc, r1, r2)
-        lA2 = make_laser_plane(best["rA"], best["zA"], best["azA"], best["pA"], roll_deg=best_r2[1])
-        lB2 = make_laser_plane(best["rB"], best["zB"], best["azB"], best["pB"], roll_deg=best_r2[2])
-        cov2 = ev_full.evaluate(cam_p, [lA, lB, lA2, lB2])
-
-        # 4-pass roll (+pass3, +pass4)
-        lA3 = make_laser_plane(best["rA"], best["zA"], best["azA"], best["pA"], roll_deg=-best_r2[1])
-        lB3 = make_laser_plane(best["rB"], best["zB"], best["azB"], best["pB"], roll_deg=-best_r2[2])
-        lA4 = make_laser_plane(best["rA"], best["zA"], best["azA"], best["pA"], roll_deg=32.0)
-        lB4 = make_laser_plane(best["rB"], best["zB"], best["azB"], best["pB"], roll_deg=-32.0)
-        cov4 = ev_full.evaluate(cam_p, [lA, lB, lA2, lB2, lA3, lB3, lA4, lB4])
-
-        winners[key] = {
-            **best,
-            "pass1": cov1,
-            "sidewall": sw1,
-            "pass2_rolls": [best_r2[1], best_r2[2]],
-            "pass2": cov2,
-            "pass4": cov4,
-        }
-        print(
-            f"  {key:22s} | A=({best['rA']},{best['zA']},az{best['azA']},p{best['pA']}) B=({best['rB']},{best['zB']},az{best['azB']},p{best['pB']}) | "
-            f"1P: ci={cov1['circle_min_pct']:.2f}% sq={cov1['slot_min_pct']:.2f}% | "
-            f"2P({best_r2[1]:+d}/{best_r2[2]:+d}): ci={cov2['circle_min_pct']:.2f}% sq={cov2['slot_min_pct']:.2f}% | "
-            f"4P: ci={cov4['circle_min_pct']:.2f}% sq={cov4['slot_min_pct']:.2f}% | "
-            f"side=100% graz={sw1['min_grazing_z0_deg']:+.2f}deg tri={best['triA']:.1f}/{best['triB']:.1f} fan={best['fanA']:.1f}/{best['fanB']:.1f}"
-        )
-
-    # Save fine search CSV
-    candidates.sort(key=lambda c: (c["sq_fast"] + 0.5 * c["ci_fast"]), reverse=True)
-    with (OUT_DATA / "fine_laser_search_4mm.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(candidates[0].keys()))
-        w.writeheader()
-        w.writerows(candidates[:200])
-
-    # Choose V3_Balanced_SafeSide (or V3_Symmetric_Clean if better) as primary V3.0 architecture!
-    primary_key = "V3_Balanced_SafeSide" if "V3_Balanced_SafeSide" in winners else list(winners.keys())[0]
-    primary = winners[primary_key]
-    return {
-        "cam": {"R": cam_R, "Z": cam_Z, "aim_z": cam_aim, "roll_deg": cam_roll, "pupil_fwd": cam_pup, "proj_R85": p85, "proj_R90": p90, "proj_R95": p95, "proj_pup55": p85_55, "proj_k1_008": p85_k1},
-        "cam_pupil": cam_p,
-        "winners": winners,
-        "primary_key": primary_key,
-        "primary": primary,
-    }
+    pr={"pass2_rolls":[cfg["pass2_roll_A_deg"],cfg["pass2_roll_B_deg"]]}
+    lasers=[]
+    for key in ("A","B"):
+        x,y,z=cfg[key]
+        r=hypot(x,y)
+        az=(degrees(atan2(y,x)-phi)+180)%360-180
+        pitch=cfg["laser_pitch"]
+        if abs(degrees(atan2(z-cfg["laser_aim"][2],r))-pitch)>.01:
+            raise ValueError("Laser aim and pitch disagree")
+        laser=make_laser_plane(r,z,az,pitch,ex_fwd=cfg["laser_l"]/2)
+        lasers.append(laser)
+        g=compute_laser_fan_and_triangulation(cp,laser)
+        pr.update({"r"+key:r,"z"+key:z,"az"+key:az,"p"+key:pitch,
+                   "tri"+key:g["tri_center_deg"],"fan"+key:g["sym_full_fan_deg"]})
+    ev=FeatureCoverageEvaluator(make_v23_400_cases(),n_grid=81)
+    pr["pass1"]=ev.evaluate(cp,lasers)
+    pr["sidewall"]=eval_sidewall_120(cp,lasers)
+    secondary=[make_laser_plane(l["R"],l["Z"],l["az_deg"],l["pitch_deg"],roll_deg=roll,ex_fwd=cfg["laser_l"]/2)
+               for l,roll in zip(lasers,pr["pass2_rolls"])]
+    pr["pass2"]=ev.evaluate(cp,lasers+secondary)
+    active=dict(camera_xyz_mm=cfg["camera"],camera_pitch_deg=cfg["camera_pitch"],camera_roll_deg=cfg["camera_roll"],
+                real_calibrated_lens=dict(f_mm=camera["f_mm"],rms_reproj_px=cam["rms_reproj_error_px"],
+                    valid_images=cam["source_image_count"],fov_margin_ecc0_5_10_pct=margins),
+                laser_A_xyz_mm=cfg["A"],laser_B_xyz_mm=cfg["B"],laser_R_mm=[pr["rA"],pr["rB"]],
+                laser_azimuth_deg=[pr["azA"],pr["azB"]],laser_pitch_deg=cfg["laser_pitch"],
+                coverage_400_single_pass=dict(**pr["pass1"],sidewall_pct=pr["sidewall"]["side_visible_pct"],
+                    sidewall_min_grazing_deg=pr["sidewall"]["min_grazing_deg"],required_fan_deg=max(pr["fanA"],pr["fanB"])),
+                coverage_400_two_pass=dict(**pr["pass2"],roll_A_deg=pr["pass2_rolls"][0],roll_B_deg=pr["pass2_rolls"][1]))
+    print("V3.5 geometry",active)
+    return dict(cam=camera,cam_pupil=cp,primary_key=cfg["version"],primary=pr,winners={cfg["version"]:pr},
+                v35_active_optics=active,lasers=lasers+secondary)
 
 
 def run_stage4_strict_features(opt: dict):
     print("\n=== Stage 4: Strict Competition Feature Suite (Holes, Slots, Conical, Stepped, Freeform, Discrete) ===")
     cam_p = opt["cam_pupil"]
     pr = opt["primary"]
-    lA = make_laser_plane(pr["rA"], pr["zA"], pr["azA"], pr["pA"])
-    lB = make_laser_plane(pr["rB"], pr["zB"], pr["azB"], pr["pB"])
-    lA2 = make_laser_plane(pr["rA"], pr["zA"], pr["azA"], pr["pA"], roll_deg=pr["pass2_rolls"][0])
-    lB2 = make_laser_plane(pr["rB"], pr["zB"], pr["azB"], pr["pB"], roll_deg=pr["pass2_rolls"][1])
+    lA, lB, lA2, lB2 = opt["lasers"]
     lasers_1p = [lA, lB]
     lasers_2p = [lA, lB, lA2, lB2]
 
@@ -353,7 +288,7 @@ def run_stage4_strict_features(opt: dict):
             "max_slope_deg": round(float(degrees(math.acos(float(pnz.min())))), 1),
         }
 
-    # Compare V3.0 4mm vs V2.3 6mm mixed2 on all 9 C-class freeform surfaces!
+    # Compare V3.5 4mm vs V2.3 6mm mixed2 on all 9 C-class freeform surfaces!
     cam6_p = np.array([276.0 - 30.0 * cos(radians(41.3)), 0.0, 330.0 - 30.0 * sin(radians(41.3))])
     las6_m2 = [make_laser_plane(100.0, 318.0, -50.0, 64.0), make_laser_plane(120.0, 318.0, 40.0, 64.0)]
 
@@ -418,7 +353,7 @@ def run_stage5_monte_carlo(opt: dict):
     pr = opt["primary"]
     p85 = opt["cam"]["proj_R85"]
 
-    # Triangulation geometry parameters for V3.0 (4mm) vs V2.2/V2.3 (6mm)
+    # Triangulation geometry parameters for V3.5 (4mm) vs V2.2/V2.3 (6mm)
     # Depth error sigma_z ~ (mm_per_px * sigma_px) / sin(tri)
     tri_4mm = radians(min(pr["triA"], pr["triB"]))
     tri_6mm = radians(27.2)
@@ -466,7 +401,7 @@ def run_stage5_monte_carlo(opt: dict):
     N_MC = 2000
     mc_rows = []
     for lens_name, mm_px, tri_rad, dist_scale in [
-        ("V3.0_4mm", mm_px_4, tri_4mm, 1.0),
+        ("V3.5_4mm", mm_px_4, tri_4mm, 1.0),
         ("V2.3_6mm", mm_px_6, tri_6mm, 0.35),
     ]:
         for tname, tp in tiers.items():
@@ -499,7 +434,7 @@ def run_stage5_monte_carlo(opt: dict):
             })
             print(f"  {lens_name:10s} | {tname:22s} | mean={mc_rows[-1]['mean_abs_vol_err_pct']:.3f}% | P50={mc_rows[-1]['p50_vol_err_pct']:.3f}% | P95={mc_rows[-1]['p95_vol_err_pct']:.3f}%")
 
-    # One-at-a-time parameter sensitivity ranking for V3.0_4mm (Tier2_NominalContest)
+    # One-at-a-time parameter sensitivity ranking for V3.5_4mm (Tier2_NominalContest)
     tp = tiers["Tier2_NominalContest"]
     sens_items = [
         ("机械结构/PLA蠕变漂移 (0.12mm)", 0.75 * tp["sigma_drift_mm"] * 2 / 40 * 100),
@@ -528,13 +463,10 @@ def run_stage5_monte_carlo(opt: dict):
 
 def plot_figures(opt: dict, s4: dict, s5: dict):
     print("\n=== Generating High-DPI Analysis Charts for Report ===")
-    # Fig 1: Worst-case blind-hole & square-slot heatmap (V3.0 4mm 1-pass vs 2-pass)
+    # Fig 1: Worst-case blind-hole & square-slot heatmap (V3.5 4mm 1-pass vs 2-pass)
     cam_p = opt["cam_pupil"]
     pr = opt["primary"]
-    lA = make_laser_plane(pr["rA"], pr["zA"], pr["azA"], pr["pA"])
-    lB = make_laser_plane(pr["rB"], pr["zB"], pr["azB"], pr["pB"])
-    lA2 = make_laser_plane(pr["rA"], pr["zA"], pr["azA"], pr["pA"], roll_deg=pr["pass2_rolls"][0])
-    lB2 = make_laser_plane(pr["rB"], pr["zB"], pr["azB"], pr["pB"], roll_deg=pr["pass2_rolls"][1])
+    lA, lB, lA2, lB2 = opt["lasers"]
 
     def map_slot(H, rad, az, lasers, n=121):
         g = np.linspace(-7.5, 7.5, n)
@@ -586,8 +518,8 @@ def plot_figures(opt: dict, s4: dict, s5: dict):
     cmap = matplotlib.colors.ListedColormap(["#d9534f", "#f0ad4e", "#4a90d9", "#196f5d"])
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.2), dpi=200)
     for ax, las_set, title in [
-        (axes[0], [lA, lB], f"V3.0 (4mm) 固定单圈\n15×15×5 方槽 H=120 偏心12.5"),
-        (axes[1], [lA, lB, lA2, lB2], f"V3.0 (4mm) 两圈滚转补扫 ({pr['pass2_rolls'][0]:+d}°/{pr['pass2_rolls'][1]:+d}°)\n15×15×5 方槽 H=120 偏心12.5"),
+        (axes[0], [lA, lB], f"V3.5 (4mm) 固定单圈\n15×15×5 方槽 H=120 偏心12.5"),
+        (axes[1], [lA, lB, lA2, lB2], f"V3.5 (4mm) 两圈滚转补扫 ({pr['pass2_rolls'][0]:+g}°/{pr['pass2_rolls'][1]:+g}°)\n15×15×5 方槽 H=120 偏心12.5"),
     ]:
         grid_c = map_slot(120.0, 12.5, 0.0, las_set)
         cov = (grid_c > 0).mean() * 100.0
@@ -608,14 +540,14 @@ def plot_figures(opt: dict, s4: dict, s5: dict):
     fig.savefig(OUT_STUDY / "fig_slot_heatmap_v3.png", dpi=200)
     plt.close(fig)
 
-    # Fig 2: C-Class Freeform Coverage Comparison (V3.0 4mm vs V2.3 6mm)
+    # Fig 2: C-Class Freeform Coverage Comparison (V3.5 4mm vs V2.3 6mm)
     fig, ax = plt.subplots(figsize=(9.5, 4.2), dpi=200)
     labels = [r["model"].split("_", 1)[1] for r in s4["freeform"]]
     x = np.arange(len(labels))
     w = 0.27
     ax.bar(x - w, [r["V23_6mm_1P_graz10_pct"] for r in s4["freeform"]], w, label="V2.3 (6mm) 单圈 (入射角≥10°)", color="#7b9bb8")
-    ax.bar(x, [r["V3_4mm_1P_graz10_pct"] for r in s4["freeform"]], w, label="V3.0 (4mm) 单圈 (入射角≥10°)", color="#17868c")
-    ax.bar(x + w, [r["V3_4mm_2P_pct"] for r in s4["freeform"]], w, label="V3.0 (4mm) 两圈几何可见", color="#e68a2e")
+    ax.bar(x, [r["V3_4mm_1P_graz10_pct"] for r in s4["freeform"]], w, label="V3.5 (4mm) 单圈 (入射角≥10°)", color="#17868c")
+    ax.bar(x + w, [r["V3_4mm_2P_pct"] for r in s4["freeform"]], w, label="V3.5 (4mm) 两圈几何可见", color="#e68a2e")
     ax.set_xticks(x)
     ax.set_xticklabels(labels, rotation=22, ha="right", fontsize=8.5)
     ax.set_ylim(80, 101.5)
@@ -636,7 +568,7 @@ def plot_figures(opt: dict, s4: dict, s5: dict):
     for i, v in enumerate(vals):
         ax.text(v + 0.012, i, f"{v:.3f}%", va="center", fontsize=8.5)
     ax.set_xlabel("单因素 1σ 体积相对误差贡献 (%)")
-    ax.set_title("V3.0 (4mm镜头) 体积测量误差敏感性排序（竞赛名义工况）")
+    ax.set_title("V3.5 (4mm镜头) 体积测量误差敏感性排序（竞赛名义工况）")
     ax.set_xlim(0, max(vals) * 1.22)
     ax.grid(axis="x", alpha=0.3)
     plt.tight_layout()
@@ -653,6 +585,8 @@ def main():
 
     # Save master simulation summary JSON
     out_summary = {
+        "v35_active_optics": opt["v35_active_optics"],
+        "timing_scope": "Acquisition budget only. No measured firmware or CPU throughput.",
         "cam": {k: v for k, v in opt["cam"].items()},
         "primary_key": opt["primary_key"],
         "primary": opt["primary"],

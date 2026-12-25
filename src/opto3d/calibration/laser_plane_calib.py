@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from tempfile import NamedTemporaryFile
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -54,7 +55,12 @@ class LaserPlaneCalibration:
 
     @property
     def abcd(self) -> tuple[float, float, float, float]:
-        return (float(self.normal[0]), float(self.normal[1]), float(self.normal[2]), float(self.d_mm))
+        return (
+            float(self.normal[0]),
+            float(self.normal[1]),
+            float(self.normal[2]),
+            float(self.d_mm),
+        )
 
 
 def _fit_plane_svd(points_3d: np.ndarray) -> tuple[np.ndarray, float]:
@@ -82,7 +88,9 @@ def fit_plane_ransac_svd(
     pts = np.asarray(points_3d_mm, dtype=np.float64).reshape(-1, 3)
     n_pts = len(pts)
     if n_pts < 6:
-        raise ValueError(f"At least 6 non-collinear 3D points are required for plane fitting, got {n_pts}.")
+        raise ValueError(
+            f"At least 6 non-collinear 3D points are required for plane fitting, got {n_pts}."
+        )
 
     rng = np.random.default_rng(seed)
     best_inliers = np.ones((n_pts,), dtype=bool)
@@ -105,10 +113,9 @@ def fit_plane_ransac_svd(
             best_inliers = inliers
 
     if best_count < 6:
-        # Fallback to plain SVD if RANSAC threshold was too strict for noisy initial data
-        normal, d = _fit_plane_svd(pts)
-        inliers = np.abs(pts @ normal + d) <= max(float(inlier_threshold_mm) * 2.0, 1.0)
-        return normal, d, inliers
+        raise ValueError(
+            "No non-collinear RANSAC consensus. Check pose and depth diversity."
+        )
 
     normal, d = _fit_plane_svd(pts[best_inliers])
     # One final re-selection + refinement pass
@@ -117,6 +124,10 @@ def fit_plane_ransac_svd(
         normal, d = _fit_plane_svd(pts[refined_inliers])
         best_inliers = refined_inliers
 
+    best_inliers = np.abs(pts @ normal + d) <= inlier_threshold_mm
+    if np.count_nonzero(best_inliers) < 6:
+        raise ValueError("Insufficient consensus after SVD refinement")
+    _spatial_support(pts[best_inliers])
     return normal, d, best_inliers
 
 
@@ -135,7 +146,9 @@ def extract_board_laser_points_3d(
     if not det.found:
         raise ValueError(f"Calibration target not detected in pose '{pose_name}'.")
 
-    _, _, n_b, d_b, pnp_err = solve_board_pose(det.corners_px, det.object_points_mm, cam_calib)
+    _, _, n_b, d_b, pnp_err = solve_board_pose(
+        det.corners_px, det.object_points_mm, cam_calib
+    )
     if pnp_err > max_pnp_reproj_error_px:
         raise ValueError(
             f"Pose '{pose_name}' PnP reprojection error {pnp_err:.3f} px exceeds limit {max_pnp_reproj_error_px:.3f} px."
@@ -143,7 +156,9 @@ def extract_board_laser_points_3d(
 
     laser_res = extract_laser_centerline(laser_on_bgr, laser_off_bgr, laser_cfg)
     pts_2d = laser_res.points_xy
-    inside = filter_points_inside_target(pts_2d, det.hull_px, inner_margin_px=board_inner_margin_px)
+    inside = filter_points_inside_target(
+        pts_2d, det.hull_px, inner_margin_px=board_inner_margin_px
+    )
     pts_in = pts_2d[inside]
 
     if len(pts_in) == 0:
@@ -167,37 +182,118 @@ def extract_board_laser_points_3d(
     )
 
 
+def _spatial_support(points):
+    # Normalize singular values by sqrt(N) so duplicating points cannot improve support.
+    sigma = np.linalg.svd(points - points.mean(axis=0), compute_uv=False) / np.sqrt(
+        len(points)
+    )
+    if sigma[1] < max(1.0, 0.01 * sigma[0]):
+        raise ValueError(
+            f"Near-collinear inliers: sigma2={sigma[1]:.3f} mm; vary target poses"
+        )
+    return float(sigma[1])
+
+
+def _pose_diversity(observations, min_poses):
+    independent = []
+    for o in observations:
+        n = np.asarray(o.board_normal, dtype=float).reshape(3)
+        norm = np.linalg.norm(n)
+        if (
+            norm < 1e-9
+            or not np.isfinite([*n, o.board_d_mm, o.pnp_reproj_error_px]).all()
+        ):
+            raise ValueError("Invalid calibration board plane")
+        n = n / norm
+        d = abs(o.board_d_mm / norm)
+        # A board may flip its normal when detected in the opposite corner order.
+        if all(
+            abs(d - q) >= 1.0 or abs(n @ u) < np.cos(np.deg2rad(1.0))
+            for u, q in independent
+        ):
+            independent.append((n, d))
+    if len(independent) < min_poses:
+        raise ValueError(
+            f"Insufficient distinct board poses: {len(independent)} < {min_poses}"
+        )
+    normals, depths = zip(*independent)
+    tilt = np.degrees(
+        np.arccos(
+            np.clip(np.min(np.abs(np.array(normals) @ np.array(normals).T)), 0, 1)
+        )
+    )
+    if np.ptp(depths) < 10 and tilt < 5:
+        raise ValueError(
+            "Board coverage needs at least 10 mm depth range or 5 degrees tilt"
+        )
+    return len(independent)
+
+
+def _accept(calib, min_poses, min_inlier_ratio, target_plane_rmse_mm):
+    if (
+        min_poses < 3
+        or not 0.90 <= min_inlier_ratio <= 1
+        or not 0 < target_plane_rmse_mm < np.inf
+    ):
+        raise ValueError("Invalid laser calibration thresholds")
+    if calib.pose_count < min_poses:
+        raise ValueError(f"Pose count {calib.pose_count} < {min_poses}")
+    ratio = calib.inlier_count / max(calib.total_points, 1)
+    if not min_inlier_ratio <= ratio <= 1:
+        raise ValueError(f"Inlier ratio {ratio:.4f} below {min_inlier_ratio:.4f}")
+    if not 0 <= calib.rmse_mm <= target_plane_rmse_mm:
+        raise ValueError(
+            f"Plane RMSE {calib.rmse_mm:.5f} exceeds {target_plane_rmse_mm} mm"
+        )
+    if (
+        not np.isfinite(calib.abcd).all()
+        or not np.isclose(np.linalg.norm(calib.normal), 1)
+        or abs(calib.d_mm) < 1e-6
+    ):
+        raise ValueError("Invalid laser plane or plane through the camera center")
+
+
 def calibrate_laser_plane_from_observations(
     laser_id: str,
     observations: list[LaserPoseObservation],
     inlier_threshold_mm: float = 0.25,
     ransac_iterations: int = 800,
+    min_poses: int = 5,
+    min_inlier_ratio: float = 0.90,
+    target_plane_rmse_mm: float = 0.10,
 ) -> LaserPlaneCalibration:
     """Fit a single 3D laser light plane across multiple non-coplanar target poses."""
     valid_obs = [o for o in observations if len(o.in_board_points_3d_mm) >= 10]
-    if len(valid_obs) < 2:
+    if len(valid_obs) < min_poses or len({o.pose_name for o in valid_obs}) < min_poses:
         raise ValueError(
-            f"At least 2 distinct poses with >=10 in-board laser points are required (got {len(valid_obs)})."
+            f"Need at least {min_poses} named poses with >=10 stripe points"
         )
-
     all_pts = np.vstack([o.in_board_points_3d_mm for o in valid_obs])
+    if not np.isfinite(all_pts).all():
+        raise ValueError("Non-finite laser coordinates")
+    _spatial_support(all_pts)
     normal, d_mm, inliers = fit_plane_ransac_svd(
         all_pts,
         inlier_threshold_mm=inlier_threshold_mm,
         iterations=ransac_iterations,
     )
 
+    parts = np.split(
+        inliers, np.cumsum([len(o.in_board_points_3d_mm) for o in valid_obs])[:-1]
+    )
+    supported = [o for o, mask in zip(valid_obs, parts) if mask.sum() >= 10]
+    distinct = _pose_diversity(supported, min_poses)
     inlier_dists = np.abs(all_pts[inliers] @ normal + d_mm)
-    rmse_mm = float(np.sqrt(np.mean(inlier_dists ** 2)))
+    rmse_mm = float(np.sqrt(np.mean(inlier_dists**2)))
     p95_mm = float(np.percentile(inlier_dists, 95))
     max_inlier_mm = float(np.max(inlier_dists))
 
     per_pose_rmse: dict[str, float] = {}
     for o in valid_obs:
         d_pose = np.abs(o.in_board_points_3d_mm @ normal + d_mm)
-        per_pose_rmse[o.pose_name] = float(np.sqrt(np.mean(d_pose ** 2)))
+        per_pose_rmse[o.pose_name] = float(np.sqrt(np.mean(d_pose**2)))
 
-    return LaserPlaneCalibration(
+    result = LaserPlaneCalibration(
         laser_id=laser_id,
         normal=normal,
         d_mm=float(d_mm),
@@ -206,20 +302,32 @@ def calibrate_laser_plane_from_observations(
         max_inlier_mm=max_inlier_mm,
         inlier_count=int(np.count_nonzero(inliers)),
         total_points=int(len(all_pts)),
-        pose_count=len(valid_obs),
+        pose_count=distinct,
         per_pose_rmse_mm=per_pose_rmse,
         calibrated_at=datetime.now().isoformat(timespec="seconds"),
     )
 
+    _accept(result, min_poses, min_inlier_ratio, target_plane_rmse_mm)
+    return result
 
-def save_laser_plane_calibration(calib: LaserPlaneCalibration, output_path: str | Path) -> Path:
-    """Persist LaserPlaneCalibration to YAML."""
+
+def save_laser_plane_calibration(
+    calib: LaserPlaneCalibration,
+    output_path: str | Path,
+    *,
+    min_poses=5,
+    min_inlier_ratio=0.9,
+    target_plane_rmse_mm=0.1,
+) -> Path:
+    """Check acceptance and atomically replace the calibration YAML."""
+    _accept(calib, min_poses, min_inlier_ratio, target_plane_rmse_mm)
     path = resolve_project_path(output_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     a, b, c, d = calib.abcd
     payload: dict[str, Any] = {
         "laser_id": calib.laser_id,
-        "calibrated_at": calib.calibrated_at or datetime.now().isoformat(timespec="seconds"),
+        "calibrated_at": calib.calibrated_at
+        or datetime.now().isoformat(timespec="seconds"),
         "plane_equation_mm": {"a": a, "b": b, "c": c, "d": d},
         "metrics_mm": {
             "rmse_mm": round(calib.rmse_mm, 5),
@@ -232,7 +340,16 @@ def save_laser_plane_calibration(calib: LaserPlaneCalibration, output_path: str 
         "pose_count": int(calib.pose_count),
         "per_pose_rmse_mm": {k: round(v, 5) for k, v in calib.per_pose_rmse_mm.items()},
     }
-    path.write_text(yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    with NamedTemporaryFile("w", dir=path.parent, encoding="utf-8", delete=False) as fh:
+        tmp = Path(fh.name)
+    try:
+        tmp.write_text(
+            yaml.safe_dump(payload, sort_keys=False, allow_unicode=True),
+            encoding="utf8",
+        )
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
     return path
 
 
@@ -256,6 +373,8 @@ def load_laser_plane_calibration(yaml_path: str | Path) -> LaserPlaneCalibration
         inlier_count=int(data.get("inlier_count", 0)),
         total_points=int(data.get("total_points", 0)),
         pose_count=int(data.get("pose_count", 0)),
-        per_pose_rmse_mm={k: float(v) for k, v in data.get("per_pose_rmse_mm", {}).items()},
+        per_pose_rmse_mm={
+            k: float(v) for k, v in data.get("per_pose_rmse_mm", {}).items()
+        },
         calibrated_at=str(data.get("calibrated_at", "")),
     )

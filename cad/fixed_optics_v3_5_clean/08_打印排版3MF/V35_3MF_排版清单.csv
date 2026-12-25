@@ -7,14 +7,14 @@
 01_V35_Optics_Mounts,6,P02_LaserCollar,激光分体上夹(带滚转基准),198,145,50.0,39.0,26.0
 01_V35_Optics_Mounts,7,P02_LaserJaw,激光分体下压块,128,210,29.0,26.0,10.6
 01_V35_Optics_Mounts,8,P02_LaserJaw,激光分体下压块,198,210,29.0,26.0,10.6
-02_V35_Turntable_MatteBlack,1,T04_Table,3D打印哑光黑载物盘 Ø190×5(PLA+),128,128,190.0,189.85,5.0
+02_V35_Turntable_MatteBlack,1,T04_Table,3D打印哑光黑载物盘 Ø190×5(PLA+),128,128,190.0,190.0,5.6
 03_V35_AntiPinch_Ring,1,A04_Lip,防夹环 侧隙1.5(PLA),128,128,214.0,214.0,10.0
 04_V35_Drive_Core_Pillars,1,T06_Seat,3D打印加强双6001轴承座(适配15mm AF轮),48,52,74.0,74.0,75.0
 04_V35_Drive_Core_Pillars,2,T14_Tension,3D打印加强电机张紧桥板 6mm(PLA+),132,48,74.0,64.0,6.0
-04_V35_Drive_Core_Pillars,3,T03_Hub,3D打印加强上法兰盘(PLA+),206,48,54.0,54.0,9.0
+04_V35_Drive_Core_Pillars,3,T03_Hub,开缝抱紧法兰 Ø12.10 / M4侧锁 / M8端压定位沉台,206,48,53.99,54.0,9.0
 04_V35_Drive_Core_Pillars,4,T07_Retainer,3D打印轴承下压环(PLA+),206,102,27.9,27.8,8.0
-04_V35_Drive_Core_Pillars,5,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),152,102,18.0,17.99,2.0
-04_V35_Drive_Core_Pillars,6,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),152,128,18.0,17.99,2.0
+04_V35_Drive_Core_Pillars,5,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),152,102,18.0,18.0,2.0
+04_V35_Drive_Core_Pillars,6,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),152,128,18.0,18.0,2.0
 04_V35_Drive_Core_Pillars,7,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),28,122,14.0,14.0,70.5
 04_V35_Drive_Core_Pillars,8,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),54,122,14.0,14.0,70.5
 04_V35_Drive_Core_Pillars,9,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),80,122,14.0,14.0,70.5
@@ -32,12 +32,13 @@
 04_V35_Drive_Core_Pillars,21,A07_Splice,3D打印拼块锁紧压片(PLA+),118,222,34.0,18.0,4.0
 04_V35_Drive_Core_Pillars,22,A07_Splice,3D打印拼块锁紧压片(PLA+),160,222,34.0,18.0,4.0
 04B_V35_15mmAF_Patch,1,T06_Seat,3D打印加强双6001轴承座(适配15mm AF轮),60,80,74.0,74.0,75.0
-04B_V35_15mmAF_Patch,2,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),130,56,14.0,14.0,70.5
-04B_V35_15mmAF_Patch,3,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),160,56,14.0,14.0,70.5
-04B_V35_15mmAF_Patch,4,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),130,90,14.0,14.0,70.5
-04B_V35_15mmAF_Patch,5,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),160,90,14.0,14.0,70.5
-04B_V35_15mmAF_Patch,6,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),195,56,18.0,17.99,2.0
-04B_V35_15mmAF_Patch,7,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),195,90,18.0,17.99,2.0
+04B_V35_15mmAF_Patch,2,T03_Hub,开缝抱紧法兰 Ø12.10 / M4侧锁 / M8端压定位沉台,144,144,53.99,54.0,9.0
+04B_V35_15mmAF_Patch,3,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),130,56,14.0,14.0,70.5
+04B_V35_15mmAF_Patch,4,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),160,56,14.0,14.0,70.5
+04B_V35_15mmAF_Patch,5,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),130,90,14.0,14.0,70.5
+04B_V35_15mmAF_Patch,6,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),160,90,14.0,14.0,70.5
+04B_V35_15mmAF_Patch,7,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),195,56,18.0,18.0,2.0
+04B_V35_15mmAF_Patch,8,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),195,90,18.0,18.0,2.0
 05_V35_Base_FR_Big,1,A01_Base_FR,3D打印底板-右前主大块(主轴轴承座+霍尔+激光B立柱) 6mm(PLA+),128,128,227.0,209.0,6.0
 06_V35_Base_RL_Big,1,A01_Base_RL,3D打印底板-左后主大块(4电机柱+STM32+相机立柱一体) 6mm(PLA+),128,96,241.0,169.0,6.0
 06_V35_Base_RL_Big,2,A07_Splice,3D打印拼块锁紧压片(PLA+),34,200,34.0,18.0,4.0
@@ -91,7 +92,7 @@
 14_V35_Wiring_Safety_Specimens,10,P12_Corner,顶罩内角连接块(PLA),190,130,18.0,18.0,12.0
 14_V35_Wiring_Safety_Specimens,11,P12_Corner,顶罩内角连接块(PLA),220,130,18.0,18.0,12.0
 14_V35_Wiring_Safety_Specimens,12,X02_HoleSlotGauge,极限孔槽实物校验试块 Ø80×120(PLA),68,200,80.0,80.0,120.0
-14_V35_Wiring_Safety_Specimens,13,X03_FreeformTest,多台阶双峰谷校验试块 Ø90×100(PLA),176,198,90.0,89.62,100.0
+14_V35_Wiring_Safety_Specimens,13,X03_FreeformTest,多台阶双峰谷校验试块 Ø90×100(PLA),176,198,90.0,90.0,100.0
 15_V35_Optional_Printed_2020_HalfPosts,1,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,30,233.0,20.0,20.0
 15_V35_Optional_Printed_2020_HalfPosts,2,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,66,233.0,20.0,20.0
 15_V35_Optional_Printed_2020_HalfPosts,3,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,102,233.0,20.0,20.0

@@ -161,9 +161,10 @@ def make_asm(sw, name: str, inst: list[dict]):
         d.ForceRebuild3(False)
         status = {"count": len(inst), "interference": idcheck(d), "issues": PB.check_feature_errors(d)}
         print(f"  [{name}] RESULT: count={status['count']} interferences={len(status['interference'])} issues={len(status['issues'])}", flush=True)
-        if status["interference"]:
+        if status["interference"] or status["issues"]:
             for inf in status["interference"][:15]:
                 print("    INTERFERENCE:", inf, flush=True)
+            raise RuntimeError(f"{name} assembly failed validation: {status}")
         av.EnableGraphicsUpdate = True
         d.ClearSelection2(True)
         d.ShowNamedView2("*Isometric", 7)
@@ -207,6 +208,8 @@ def select_group(mode: str):
 if __name__ == "__main__":
     targets = sys.argv[1:] or ["internal", "full", "check_R"]
     with SolidWorksSession() as sw:
+        if sw_get(sw.app, "GetDocumentCount"):
+            raise RuntimeError("Use an empty SolidWorks session for assembly work")
         if not asm_path("ROTOR_R").exists() or "ROTOR_R" in targets:
             make_asm(sw, "ROTOR_R", select_group("ROTOR"))
         for name in targets:

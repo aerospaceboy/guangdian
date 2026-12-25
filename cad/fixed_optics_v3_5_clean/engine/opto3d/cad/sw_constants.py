@@ -25,7 +25,7 @@ SW_DEFAULT_TEMPLATE_DRAWING = 10
 # swUserPreferenceIntegerValue_e (verified from SolidWorks 2024 swconst.tlb)
 SW_UNITS_LINEAR = 47  # swUnitsLinear
 SW_STL_QUALITY = 78  # swSTLQuality
-SW_STL_QUALITY_FINE = 1
+SW_STL_QUALITY_FINE = 2  # swconst.tlb (2024): 1 = Coarse, 2 = Fine
 SW_EXPORT_STL_UNITS = 211  # swExportStlUnits
 SW_LENGTH_UNIT_MM = 0  # swLengthUnit_e.swMM
 

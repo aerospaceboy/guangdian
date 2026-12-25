@@ -6,7 +6,7 @@ V3.5 Zero-CNC 3D-Printed Verification & Packaging:
 3. STEP file readback structural integrity check.
 4. Complete Zero-CNC BOM & exact mass budget (SolidWorks verified volumes x densities + full auxiliary budget).
 5. Key Dimensions CSV.
-6. Automated 15+1 Bambu 256x256mm 3MF print plates covering 100% of V3.5 PLA+ parts (+ backup printed 2020 posts!).
+6. Automated 14+1 and 04B Bambu 256x256mm 3MF print plates covering 100% of V3.5 PLA+ parts (+ backup printed 2020 posts!).
 """
 from __future__ import annotations
 
@@ -215,8 +215,13 @@ def build_bom_and_dimensions():
             pla_mass_g += tot_g
         elif v["mat"] in ("Al", "BlackAl", "Shade", "Door"):
             al_mass_g += tot_g
-        bom_rows.append([k, v["title"], qty, "件", v["mat"], size_str, round(tot_g, 1), basis])
+        title = v["title"] if k != "T04_Table" else "Ø190×5 台面（含0.6 mm定位凸台及M8沉孔）"
+        bom_rows.append([k, title, qty, "件", v["mat"], size_str, round(tot_g, 1), basis])
 
+    # In the simplified assembly T02 already includes one upper shim envelope.
+    # One spare is printed but not carried on the machine.
+    bom_rows.append(["T19_Shim",spec["T19_Shim"]["title"],2,"件","PLA","18.00×18.00×2.00",0.0,
+                     "一用一备，装机质量已保守计入T02的钢质台阶包络"])
     aux_items = [
         ("B01", "M5×20 轴承座紧固螺钉、大垫圈与防松螺母", 4, "套", "标准紧固件", "-", 36.0, "预算预留"),
         ("B02", "M4×95 电机桥板贯穿钢拉杆与防松螺母", 4, "套", "标准紧固件", "-", 48.0, "预算预留"),
@@ -252,16 +257,16 @@ def build_bom_and_dimensions():
         ["规则依据", "竞赛参考细则", "2026-11-17区赛细则", "-", "120×120×120mm最大外接，500mm/10kg/10min"],
         ["整机尺寸", "封闭外形(长×宽×高)", "339.0×379.0×484.5", "mm", "SolidWorks FX35_full重开BBOX实测(余量161/121/15.5mm)"],
         ["整机尺寸", "内构外形(不含外罩)", "338.0×378.0×483.7", "mm", "SolidWorks FX35_internal重开BBOX实测"],
-        ["整机重量", "整机总预算(含956g辅件)", f"{total_mass_kg:.3f}", "kg", f"距10kg红线余量{10.0-total_mass_kg:.3f}kg，较V3.2再轻{6.687-total_mass_kg:.2f}kg"],
+        ["整机重量", "整机总预算(含918g辅件)", f"{total_mass_kg:.3f}", "kg", f"距10kg红线余量{10.0-total_mass_kg:.3f}kg，较V3.2再轻{6.687-total_mass_kg:.2f}kg"],
         ["加工模式", "定制CNC金属件数量", "0", "件", "底板/隔板/顶板/载物盘/轴承座/电机桥板/隔柱/护角全PLA+打印"],
         ["市售标准金属", "免CNC低成本标准件", "3×2020型材+6001轴承+Ø12光轴+3M轮+0.5铝片", "-", "淘宝直购免加工总价约¥150-220(含紧固件)"],
         ["坐标系", "全局原点", "转盘上表面中心(0,0,0)", "mm", "+Y朝前门，+Z向上(光学坐标与V3.2 100%完全一致!)"],
-        ["相机", "机身中心 / 俯角 / 姿态", "(0,-200,315) / 51.89° / 横装", "mm/°", "海康MV-CS016-10UC + 现有4mm镜头，画幅余量+18.6%"],
+        ["相机", "机身中心 / 俯角 / 姿态", "(0,-200,315) / 51.89° / 横装", "mm/°", "海康MV-CS016-10UC + 现有4mm镜头，焦距标定估计4.196mm"],
         ["双激光", "100%镜像正交C+", "(±82.02,-82.02,326) / 66.44°", "mm/°", "R=116/116，圆孔99.05%/方槽96.19%/侧壁100%(+3.04°)"],
         ["底板/隔板", "错缝搭接4块2×2 PLA+", "338×378×6.0 / 3.0", "mm", "前后X拼缝错开130mm无弱十字缝，主轴电机间3片并排拉桥！"],
         ["顶三角拉板", "两半对拼6mm PLA+", "A06_Brace_L/R + 2压片", "mm", "单片≤150×199mm，轻松上256×256平台"],
-        ["载物台/轴承座", "全PLA+打印加强设计", "Ø190×5盘 / Ø44×79双6001座", "mm", "保留46mm轴承跨距与Ø12标准钢光轴"],
-        ["外罩", "激光安全剪板铝片", "0.5mm 消光铝 + 16段PLA护角", "mm", "符合激光安全红线，不以普通塑料冒充激光防护罩"],
+        ["载物台/轴承座", "全PLA+打印加强设计", "Ø190×5盘 / Ø44×75双6001座", "mm", "保留46mm轴承跨距与Ø12标准钢光轴"],
+        ["外罩", "激光安全剪板铝片", "0.5mm 消光铝 + 16段PLA护角", "mm", "遮光与联锁待实测"],
     ]
     with (ROOT / "10_关键尺寸参数表" / "V35_dimensions.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
@@ -278,12 +283,10 @@ def build_bom_and_dimensions():
 
 
 def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
-    print("\n=== 5. Generating Verified 15+1 Bambu 256x256mm 3MF Print Plates (100% of V3.5 PLA Parts) ===")
+    print("\n=== 5. Generating Verified 14+1 and 04B Bambu 256x256mm 3MF Print Plates (100% of V3.5 PLA Parts) ===")
     out_dir = ROOT / "08_打印排版3MF"
     out_dir.mkdir(exist_ok=True)
-    # Remove any stale old plates from copied V3.2 folder
-    for old_f in out_dir.glob("*.3mf"):
-        old_f.unlink()
+
 
     def oriented_tris(k: str) -> np.ndarray:
         tris = mesh_cache[k].copy()
@@ -329,7 +332,7 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
             ("A07_Splice", 34, 222), ("A07_Splice", 76, 222), ("A07_Splice", 118, 222), ("A07_Splice", 160, 222),
         ],
         "04B_V35_15mmAF_Patch": [
-            ("T06_Seat", 60, 80),
+            ("T06_Seat", 60, 80), ("T03_Hub", 144, 144),
             ("T15_Pillar", 130, 56), ("T15_Pillar", 160, 56), ("T15_Pillar", 130, 90), ("T15_Pillar", 160, 90),
             ("T19_Shim", 195, 56), ("T19_Shim", 195, 90),
         ],
@@ -419,6 +422,12 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
             f'<resources>{"".join(obj_xml)}</resources><build>{"".join(build_xml)}</build></model>'
         )
         fn = out_dir / f"{pname}.3mf"
+        if pname.startswith("01_") and fn.exists():
+            continue  # frozen physical interfaces and immutable plate
+        if fn.exists():
+            with zipfile.ZipFile(fn) as previous:
+                if previous.read("3D/3dmodel.model") == model_xml.encode():
+                    continue
         with zipfile.ZipFile(fn, "w", zipfile.ZIP_DEFLATED) as zf:
             zf.writestr("[Content_Types].xml", '<Types xmlns="http://schemas.openxmlformats.org/package/2015/02/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
             zf.writestr("_rels/.rels", '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
@@ -445,6 +454,16 @@ def main():
     full_reopen = json.loads((ROOT / "evidence" / "full_reopen.json").read_text(encoding="utf-8"))
     check_reopen = json.loads((ROOT / "evidence" / "check_R_reopen.json").read_text(encoding="utf-8"))
 
+    from audit_print import audit
+    audit()
+    assert all(r["watertight"] for r in stl_rep.values())
+    assert not any(r["hits"] for r in sight_rep.values())
+    for name in ("ROTOR_R", "internal", "full", "check_R"):
+        rec = json.loads((ROOT/"evidence"/(name+".json")).read_text("utf-8"))
+        assert not rec["interference"] and not rec["issues"], rec
+        if name != "ROTOR_R":
+            reopen = json.loads((ROOT/"evidence"/(name+"_reopen.json")).read_text("utf-8"))
+            assert not reopen["errors"] and all(p["solve"] and not p.get("interference") for p in reopen["poses"])
     final_val = {
         "version": "V3.5_ZeroCNC_3DPrint",
         "solidworks_parts_verified": len(spec),

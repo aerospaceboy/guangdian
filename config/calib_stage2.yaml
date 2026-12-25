@@ -30,6 +30,7 @@ laser_plane_calibration:
   pairs_dir: "data/calibration/laser_a"
   output_yaml: "config/calib_laser_a.yaml"
   min_poses: 5
+  min_inlier_ratio: 0.90
   max_pnp_reproj_error_px: 0.40     # 标定板 PnP 重投影误差上限
   board_inner_margin_px: 8.0        # 仅保留位于标定板有效角点凸包内部（内缩 margin）的激光点
   ransac_iterations: 800

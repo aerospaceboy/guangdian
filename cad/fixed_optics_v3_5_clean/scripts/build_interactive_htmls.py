@@ -25,6 +25,12 @@ from verify_sightlines_and_mass import load_stl_triangles, transform_tris
 
 def build_optical_sim_html():
     master = json.loads((ROOT / "02_光学仿真原始数据" / "v3_optical_master_summary.json").read_text(encoding="utf-8"))
+    pr=master["primary"]
+    camera=master["cam"]
+    preset=json.dumps(dict(f=camera["f_mm"],cR=camera["R"],cZ=camera["Z"],rA=round(pr["rA"],4),
+                          rB=round(pr["rB"],4),zL=pr["zA"],azA=pr["azA"],azB=pr["azB"],
+                          rollCam=camera["roll_deg"],pup=camera["pupil_fwd"],
+                          r2A=pr["pass2_rolls"][0],r2B=pr["pass2_rolls"][1]))
     ff_json = json.dumps(master["stage4_highlights"]["freeform"], ensure_ascii=False)
     mc_json = json.dumps(master["stage5_mc"], ensure_ascii=False)
 
@@ -103,7 +109,7 @@ def build_optical_sim_html():
     <div class="ctrl"><label>方槽方位角 φ <span id="vAz">0°</span></label><input id="sAz" type="range" min="0" max="90" step="1" value="0" oninput="recompute()"></div>
 
     <h2>相机与双激光器可调参数</h2>
-    <div class="ctrl"><label>镜头焦距 f <span id="vF">4.0 mm</span></label><input id="sF" type="range" min="3.6" max="8.0" step="0.1" value="4.0" oninput="recompute()"></div>
+    <div class="ctrl"><label>镜头焦距 f <span id="vF">4.0 mm</span></label><input id="sF" type="range" min="3.6" max="8.0" step="0.001" value="{camera['f_mm']}" oninput="recompute()"></div>
     <div class="ctrl"><label>相机水平距 R_cam <span id="vCR">200 mm</span></label><input id="sCR" type="range" min="120" max="300" step="2" value="200" oninput="recompute()"></div>
     <div class="ctrl"><label>相机高度 Z_cam <span id="vCZ">315 mm</span></label><input id="sCZ" type="range" min="200" max="350" step="2" value="315" oninput="recompute()"></div>
     <div class="ctrl"><label>激光A半径 R_A <span id="vRA">116 mm</span></label><input id="sRA" type="range" min="80" max="180" step="1" value="116" oninput="recompute()"></div>
@@ -185,7 +191,7 @@ def build_optical_sim_html():
 const FF_DATA = {ff_json};
 const MC_DATA = {mc_json};
 const PRESETS = {{
-  v3:  {{ f:4.0, cR:200, cZ:315, rA:116, rB:116, zL:326, azA:-45, azB:45, rollCam:0,  pup:45, r2A:19,  r2B:-21 }},
+  v3: {preset},
   v23: {{ f:6.0, cR:276, cZ:330, rA:100, rB:120, zL:318, azA:-50, azB:40, rollCam:90, pup:30, r2A:19,  r2B:-21 }},
   v22: {{ f:6.0, cR:276, cZ:330, rA:165, rB:120, zL:270, azA:-60, azB:40, rollCam:90, pup:30, r2A:6,   r2B:-24 }}
 }};
@@ -258,7 +264,7 @@ function recompute() {{
   document.getElementById('vD').textContent = D + ' mm';
   document.getElementById('vEcc').textContent = ecc + ' mm';
   document.getElementById('vAz').textContent = az + '°';
-  document.getElementById('vF').textContent = f.toFixed(1) + ' mm';
+  document.getElementById('vF').textContent = f.toFixed(3) + ' mm';
   document.getElementById('vCR').textContent = cR + ' mm';
   document.getElementById('vCZ').textContent = cZ + ' mm';
   document.getElementById('vRA').textContent = rA + ' mm';
@@ -484,6 +490,8 @@ def build_3d_viewer_html():
         "A07_Splice": ("#f59e0b", "frame"), "A05_2020": ("#94a3b8", "frame"),
         "A06_Brace_L": ("#0d9488", "frame"), "A06_Brace_R": ("#14b8a6", "frame"), "A03_Standoff": ("#0d9488", "frame"), "A04_Lip": ("#0f766e", "frame"),
         "T04_Table": ("#1e293b", "spin"), "T03_Hub": ("#0d9488", "spin"), "T05_Pulley": ("#94a3b8", "spin"),
+        "S14_Axial": ("#94a3b8", "spin"), "S15_Pinch": ("#94a3b8", "spin"),
+        "S16_Nut": ("#94a3b8", "spin"), "S09_Table": ("#94a3b8", "spin"),
         "T02_Spindle": ("#cbd5e1", "spin"), "T08_HomeMark": ("#f97316", "spin"),
         "T06_Seat": ("#0d9488", "drive"), "T11_Emm42": ("#334155", "drive"), "T18_Driver": ("#475569", "drive"),
         "T14_Tension": ("#0d9488", "drive"), "T15_Pillar": ("#14b8a6", "drive"), "T16_Belt": ("#1e293b", "drive"),
@@ -579,7 +587,7 @@ def build_3d_viewer_html():
   </div>
   <div class="meta">
     封闭尺寸: <b>339 × 379 × 484.5 mm</b><br>
-    整机总重: <b>6.084 kg</b> (0 CNC件 · SW 0干涉)<br>
+    整机质量预算 <b>6.076 kg</b> (0 CNC件 · SW 0干涉)<br>
     相机: (0, -200, 315) 俯角51.9° 横装<br>
     100%对称正交C+: R116/116 Z326 (+3.04°掠射)
   </div>

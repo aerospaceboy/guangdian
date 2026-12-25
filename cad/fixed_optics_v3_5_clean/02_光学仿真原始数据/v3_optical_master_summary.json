@@ -1,6 +1,5 @@
 {
   "v35_active_optics": {
-    "note": "Active V3.5 / V3.2 Candidate C+ optical geometry (verified by independent re-simulation & real camera calibration); legacy v3.0 benchmark fields retained below for reference.",
     "camera_xyz_mm": [
       0.0,
       -200.0,
@@ -10,12 +9,12 @@
     "camera_roll_deg": 0.0,
     "real_calibrated_lens": {
       "f_mm": 4.196,
-      "rms_reproj_px": 0.1031,
+      "rms_reproj_px": 0.103114,
       "valid_images": 21,
       "fov_margin_ecc0_5_10_pct": [
-        14.1,
-        11.9,
-        9.8
+        14.052,
+        11.897,
+        9.79
       ]
     },
     "laser_A_xyz_mm": [
@@ -29,8 +28,8 @@
       326.0
     ],
     "laser_R_mm": [
-      116.0,
-      116.0
+      116.0000189255157,
+      116.0000189255157
     ],
     "laser_azimuth_deg": [
       -45.0,
@@ -38,245 +37,184 @@
     ],
     "laser_pitch_deg": 66.438,
     "coverage_400_single_pass": {
-      "circle_min_pct": 99.05,
-      "slot_min_pct": 96.19,
-      "sidewall_pct": 100.0,
-      "sidewall_min_grazing_deg": 3.042,
-      "required_fan_deg": 44.44
-    },
-    "coverage_400_two_pass": {
-      "circle_min_pct": 99.2,
-      "slot_min_pct": 96.68,
-      "roll_A_deg": 19.0,
-      "roll_B_deg": -21.0
-    }
-  },
-  "cam": {
-    "R": 170.0,
-    "Z": 305.0,
-    "aim_z": 60.0,
-    "roll_deg": 0.0,
-    "pupil_fwd": 45.0,
-    "proj_R85": {
-      "valid": true,
-      "R_body": 170.0,
-      "Z_body": 305.0,
-      "aim_z": 60.0,
-      "f_mm": 4.0,
-      "pupil_fwd": 45.0,
-      "roll_deg": 0.0,
-      "pitch_deg": 55.244,
-      "top120_elev_deg": 45.722,
-      "pupil_R": 144.346,
-      "pupil_Z": 268.029,
-      "center_D_mm": 253.2,
-      "depth_near_mm": 155.53,
-      "depth_far_mm": 350.87,
-      "mm_per_px_center": 0.2184,
-      "px_per_mm_center": 4.579,
-      "mm_per_px_range": [
-        0.1341,
-        0.3026
-      ],
-      "u_ratio": 0.6896,
-      "v_ratio": 0.8844,
-      "min_margin_pct": 11.56,
-      "min_margin_px": 62.4,
-      "bbox_util_pct": 60.77,
-      "rear_ra_R": 195.65,
-      "rear_ra_Z": 341.97,
-      "rear_str_R": 212.76,
-      "rear_str_Z": 366.62,
-      "lens_front_Z": 247.49
-    },
-    "proj_R90": {
-      "valid": true,
-      "R_body": 170.0,
-      "Z_body": 305.0,
-      "aim_z": 60.0,
-      "f_mm": 4.0,
-      "pupil_fwd": 45.0,
-      "roll_deg": 0.0,
-      "pitch_deg": 55.244,
-      "top120_elev_deg": 45.722,
-      "pupil_R": 144.346,
-      "pupil_Z": 268.029,
-      "center_D_mm": 253.2,
-      "depth_near_mm": 152.68,
-      "depth_far_mm": 353.72,
-      "mm_per_px_center": 0.2184,
-      "px_per_mm_center": 4.579,
-      "mm_per_px_range": [
-        0.1317,
-        0.3051
-      ],
-      "u_ratio": 0.7331,
-      "v_ratio": 0.9231,
-      "min_margin_pct": 7.69,
-      "min_margin_px": 41.5,
-      "bbox_util_pct": 67.16,
-      "rear_ra_R": 195.65,
-      "rear_ra_Z": 341.97,
-      "rear_str_R": 212.76,
-      "rear_str_Z": 366.62,
-      "lens_front_Z": 247.49
-    },
-    "proj_R95": {
-      "valid": true,
-      "R_body": 170.0,
-      "Z_body": 305.0,
-      "aim_z": 60.0,
-      "f_mm": 4.0,
-      "pupil_fwd": 45.0,
-      "roll_deg": 0.0,
-      "pitch_deg": 55.244,
-      "top120_elev_deg": 45.722,
-      "pupil_R": 144.346,
-      "pupil_Z": 268.029,
-      "center_D_mm": 253.2,
-      "depth_near_mm": 149.83,
-      "depth_far_mm": 356.57,
-      "mm_per_px_center": 0.2184,
-      "px_per_mm_center": 4.579,
-      "mm_per_px_range": [
-        0.1292,
-        0.3075
-      ],
-      "u_ratio": 0.7769,
-      "v_ratio": 0.9692,
-      "min_margin_pct": 3.08,
-      "min_margin_px": 16.7,
-      "bbox_util_pct": 73.9,
-      "rear_ra_R": 195.65,
-      "rear_ra_Z": 341.97,
-      "rear_str_R": 212.76,
-      "rear_str_Z": 366.62,
-      "lens_front_Z": 247.49
-    },
-    "proj_pup55": {
-      "valid": true,
-      "R_body": 170.0,
-      "Z_body": 305.0,
-      "aim_z": 60.0,
-      "f_mm": 4.0,
-      "pupil_fwd": 55.0,
-      "roll_deg": 0.0,
-      "pitch_deg": 55.244,
-      "top120_elev_deg": 45.24,
-      "pupil_R": 138.646,
-      "pupil_Z": 259.813,
-      "center_D_mm": 243.2,
-      "depth_near_mm": 145.53,
-      "depth_far_mm": 340.87,
-      "mm_per_px_center": 0.2098,
-      "px_per_mm_center": 4.767,
-      "mm_per_px_range": [
-        0.1255,
-        0.294
-      ],
-      "u_ratio": 0.7276,
-      "v_ratio": 0.9209,
-      "min_margin_pct": 7.91,
-      "min_margin_px": 42.7,
-      "bbox_util_pct": 66.76,
-      "rear_ra_R": 195.65,
-      "rear_ra_Z": 341.97,
-      "rear_str_R": 212.76,
-      "rear_str_Z": 366.62,
-      "lens_front_Z": 247.49
-    },
-    "proj_k1_008": {
-      "valid": true,
-      "R_body": 170.0,
-      "Z_body": 305.0,
-      "aim_z": 60.0,
-      "f_mm": 4.0,
-      "pupil_fwd": 45.0,
-      "roll_deg": 0.0,
-      "pitch_deg": 55.244,
-      "top120_elev_deg": 45.722,
-      "pupil_R": 144.346,
-      "pupil_Z": 268.029,
-      "center_D_mm": 253.2,
-      "depth_near_mm": 155.53,
-      "depth_far_mm": 350.87,
-      "mm_per_px_center": 0.2184,
-      "px_per_mm_center": 4.579,
-      "mm_per_px_range": [
-        0.1341,
-        0.3026
-      ],
-      "u_ratio": 0.6794,
-      "v_ratio": 0.8727,
-      "min_margin_pct": 12.73,
-      "min_margin_px": 68.8,
-      "bbox_util_pct": 59.08,
-      "rear_ra_R": 195.65,
-      "rear_ra_Z": 341.97,
-      "rear_str_R": 212.76,
-      "rear_str_Z": 366.62,
-      "lens_front_Z": 247.49
-    }
-  },
-  "primary_key": "V3_Balanced_SafeSide",
-  "primary": {
-    "rA": 115,
-    "zA": 305.0,
-    "azA": -55,
-    "pA": 64.86,
-    "rB": 115,
-    "zB": 305.0,
-    "azB": 55,
-    "pB": 64.86,
-    "triA": 27.84,
-    "triB": 27.84,
-    "tri_min": 20.51,
-    "fanA": 47.52,
-    "fanB": 47.52,
-    "graz": 3.05,
-    "ci_fast": 98.307,
-    "sq_fast": 94.277,
-    "pass1": {
-      "circle_min_pct": 98.653,
-      "circle_mean_pct": 99.521,
+      "circle_min_pct": 99.045,
+      "circle_mean_pct": 99.633,
       "circle_center_ok": true,
       "circle_worst_case": [
         120.0,
         10.0,
         0.0
       ],
-      "slot_min_pct": 94.84,
-      "slot_mean_pct": 98.149,
+      "slot_min_pct": 96.19,
+      "slot_mean_pct": 98.647,
       "slot_center_ok": true,
       "slot_worst_case": [
         120.0,
-        70.0,
-        45.0
-      ]
+        12.5,
+        0.0
+      ],
+      "sidewall_pct": 100.0,
+      "sidewall_min_grazing_deg": 3.042,
+      "required_fan_deg": 44.44
     },
-    "sidewall": {
-      "side_visible_pct": 100.0,
-      "side_z0_pct": 100.0,
-      "min_grazing_deg": 3.05,
-      "min_grazing_z0_deg": 3.05,
-      "min_laser_graz_deg": 3.05,
-      "min_cam_graz_deg": 4.449
-    },
-    "pass2_rolls": [
-      -12,
-      -24
-    ],
-    "pass2": {
-      "circle_min_pct": 98.937,
-      "circle_mean_pct": 99.861,
+    "coverage_400_two_pass": {
+      "circle_min_pct": 99.204,
+      "circle_mean_pct": 99.956,
       "circle_center_ok": true,
       "circle_worst_case": [
         120.0,
         7.5,
         0.0
       ],
-      "slot_min_pct": 96.291,
-      "slot_mean_pct": 99.003,
+      "slot_min_pct": 96.632,
+      "slot_mean_pct": 99.643,
+      "slot_center_ok": true,
+      "slot_worst_case": [
+        120.0,
+        10.0,
+        0.0
+      ],
+      "roll_A_deg": 19.0,
+      "roll_B_deg": -21.0
+    }
+  },
+  "timing_scope": "Acquisition budget only. No measured firmware or CPU throughput.",
+  "cam": {
+    "R": 200.0,
+    "Z": 315.0,
+    "aim_z": 60.0,
+    "roll_deg": 0.0,
+    "pupil_fwd": 45.0,
+    "f_mm": 4.196,
+    "proj_R85": {
+      "valid": true,
+      "R_body": 200.0,
+      "Z_body": 315.0,
+      "aim_z": 60.0,
+      "f_mm": 4.196,
+      "pupil_fwd": 45.0,
+      "roll_deg": 0.0,
+      "pitch_deg": 51.892,
+      "top120_elev_deg": 42.819,
+      "pupil_R": 172.229,
+      "pupil_Z": 279.592,
+      "center_D_mm": 279.08,
+      "depth_near_mm": 179.5,
+      "depth_far_mm": 378.65,
+      "mm_per_px_center": 0.2295,
+      "px_per_mm_center": 4.358,
+      "mm_per_px_range": [
+        0.1476,
+        0.3113
+      ],
+      "u_ratio": 0.6345,
+      "v_ratio": 0.8534,
+      "min_margin_pct": 14.66,
+      "min_margin_px": 79.1,
+      "bbox_util_pct": 53.17,
+      "rear_ra_R": 227.77,
+      "rear_ra_Z": 350.41,
+      "rear_str_R": 246.29,
+      "rear_str_Z": 374.01,
+      "lens_front_Z": 259.92,
+      "calibrated_min_margin_px": 75.88
+    },
+    "proj_R90": {
+      "valid": true,
+      "R_body": 200.0,
+      "Z_body": 315.0,
+      "aim_z": 60.0,
+      "f_mm": 4.196,
+      "pupil_fwd": 45.0,
+      "roll_deg": 0.0,
+      "pitch_deg": 51.892,
+      "top120_elev_deg": 42.819,
+      "pupil_R": 172.229,
+      "pupil_Z": 279.592,
+      "center_D_mm": 279.08,
+      "depth_near_mm": 176.41,
+      "depth_far_mm": 381.74,
+      "mm_per_px_center": 0.2295,
+      "px_per_mm_center": 4.358,
+      "mm_per_px_range": [
+        0.145,
+        0.3139
+      ],
+      "u_ratio": 0.674,
+      "v_ratio": 0.8959,
+      "min_margin_pct": 10.41,
+      "min_margin_px": 56.2,
+      "bbox_util_pct": 58.65,
+      "rear_ra_R": 227.77,
+      "rear_ra_Z": 350.41,
+      "rear_str_R": 246.29,
+      "rear_str_Z": 374.01,
+      "lens_front_Z": 259.92,
+      "calibrated_min_margin_px": 64.244
+    },
+    "proj_R95": {
+      "valid": true,
+      "R_body": 200.0,
+      "Z_body": 315.0,
+      "aim_z": 60.0,
+      "f_mm": 4.196,
+      "pupil_fwd": 45.0,
+      "roll_deg": 0.0,
+      "pitch_deg": 51.892,
+      "top120_elev_deg": 42.819,
+      "pupil_R": 172.229,
+      "pupil_Z": 279.592,
+      "center_D_mm": 279.08,
+      "depth_near_mm": 173.33,
+      "depth_far_mm": 384.82,
+      "mm_per_px_center": 0.2295,
+      "px_per_mm_center": 4.358,
+      "mm_per_px_range": [
+        0.1425,
+        0.3164
+      ],
+      "u_ratio": 0.7142,
+      "v_ratio": 0.9393,
+      "min_margin_pct": 6.07,
+      "min_margin_px": 32.8,
+      "bbox_util_pct": 64.46,
+      "rear_ra_R": 227.77,
+      "rear_ra_Z": 350.41,
+      "rear_str_R": 246.29,
+      "rear_str_Z": 374.01,
+      "lens_front_Z": 259.92,
+      "calibrated_min_margin_px": 52.864
+    }
+  },
+  "primary_key": "V3.5_4mm_C_Plus_ZeroCNC_4PieceChassis_M6",
+  "primary": {
+    "pass2_rolls": [
+      19.0,
+      -21.0
+    ],
+    "rA": 116.0000189255157,
+    "zA": 326.0,
+    "azA": -45.0,
+    "pA": 66.438,
+    "triA": 25.87,
+    "fanA": 44.44,
+    "rB": 116.0000189255157,
+    "zB": 326.0,
+    "azB": 45.0,
+    "pB": 66.438,
+    "triB": 25.87,
+    "fanB": 44.44,
+    "pass1": {
+      "circle_min_pct": 99.045,
+      "circle_mean_pct": 99.633,
+      "circle_center_ok": true,
+      "circle_worst_case": [
+        120.0,
+        10.0,
+        0.0
+      ],
+      "slot_min_pct": 96.19,
+      "slot_mean_pct": 98.647,
       "slot_center_ok": true,
       "slot_worst_case": [
         120.0,
@@ -284,138 +222,62 @@
         0.0
       ]
     },
-    "pass4": {
-      "circle_min_pct": 98.937,
-      "circle_mean_pct": 99.968,
+    "sidewall": {
+      "side_visible_pct": 100.0,
+      "side_z0_pct": 100.0,
+      "min_grazing_deg": 3.042,
+      "min_grazing_z0_deg": 3.042,
+      "min_laser_graz_deg": 3.042,
+      "min_cam_graz_deg": 8.827
+    },
+    "pass2": {
+      "circle_min_pct": 99.204,
+      "circle_mean_pct": 99.956,
       "circle_center_ok": true,
       "circle_worst_case": [
         120.0,
         7.5,
         0.0
       ],
-      "slot_min_pct": 97.42,
-      "slot_mean_pct": 99.803,
+      "slot_min_pct": 96.632,
+      "slot_mean_pct": 99.643,
       "slot_center_ok": true,
       "slot_worst_case": [
         120.0,
         10.0,
-        30.0
+        0.0
       ]
     }
   },
   "winners": {
-    "V3_Balanced_SafeSide": {
-      "rA": 115,
-      "zA": 305.0,
-      "azA": -55,
-      "pA": 64.86,
-      "rB": 115,
-      "zB": 305.0,
-      "azB": 55,
-      "pB": 64.86,
-      "triA": 27.84,
-      "triB": 27.84,
-      "tri_min": 20.51,
-      "fanA": 47.52,
-      "fanB": 47.52,
-      "graz": 3.05,
-      "ci_fast": 98.307,
-      "sq_fast": 94.277,
-      "pass1": {
-        "circle_min_pct": 98.653,
-        "circle_mean_pct": 99.521,
-        "circle_center_ok": true,
-        "circle_worst_case": [
-          120.0,
-          10.0,
-          0.0
-        ],
-        "slot_min_pct": 94.84,
-        "slot_mean_pct": 98.149,
-        "slot_center_ok": true,
-        "slot_worst_case": [
-          120.0,
-          70.0,
-          45.0
-        ]
-      },
-      "sidewall": {
-        "side_visible_pct": 100.0,
-        "side_z0_pct": 100.0,
-        "min_grazing_deg": 3.05,
-        "min_grazing_z0_deg": 3.05,
-        "min_laser_graz_deg": 3.05,
-        "min_cam_graz_deg": 4.449
-      },
+    "V3.5_4mm_C_Plus_ZeroCNC_4PieceChassis_M6": {
       "pass2_rolls": [
-        -12,
-        -24
+        19.0,
+        -21.0
       ],
-      "pass2": {
-        "circle_min_pct": 98.937,
-        "circle_mean_pct": 99.861,
-        "circle_center_ok": true,
-        "circle_worst_case": [
-          120.0,
-          7.5,
-          0.0
-        ],
-        "slot_min_pct": 96.291,
-        "slot_mean_pct": 99.003,
-        "slot_center_ok": true,
-        "slot_worst_case": [
-          120.0,
-          12.5,
-          0.0
-        ]
-      },
-      "pass4": {
-        "circle_min_pct": 98.937,
-        "circle_mean_pct": 99.968,
-        "circle_center_ok": true,
-        "circle_worst_case": [
-          120.0,
-          7.5,
-          0.0
-        ],
-        "slot_min_pct": 97.42,
-        "slot_mean_pct": 99.803,
-        "slot_center_ok": true,
-        "slot_worst_case": [
-          120.0,
-          10.0,
-          30.0
-        ]
-      }
-    },
-    "V3_Symmetric_Clean": {
-      "rA": 115,
-      "zA": 305.0,
-      "azA": -50,
-      "pA": 64.86,
-      "rB": 115,
-      "zB": 305.0,
-      "azB": 50,
-      "pB": 64.86,
-      "triA": 25.89,
-      "triB": 25.89,
-      "tri_min": 18.98,
-      "fanA": 47.52,
-      "fanB": 47.52,
-      "graz": 3.05,
-      "ci_fast": 98.307,
-      "sq_fast": 94.381,
+      "rA": 116.0000189255157,
+      "zA": 326.0,
+      "azA": -45.0,
+      "pA": 66.438,
+      "triA": 25.87,
+      "fanA": 44.44,
+      "rB": 116.0000189255157,
+      "zB": 326.0,
+      "azB": 45.0,
+      "pB": 66.438,
+      "triB": 25.87,
+      "fanB": 44.44,
       "pass1": {
-        "circle_min_pct": 98.653,
-        "circle_mean_pct": 99.53,
+        "circle_min_pct": 99.045,
+        "circle_mean_pct": 99.633,
         "circle_center_ok": true,
         "circle_worst_case": [
           120.0,
           10.0,
           0.0
         ],
-        "slot_min_pct": 95.324,
-        "slot_mean_pct": 98.288,
+        "slot_min_pct": 96.19,
+        "slot_mean_pct": 98.647,
         "slot_center_ok": true,
         "slot_worst_case": [
           120.0,
@@ -426,133 +288,27 @@
       "sidewall": {
         "side_visible_pct": 100.0,
         "side_z0_pct": 100.0,
-        "min_grazing_deg": 3.05,
-        "min_grazing_z0_deg": 3.05,
-        "min_laser_graz_deg": 3.05,
-        "min_cam_graz_deg": 6.451
+        "min_grazing_deg": 3.042,
+        "min_grazing_z0_deg": 3.042,
+        "min_laser_graz_deg": 3.042,
+        "min_cam_graz_deg": 8.827
       },
-      "pass2_rolls": [
-        12,
-        -24
-      ],
       "pass2": {
-        "circle_min_pct": 98.937,
-        "circle_mean_pct": 99.947,
+        "circle_min_pct": 99.204,
+        "circle_mean_pct": 99.956,
         "circle_center_ok": true,
         "circle_worst_case": [
           120.0,
           7.5,
           0.0
         ],
-        "slot_min_pct": 97.232,
-        "slot_mean_pct": 99.386,
-        "slot_center_ok": true,
-        "slot_worst_case": [
-          120.0,
-          70.0,
-          45.0
-        ]
-      },
-      "pass4": {
-        "circle_min_pct": 98.937,
-        "circle_mean_pct": 99.968,
-        "circle_center_ok": true,
-        "circle_worst_case": [
-          120.0,
-          7.5,
-          0.0
-        ],
-        "slot_min_pct": 97.42,
-        "slot_mean_pct": 99.848,
+        "slot_min_pct": 96.632,
+        "slot_mean_pct": 99.643,
         "slot_center_ok": true,
         "slot_worst_case": [
           120.0,
           10.0,
-          30.0
-        ]
-      }
-    },
-    "V3_MaxHole_SafeGraz": {
-      "rA": 110,
-      "zA": 305.0,
-      "azA": -55,
-      "pA": 65.82,
-      "rB": 110,
-      "zB": 305.0,
-      "azB": 55,
-      "pB": 65.82,
-      "triA": 27.84,
-      "triB": 27.84,
-      "tri_min": 20.51,
-      "fanA": 48.09,
-      "fanB": 48.09,
-      "graz": 2.392,
-      "ci_fast": 98.59,
-      "sq_fast": 94.485,
-      "pass1": {
-        "circle_min_pct": 98.866,
-        "circle_mean_pct": 99.598,
-        "circle_center_ok": true,
-        "circle_worst_case": [
-          120.0,
-          12.5,
           0.0
-        ],
-        "slot_min_pct": 95.109,
-        "slot_mean_pct": 98.287,
-        "slot_center_ok": true,
-        "slot_worst_case": [
-          120.0,
-          74.0,
-          45.0
-        ]
-      },
-      "sidewall": {
-        "side_visible_pct": 100.0,
-        "side_z0_pct": 100.0,
-        "min_grazing_deg": 2.392,
-        "min_grazing_z0_deg": 2.392,
-        "min_laser_graz_deg": 2.392,
-        "min_cam_graz_deg": 4.449
-      },
-      "pass2_rolls": [
-        12,
-        -24
-      ],
-      "pass2": {
-        "circle_min_pct": 99.078,
-        "circle_mean_pct": 99.946,
-        "circle_center_ok": true,
-        "circle_worst_case": [
-          120.0,
-          7.5,
-          0.0
-        ],
-        "slot_min_pct": 96.641,
-        "slot_mean_pct": 99.296,
-        "slot_center_ok": true,
-        "slot_worst_case": [
-          120.0,
-          74.0,
-          45.0
-        ]
-      },
-      "pass4": {
-        "circle_min_pct": 99.078,
-        "circle_mean_pct": 99.97,
-        "circle_center_ok": true,
-        "circle_worst_case": [
-          120.0,
-          7.5,
-          0.0
-        ],
-        "slot_min_pct": 97.581,
-        "slot_mean_pct": 99.819,
-        "slot_center_ok": true,
-        "slot_worst_case": [
-          120.0,
-          10.0,
-          30.0
         ]
       }
     }
@@ -562,25 +318,25 @@
       "diameter_mm": 15.0,
       "depth_mm": 5.0,
       "cases": 689,
-      "min_1p_pct": 98.409,
-      "mean_1p_pct": 99.623,
+      "min_1p_pct": 98.886,
+      "mean_1p_pct": 99.711,
       "center_ok_1p": true,
-      "min_2p_pct": 98.886,
-      "mean_2p_pct": 99.913,
+      "min_2p_pct": 99.045,
+      "mean_2p_pct": 99.987,
       "center_ok_2p": true,
-      "worst_1p": "(120.0, 10.0, 0.0)"
+      "worst_1p": "(110.0, 10.0, 0.0)"
     },
     "slot_15x15_d5_dense2deg": {
       "slot_mm": "15x15",
       "depth_mm": 5.0,
       "cases": 1804,
-      "min_1p_pct": 94.449,
-      "mean_1p_pct": 97.615,
+      "min_1p_pct": 95.918,
+      "mean_1p_pct": 98.093,
       "center_ok_1p": true,
       "min_2p_pct": 96.082,
-      "mean_2p_pct": 98.662,
+      "mean_2p_pct": 99.449,
       "center_ok_2p": true,
-      "worst_1p": "(120.0, 60.0, 42.0)"
+      "worst_1p": "(120.0, 12.5, 0.0)"
     },
     "freeform": [
       {
@@ -703,36 +459,36 @@
   },
   "stage5_mc": [
     {
-      "system": "V3.0_4mm",
+      "system": "V3.5_4mm",
       "tier": "Tier1_WellCalibrated",
-      "mm_per_px": 0.2184,
-      "tri_deg": 27.84,
-      "mean_abs_vol_err_pct": 0.346,
-      "p50_vol_err_pct": 0.284,
-      "p95_vol_err_pct": 0.88,
-      "p99_vol_err_pct": 1.15,
+      "mm_per_px": 0.2295,
+      "tri_deg": 25.87,
+      "mean_abs_vol_err_pct": 0.371,
+      "p50_vol_err_pct": 0.309,
+      "p95_vol_err_pct": 0.94,
+      "p99_vol_err_pct": 1.242,
       "blind_slot_vol_impact_pct": 0.011
     },
     {
-      "system": "V3.0_4mm",
+      "system": "V3.5_4mm",
       "tier": "Tier2_NominalContest",
-      "mm_per_px": 0.2184,
-      "tri_deg": 27.84,
-      "mean_abs_vol_err_pct": 0.691,
-      "p50_vol_err_pct": 0.605,
-      "p95_vol_err_pct": 1.619,
-      "p99_vol_err_pct": 2.196,
+      "mm_per_px": 0.2295,
+      "tri_deg": 25.87,
+      "mean_abs_vol_err_pct": 0.73,
+      "p50_vol_err_pct": 0.65,
+      "p95_vol_err_pct": 1.73,
+      "p99_vol_err_pct": 2.32,
       "blind_slot_vol_impact_pct": 0.011
     },
     {
-      "system": "V3.0_4mm",
+      "system": "V3.5_4mm",
       "tier": "Tier3_Conservative",
-      "mm_per_px": 0.2184,
-      "tri_deg": 27.84,
-      "mean_abs_vol_err_pct": 1.325,
-      "p50_vol_err_pct": 1.147,
-      "p95_vol_err_pct": 3.257,
-      "p99_vol_err_pct": 4.072,
+      "mm_per_px": 0.2295,
+      "tri_deg": 25.87,
+      "mean_abs_vol_err_pct": 1.389,
+      "p50_vol_err_pct": 1.2,
+      "p95_vol_err_pct": 3.399,
+      "p99_vol_err_pct": 4.286,
       "blind_slot_vol_impact_pct": 0.011
     },
     {
@@ -776,15 +532,15 @@
     ],
     [
       "激光平面法向标定误差 (0.06°)",
-      0.36999161914205897
+      0.3960014447009099
     ],
     [
       "4mm广角残余畸变 (0.22px)",
-      0.3086568318586734
+      0.3471449353754147
     ],
     [
       "相机内参标定误差 (0.20px)",
-      0.30398021319414803
+      0.34188516362730237
     ],
     [
       "转轴中心标定偏差 (0.10mm)",
@@ -796,7 +552,7 @@
     ],
     [
       "Steger亚像素随机噪声 (0.25px)",
-      0.0754686091844561
+      0.08487920160538075
     ],
     [
       "同步带回差与转角误差 (0.08°)",

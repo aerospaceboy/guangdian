@@ -70,7 +70,13 @@ def validate_asm(sw, name: str, steps: list[float]):
 
 if __name__ == "__main__":
     targets = sys.argv[1:] or ["internal", "full", "check_R"]
+    for name in targets:
+        prev = json.loads((R/"evidence"/(name+".json")).read_text(encoding="utf-8"))
+        if prev["issues"] or prev["interference"]:
+            raise RuntimeError(f"Correct static assembly errors before motion test: {name}")
     with SolidWorksSession() as sw:
+        if sw_get(sw.app, "GetDocumentCount"):
+            raise RuntimeError("Use an empty SolidWorks session for assembly work")
         for arg in targets:
             steps = [0, 0.25, 0.5, 1.0, 45, 90, 180, 270, 359, 360] if arg in ("full", "check_R") else [0]
             validate_asm(sw, arg, steps)

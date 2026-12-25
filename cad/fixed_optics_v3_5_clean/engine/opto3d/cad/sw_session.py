@@ -214,6 +214,13 @@ class SolidWorksSession:
         sw = self.app
         sw.SetUserPreferenceIntegerValue(SW_EXPORT_STL_UNITS, SW_LENGTH_UNIT_MM)
         sw.SetUserPreferenceIntegerValue(SW_STL_QUALITY, SW_STL_QUALITY_FINE)
+        if getattr(self, "precision_stl", False):
+            # swconst.tlb 2024: Custom=3, swSTLDeviation (m)=2, swSTLAngleTolerance (rad)=3.
+            sw.SetUserPreferenceIntegerValue(SW_STL_QUALITY, 3)
+            sw.SetUserPreferenceDoubleValue(2, 0.000004)
+            sw.SetUserPreferenceDoubleValue(3, 0.0436332313)
+            if sw.GetUserPreferenceIntegerValue(SW_STL_QUALITY) != 3:
+                raise SolidWorksError("Cannot select custom STL tolerances")
         sw.SetUserPreferenceToggle(SW_STL_BINARY_FORMAT, bool(binary))
         sw.SetUserPreferenceToggle(SW_STL_SHOW_INFO_ON_SAVE, False)
 

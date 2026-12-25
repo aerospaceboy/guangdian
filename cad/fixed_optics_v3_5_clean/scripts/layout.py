@@ -3,7 +3,7 @@
 Fixed Optics V3.5 (Zero-CNC Maximum-3D-Print Redesign — 100% Identical Optical Geometry to V3.2!):
 - Optical layout UNCHANGED: 4.0mm Landscape Camera (0, -200, 315) pitch=51.892 deg +
   100% Symmetric 90-deg Orthogonal Dual Lasers R=116/116 Z=326 pitch=66.438 deg (grazing +3.04 deg >= 3 deg).
-- ZERO custom CNC metal parts: Base (7 staggered brick tiles), Deck (7 tiles), Top Brace (2 bolted halves),
+- ZERO custom CNC metal parts: Base (4 staggered tiles), Deck (4 tiles), Top Brace (2 bolted halves),
   Turntable Ø190×5, Upper Hub, Dual-6001 Bearing Cartridge, Retainer, Motor Tension Bridge, 8 Pillars/Standoffs,
   and 16 Split Enclosure Channels are ALL 3D-printed PLA+/PETG fitting a 256×256mm Bambu build plate!
 - Only cheap off-the-shelf standard metal parts retained: 3× 2020 extrusions (¥25), dual 6001 bearings +
@@ -126,14 +126,25 @@ add("T01_Bearing", "S6001-2Z 标准深沟球轴承", "Bearing", [ring(28, shaft,
 place("T01_Bearing", (0, 0, -88.0))
 
 # Real purchased GCr15 Ø12×100mm shaft (Z=-105..-5; shoulder ring Ø18×2.0 at Z=-34..-32 represents T19_Shim washer!)
-add("T02_Spindle", "GCr15 Ø12×100 双头内牙光轴(含2mm垫圈位)", st, [cy(shaft, 100.0, -105.0), cy(18, 2.0, -34.0)], g="spin")
+add("T02_Spindle", "GCr15 Ø12×100 双头内牙光轴(含2mm垫圈位)", st, [cy(shaft, 100.0, -105.0), cy(18, 2.0, -34.0), ("fblind","XY",-5,[(0,0)],8,12), ("fup","XY",-105,[(0,0)],8,12)], g="spin")
 
 # 3D-Printed reinforced PLA upper flange hub (Z=-14..-5)
 add(
     "T03_Hub",
-    "3D打印加强上法兰盘(PLA+)",
+    "开缝抱紧法兰 Ø12.10 / M4侧锁 / M8端压定位沉台",
     p,
-    [ring(54, shaft, 5.0, -10.0), drill(4.4, circle(19, 4, 45), -3.0), ring(26, shaft, 4.0, -14.0)],
+    [
+        ring(54, 12.10, 5, -10), ring(24, 12.10, 4, -14),
+        # Twin ears extend to the lower face. Flats clear a 7 mm AF nut and low head.
+        box(16, 12, 1.8, -11.8, 18, 0),
+        ("rect","XY",0,18.0,30,6,28), ("rect","XY",0,18.0,30,-28,-6),
+        drill(4.4, circle(19, 4, 45), -3),
+        *[("polycut", -6.65, [(x+u,y+w) for u,w in circle(7.3/sqrt(3),6,30)])
+          for x,y in circle(19,4,45)],
+        ("fblind","XY",-5,[(0,0)],16.4,0.7),
+        ("rect","XY",0,0,30,-0.8,0.8),
+        facehole("XZ",29,4.4,[(22.45,-8.6)]),
+    ],
     g="spin",
 )
 
@@ -146,6 +157,10 @@ add(
         cy(D, 2.5, -2.5),
         ring(D, 144, 2.5, -5.0),
         cy(58, 2.5, -5.0),
+        # Shaft end flush with hub. Table carries the axial screw and pilots in the hub.
+        ring(16.0, 12.5, 0.6, -5.6),
+        drill(8.6, [(0,0)], 1.0),
+        ("fblind", "XY", 0, [(0,0)], 16.6, 3.25),
         drill(4.4, circle(19, 4, 45), 1.0),
         ("fblind", "XY", 0.0, circle(19, 4, 45), 8.2, 2.4),
     ],
@@ -173,8 +188,8 @@ add(
     p,
     [
         ring(44, 20, 65, -99.0),
-        ("fblind", "XY", -34.0, [(0, 0)], 28, 8),
-        ("fup", "XY", -99.0, [(0, 0)], 28, 19),
+        ("fblind", "XY", -34.0, [(0, 0)], 28.10, 8),
+        ("fup", "XY", -99.0, [(0, 0)], 28.10, 19),
         ring(74, 34, 10, -109.0),
         drill(5.4, circle(28, 4, 45), -96.0),
     ],
@@ -187,6 +202,14 @@ add("T17_Collar", "实购 SCCAW-Φ12×20×8 止动环", st, [ring(20, shaft, 8)]
 add("T19_Shim", "3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间)", p, [ring(18.0, 12.3, 2.0)], extra=True)
 for x, y in circle(19, 4, 45):
     add("S09_Table", "台面低头 M4×8", st, bolt_ops(4, 8, 7.6, 2.4), (x, y, -2.4), "spin")
+
+# Thread envelopes only. Check actual thread depth before fitting the M8.
+add("S14_Axial","M8×10 超薄头 Ø16×3 端压螺钉",st,bolt_ops(8,10,16,3),(0,0,-3.25),"spin")
+add("S15_Pinch","M4×16 侧锁螺钉 Ø7低头",st,bolt_ops(4,16,7,2.8),(22.45,6,-8.6),"spin",-90)
+nut_ops = [("poly","XY",0,circle(7/sqrt(3),6,30),3.2),drill(4,[(0,0)],4)]
+for x,y in circle(19,4,45):
+    add("S16_Nut","M4 六角螺母 AF7×3.2",st,nut_ops,(x,y,-9.85),"spin")
+place("S16_Nut",(22.45,-6,-8.6),"spin",rz=90,ry=-90)
 
 # Home magnet at (0, 82, -8.0) flush under Ø190 rim (-5.0), Hall at -12.0 inside clip on deck (-12.5)
 add("T08_HomeMark", "下表面零位磁标", "Magnet", [cy(6, 3)], (0, 82, -8.0), "spin")
@@ -277,8 +300,8 @@ for name, side_sign in [("camera", +1), ("A", -1), ("B", +1)]:
 
 # ---------------------------------------------------------------------------
 # 3. ZERO-CNC STAGGERED-BRICK 3D-PRINTED BASE (6mm) & DECK (3mm) + SPLIT TOP BRACE (6mm)
-#    Every single tile <= 164 × 225 mm -> fits 256×256mm Bambu plate with >30mm margin!
-#    Spindle (0,0) & Motor (0,-123.084) share ONE monolithic center tile -> ZERO belt-tension seam!
+#    Maximum extent 241 mm; check brim before slicing.
+#    Spindle and motor sit on FR and RL, connected by splice straps.
 # ---------------------------------------------------------------------------
 W_box, D_box = cfg["frame_xyz"][0], cfg["frame_xyz"][1]  # 339, 379
 mx, my = cfg["box_center_xy"]  # 0, -64
@@ -354,7 +377,7 @@ def splice_holes(splices):
 base_splice_pts = splice_holes(BASE_SPLICES)
 deck_splice_pts = splice_holes(DECK_SPLICES)
 
-# Build 7 modular 6.0mm PLA+ Base Tiles (Z = -115.0 .. -109.0)
+# Build 4 modular 6.0mm PLA+ Base Tiles (Z = -115.0 .. -109.0)
 for tname, (x0, x1, y0, y1, tdesc) in TILES.items():
     tw, td = x1 - x0, y1 - y0
     tcx, tcy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
@@ -380,7 +403,7 @@ for tname, (x0, x1, y0, y1, tdesc) in TILES.items():
         ops.append(drill(rd, [(rx_c, ry_c)], -107.0))
     add(f"A01_Base_{tname}", f"3D打印底板-{tdesc} 6mm(PLA+)", p, ops, g="frame")
 
-# Build 7 modular 3.0mm PLA+ Deck Tiles (Z = -15.5 .. -12.5)
+# Build 4 modular 3.0mm PLA+ Deck Tiles (Z = -15.5 .. -12.5)
 lip_bolts = circle(102, 4, 45)
 hall_bolts = [(-15.0, 82.0), (15.0, 82.0)]
 for tname, (x0, x1, y0, y1, tdesc) in TILES.items():
