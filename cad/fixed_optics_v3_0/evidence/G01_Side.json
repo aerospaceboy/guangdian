@@ -1,0 +1,44 @@
+{
+  "title": "FX30_G01_Side.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -0.4,
+    -189.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    0.4,
+    189.0,
+    470.2
+  ],
+  "size_xyz_mm": [
+    0.8,
+    378.0,
+    470.2
+  ],
+  "volume_mm3": 142188.47999999998,
+  "surface_area_mm2": 356828.31999999995,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    235.1
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "侧面消光铝遮光板 0.8mm",
+    "mat": "Shade",
+    "ops": [
+      [
+        "boss",
+        "YZ",
+        -0.4,
+        -189.0,
+        189.0,
+        0,
+        470.2,
+        0.8
+      ]
+    ]
+  }
+}

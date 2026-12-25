@@ -1,0 +1,23 @@
+﻿打印盘,序号,图号,名称,中心X(mm),中心Y(mm),长(mm),宽(mm),高(mm)
+01_V30_Optics_Mounts,1,P03_Fork2020_R,2020双耳带筋俯仰叉(右挂),48,52,73.6,58.0,73.0
+01_V30_Optics_Mounts,2,P03_Fork2020_R,2020双耳带筋俯仰叉(右挂),128,52,73.6,58.0,73.0
+01_V30_Optics_Mounts,3,P03_Fork2020_L,2020双耳带筋俯仰叉(左挂),208,52,73.6,58.0,73.0
+01_V30_Optics_Mounts,4,P01_CamCage,横装双侧相机架(4mm镜头),48,145,50.0,30.0,50.0
+01_V30_Optics_Mounts,5,P02_LaserCollar,激光分体上夹(带滚转基准),128,145,50.0,39.0,26.0
+01_V30_Optics_Mounts,6,P02_LaserCollar,激光分体上夹(带滚转基准),198,145,50.0,39.0,26.0
+01_V30_Optics_Mounts,7,P02_LaserJaw,激光分体下压块,128,210,29.0,26.0,10.6
+01_V30_Optics_Mounts,8,P02_LaserJaw,激光分体下压块,198,210,29.0,26.0,10.6
+02_V30_AntiPinch_Ring,1,A04_Lip,防夹环 侧隙1.5,128,128,214.0,214.0,10.0
+03_V30_Wiring_Safety,1,P10_Control,控制板可拆PLA支架,82,70,124.0,98.0,11.0
+03_V30_Wiring_Safety,2,E05_Baffle,错位走线遮光盒,196,70,50.0,58.0,36.0
+03_V30_Wiring_Safety,3,G09_Support,联锁固定PLA角座,204,158,40.0,26.0,46.0
+03_V30_Wiring_Safety,4,T10_HallClip,霍尔可调固定片,140,158,44.0,19.0,3.0
+03_V30_Wiring_Safety,5,P11_Clip,2020线缆扎带夹,34,158,20.0,18.0,15.5
+03_V30_Wiring_Safety,6,P11_Clip,2020线缆扎带夹,68,158,20.0,18.0,15.5
+03_V30_Wiring_Safety,7,P11_Clip,2020线缆扎带夹,100,158,20.0,18.0,15.5
+03_V30_Wiring_Safety,8,P12_Corner,顶罩内角连接块,34,210,18.0,18.0,12.0
+03_V30_Wiring_Safety,9,P12_Corner,顶罩内角连接块,68,210,18.0,18.0,12.0
+03_V30_Wiring_Safety,10,P12_Corner,顶罩内角连接块,102,210,18.0,18.0,12.0
+03_V30_Wiring_Safety,11,P12_Corner,顶罩内角连接块,136,210,18.0,18.0,12.0
+04_V30_Test_Specimens,1,X02_HoleSlotGauge,极限孔槽实物校验试块 Ø80×120,76,128,80.0,80.0,120.0
+04_V30_Test_Specimens,2,X03_FreeformTest,多台阶双峰谷校验试块 Ø90×100,178,128,90.0,89.62,100.0

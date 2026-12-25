@@ -1,0 +1,44 @@
+{
+  "title": "FX30_T08_HomeMark.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -3.0,
+    -3.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    3.0,
+    3.0,
+    3.0
+  ],
+  "size_xyz_mm": [
+    6.0,
+    6.0,
+    3.0
+  ],
+  "volume_mm3": 84.82300164692441,
+  "surface_area_mm2": 113.09733552923255,
+  "center_of_mass_mm": [
+    -5.847257748779062e-17,
+    0.0,
+    1.5
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "下表面零位磁标",
+    "mat": "Magnet",
+    "ops": [
+      [
+        "c",
+        6,
+        3,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

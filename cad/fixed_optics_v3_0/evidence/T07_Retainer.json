@@ -1,0 +1,45 @@
+{
+  "title": "FX30_T07_Retainer.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -13.95,
+    -13.95,
+    -94.0
+  ],
+  "bbox_max_mm": [
+    13.95,
+    13.95,
+    -86.0
+  ],
+  "size_xyz_mm": [
+    27.9,
+    27.9,
+    8.0
+  ],
+  "volume_mm3": 2377.620152089829,
+  "surface_area_mm2": 1798.2633428780662,
+  "center_of_mass_mm": [
+    -3.53278943199633e-16,
+    0.0,
+    -90.0
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "轴承下压环",
+    "mat": "Al",
+    "ops": [
+      [
+        "r",
+        27.9,
+        20,
+        8,
+        [
+          0,
+          0
+        ],
+        -94
+      ]
+    ]
+  }
+}
