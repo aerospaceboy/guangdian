@@ -31,10 +31,10 @@
     }
   },
   "mass_budget": {
-    "cad_mass_kg": 5.128,
+    "cad_mass_kg": 5.115,
     "aux_mass_kg": 0.956,
-    "total_mass_kg": 6.084,
-    "al_mass_kg": 2.112,
+    "total_mass_kg": 6.071,
+    "al_mass_kg": 2.092,
     "pla_mass_kg": 1.768
   },
   "plates_3mf_items": 106

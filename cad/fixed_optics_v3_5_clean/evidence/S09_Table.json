@@ -1,0 +1,54 @@
+{
+  "title": "FX33_S09_Table.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -3.8,
+    -3.8,
+    -8.0
+  ],
+  "bbox_max_mm": [
+    3.8,
+    3.8,
+    2.4
+  ],
+  "size_xyz_mm": [
+    7.6,
+    7.6,
+    10.4
+  ],
+  "volume_mm3": 209.40599991768124,
+  "surface_area_mm2": 248.5628107520244,
+  "center_of_mass_mm": [
+    1.3554380412660753e-16,
+    1.594309379493786e-32,
+    -1.2963994239078258
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "台面低头 M4×8",
+    "mat": "Steel",
+    "ops": [
+      [
+        "c",
+        4,
+        8,
+        [
+          0,
+          0
+        ],
+        -8
+      ],
+      [
+        "c",
+        7.6,
+        2.4,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

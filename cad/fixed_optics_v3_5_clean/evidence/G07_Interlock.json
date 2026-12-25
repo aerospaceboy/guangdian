@@ -1,0 +1,45 @@
+{
+  "title": "FX33_G07_Interlock.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -12.0,
+    -9.000000000000002,
+    0.0
+  ],
+  "bbox_max_mm": [
+    12.0,
+    9.000000000000002,
+    40.0
+  ],
+  "size_xyz_mm": [
+    24.0,
+    18.000000000000004,
+    40.0
+  ],
+  "volume_mm3": 17280.0,
+  "surface_area_mm2": 4224.0,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    20.0
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "门联锁强制断开开关",
+    "mat": "Switch",
+    "ops": [
+      [
+        "b",
+        24,
+        18,
+        40,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

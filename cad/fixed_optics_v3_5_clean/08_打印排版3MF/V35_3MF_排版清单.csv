@@ -1,0 +1,91 @@
+﻿打印盘,序号,图号,名称,中心X(mm),中心Y(mm),长(mm),宽(mm),高(mm)
+01_V35_Optics_Mounts,1,P03_Fork2020_R,紧凑2020双耳俯仰叉(右挂),48,52,73.6,58.0,66.0
+01_V35_Optics_Mounts,2,P03_Fork2020_R,紧凑2020双耳俯仰叉(右挂),128,52,73.6,58.0,66.0
+01_V35_Optics_Mounts,3,P03_Fork2020_L,紧凑2020双耳俯仰叉(左挂),208,52,73.6,58.0,66.0
+01_V35_Optics_Mounts,4,P01_CamCage,横装双侧相机架(4mm镜头),48,145,50.0,30.0,50.0
+01_V35_Optics_Mounts,5,P02_LaserCollar,激光分体上夹(带滚转基准),128,145,50.0,39.0,26.0
+01_V35_Optics_Mounts,6,P02_LaserCollar,激光分体上夹(带滚转基准),198,145,50.0,39.0,26.0
+01_V35_Optics_Mounts,7,P02_LaserJaw,激光分体下压块,128,210,29.0,26.0,10.6
+01_V35_Optics_Mounts,8,P02_LaserJaw,激光分体下压块,198,210,29.0,26.0,10.6
+02_V35_Turntable_MatteBlack,1,T04_Table,3D打印哑光黑载物盘 Ø190×5(PLA+),128,128,190.0,189.85,5.0
+03_V35_AntiPinch_Ring,1,A04_Lip,防夹环 侧隙1.5(PLA),128,128,214.0,214.0,10.0
+04_V35_Drive_Core_Pillars,1,T06_Seat,3D打印加强双6001轴承座(PLA+),48,52,74.0,74.0,79.0
+04_V35_Drive_Core_Pillars,2,T14_Tension,3D打印加强电机张紧桥板 6mm(PLA+),132,48,74.0,64.0,6.0
+04_V35_Drive_Core_Pillars,3,T03_Hub,3D打印加强上法兰盘(PLA+),206,48,54.0,54.0,9.0
+04_V35_Drive_Core_Pillars,4,T07_Retainer,3D打印轴承下压环(PLA+),206,102,27.9,27.8,8.0
+04_V35_Drive_Core_Pillars,5,T15_Pillar,3D打印桥板隔柱套筒 Ø14(PLA+),28,122,14.0,14.0,74.5
+04_V35_Drive_Core_Pillars,6,T15_Pillar,3D打印桥板隔柱套筒 Ø14(PLA+),54,122,14.0,14.0,74.5
+04_V35_Drive_Core_Pillars,7,T15_Pillar,3D打印桥板隔柱套筒 Ø14(PLA+),80,122,14.0,14.0,74.5
+04_V35_Drive_Core_Pillars,8,T15_Pillar,3D打印桥板隔柱套筒 Ø14(PLA+),106,122,14.0,14.0,74.5
+04_V35_Drive_Core_Pillars,9,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),28,154,14.0,13.79,93.5
+04_V35_Drive_Core_Pillars,10,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),54,154,14.0,13.79,93.5
+04_V35_Drive_Core_Pillars,11,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),80,154,14.0,13.79,93.5
+04_V35_Drive_Core_Pillars,12,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),106,154,14.0,13.79,93.5
+04_V35_Drive_Core_Pillars,13,A07_Splice,3D打印拼块锁紧压片(PLA+),34,192,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,14,A07_Splice,3D打印拼块锁紧压片(PLA+),76,192,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,15,A07_Splice,3D打印拼块锁紧压片(PLA+),118,192,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,16,A07_Splice,3D打印拼块锁紧压片(PLA+),160,192,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,17,A07_Splice,3D打印拼块锁紧压片(PLA+),34,222,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,18,A07_Splice,3D打印拼块锁紧压片(PLA+),76,222,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,19,A07_Splice,3D打印拼块锁紧压片(PLA+),118,222,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,20,A07_Splice,3D打印拼块锁紧压片(PLA+),160,222,34.0,18.0,4.0
+05_V35_Base_FR_Big,1,A01_Base_FR,3D打印底板-右前主大块(主轴轴承座+霍尔+激光B立柱) 6mm(PLA+),128,128,227.0,209.0,6.0
+06_V35_Base_RL_Big,1,A01_Base_RL,3D打印底板-左后主大块(4电机柱+STM32+相机立柱一体) 6mm(PLA+),128,96,241.0,169.0,6.0
+06_V35_Base_RL_Big,2,A07_Splice,3D打印拼块锁紧压片(PLA+),34,200,34.0,18.0,4.0
+06_V35_Base_RL_Big,3,A07_Splice,3D打印拼块锁紧压片(PLA+),76,200,34.0,18.0,4.0
+06_V35_Base_RL_Big,4,A07_Splice,3D打印拼块锁紧压片(PLA+),118,200,34.0,18.0,4.0
+06_V35_Base_RL_Big,5,A07_Splice,3D打印拼块锁紧压片(PLA+),160,200,34.0,18.0,4.0
+06_V35_Base_RL_Big,6,A07_Splice,3D打印拼块锁紧压片(PLA+),34,230,34.0,18.0,4.0
+06_V35_Base_RL_Big,7,A07_Splice,3D打印拼块锁紧压片(PLA+),76,230,34.0,18.0,4.0
+06_V35_Base_RL_Big,8,A07_Splice,3D打印拼块锁紧压片(PLA+),118,230,34.0,18.0,4.0
+06_V35_Base_RL_Big,9,A07_Splice,3D打印拼块锁紧压片(PLA+),160,230,34.0,18.0,4.0
+07_V35_Base_FL_RR_Pair,1,A01_Base_FL,3D打印底板-左前大块(激光A立柱+前左脚) 6mm(PLA+),68,128,111.0,209.0,6.0
+07_V35_Base_FL_RR_Pair,2,A01_Base_RR,3D打印底板-右后大块(穿线口+后右脚) 6mm(PLA+),184,108,97.0,169.0,6.0
+07_V35_Base_FL_RR_Pair,3,A07_Splice,3D打印拼块锁紧压片(PLA+),164,212,34.0,18.0,4.0
+07_V35_Base_FL_RR_Pair,4,A07_Splice,3D打印拼块锁紧压片(PLA+),206,212,34.0,18.0,4.0
+07_V35_Base_FL_RR_Pair,5,A07_Splice,3D打印拼块锁紧压片(PLA+),164,236,34.0,18.0,4.0
+07_V35_Base_FL_RR_Pair,6,A07_Splice,3D打印拼块锁紧压片(PLA+),206,236,34.0,18.0,4.0
+08_V35_Deck_FR_Big,1,A02_Deck_FR,3D打印隔板-右前主大块(主轴轴承座+霍尔+激光B立柱) 3mm(PLA+),128,128,227.0,209.0,3.0
+09_V35_Deck_RL_Big,1,A02_Deck_RL,3D打印隔板-左后主大块(4电机柱+STM32+相机立柱一体) 3mm(PLA+),128,96,241.0,169.0,3.0
+09_V35_Deck_RL_Big,2,A07_Splice,3D打印拼块锁紧压片(PLA+),34,200,34.0,18.0,4.0
+09_V35_Deck_RL_Big,3,A07_Splice,3D打印拼块锁紧压片(PLA+),76,200,34.0,18.0,4.0
+09_V35_Deck_RL_Big,4,A07_Splice,3D打印拼块锁紧压片(PLA+),118,200,34.0,18.0,4.0
+10_V35_Deck_FL_RR_Pair,1,A02_Deck_FL,3D打印隔板-左前大块(激光A立柱+前左脚) 3mm(PLA+),68,128,111.0,209.0,3.0
+10_V35_Deck_FL_RR_Pair,2,A02_Deck_RR,3D打印隔板-右后大块(穿线口+后右脚) 3mm(PLA+),184,128,97.0,169.0,3.0
+11_V35_Top_Brace_Left_Channels,1,A06_Brace_L,3D打印顶部三角拉板-左半 6mm(PLA+),90,90,148.52,150.66,6.0
+11_V35_Top_Brace_Left_Channels,2,G05_Return,3D打印分体遮光护角条 L188(PLA),128,186,187.8,13.0,13.0
+11_V35_Top_Brace_Left_Channels,3,G05_Return,3D打印分体遮光护角条 L188(PLA),128,208,187.8,13.0,13.0
+11_V35_Top_Brace_Left_Channels,4,G05_Return,3D打印分体遮光护角条 L188(PLA),128,230,187.8,13.0,13.0
+12_V35_Top_Brace_Right_Channels,1,A06_Brace_R,3D打印顶部三角拉板-右半 6mm(PLA+),92,110,149.55,198.61,6.0
+12_V35_Top_Brace_Right_Channels,2,G05_Return,3D打印分体遮光护角条 L188(PLA),128,224,187.8,13.0,13.0
+12_V35_Top_Brace_Right_Channels,3,G05_Return,3D打印分体遮光护角条 L188(PLA),128,242,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,1,G05_Return,3D打印分体遮光护角条 L188(PLA),128,18,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,2,G05_Return,3D打印分体遮光护角条 L188(PLA),128,38,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,3,G05_Return,3D打印分体遮光护角条 L188(PLA),128,58,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,4,G05_Return,3D打印分体遮光护角条 L188(PLA),128,78,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,5,G05_Return,3D打印分体遮光护角条 L188(PLA),128,98,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,6,G05_Return,3D打印分体遮光护角条 L188(PLA),128,118,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,7,G05_Return,3D打印分体遮光护角条 L188(PLA),128,138,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,8,G05_Return,3D打印分体遮光护角条 L188(PLA),128,158,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,9,G05_Return,3D打印分体遮光护角条 L188(PLA),128,178,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,10,G05_Return,3D打印分体遮光护角条 L188(PLA),128,198,187.8,13.0,13.0
+13_V35_Enclosure_Channels_11pcs,11,G05_Return,3D打印分体遮光护角条 L188(PLA),128,218,187.8,13.0,13.0
+14_V35_Wiring_Safety_Specimens,1,P10_Control,控制板可拆PLA支架,72,60,124.0,98.0,11.0
+14_V35_Wiring_Safety_Specimens,2,E05_Baffle,错位走线遮光盒(PLA),174,54,50.0,58.0,36.0
+14_V35_Wiring_Safety_Specimens,3,G09_Support,联锁固定PLA角座,224,54,40.0,26.0,46.0
+14_V35_Wiring_Safety_Specimens,4,T10_HallClip,霍尔可调固定片(PLA),174,100,44.0,19.0,3.0
+14_V35_Wiring_Safety_Specimens,5,P11_Clip,2020线缆扎带夹(PLA),26,130,20.0,18.0,15.5
+14_V35_Wiring_Safety_Specimens,6,P11_Clip,2020线缆扎带夹(PLA),60,130,20.0,18.0,15.5
+14_V35_Wiring_Safety_Specimens,7,P11_Clip,2020线缆扎带夹(PLA),94,130,20.0,18.0,15.5
+14_V35_Wiring_Safety_Specimens,8,P12_Corner,顶罩内角连接块(PLA),130,130,18.0,18.0,12.0
+14_V35_Wiring_Safety_Specimens,9,P12_Corner,顶罩内角连接块(PLA),160,130,18.0,18.0,12.0
+14_V35_Wiring_Safety_Specimens,10,P12_Corner,顶罩内角连接块(PLA),190,130,18.0,18.0,12.0
+14_V35_Wiring_Safety_Specimens,11,P12_Corner,顶罩内角连接块(PLA),220,130,18.0,18.0,12.0
+14_V35_Wiring_Safety_Specimens,12,X02_HoleSlotGauge,极限孔槽实物校验试块 Ø80×120(PLA),68,200,80.0,80.0,120.0
+14_V35_Wiring_Safety_Specimens,13,X03_FreeformTest,多台阶双峰谷校验试块 Ø90×100(PLA),176,198,90.0,89.62,100.0
+15_V35_Optional_Printed_2020_HalfPosts,1,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,30,233.0,20.0,20.0
+15_V35_Optional_Printed_2020_HalfPosts,2,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,66,233.0,20.0,20.0
+15_V35_Optional_Printed_2020_HalfPosts,3,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,102,233.0,20.0,20.0
+15_V35_Optional_Printed_2020_HalfPosts,4,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,138,233.0,20.0,20.0
+15_V35_Optional_Printed_2020_HalfPosts,5,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,174,233.0,20.0,20.0
+15_V35_Optional_Printed_2020_HalfPosts,6,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,210,233.0,20.0,20.0

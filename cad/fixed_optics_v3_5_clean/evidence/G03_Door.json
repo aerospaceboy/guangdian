@@ -1,0 +1,44 @@
+{
+  "title": "FX33_G03_Door.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -169.5,
+    -0.25,
+    0.0
+  ],
+  "bbox_max_mm": [
+    169.5,
+    0.25,
+    479.50000000000006
+  ],
+  "size_xyz_mm": [
+    339.0,
+    0.5,
+    479.50000000000006
+  ],
+  "volume_mm3": 81275.25000000001,
+  "surface_area_mm2": 325919.5,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    239.74999999999997
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "前快拆消光铝遮光门 0.5mm(激光安全)",
+    "mat": "Door",
+    "ops": [
+      [
+        "boss",
+        "XZ",
+        -0.25,
+        -169.5,
+        169.5,
+        0,
+        479.5,
+        0.5
+      ]
+    ]
+  }
+}

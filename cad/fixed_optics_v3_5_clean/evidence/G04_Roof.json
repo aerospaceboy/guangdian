@@ -1,0 +1,45 @@
+{
+  "title": "FX33_G04_Roof.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -169.5,
+    -189.5,
+    0.0
+  ],
+  "bbox_max_mm": [
+    169.5,
+    189.5,
+    0.5
+  ],
+  "size_xyz_mm": [
+    339.0,
+    379.0,
+    0.5
+  ],
+  "volume_mm3": 64240.5,
+  "surface_area_mm2": 257680.00000000003,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    0.25
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "消光铝顶盖 0.5mm(激光安全)",
+    "mat": "Shade",
+    "ops": [
+      [
+        "b",
+        339.0,
+        379.0,
+        0.5,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

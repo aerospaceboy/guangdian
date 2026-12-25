@@ -1,0 +1,45 @@
+{
+  "title": "FX33_A03_Standoff.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -7.0,
+    -7.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    7.0,
+    7.0,
+    93.5
+  ],
+  "size_xyz_mm": [
+    14.0,
+    14.0,
+    93.5
+  ],
+  "volume_mm3": 12906.153494798993,
+  "surface_area_mm2": 5710.237346981147,
+  "center_of_mass_mm": [
+    2.1245256040944015e-16,
+    0.0,
+    46.75
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "3D打印隔板支柱套筒 Ø14(PLA+)",
+    "mat": "PLA",
+    "ops": [
+      [
+        "r",
+        14,
+        4.5,
+        93.5,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

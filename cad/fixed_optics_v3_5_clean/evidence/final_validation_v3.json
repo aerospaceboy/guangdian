@@ -1,0 +1,41 @@
+{
+  "version": "V3.5_ZeroCNC_3DPrint",
+  "solidworks_parts_verified": 74,
+  "pla_unique_parts": 34,
+  "cnc_custom_metal_parts": 0,
+  "solidworks_full_interference_count": 0,
+  "solidworks_check_R_interference_count": 0,
+  "solidworks_full_bbox_mm": [
+    339.0,
+    379.0,
+    484.5
+  ],
+  "solidworks_motion_poses_verified": 10,
+  "solidworks_motion_max_angle_err_deg": 0.0,
+  "stl_count": 74,
+  "stl_watertight_count": 74,
+  "step_count": 78,
+  "step_valid_count": 78,
+  "sightlines": {
+    "camera": {
+      "samples": 600,
+      "hits": {}
+    },
+    "A": {
+      "samples": 175,
+      "hits": {}
+    },
+    "B": {
+      "samples": 175,
+      "hits": {}
+    }
+  },
+  "mass_budget": {
+    "cad_mass_kg": 5.098,
+    "aux_mass_kg": 0.956,
+    "total_mass_kg": 6.054,
+    "al_mass_kg": 2.092,
+    "pla_mass_kg": 1.75
+  },
+  "plates_3mf_items": 90
+}

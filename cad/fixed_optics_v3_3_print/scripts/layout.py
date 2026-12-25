@@ -347,7 +347,10 @@ for tname, (x0, x1, y0, y1, tdesc) in TILES.items():
     tw, td = x1 - x0, y1 - y0
     tcx, tcy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
     ops = [box(tw, td, 6.0, -115.0, tcx, tcy)]
-    m5_pts = pts_in_tile(post_anchors + corners + circle(28, 4, 45), x0, x1, y0, y1)
+    m6_pts = pts_in_tile(post_anchors, x0, x1, y0, y1)
+    if m6_pts:
+        ops.append(drill(6.5, m6_pts, -107.0))
+    m5_pts = pts_in_tile(corners + circle(28, 4, 45), x0, x1, y0, y1)
     if m5_pts:
         ops.append(drill(5.5, m5_pts, -107.0))
     m4_pts = pts_in_tile(motor_pillars_xy + stm_bolts + base_splice_pts, x0, x1, y0, y1)
@@ -444,14 +447,14 @@ brace_L_ops = [
     ("poly", "XY", 357.0, outer_tri, 6.0),
     ("polycut", 365.0, inner_tri),
     ("polycut", 365.0, [(0.0, -260.0), (200.0, -260.0), (200.0, -20.0), (0.0, -20.0)]),
-    drill(5.5, [pt for pt in post_anchors if pt[0] < 0], 365.0),
+    drill(6.5, [pt for pt in post_anchors if pt[0] < 0], 365.0),
     drill(4.5, [pt for pt in brace_splice_pts if pt[0] < 0], 365.0),
 ]
 brace_R_ops = [
     ("poly", "XY", 357.0, outer_tri, 6.0),
     ("polycut", 365.0, inner_tri),
     ("polycut", 365.0, [(-200.0, -260.0), (0.0, -260.0), (0.0, -20.0), (-200.0, -20.0)]),
-    drill(5.5, [pt for pt in post_anchors if pt[0] > 0], 365.0),
+    drill(6.5, [pt for pt in post_anchors if pt[0] > 0], 365.0),
     drill(4.5, [pt for pt in brace_splice_pts if pt[0] > 0], 365.0),
 ]
 add("A06_Brace_L", "3D打印顶部三角拉板-左半 6mm(PLA+)", p, brace_L_ops, g="frame")
@@ -474,12 +477,12 @@ for sign in (-1, 1):
     post2020_ops.append(("polycut", L_post + 1, [(sign * x, y) for x, y in c_x]))
     c_y = [(-3, 11), (-3, 7.6), (-4.4, 7.6), (-4.4, 5.3), (4.4, 5.3), (4.4, 7.6), (3, 7.6), (3, 11)]
     post2020_ops.append(("polycut", L_post + 1, [(x, sign * y) for x, y in c_y]))
-post2020_ops.append(drill(4.3, [(0, 0)], L_post + 1))
+post2020_ops.append(drill(5.0, [(0, 0)], L_post + 1))
 
 for name, (v, az, pitch, sgn) in layout.items():
-    add("A05_2020", f"市售2020欧标铝型材 L{int(L_post)}(免CNC)", al, post2020_ops, pos_local(v, az, sgn * xx, yy, -109.0), "frame", 0, az)
-    add("S11_Anchor", "型材底端 M5×20", st, bolt_ops(4.2, 20, 8.5, 4), pos_local(v, az, sgn * xx, yy, -115.0), "bolt", 180, az)
-    add("S13_Top", "型材顶端超薄 M5×16", st, bolt_ops(4.2, 16, 8.5, 1.2), pos_local(v, az, sgn * xx, yy, 363.0), "bolt", 0, az)
+    add("A05_2020", f"市售2020欧标铝型材 L{int(L_post)}(中心孔Ø5攻M6)", al, post2020_ops, pos_local(v, az, sgn * xx, yy, -109.0), "frame", 0, az)
+    add("S11_Anchor", "型材底端 M6×20", st, bolt_ops(4.9, 20, 10.0, 4.0), pos_local(v, az, sgn * xx, yy, -115.0), "bolt", 180, az)
+    add("S13_Top", "型材顶端超薄 M6×16", st, bolt_ops(4.9, 16, 10.5, 1.2), pos_local(v, az, sgn * xx, yy, 363.0), "bolt", 0, az)
 
 # Optional 100%-Printed Backup 2020 Half-Column (L=233mm, Ø8.4 core for M8 threaded rod/carbon tube; extra=True!)
 L_half = 233.0
