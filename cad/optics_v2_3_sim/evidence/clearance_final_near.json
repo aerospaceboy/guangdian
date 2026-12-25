@@ -1,0 +1,39 @@
+{
+  "tag": "final_near",
+  "mode": "overhead",
+  "poses": [
+    [
+      276,
+      330,
+      0,
+      41.3
+    ],
+    [
+      84,
+      318,
+      -45,
+      65
+    ],
+    [
+      84,
+      318,
+      55,
+      65
+    ]
+  ],
+  "mesh_overlaps": [],
+  "rays": {
+    "camera": {
+      "samples": 1680,
+      "hits": {}
+    },
+    "A": {
+      "samples": 357,
+      "hits": {}
+    },
+    "B": {
+      "samples": 357,
+      "hits": {}
+    }
+  }
+}

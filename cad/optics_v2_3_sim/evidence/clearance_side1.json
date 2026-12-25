@@ -1,0 +1,39 @@
+{
+  "tag": "side1",
+  "mode": "overhead",
+  "poses": [
+    [
+      276,
+      330,
+      0,
+      41.3
+    ],
+    [
+      129,
+      318,
+      -40,
+      62
+    ],
+    [
+      86,
+      318,
+      55,
+      65
+    ]
+  ],
+  "mesh_overlaps": [],
+  "rays": {
+    "camera": {
+      "samples": 210,
+      "hits": {}
+    },
+    "A": {
+      "samples": 357,
+      "hits": {}
+    },
+    "B": {
+      "samples": 357,
+      "hits": {}
+    }
+  }
+}

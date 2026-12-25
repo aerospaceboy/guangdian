@@ -1,0 +1,39 @@
+{
+  "tag": "keep4",
+  "mode": "overhead",
+  "poses": [
+    [
+      276,
+      330,
+      0,
+      41.3
+    ],
+    [
+      127,
+      318,
+      -42,
+      62
+    ],
+    [
+      86,
+      318,
+      58,
+      65
+    ]
+  ],
+  "mesh_overlaps": [],
+  "rays": {
+    "camera": {
+      "samples": 112,
+      "hits": {}
+    },
+    "A": {
+      "samples": 357,
+      "hits": {}
+    },
+    "B": {
+      "samples": 357,
+      "hits": {}
+    }
+  }
+}

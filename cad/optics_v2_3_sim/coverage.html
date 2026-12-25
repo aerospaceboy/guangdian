@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V2.3 孔底可见性对照</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:3vw 4vw;font:15px/1.7 "Microsoft YaHei",sans-serif;color:#16314a;background:#eef3f6}main{max-width:1400px;margin:auto}header,.row,.legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:0;font-size:28px}small,a{color:#066c70}a{text-decoration:none}p{margin:6px 0 14px}.controls,.card{background:white;border-radius:14px;padding:16px;border:1px solid #dce4e9}
+.controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:16px}input,select{width:100%;display:block;accent-color:#117576}select,button{font:inherit;color:inherit;background:white;border:1px solid #acc4cd;border-radius:7px;padding:6px}button{cursor:pointer}button:hover{background:#e1f2f1}output{float:right;color:#007276;font-weight:bold}.row{margin:16px 0}.card{flex:1;min-width:215px}.card h2{font-size:17px;margin:0}.card strong{font-size:31px;line-height:1.4}.card canvas{display:block;width:100%;margin:5px 0;max-height:275px;object-fit:contain}.card .val{display:flex;justify-content:space-between;align-items:baseline}.card span{font-weight:bold}.legend{justify-content:center;font-size:13px}.key:before{content:"";display:inline-block;width:13px;height:13px;border-radius:3px;background:var(--bg);margin-right:6px}footer{margin-top:19px;background:#e1ebef;border-radius:8px;padding:11px 15px;font-size:13px}#cases{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}#cases button{padding:6px 12px;font-size:13px}
+@media(max-width:995px){.controls{grid-template-columns:1fr 1fr}.row{display:block}.card{margin-top:10px}h1{font-size:21px}}</style>
+
+<main><header><div><small>V2.3　/　单相机与两只线激光器　·　安装位置仿真</small><h1>偏心孔槽的盲区还剩多少？</h1></div><small>单位 mm　·　连续回转，理想光面</small></header>
+<p>每个点都要在同一角度被照亮且被相机看到。百分比为本次选中工况的孔槽底面采样覆盖率，红色区域仍会缺失。</p>
+<div class="controls">
+<label>特征<select id="type"><option value="slot">15 × 15 方槽</option><option value="circle">Ø15 盲孔</option></select></label>
+<label>上沿高度<output id="hl"></output><input id="h" type="range" min="50" max="120" value="120"></label>
+<label>深度<output id="dl"></output><input id="d" type="range" min=".5" max="5" step=".1" value="5"></label>
+<label>中心偏心距<output id="rl"></output><input id="r" type="range" min="0" max="74" step=".5" value="12.5"></label>
+<label>方槽转角<output id="al"></output><input id="a" type="range" min="0" max="90" value="0"></label></div>
+<div id="cases"><button onclick="preset('circle',0)">中心圆孔</button><button onclick="preset('circle',15)">偏心圆孔</button><button onclick="preset('slot',12.5)">偏心方槽</button><button onclick="preset('slot',20)">试块方槽</button>
+<select style="width:auto;margin-left:auto" id="passes"><option value="1">固定安装 · 一圈</option><option value="2">转动光筒后补扫 · 两圈</option><option value="4">理论补扫 · 四圈</option></select></div>
+<div class="row" id="cards"></div>
+<div class="legend"><span class="key" style="--bg:#116b71">双路都可见</span><span class="key" style="--bg:#dd9942">仅 A</span><span class="key" style="--bg:#6088cd">仅 B</span><span class="key" style="--bg:#d4504c">盲区</span></div>
+<footer><b>为什么不直接选最右边？</b> 双路内移后，最大方件外侧壁的部分区域无法被激光直接照亮。下方对比采用同一组 400 个工况，取各类中最低的覆盖率。<br><span id="summary"></span>
+<br>补扫模式保留原相机和两只激光，光筒在各圈之间滚转到另一绝对角度。需要可靠分度和分别标定。假定光扇足够宽，未计入相邻凸台、反光、离散采样和定位误差。覆盖率不等同于体积精度。</footer></main>
+<script>
+const $=id=>document.getElementById(id),rad=x=>Math.PI*x/180,cos=Math.cos,sin=Math.sin;
+const camera=[276-30*cos(rad(41.3)),0,330-30*sin(rad(41.3))];
+const schemes=[
+ ['原 V2.2',[[165,245,-60,48.270487923],[120,295,40,62.949402993]],[],[[95.07,89.73]],'对照组，始终为一圈'],
+ ['原滑轨调高',[[165,318,-60,57],[120,318,40,64]],[[6,-24],[30,-10],[14,-46]],[[98.19,94.30],[98.80,97.27],[98.80,98.79]],'不改变立柱位置'],
+ ['仅 A 向内移',[[100,318,-50,64],[120,318,40,64]],[[19,-21],[50,19],[-14,47]],[[99.18,96.49],[99.50,98.59],[99.56,99.10]],'综合候选 · 需悬挂支架'],
+ ['双路内移',[[84,318,-45,65],[84,318,55,65]],[[18,-12],[-9,-30],[4,-2]],[[99.65,97.99],[99.72,98.79],[99.92,99.37]],'仅孔槽优先 · 外侧有盲区']]
+schemes.forEach(([name,l,plans,metrics,tip],i)=>$('cards').insertAdjacentHTML('beforeend','<article class="card"><h2>'+name+'</h2><div class="val"><strong id="v'+i+'"></strong><small id="m'+i+'"></small></div><canvas id="c'+i+'" width="484" height="484"></canvas><small>'+tip+'</small><div id="p'+i+'" style="font-size:12px;color:#536778"></div></article>'))
+function preset(t,r){$('type').value=t;$('r').value=r;$('a').value=0;$('d').value=5;$('h').value=120;render()}
+function render(){
+ const H=+$('h').value,D=+$('d').value,R=+$('r').value,round=$('type').value==='circle',j=round?0:rad(+$('a').value),N=+$('passes').value;
+ $('a').disabled=round; for(let k of ['h','d','r','a'])$(k+'l').textContent=k==='a'?(round?'—':$('a').value+'°'):$ (k).value;
+ let cx=R*cos(j),cy=R*sin(j);
+ function inside(x,y){return round?x*x+y*y<=56.25+1e-8:Math.max(Math.abs(x),Math.abs(y))<=7.5+1e-8}
+ function sheet(l,r){
+ let [a,z,t,p]=l;t=rad(t);p=rad(p);r=rad(r);
+ let u=sin(p)*sin(r),h=cos(r),beta=t-Math.atan2(u,h),b=(a*u-(z-H+D)*cos(p)*sin(r))/Math.hypot(u,h);
+ return [[(a-20*cos(p))*cos(t),(a-20*cos(p))*sin(t),z-20*sin(p)],beta,b]
+ }
+ function gate(o,x,y,c,s){let k=D/(o[2]-H+D);return inside(x+(o[0]*c+o[1]*s-x-cx)*k,y+(o[1]*c-o[0]*s-y-cy)*k)}
+ function seen([o,beta,b],x,y,t,r){
+ if(r<Math.abs(b))return false;
+ let delta=b?Math.asin(b/r):0;
+ for(let a of [beta+delta-t,beta+Math.PI-delta-t])if(gate(o,x,y,cos(a),sin(a))&&gate(camera,x,y,cos(a),sin(a)))return true;
+ return false}
+ schemes.forEach(([name,L,plans,stat],i)=>{
+ let ctx=$('c'+i).getContext('2d'),hit=0,tot=0;ctx.clearRect(0,0,484,484);
+ let steps=[[0,0],...plans.slice(0,N-1)],lights=L.map((l,b)=>steps.map(st=>sheet(l,st[b])));
+ for(let u=0;u<=120;u++)for(let w=0;w<=120;w++){
+  let x=(u-60)/8,y=(60-w)/8;if(!inside(x,y))continue;
+  let t=Math.atan2(y+cy,x+cx),r=Math.hypot(x+cx,y+cy);
+  let mask=+lights[0].some(l=>seen(l,x,y,t,r))+2*lights[1].some(l=>seen(l,x,y,t,r));
+  hit+=+(mask>0);tot++;
+  ctx.fillStyle=['#d4504c','#dd9942','#6088cd','#116b71'][mask];ctx.fillRect(u*4,w*4,4,4)
+ }
+ ctx.fillStyle='white';ctx.fillRect(228,240,28,4);ctx.fillRect(240,228,4,28);
+ $('v'+i).textContent=(100*hit/tot).toFixed(2)+'%';$('m'+i).textContent='缺 '+(tot-hit)+' 点';
+ $('p'+i).textContent='各圈滚转角 '+steps.map(s=>s.join('° / ')+'°').join('，');
+ })
+ $('summary').textContent=schemes.map(([name,l,p,m],i)=>name+' '+m[i===0?0:N===1?0:N===2?1:2][round?0:1].toFixed(2)+'%').join('　｜　')
+}
+document.querySelectorAll('input,select').forEach(a=>a.oninput=render);render()
+</script></html>

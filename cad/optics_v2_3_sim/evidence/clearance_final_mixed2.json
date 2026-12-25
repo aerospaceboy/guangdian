@@ -1,0 +1,39 @@
+{
+  "tag": "final_mixed2",
+  "mode": "mix",
+  "poses": [
+    [
+      276,
+      330,
+      0,
+      41.3
+    ],
+    [
+      100,
+      318,
+      -50,
+      64
+    ],
+    [
+      120,
+      318,
+      40,
+      64
+    ]
+  ],
+  "mesh_overlaps": [],
+  "rays": {
+    "camera": {
+      "samples": 1680,
+      "hits": {}
+    },
+    "A": {
+      "samples": 357,
+      "hits": {}
+    },
+    "B": {
+      "samples": 357,
+      "hits": {}
+    }
+  }
+}
