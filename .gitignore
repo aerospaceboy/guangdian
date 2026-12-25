@@ -31,3 +31,17 @@ data/calibration/*.bmp
 data/calibration/*.ply
 data/calibration/*.pcd
 !data/calibration/.gitkeep
+
+# Regenerable large CAD export caches (native .SLDPRT/.SLDASM, 3MF, STL, HTML, PDF, PNG, scripts stay tracked)
+cad/fixed_optics_*/step/*.STEP
+cad/fixed_optics_*/step/*.step
+cad/orbit_*/step/*.STEP
+cad/orbit_*/step/*.step
+cad/orbit_*/review/*.step
+cad/orbit_*/review/*.STEP
+
+cad/orbit_*/review/parts/*.step
+cad/orbit_*/review/parts/*.STEP
+cad/orbit_*/review/print/*.stl
+cad/fixed_optics_v2_*/stl/*.STL
+cad/fixed_optics_v2_*/stl/*.stl

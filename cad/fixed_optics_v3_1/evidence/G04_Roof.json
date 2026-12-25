@@ -1,0 +1,45 @@
+{
+  "title": "FX31_G04_Roof.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -170.0,
+    -190.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    170.0,
+    190.0,
+    0.8
+  ],
+  "size_xyz_mm": [
+    340.0,
+    380.0,
+    0.8
+  ],
+  "volume_mm3": 103360.00000000001,
+  "surface_area_mm2": 259552.0,
+  "center_of_mass_mm": [
+    6.7133261454210794e-15,
+    6.8837816920821626e-15,
+    0.4000000000000001
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "消光铝顶盖 0.8mm",
+    "mat": "Shade",
+    "ops": [
+      [
+        "b",
+        340.0,
+        380.0,
+        0.8,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

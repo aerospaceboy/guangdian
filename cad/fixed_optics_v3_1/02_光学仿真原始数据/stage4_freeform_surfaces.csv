@@ -1,0 +1,10 @@
+﻿model,max_slope_deg,V3_4mm_1P_pct,V3_4mm_1P_graz10_pct,V3_4mm_2P_pct,V23_6mm_1P_pct,V23_6mm_1P_graz10_pct
+01_SphericalCap,61.0,99.97,99.97,99.97,99.97,99.97
+02_GaussianBump,56.5,99.97,99.97,99.97,99.97,99.97
+03_GaussianDimple,45.2,99.97,99.97,99.97,99.97,99.97
+04_SinusoidalWave,57.5,99.97,99.97,99.97,99.97,99.97
+05_TwinPeak,68.1,99.97,99.97,99.97,99.97,99.97
+06_SaddleSurface,42.2,99.97,99.97,99.97,99.97,99.97
+07_SteepSlope45deg,40.4,99.97,99.97,99.97,99.97,99.97
+08_MultiSurfaceBlend,62.6,99.97,99.97,99.97,99.97,99.97
+09_DeepValleyBetweenPeaks,71.9,99.97,99.97,99.97,99.97,99.97

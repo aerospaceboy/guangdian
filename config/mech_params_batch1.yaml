@@ -27,18 +27,20 @@ extrusion_2040:
   fastener_bolt_d_mm: 5.0            # M5 T型螺母 + 内六角圆柱头螺钉
 
 camera_mv_cs016_10uc:
-  # 海康机器人 MV-CS016-10UC（官方外形已核实：29×29×30 mm，C-mount，M3 安装孔）
+  # 海康机器人 MV-CS016-10UC（官方规格已核实：29×29×30 mm，C-mount，侧面/底面 2-M3 深 3mm、前板 4-M2 深 3mm）
   body_width_mm: 29.0
   body_height_mm: 29.0
   body_length_mm: 30.0
-  # [待实物测量] 底面/侧面 M3 安装孔精确孔距与前缘偏移，请按实物游标卡尺或官方PDF核对
   mount_hole_thread_mm: 3.0
-  mount_hole_pitch_x_mm: 20.0        # [待实物测量] 横向两孔中心距
-  mount_hole_pitch_y_mm: 20.0        # [待实物测量] 纵向两孔中心距
-  # [待实物测量] 镜头最大外径与总长、尾部USB3.0插头折弯所需空间
-  lens_outer_diameter_mm: 36.0       # [待实物测量]
-  lens_length_mm: 38.0               # [待实物测量]
-  rear_connector_clearance_mm: 45.0  # [待实物测量]
+  mount_hole_max_depth_mm: 3.0       # [已核实] 螺纹最大深度 3.0 mm！底板厚 6mm 时必须配 M3×8 螺丝（严禁用 M3×10 顶底）
+  mount_hole_pitch_x_mm: 20.0        # 官方 29mm 壳体标准 20mm 间距（建议打印前核对实机底面 2-M3 方向）
+  mount_hole_pitch_y_mm: 20.0
+  lens_model: "Hikrobot MVL-HF0628M-6MPE"
+  lens_focal_mm: 6.0                 # [已核实] 6mm 6MP 1/1.8" 超低畸变 (-0.103%)，MOD=100mm，F2.8-F16 带锁紧丝
+  lens_outer_diameter_mm: 39.0       # [已核实] Ø39.0 mm（比 29mm 机身每侧凸出 5mm，托架已齐平 30mm 机身零干涉）
+  lens_length_mm: 32.53              # [已核实] 32.53 mm，重仅 65.8 g
+  lens_filter_thread: "M37.5xP0.5"   # [已核实] 后期可直拧 M37.5 650nm 窄带滤光片
+  rear_connector_clearance_mm: 45.0
 
 camera_mount:
   initial_pitch_deg: 50.0            # 任务书初始俯视角

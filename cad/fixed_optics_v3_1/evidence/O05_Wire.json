@@ -1,0 +1,45 @@
+{
+  "title": "FX31_O05_Wire.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -3.0,
+    -38.0,
+    -3.0
+  ],
+  "bbox_max_mm": [
+    3.0,
+    -19.999999999999996,
+    3.0
+  ],
+  "size_xyz_mm": [
+    6.0,
+    18.000000000000004,
+    6.0
+  ],
+  "volume_mm3": 508.9380098815465,
+  "surface_area_mm2": 395.84067435231395,
+  "center_of_mass_mm": [
+    0.0,
+    -28.999999999999993,
+    -5.847257748779064e-17
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "激光尾线护套",
+    "mat": "Ref",
+    "ops": [
+      [
+        "bossC",
+        "XZ",
+        -38.0,
+        [
+          0,
+          0
+        ],
+        6,
+        18
+      ]
+    ]
+  }
+}
