@@ -1,0 +1,44 @@
+{
+  "title": "FX2_G03_Door.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -219.5,
+    -0.25,
+    0.0
+  ],
+  "bbox_max_mm": [
+    219.5,
+    0.25,
+    481.0
+  ],
+  "size_xyz_mm": [
+    439.0,
+    0.5,
+    481.0
+  ],
+  "volume_mm3": 105579.50000000001,
+  "surface_area_mm2": 423238.0,
+  "center_of_mass_mm": [
+    0.0,
+    1.5669341350414193e-17,
+    240.5
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "前置整幅快拆门",
+    "mat": "Door",
+    "ops": [
+      [
+        "boss",
+        "XZ",
+        -0.25,
+        -219.5,
+        219.5,
+        0,
+        481,
+        0.5
+      ]
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit V4 · 光电体积测量装置</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#f3f6f8;color:#152e40}
+main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 300px}
+#viewport{position:relative;background:radial-gradient(ellipse at 46% 43%,#fff 10%,#e7edf1 90%);overflow:hidden}
+#render{position:absolute;inset:0;cursor:grab}#render:active{cursor:grabbing}
+aside{background:white;border-left:1px solid #d6e0e4;padding:26px 23px;overflow:auto}
+header,footer{position:absolute;pointer-events:none;left:26px;right:20px;line-height:1.6}header{top:19px}footer{bottom:18px;background:#f3f6f8eb;border-radius:6px;padding:7px 10px;width:fit-content}
+b,small{font-size:11px;color:#137373;letter-spacing:1px}header strong{font-size:21px;display:block}footer{font-size:12px;color:#4a6373}#hint{font-size:14px;font-weight:bold;color:#163d54}
+h2{font-size:16px;margin:0 0 14px}button{font:inherit;font-size:13px;border:1px solid #ccd9df;border-radius:6px;background:white;padding:9px 4px;color:#1a4052;cursor:pointer}
+button:hover{border-color:#157b7b}button.active,#play{background:#116f72;color:white;border-color:#116f72}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}section{border-top:1px solid #dce4e9;padding-top:15px;margin-top:18px;font-size:13px;line-height:1.75}
+input{accent-color:#11777b}input[type=range]{width:100%;margin:10px 0 13px}label{display:block}#deg{float:right;font-weight:bold;color:#12706d}#sel{font-weight:bold}#code{font:11px monospace;color:#497582;overflow-wrap:anywhere}p{color:#587180;font-size:12px;line-height:1.8}
+@media(max-width:780px){main{grid-template-columns:1fr;height:auto}#viewport{height:61vh;position:sticky;top:0;z-index:2}aside{padding:15px}header strong{font-size:15px}nav{grid-template-columns:repeat(3,1fr)}header,footer{left:10px}header{top:6px}footer{bottom:5px}#hint{font-size:11px}}
+</style><main><div id="viewport"><div id="render"></div><header><b>固定光路　/　机械原型 V2.1</b><strong>中央转台体积测量系统</strong></header>
+<footer><div id="hint"></div>左键旋转　右键平移　滚轮缩放　单击零件查图号</footer></div>
+<aside><h2>装配视图</h2><nav><button data-view="whole">整机内构</button><button data-view="cover">防护外罩</button><button data-view="side">光路侧视</button><button data-view="top">光路俯视</button><button data-view="head">竖装相机</button><button data-view="drive">同步带</button><button data-view="under">控制夹层</button><button data-view="cal">转台轴系</button></nav>
+<section>回转角 <span id="deg">0°</span><input id="turn" type="range" min="0" max="360" step="0.25" value="0"><nav><button id="play">演示回转</button><button id="reset">复位</button></nav></section>
+<section><label><input type="checkbox" id="alt"> 6 mm 理想视锥（前移 30 mm）</label><label><input type="checkbox" id="planes" checked> 双激光平面</label><label><input type="checkbox" id="target"> Ø200 × 200 测量空间</label><label><input type="checkbox" id="axis" checked> 光轴示意</label><label><input type="checkbox" id="bolts" checked> 光学紧固件</label></section>
+<section><small>零件信息</small><div id="sel">点选模型中的零件</div><div id="code">SolidWorks 原生零件网格</div></section>
+<section><b>479 × 479 × 448.5 mm</b><p>按 3200 脉冲/电机转模拟。Emm_V5.0 实物尺寸、实际视场与台面定位精度待测。</p></section></aside></main>
+<script>window.model=__DATA__</script><script>__BUNDLE__</script></html>

@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><title>V2.1 ｜ 结构复核与原型改版</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:10.7pt/1.62 "Microsoft YaHei",sans-serif;color:#173147}
+section{height:296.8mm;page-break-after:always;padding:15mm 16mm 18mm;position:relative}section:last-child{page-break-after:auto}
+header,footer{font-size:9pt;color:#126e70;letter-spacing:1px;display:flex;justify-content:space-between;border-bottom:1.5px solid;padding-bottom:7px}
+footer{position:absolute;left:16mm;right:16mm;bottom:10mm;border-top:1px solid #aec2c9;border-bottom:none;padding:7px 0 0;color:#536e80}
+h1{font-size:21pt;letter-spacing:.6px;margin:15px 0 6px;line-height:1.4}h2{font-size:13pt;color:#126e70;margin:15px 0 4px}p{margin:6px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:9.6pt;margin:9px 0 12px}
+td,th{padding:6px 8px;border-bottom:1px solid #cbd9df;text-align:left;vertical-align:top}th{color:white;background:#204763}td:first-child{white-space:nowrap;font-weight:bold}tr:nth-child(odd){background:#f0f5f6}
+img{width:100%;height:228px;object-fit:contain}figure{margin:8px 0}figcaption,small{font-size:9pt;color:#496879}a{color:#106774}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}aside{border-left:4px solid #c87332;background:#fff3e6;color:#734322;padding:9px 13px;margin:12px 0}
+</style>
+
+<section><header>光电设计大赛　/　中央转台<span>V2.1　　结构复核</span></header><h1>6 mm 镜头需要更远的机位</h1>
+<p>本次以项目中新确认的 MVL-HF0628M-6MPE 镜头和已选 Emm_V5.0 作为输入。V2.0 的镜头按 Ø36 × 38 占位，驱动使用雷赛独立驱动器。V2.1 在独立目录重建，保留旧工程。</p>
+<figure><img src="evidence/view_whole.png" style="height:315px"><figcaption>图 1　SolidWorks 网格的离线预览。台面移向机箱一角，相机在对角观察，两只激光器分别沿 X、Y 方向照向台面。</figcaption></figure>
+<table><tr><th>截图意见</th><th>复核结论</th><th>V2.1 改动</th></tr>
+<tr><td>视场不足</td><td>成立。旧主位和试验位均无法用该镜头拍全目标包络。具体余量不能从距离单独推断。</td><td>水平距 408，机身参考高 265，俯角 21.95°，相机绕光轴转 90°。</td></tr>
+<tr><td>悬臂刚度</td><td>结构风险成立。没有实物振动或标定漂移数据，不能断言发生失准。</td><td>三根等高立柱与闭合三角顶拉板相连。相机、激光均改为双耳短轴与三角筋。</td></tr>
+<tr><td>电机不符</td><td>与当前选型不符。原结构确实保留 CL42D 及单独散热板。</td><td>改 42 系列机身和 Emm_V5.0 尾板，保留 4.5∶1 同步带，取消独立驱动器。</td></tr>
+<tr><td>高度与重量</td><td>V2.0 高 493.5，仅剩 6.5。9.714 kg 是预算，超重与板件失稳尚未实测。</td><td>总高降至 448.5，侧板增加中间折边加强。名义重量预算 9.738 kg，仍需逐件称重。</td></tr></table>
+<aside>适用范围为居中 Ø200 × 200 mm 圆柱包络。若目标底面为 200 × 200 mm 的方形，四角旋转需要约 Ø283，当前布局无法容纳。不能直接把“最大边长 200”当作“最大回转直径 200”。</aside>
+<footer>原型评审　/　请勿据此批量加工<span>01 / 04</span></footer></section>
+<section><header>光学复核<span>圆柱投影　/　视场裕量</span></header><h1>把整个圆柱投影到传感器上</h1>
+<p>取 1440 × 1080、3.45 μm 像元，感光面为 4.968 × 3.726 mm。6 mm 理想针孔视场约 44.98° × 34.50°。竖装后 44.98° 分给高度方向，水平方向只剩约 34.50°。镜头标称大靶面视场不能直接套用。</p>
+<div class="pair"><figure>DIAG_A<figcaption>V2.0 横装，按机身中心估算，目标超出感光面。</figcaption></figure><figure>DIAG_B<figcaption>V2.1 竖装，假设入瞳前移 30 mm，圆柱落入感光面。</figcaption></figure></div>
+<small>图 2　深色框为有效画幅，彩色曲线为圆柱上下缘及轮廓。左右图独立缩放，用于比较轮廓与各自画幅。</small>
+<h2>与截图中 17%～20% 的差异</h2>
+<table><tr><th>条件</th><th>最紧方向双边余量</th><th>判断</th></tr>
+<tr><td>原位 150 / 270，俯角 54.46°</td><td>−159.13%</td><td>横装，画面严重裁切。</td></tr>
+<tr><td>旧试验位 153 / 284，俯角 48.9°</td><td>−89.96%</td><td>仍然裁切。</td></tr>
+<tr><td>新版，投影中心取机身中心</td><td>17.82%</td><td>符合截图范围下沿，依赖假设。</td></tr>
+<tr><td>新版，入瞳沿光轴前移 30</td><td>10.79%</td><td>最近单边约 58 像素。</td></tr>
+<tr><td>新版，前移 47.53，作为敏感性边界</td><td>6.07%</td><td>不代表实测入瞳位置。</td></tr>
+<tr><td>新版，前移 30、回转半径增至 105</td><td>6.01%</td><td>偏心会明显消耗余量。</td></tr></table>
+<p>计算口径为 1 减去最大绝对像面坐标与对应半画幅之比，负值表示超框。另以 147600 点复核名义投影。有效焦距增至 6.3、半径 105 且前移 47.53 的组合会裁切。相同机位改回横装也会裁切。</p>
+<p>目前项目没有实际相机内参文件。换上真实相机后，检查四边留量、顶底面清晰度、光圈与对焦锁紧空间，并重新标定内参、两光面和转台轴线。成像范围通过不等于凹槽、盲孔均可见。</p>
+<small>依据　<a href="https://www.hikrobotics.com/en2/source/vision/document/2023/9/19/MVL-HF0628M-6MPE_datasheet_20221022.pdf">海康镜头数据表</a>　<a href="https://www.brigtrack.com/upload/files/CAMERA/HK/CSU/MV-CS016-10UMUC.pdf">海康相机机械图及像元尺寸</a></small>
+<footer>视场计算　/　理想针孔模型，未计实测畸变<span>02 / 04</span></footer></section>
+<section><header>结构与传动<span>承载路径　/　电机适配</span></header><h1>顶端拉结与双侧夹持</h1>
+<div class="pair"><figure><img src="evidence/model_internal.png"><figcaption>图 3　SolidWorks 原生内构视口。</figcaption></figure><figure><img src="evidence/view_head.png"><figcaption>图 4　竖装相机双侧支撑。两轴不穿过机身。</figcaption></figure></div>
+<p>三根 424 长 2040 型材通过 3 厚三角顶板闭合。双耳叉由两侧独立的枢轴及锁紧件夹住，靠型材一侧的螺栓应先预装。俯仰槽设计角度 12°～66°，滑槽提供前后调整。机内净空限制了实际全行程，锁定后须复核 USB 插头和线缆弯曲。</p>
+<h2>刚度改善有多大</h2>
+<p>固定同一套 V2.1 立柱几何，在单个机位施加 1 N 静态侧力。以 69 GPa 铝材、固定柱脚、等效 37 × 3 铰接拉条作简化比较。相机切向工况下，三个支点的最大相对位移由约 19.27 μm 降至 11.18 μm。该数值用于比较有无顶板，未考虑滑槽松动、基座挠曲、PLA 蠕变与动态共振。</p>
+<h2>光路与机械干涉</h2>
+<p>激光 A 从 (−200, 0, 215) 入射，俯角 37.78°。B 从 (0, −175, 270) 入射，俯角 50.19°。两光面按过转轴、互相垂直设置。高位激光有一条边缘光线曾碰到横板，已将横板前缘后退 12 mm。复算相机 270 条、A/B 各 63 条名义射线，未检出机架遮挡。两光筒有效扇角及夹孔待实测。</p>
+<h2>电机接口留量</h2>
+<p>暂按 42 × 42 × 48 电机、20 厚尾板、Ø5 × 24 输出轴与 31 方孔距。轴向只剩 4 mm，端子按侧出建模。若机身、尾板与向下凸起合计达到 72 mm，就没有安装余量。实测前不要冻结电机桥板。沿用 16T / 72T、384-3M-9、中心距 123.084，整机仅一套驱动。</p>
+<small>原生验证　63 种零件，主装配 176 件。复开主装配和带目标装配，各回读 10 个转动位置，在 0°、45°、90°、180°、270°、359° 做干涉检查，均未报实体穿插。电机和带轮按名义接口建模，未计软线。</small><footer>结构对比　/　尺寸单位 mm<span>03 / 04</span></footer></section>
+<section><header>预算与验证边界<span>采购前检查</span></header><h1>减低高度后，质量仍是约束</h1>
+<table><tr><th>指标</th><th>V2.0</th><th>V2.1</th></tr>
+<tr><td>关门外廓</td><td>439 × 439 × 493.5 mm</td><td>479 × 479 × 448.5 mm</td></tr>
+<tr><td>电机、驱动与独立散热板</td><td>约 915.5 g</td><td>按现有一体机估 480 g，需复称</td></tr>
+<tr><td>质量预算</td><td>约 9.714 kg</td><td>约 9.738 kg，距 10 kg 仅 262 g</td></tr>
+<tr><td>上部结构</td><td>三根独立悬臂立柱</td><td>等高立柱、闭合顶拉板、双侧转动座</td></tr></table>
+<p>电机部分的减重被加大底板、顶拉板、双耳座与紧固件抵消。外罩保留 0.5 厚消光铝板，四面中部增加折边加强，仍需实测挠度与漏光。预算按简化截面计算，若购得可替换的 0.793 kg/m 型材，三根合计可再减约 297 g，预计约 9.44 kg。须复核槽口、端孔与刚度后再替换。</p>
+<h2>没有直接采用两只 KFL001 的原因</h2>
+<p>双 KFL001 可以降低部分加工难度，但 Ø12 同径不足以保证法兰孔距、两座同轴度、轴向支承以及台面跳动。原型保留两只 6001 和短主轴。轴承座及盘毂仍需加工或选匹配的成品，未消除全部加工费。暂不把轻质塑料罩当作已具备阻挡激光能力的成品。</p>
+<h2>试装顺序</h2>
+<p>① 先实测电机、侧插头和轴伸，再验证尾板散热与桥板孔深。② 空载检查全圈最紧点与磁标回零，再用代表载荷测台面跳动、换向差和停稳时间。③ 装光学头和罩体，用无激光标靶复核 6 mm 画面四边。④ 完成封闭、开门失电、禁止自动重启和漏光验收后，分别标定 A、B 两面。</p>
+<aside>没有进行打印、实体装配、称重、实机标定或激光安全认证。电机位置反馈不能替代转盘输出角度测量。目标旋转能否符合参赛要求仍以组委会解释为准。</aside>
+<small>参考　<a href="https://www.automationwerks.com/products/tslots-20-2040-20mm-x-40mm-extrusion-670004/2217522000016375739">20×40、6 mm 槽口型材示例</a>　<a href="https://www.hta3d.com/en/kfl001-zinc-alloy-two-bolt-flange-bearing-for-12-mm-shaft">KFL001 接口示例</a>　<a href="https://www.osha.gov/enforcement/directives/std-01-05-001">激光防护与联锁指引</a><br>数据　BOM.csv、evidence/analysis.json、stiffness.json、sensor.json、final_validation.json。</small>
+<p><small>资料说明　旧版清单内 359 个文件经 SHA-256 复算未变化。实物装配前请先核对新目录的 dimensions.csv。光学替身只代表外形，未模拟镜头调焦锁紧丝。完整测量视场请使用实际标靶与内参复核。</small></p><footer>原型装配　/　V2.1<span>04 / 04</span></footer></section>

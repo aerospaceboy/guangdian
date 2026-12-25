@@ -1,0 +1,33 @@
+{
+  "assumptions": "1N lateral load at one post, fixed supports, 3 bars 37x3 pin joints, no joint compliance, no dynamics",
+  "I_mm4": [
+    13430.018692193125,
+    61656.89102933851
+  ],
+  "relative_motion_um_before_after": {
+    "camera_tangent": [
+      19.2742,
+      11.1784
+    ],
+    "camera_radial": [
+      4.1983,
+      0.4057
+    ],
+    "A_tangent": [
+      12.5776,
+      4.8291
+    ],
+    "A_radial": [
+      2.7396,
+      1.7603
+    ],
+    "B_tangent": [
+      20.0513,
+      2.6366
+    ],
+    "B_radial": [
+      4.3676,
+      3.2589
+    ]
+  }
+}

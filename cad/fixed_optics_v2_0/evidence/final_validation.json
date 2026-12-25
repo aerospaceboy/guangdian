@@ -1,0 +1,27 @@
+{
+  "parts": 63,
+  "check_R": {
+    "parts": 139,
+    "max_frame_difference": 1.1102230246251565e-16,
+    "pose_checks": 10,
+    "interference_checks": 6
+  },
+  "full": {
+    "parts": 138,
+    "max_frame_difference": 1.1102230246251565e-16,
+    "pose_checks": 10,
+    "interference_checks": 6
+  },
+  "internal": {
+    "parts": 118,
+    "max_frame_difference": 1.1102230246251565e-16,
+    "pose_checks": 1,
+    "interference_checks": 1
+  },
+  "FOV": {
+    "parts": 139,
+    "max_frame_difference": 1.1102230246251565e-16,
+    "pose_checks": 1,
+    "interference_checks": 1
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "FX22_G01D_Side.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -0.25,
+    -219.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    0.25,
+    219.0,
+    489.0
+  ],
+  "size_xyz_mm": [
+    0.5,
+    438.0,
+    489.0
+  ],
+  "volume_mm3": 107091.00000000001,
+  "surface_area_mm2": 429291.0,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    244.49999999999997
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "侧面消光薄铝板",
+    "mat": "Shade",
+    "ops": [
+      [
+        "boss",
+        "YZ",
+        -0.25,
+        -219,
+        219,
+        0,
+        489,
+        0.5
+      ]
+    ]
+  }
+}

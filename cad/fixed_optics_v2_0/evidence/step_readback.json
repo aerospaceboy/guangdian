@@ -1,0 +1,614 @@
+{
+  "step\\FX2_T01_Bearing.STEP": {
+    "solids": 1,
+    "size": [
+      28.0,
+      28.0,
+      8.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T02_Spindle.STEP": {
+    "solids": 1,
+    "size": [
+      17.0,
+      17.0,
+      94.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T03_Hub.STEP": {
+    "solids": 1,
+    "size": [
+      56.0,
+      56.0,
+      13.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T04_Table.STEP": {
+    "solids": 1,
+    "size": [
+      190.0,
+      190.0,
+      6.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T05_Pulley.STEP": {
+    "solids": 1,
+    "size": [
+      68.755,
+      68.755,
+      17.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T06_Seat.STEP": {
+    "solids": 1,
+    "size": [
+      80.0,
+      80.0,
+      72.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T07_Retainer.STEP": {
+    "solids": 1,
+    "size": [
+      27.9,
+      27.9,
+      8.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T08_HomeMark.STEP": {
+    "solids": 1,
+    "size": [
+      6.0,
+      6.0,
+      3.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T09_Hall.STEP": {
+    "solids": 1,
+    "size": [
+      16.0,
+      9.0,
+      3.5
+    ],
+    "valid": true
+  },
+  "step\\FX2_T10_HallClip.STEP": {
+    "solids": 1,
+    "size": [
+      44.0,
+      19.0,
+      3.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T11_Motor.STEP": {
+    "solids": 1,
+    "size": [
+      42.0,
+      42.0,
+      72.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T12_Axis.STEP": {
+    "solids": 1,
+    "size": [
+      5.0,
+      5.0,
+      24.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T13_Pin.STEP": {
+    "solids": 1,
+    "size": [
+      15.279,
+      15.279,
+      15.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T14_Tension.STEP": {
+    "solids": 1,
+    "size": [
+      74.0,
+      66.0,
+      4.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T15_Pillar.STEP": {
+    "solids": 1,
+    "size": [
+      10.0,
+      10.0,
+      72.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T16_Belt.STEP": {
+    "solids": 1,
+    "size": [
+      168.701,
+      72.355,
+      9.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_A01R_Plate.STEP": {
+    "solids": 1,
+    "size": [
+      438.0,
+      438.0,
+      4.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_A02_Deck.STEP": {
+    "solids": 1,
+    "size": [
+      438.0,
+      438.0,
+      1.5
+    ],
+    "valid": true
+  },
+  "step\\FX2_A03_Standoff.STEP": {
+    "solids": 1,
+    "size": [
+      14.0,
+      14.0,
+      96.5
+    ],
+    "valid": true
+  },
+  "step\\FX2_A04_Lip.STEP": {
+    "solids": 1,
+    "size": [
+      216.0,
+      216.0,
+      10.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_A05L_2040_camera.STEP": {
+    "solids": 1,
+    "size": [
+      20.0,
+      40.0,
+      425.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_A05L_2040_A.STEP": {
+    "solids": 1,
+    "size": [
+      20.0,
+      40.0,
+      375.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_A05L_2040_B.STEP": {
+    "solids": 1,
+    "size": [
+      20.0,
+      40.0,
+      465.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_X01_Sweep.STEP": {
+    "solids": 1,
+    "size": [
+      200.0,
+      200.0,
+      200.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_P03R_Fork.STEP": {
+    "solids": 1,
+    "size": [
+      8.0,
+      94.0,
+      65.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_P01R_Camera.STEP": {
+    "solids": 1,
+    "size": [
+      41.0,
+      30.0,
+      62.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_O01_Camera.STEP": {
+    "solids": 1,
+    "size": [
+      29.0,
+      30.0,
+      29.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_O02_Lens.STEP": {
+    "solids": 1,
+    "size": [
+      36.0,
+      38.0,
+      36.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_O03_USB.STEP": {
+    "solids": 1,
+    "size": [
+      18.0,
+      44.0,
+      11.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_S01_M3_8.STEP": {
+    "solids": 1,
+    "size": [
+      5.5,
+      5.5,
+      10.6
+    ],
+    "valid": true
+  },
+  "step\\FX2_S04R_Slide.STEP": {
+    "solids": 1,
+    "size": [
+      9.0,
+      9.0,
+      21.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_S07_SlideWasher.STEP": {
+    "solids": 1,
+    "size": [
+      10.0,
+      10.0,
+      1.6
+    ],
+    "valid": true
+  },
+  "step\\FX2_S05_Pivot.STEP": {
+    "solids": 1,
+    "size": [
+      8.0,
+      8.0,
+      20.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_S08_LockWasher.STEP": {
+    "solids": 1,
+    "size": [
+      9.0,
+      9.0,
+      1.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_S06_Insert.STEP": {
+    "solids": 1,
+    "size": [
+      5.6,
+      5.6,
+      7.8
+    ],
+    "valid": true
+  },
+  "step\\FX2_P02R_Collar.STEP": {
+    "solids": 1,
+    "size": [
+      38.0,
+      26.0,
+      44.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_O04_Laser.STEP": {
+    "solids": 1,
+    "size": [
+      12.0,
+      40.0,
+      12.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_O05_Wire.STEP": {
+    "solids": 1,
+    "size": [
+      6.0,
+      24.0,
+      6.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_S02_Clamp.STEP": {
+    "solids": 1,
+    "size": [
+      5.5,
+      5.5,
+      21.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_S03_Nut.STEP": {
+    "solids": 1,
+    "size": [
+      6.2,
+      6.2,
+      4.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_E01_CL42.STEP": {
+    "solids": 1,
+    "size": [
+      116.0,
+      69.2,
+      26.5
+    ],
+    "valid": true
+  },
+  "step\\FX2_E02_Plate.STEP": {
+    "solids": 1,
+    "size": [
+      142.0,
+      90.0,
+      4.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_E03_STM32.STEP": {
+    "solids": 1,
+    "size": [
+      100.0,
+      72.0,
+      18.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_P10_Control.STEP": {
+    "solids": 1,
+    "size": [
+      136.0,
+      100.0,
+      11.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_E04_Boot.STEP": {
+    "solids": 1,
+    "size": [
+      17.8,
+      17.8,
+      4.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_E05_Baffle.STEP": {
+    "solids": 1,
+    "size": [
+      53.0,
+      62.0,
+      38.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_P11_Clip.STEP": {
+    "solids": 1,
+    "size": [
+      17.0,
+      20.0,
+      22.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_G01_Side.STEP": {
+    "solids": 1,
+    "size": [
+      0.5,
+      438.0,
+      481.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_G02_Rear.STEP": {
+    "solids": 1,
+    "size": [
+      439.0,
+      0.5,
+      481.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_G03_Door.STEP": {
+    "solids": 1,
+    "size": [
+      439.0,
+      0.5,
+      481.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_G04_Roof.STEP": {
+    "solids": 1,
+    "size": [
+      439.0,
+      439.0,
+      0.5
+    ],
+    "valid": true
+  },
+  "step\\FX2_G05_Return.STEP": {
+    "solids": 1,
+    "size": [
+      14.0,
+      14.0,
+      379.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_G06_Foot.STEP": {
+    "solids": 1,
+    "size": [
+      28.0,
+      28.0,
+      12.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_P12_Corner.STEP": {
+    "solids": 1,
+    "size": [
+      20.0,
+      20.0,
+      14.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_G07_Interlock.STEP": {
+    "solids": 1,
+    "size": [
+      24.0,
+      18.0,
+      40.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_G08_Key.STEP": {
+    "solids": 1,
+    "size": [
+      14.0,
+      15.0,
+      14.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_G09_Support.STEP": {
+    "solids": 1,
+    "size": [
+      40.0,
+      28.0,
+      48.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_G10_Latch.STEP": {
+    "solids": 1,
+    "size": [
+      23.0,
+      14.0,
+      28.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_T17_Collar.STEP": {
+    "solids": 1,
+    "size": [
+      19.0,
+      19.0,
+      6.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_S09_Table.STEP": {
+    "solids": 1,
+    "size": [
+      7.6,
+      7.6,
+      10.6
+    ],
+    "valid": true
+  },
+  "step\\FX2_S10_Tnut.STEP": {
+    "solids": 1,
+    "size": [
+      4.0,
+      10.0,
+      12.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_S11_Anchor.STEP": {
+    "solids": 1,
+    "size": [
+      8.5,
+      8.5,
+      20.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_S12_Motor.STEP": {
+    "solids": 1,
+    "size": [
+      5.5,
+      5.5,
+      10.8
+    ],
+    "valid": true
+  },
+  "step\\FX2_full.STEP": {
+    "solids": 138,
+    "size": [
+      439.0,
+      439.0,
+      493.5
+    ],
+    "valid": true
+  },
+  "step\\FX2_check_R.STEP": {
+    "solids": 139,
+    "size": [
+      439.0,
+      439.0,
+      493.5
+    ],
+    "valid": true
+  },
+  "step\\FX2_ROTOR_R.STEP": {
+    "solids": 10,
+    "size": [
+      190.0,
+      190.0,
+      100.0
+    ],
+    "valid": true
+  },
+  "step\\FX2_internal.STEP": {
+    "solids": 118,
+    "size": [
+      438.0,
+      438.0,
+      483.316
+    ],
+    "valid": true
+  },
+  "step\\FX2_FOV.STEP": {
+    "solids": 139,
+    "size": [
+      439.0,
+      439.0,
+      493.5
+    ],
+    "valid": true
+  }
+}

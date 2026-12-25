@@ -1,0 +1,45 @@
+{
+  "title": "FX2_G10_Latch.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -11.5,
+    -7.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    11.5,
+    7.0,
+    28.0
+  ],
+  "size_xyz_mm": [
+    23.0,
+    14.0,
+    28.0
+  ],
+  "volume_mm3": 9016.000000000002,
+  "surface_area_mm2": 2716.0000000000005,
+  "center_of_mass_mm": [
+    0.0,
+    1.8349170642258819e-16,
+    14.0
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "快拆门压扣接口",
+    "mat": "Switch",
+    "ops": [
+      [
+        "b",
+        23,
+        14,
+        28,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

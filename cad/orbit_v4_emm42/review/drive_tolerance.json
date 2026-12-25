@@ -1,0 +1,39 @@
+[
+  {
+    "center": 194.7,
+    "gear_only_reversal_est_deg": null,
+    "max_overlap_mm2": 0.020116597012932613,
+    "samples_above_1e_5": 601,
+    "samples": 601
+  },
+  {
+    "center": 194.8,
+    "gear_only_reversal_est_deg": [
+      0.012054443359375,
+      0.013326009114583334
+    ],
+    "max_overlap_mm2": 0.0,
+    "samples_above_1e_5": 0,
+    "samples": 601
+  },
+  {
+    "center": 195.25,
+    "gear_only_reversal_est_deg": [
+      0.11647542317708333,
+      0.11652628580729167
+    ],
+    "max_overlap_mm2": 0.0,
+    "samples_above_1e_5": 0,
+    "samples": 601
+  },
+  {
+    "center": 195.7,
+    "gear_only_reversal_est_deg": [
+      0.22216796875,
+      0.22237141927083334
+    ],
+    "max_overlap_mm2": 0.0,
+    "samples_above_1e_5": 0,
+    "samples": 601
+  }
+]

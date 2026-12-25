@@ -1,0 +1,44 @@
+{
+  "title": "FX22_G03D_Door.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -174.50000000000003,
+    -0.25,
+    0.0
+  ],
+  "bbox_max_mm": [
+    174.50000000000003,
+    0.25,
+    489.0
+  ],
+  "size_xyz_mm": [
+    349.00000000000006,
+    0.5,
+    489.0
+  ],
+  "volume_mm3": 85330.5,
+  "surface_area_mm2": 342160.0,
+  "center_of_mass_mm": [
+    0.0,
+    -1.9387689338584155e-17,
+    244.5
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "前快拆遮光门",
+    "mat": "Door",
+    "ops": [
+      [
+        "boss",
+        "XZ",
+        -0.25,
+        -174.5,
+        174.5,
+        0,
+        489,
+        0.5
+      ]
+    ]
+  }
+}

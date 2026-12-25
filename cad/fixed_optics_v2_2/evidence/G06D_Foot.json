@@ -1,0 +1,44 @@
+{
+  "title": "FX21_G06D_Foot.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -14.0,
+    -14.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    14.0,
+    14.0,
+    8.0
+  ],
+  "size_xyz_mm": [
+    28.0,
+    28.0,
+    8.0
+  ],
+  "volume_mm3": 4926.017280828794,
+  "surface_area_mm2": 1935.2210746113124,
+  "center_of_mass_mm": [
+    4.149314437502691e-16,
+    0.0,
+    4.000000000000001
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "防滑脚垫",
+    "mat": "Seal",
+    "ops": [
+      [
+        "c",
+        28,
+        8,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

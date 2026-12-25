@@ -1,0 +1,32 @@
+{
+  "cad_valid": 32,
+  "step_instances": 40,
+  "static_narrow_tests": 88,
+  "static_overlaps": [],
+  "rotor_fixed_tests": 4813,
+  "sweep_overlaps": [],
+  "gear_max_area": 0.0,
+  "swept_radius": 213.04365613608763,
+  "workpiece_overlap": [],
+  "minimum_full_fov_deg": [
+    66.73587294763641,
+    62.31171794306447
+  ],
+  "max_f_mm": 3.0815338938053096,
+  "laser_clamp_nominal": "D12.08 free bore; recheck loaded position",
+  "shaft_360_overlap": [],
+  "assumptions_mm": {
+    "housing": 42.0,
+    "length": 48.0,
+    "driver": 20.0,
+    "shaft_D": 5.0,
+    "shaft_L": 24.0,
+    "flat": 2.0,
+    "boss": 22.0,
+    "pitch": 31.0,
+    "nominal_floor_clearance": 12.0
+  },
+  "gear_samples": 601,
+  "gear_radial_offset_mm": 0.25,
+  "frame_count": 30
+}

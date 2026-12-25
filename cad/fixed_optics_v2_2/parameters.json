@@ -1,0 +1,59 @@
+{
+  "table_d": 190,
+  "shaft": 12,
+  "pitch": 3,
+  "teeth1": 16,
+  "teeth2": 72,
+  "belt": 384,
+  "camera": [
+    -138,
+    -239.02301144,
+    330
+  ],
+  "A": [
+    -165,
+    0,
+    245
+  ],
+  "B": [
+    20.83778132,
+    -118.17693036,
+    295
+  ],
+  "aim": [
+    0,
+    0,
+    60
+  ],
+  "laser_d": 12,
+  "laser_l": 40,
+  "lens_d": 39,
+  "lens_l": 32.53,
+  "camera_hole_pitch": 20,
+  "camera_hole_edge": 2.25,
+  "body": [
+    29,
+    30,
+    29
+  ],
+  "frame": [
+    349,
+    439,
+    497.5
+  ],
+  "target_d": 169.706,
+  "target_h": 120,
+  "A_setback": 0,
+  "camera_pitch": 41.3,
+  "center": [
+    -40,
+    -87
+  ],
+  "f_mm": 6,
+  "roll": 90,
+  "motor_L": 48,
+  "motor_driver": 20,
+  "plug": 27,
+  "post_X": 51,
+  "post_Y": -10
+}

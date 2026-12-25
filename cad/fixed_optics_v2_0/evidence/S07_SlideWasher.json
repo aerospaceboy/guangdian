@@ -1,0 +1,45 @@
+{
+  "title": "FX2_S07_SlideWasher.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -5.0,
+    -5.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    5.0,
+    5.0,
+    1.6
+  ],
+  "size_xyz_mm": [
+    10.0,
+    10.0,
+    1.6
+  ],
+  "volume_mm3": 89.02016943212041,
+  "surface_area_mm2": 188.68405477460303,
+  "center_of_mass_mm": [
+    -4.1325319859576865e-16,
+    0.0,
+    0.8
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "M5 垫片包络",
+    "mat": "Steel",
+    "ops": [
+      [
+        "r",
+        10,
+        5.4,
+        1.6,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

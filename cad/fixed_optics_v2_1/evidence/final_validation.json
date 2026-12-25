@@ -1,0 +1,21 @@
+{
+  "parts": 63,
+  "check_R": {
+    "parts": 177,
+    "max_frame_difference": 2.220446049250313e-16,
+    "pose_checks": 10,
+    "interference_checks": 6
+  },
+  "full": {
+    "parts": 176,
+    "max_frame_difference": 2.220446049250313e-16,
+    "pose_checks": 10,
+    "interference_checks": 6
+  },
+  "internal": {
+    "parts": 152,
+    "max_frame_difference": 2.220446049250313e-16,
+    "pose_checks": 1,
+    "interference_checks": 1
+  }
+}

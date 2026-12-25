@@ -45,3 +45,19 @@ cad/orbit_*/review/parts/*.STEP
 cad/orbit_*/review/print/*.stl
 cad/fixed_optics_v2_*/stl/*.STL
 cad/fixed_optics_v2_*/stl/*.stl
+
+# Heavy binary artifacts in superseded V2.0-V2.2 & orbit historical directories
+# (scripts, parameters, BOM, dimensions, README & JSON evidence stay tracked; full V3.0/V3.1 & V2.3 binaries are already pushed)
+cad/orbit_*/**/*.SLDPRT
+cad/orbit_*/**/*.SLDASM
+cad/orbit_*/**/*.stl
+cad/orbit_*/**/*.STL
+cad/orbit_*/**/*.3mf
+cad/orbit_*/**/*.png
+cad/orbit_*/**/*.pdf
+cad/orbit_*/**/*.html
+cad/fixed_optics_v2_*/native/
+cad/fixed_optics_v2_*/PLA_prototype/
+cad/fixed_optics_v2_*/evidence/*.png
+cad/fixed_optics_v2_*/*.html
+cad/fixed_optics_v2_*/*.pdf

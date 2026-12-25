@@ -1,0 +1,17 @@
+{
+  "cad_valid": 36,
+  "step_instances": 128,
+  "static_narrow_tests": 290,
+  "static_overlaps": [],
+  "rotor_fixed_tests": 17088,
+  "sweep_overlaps": [],
+  "gear_max_area": 0.0,
+  "swept_radius": 213.04365613608763,
+  "workpiece_overlap": [],
+  "minimum_full_fov_deg": [
+    66.73587294763641,
+    62.31171794306447
+  ],
+  "max_f_mm": 3.0815338938053096,
+  "laser_clamp_nominal": "D12.16 free bore; recheck loaded position"
+}

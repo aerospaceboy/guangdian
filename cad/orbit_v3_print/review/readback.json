@@ -1,0 +1,452 @@
+{
+  "Calibration.step": {
+    "solids": 2,
+    "size": [
+      150.0,
+      78.0,
+      125.0
+    ],
+    "valid": true
+  },
+  "Head.step": {
+    "solids": 32,
+    "size": [
+      280.0,
+      92.121,
+      389.0
+    ],
+    "valid": true
+  },
+  "Orbit_V3.step": {
+    "solids": 84,
+    "size": [
+      453.051,
+      440.0,
+      478.0
+    ],
+    "valid": true
+  },
+  "parts\\A01_DriveQuad.step": {
+    "solids": 1,
+    "size": [
+      219.85,
+      219.85,
+      8.0
+    ],
+    "valid": true
+  },
+  "parts\\A02_Quad.step": {
+    "solids": 1,
+    "size": [
+      219.85,
+      219.85,
+      8.0
+    ],
+    "valid": true
+  },
+  "parts\\A03_Tie.step": {
+    "solids": 1,
+    "size": [
+      34.0,
+      53.0,
+      14.6
+    ],
+    "valid": true
+  },
+  "parts\\A04_Foot.step": {
+    "solids": 1,
+    "size": [
+      32.0,
+      32.0,
+      65.7
+    ],
+    "valid": true
+  },
+  "parts\\A05_Journal.step": {
+    "solids": 1,
+    "size": [
+      220.0,
+      220.0,
+      38.0
+    ],
+    "valid": true
+  },
+  "parts\\A06_Lip.step": {
+    "solids": 1,
+    "size": [
+      238.0,
+      238.0,
+      13.0
+    ],
+    "valid": true
+  },
+  "parts\\A07_Pedestal.step": {
+    "solids": 1,
+    "size": [
+      140.0,
+      140.0,
+      44.0
+    ],
+    "valid": true
+  },
+  "parts\\A08_Platen.step": {
+    "solids": 1,
+    "size": [
+      200.0,
+      200.0,
+      16.0
+    ],
+    "valid": true
+  },
+  "parts\\A09_Glide.step": {
+    "solids": 1,
+    "size": [
+      18.0,
+      40.0,
+      27.0
+    ],
+    "valid": true
+  },
+  "parts\\A10_Index.step": {
+    "solids": 1,
+    "size": [
+      7.5,
+      14.0,
+      30.0
+    ],
+    "valid": true
+  },
+  "parts\\B01_Deck.step": {
+    "solids": 1,
+    "size": [
+      107.906,
+      160.253,
+      10.0
+    ],
+    "valid": true
+  },
+  "parts\\B02_Deck1.step": {
+    "solids": 1,
+    "size": [
+      107.906,
+      160.253,
+      10.0
+    ],
+    "valid": true
+  },
+  "parts\\B02_Deck2.step": {
+    "solids": 1,
+    "size": [
+      107.906,
+      160.253,
+      10.0
+    ],
+    "valid": true
+  },
+  "parts\\B02_Deck4.step": {
+    "solids": 1,
+    "size": [
+      107.906,
+      160.253,
+      10.0
+    ],
+    "valid": true
+  },
+  "parts\\B02_Deck5.step": {
+    "solids": 1,
+    "size": [
+      107.906,
+      160.253,
+      10.0
+    ],
+    "valid": true
+  },
+  "parts\\B02_Deck6.step": {
+    "solids": 1,
+    "size": [
+      107.906,
+      160.253,
+      10.0
+    ],
+    "valid": true
+  },
+  "parts\\B02_Deck7.step": {
+    "solids": 1,
+    "size": [
+      107.906,
+      160.253,
+      10.0
+    ],
+    "valid": true
+  },
+  "parts\\B03_Balance.step": {
+    "solids": 1,
+    "size": [
+      154.0,
+      32.0,
+      59.0
+    ],
+    "valid": true
+  },
+  "parts\\B04_Arc30T.step": {
+    "solids": 1,
+    "size": [
+      36.411,
+      136.159,
+      19.6
+    ],
+    "valid": true
+  },
+  "parts\\C01_Bush.step": {
+    "solids": 1,
+    "size": [
+      42.0,
+      42.0,
+      33.75
+    ],
+    "valid": true
+  },
+  "parts\\C03_Shaft.step": {
+    "solids": 1,
+    "size": [
+      97.775,
+      98.0,
+      76.0
+    ],
+    "valid": true
+  },
+  "parts\\C04_Pinion.step": {
+    "solids": 1,
+    "size": [
+      33.0,
+      33.0,
+      16.0
+    ],
+    "valid": true
+  },
+  "parts\\C05_Socket.step": {
+    "solids": 1,
+    "size": [
+      56.0,
+      54.0,
+      33.5
+    ],
+    "valid": true
+  },
+  "parts\\C06_Keeper.step": {
+    "solids": 1,
+    "size": [
+      56.0,
+      54.0,
+      17.0
+    ],
+    "valid": true
+  },
+  "parts\\C07_Spacer.step": {
+    "solids": 1,
+    "size": [
+      30.0,
+      30.0,
+      3.0
+    ],
+    "valid": true
+  },
+  "parts\\D01_Post.step": {
+    "solids": 1,
+    "size": [
+      30.0,
+      40.0,
+      175.0
+    ],
+    "valid": true
+  },
+  "parts\\D02_Splice.step": {
+    "solids": 1,
+    "size": [
+      20.5,
+      30.5,
+      80.0
+    ],
+    "valid": true
+  },
+  "parts\\D03_FootL.step": {
+    "solids": 1,
+    "size": [
+      24.0,
+      30.55,
+      39.0
+    ],
+    "valid": true
+  },
+  "parts\\D03_FootR.step": {
+    "solids": 1,
+    "size": [
+      24.0,
+      30.55,
+      39.0
+    ],
+    "valid": true
+  },
+  "parts\\D04_Cap.step": {
+    "solids": 1,
+    "size": [
+      20.55,
+      30.55,
+      42.0
+    ],
+    "valid": true
+  },
+  "parts\\D05_BeamL.step": {
+    "solids": 1,
+    "size": [
+      139.8,
+      40.0,
+      22.0
+    ],
+    "valid": true
+  },
+  "parts\\D05_BeamR.step": {
+    "solids": 1,
+    "size": [
+      139.8,
+      40.0,
+      22.0
+    ],
+    "valid": true
+  },
+  "parts\\D06_Strongback.step": {
+    "solids": 1,
+    "size": [
+      160.0,
+      40.0,
+      23.0
+    ],
+    "valid": true
+  },
+  "parts\\D07_Pin.step": {
+    "solids": 1,
+    "size": [
+      8.0,
+      8.0,
+      21.0
+    ],
+    "valid": true
+  },
+  "parts\\E01_Camera.step": {
+    "solids": 1,
+    "size": [
+      29.0,
+      30.0,
+      29.0
+    ],
+    "valid": true
+  },
+  "parts\\E02_Lens.step": {
+    "solids": 1,
+    "size": [
+      36.0,
+      36.0,
+      44.0
+    ],
+    "valid": true
+  },
+  "parts\\E03_USB.step": {
+    "solids": 1,
+    "size": [
+      16.0,
+      42.0,
+      12.4
+    ],
+    "valid": true
+  },
+  "parts\\E04_Saddle.step": {
+    "solids": 1,
+    "size": [
+      58.0,
+      52.364,
+      59.544
+    ],
+    "valid": true
+  },
+  "parts\\E05_Jaw.step": {
+    "solids": 1,
+    "size": [
+      33.0,
+      27.0,
+      20.55
+    ],
+    "valid": true
+  },
+  "parts\\E06_Laser.step": {
+    "solids": 1,
+    "size": [
+      12.0,
+      12.0,
+      40.0
+    ],
+    "valid": true
+  },
+  "parts\\E07_Tail.step": {
+    "solids": 1,
+    "size": [
+      6.0,
+      6.0,
+      31.0
+    ],
+    "valid": true
+  },
+  "parts\\E08_L.step": {
+    "solids": 1,
+    "size": [
+      58.0,
+      68.411,
+      67.174
+    ],
+    "valid": true
+  },
+  "parts\\E08_R.step": {
+    "solids": 1,
+    "size": [
+      58.0,
+      68.411,
+      67.174
+    ],
+    "valid": true
+  },
+  "parts\\E09_Cage.step": {
+    "solids": 1,
+    "size": [
+      42.0,
+      27.0,
+      41.3
+    ],
+    "valid": true
+  },
+  "parts\\F01_CalBase.step": {
+    "solids": 1,
+    "size": [
+      116.0,
+      78.0,
+      16.0
+    ],
+    "valid": true
+  },
+  "parts\\F02_Target.step": {
+    "solids": 1,
+    "size": [
+      150.0,
+      3.0,
+      120.0
+    ],
+    "valid": true
+  },
+  "Turntable.step": {
+    "solids": 52,
+    "size": [
+      453.051,
+      440.0,
+      148.0
+    ],
+    "valid": true
+  }
+}

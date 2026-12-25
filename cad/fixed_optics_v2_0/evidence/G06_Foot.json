@@ -1,0 +1,44 @@
+{
+  "title": "FX2_G06_Foot.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -14.0,
+    -14.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    14.0,
+    14.0,
+    12.0
+  ],
+  "size_xyz_mm": [
+    28.0,
+    28.0,
+    12.0
+  ],
+  "volume_mm3": 7389.025921243193,
+  "surface_area_mm2": 2287.0794518133694,
+  "center_of_mass_mm": [
+    4.1493144375026906e-16,
+    0.0,
+    6.0
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "橡胶脚垫",
+    "mat": "Seal",
+    "ops": [
+      [
+        "c",
+        28,
+        12,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

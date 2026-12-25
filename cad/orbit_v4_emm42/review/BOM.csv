@@ -1,0 +1,33 @@
+﻿图号,名称,类别,数量,单件几何体积 cm³,打印 STL
+A01_DriveQuad,驱动底板与双滑台,打印结构件,1,372.58,A01_DriveQuad.stl
+A02_Quad,通用底板与双滑台,打印结构件,3,376.49,A02_Quad.stl
+A03_Bridge,一体式双脚跨缝梁,打印结构件,4,150.17,A03_Bridge.stl
+A08_Platen,整体载台、导向筒与止抬边,打印结构件,1,686.4,A08_Platen.stl
+B01_Deck,一体齿环 40 齿通用段,打印结构件,2,206.78,B01_Deck.stl
+B02_Deck1,一体齿环 40 齿定位段 1,打印结构件,1,205.87,B02_Deck1.stl
+B02_Deck2,一体齿环 40 齿定位段 2,打印结构件,1,205.87,B02_Deck2.stl
+B02_Deck4,一体齿环 40 齿定位段 4,打印结构件,1,205.87,B02_Deck4.stl
+B02_Deck5,一体齿环 40 齿定位段 5,打印结构件,1,205.87,B02_Deck5.stl
+B03_Balance,可调填充配重块,打印结构件,1,257.66,B03_Balance.stl
+C01_Motor,42 系列电机包络,实物占位,1,85.18,
+C02_Driver,Emm V5.0 驱动与连接器预留,实物占位,1,41.89,
+C03_Shaft,电机 D 轴参考,实物占位,1,0.45,
+C04_Pinion,D孔20齿小齿轮,打印结构件,1,12.46,C04_Pinion.stl
+C05_Socket,径向可调电机夹座,打印结构件,1,41.7,C05_Socket.stl
+C06_Key,电机侧压楔,打印结构件,1,2.81,C06_Key.stl
+D01_LowerL,下立柱与底销,打印结构件,1,107.85,D01_LowerL.stl
+D01_LowerR,下立柱与底销,打印结构件,1,107.85,D01_LowerR.stl
+D02_Upper,上立柱与插接芯,打印结构件,2,185.27,D02_Upper.stl
+D03_Beam,斜放整根横梁与十根定位销,打印结构件,1,251.53,D03_Beam.stl
+E01_Camera,相机替身,功能件替身,1,24.63,E01_Camera.stl
+E02_Lens,镜头替身 Ø36×38,功能件替身,1,38.98,E02_Lens.stl
+E03_USB,USB线头替身,功能件替身,1,5.87,E03_USB.stl
+E04_Saddle,相机定角悬座,打印结构件,1,64.61,E04_Saddle.stl
+E05_Jaw,激光下夹块,打印结构件,2,7.63,E05_Jaw.stl
+E06_Laser,线激光筒替身,功能件替身,2,4.44,E06_Laser.stl
+E07_Tail,激光尾线替身,功能件替身,2,0.76,E07_Tail.stl
+E08_L,激光上悬座 L,打印结构件,1,69.9,E08_L.stl
+E08_R,激光上悬座 R,打印结构件,1,69.9,E08_R.stl
+E09_Cage,U形相机保险托,打印结构件,1,15.91,E09_Cage.stl
+F01_CalBase,标定板三档插座,打印结构件,1,131.2,F01_CalBase.stl
+F02_Target,换色棋盘试片 150×120,打印结构件,1,48.94,F02_Target.stl

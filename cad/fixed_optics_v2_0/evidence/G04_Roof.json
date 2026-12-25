@@ -1,0 +1,45 @@
+{
+  "title": "FX2_G04_Roof.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -219.5,
+    -219.5,
+    0.0
+  ],
+  "bbox_max_mm": [
+    219.5,
+    219.5,
+    0.5
+  ],
+  "size_xyz_mm": [
+    439.0,
+    439.0,
+    0.5
+  ],
+  "volume_mm3": 96360.5,
+  "surface_area_mm2": 386320.0,
+  "center_of_mass_mm": [
+    9.001216660233223e-15,
+    0.0,
+    0.25
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "source": {
+    "title": "遮光顶盖",
+    "mat": "Shade",
+    "ops": [
+      [
+        "b",
+        439,
+        439,
+        0.5,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>V2.2 ｜ 120 mm 目标与孔槽测量验证</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:10.7pt/1.62 "Microsoft YaHei",sans-serif;color:#173147}
+section{height:296.8mm;page-break-after:always;padding:15mm 16mm 18mm;position:relative}section:last-child{page-break-after:auto}
+header,footer{font-size:9pt;color:#126e70;letter-spacing:1px;display:flex;justify-content:space-between;border-bottom:1.5px solid;padding-bottom:7px}
+footer{position:absolute;left:16mm;right:16mm;bottom:10mm;border-top:1px solid #aec2c9;border-bottom:none;padding:7px 0 0;color:#536e80}
+h1{font-size:21pt;letter-spacing:.6px;margin:15px 0 6px;line-height:1.4}h2{font-size:13pt;color:#126e70;margin:15px 0 4px}p{margin:6px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:9.6pt;margin:9px 0 12px}
+td,th{padding:6px 8px;border-bottom:1px solid #cbd9df;text-align:left;vertical-align:top}th{color:white;background:#204763}td:first-child{white-space:nowrap;font-weight:bold}tr:nth-child(odd){background:#f0f5f6}
+img{width:100%;height:228px;object-fit:contain}figure{margin:8px 0}figcaption,small{font-size:9pt;color:#496879}a{color:#106774}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}aside{border-left:4px solid #c87332;background:#fff3e6;color:#734322;padding:9px 13px;margin:12px 0}
+</style>
+
+
+<section><header>光电设计大赛　/　赛题二<span>V2.2　　机械与光学原型</span></header>
+<h1>让相机和激光同时看见孔底</h1>
+<p>保留 MV-CS016-10UC、6 mm 镜头、两只一字线激光和中央转台。相机向内移 132 mm、抬高 65 mm，保持竖装。把两只激光沿不同方位抬高，优先改善目标最高处的直壁孔与方槽。原版 V2.1 另行保留。</p>
+<figure><img style="height:319px" src="evidence/view_whole.png"><figcaption>图 1　SolidWorks 导出网格预览。图中为 Ø80 × 120 自制校验件，中央及偏置处设圆孔，另一侧设方槽。</figcaption></figure>
+<table><tr><th>验证项目</th><th>结果</th><th>适用范围</th></tr>
+<tr><td>最大目标</td><td>Ø169.706 × 120 回转包络</td><td>120 方件居中，边界取四角外接圆。按降采样边界以外另做密集投影。</td></tr>
+<tr><td>相机画面</td><td>最近单边余量 62.6 像素</td><td>理想焦距 6 mm、入瞳沿光轴前移 30 mm。</td></tr>
+<tr><td>Ø15 × 5 盲孔</td><td>中央 100%，最差偏置约 95.1%</td><td>孔底采样点中有机会被观测的比例，不是体积测量精度。</td></tr>
+<tr><td>15 × 15 × 5 方槽</td><td>中央 100%，最差偏置约 89.7%</td><td>直壁孤立特征，未模拟周围凸台和多次反射。</td></tr>
+<tr><td>重量与尺寸</td><td>约 8.743 kg，349 × 439 × 497.5 mm</td><td>较 V2.1 预算减约 0.995 kg。高度距 500 仅余 2.5 mm。</td></tr></table>
+<aside>本版适合试制和标定。真实镜头内参、激光有效扇角、运动误差、仪器重量与防护性能仍需实测。不得将几何仿真当成比赛成绩或完整可见性保证。</aside>
+<small>依据　<a href="https://www.xupt.edu.cn/system/_content/download.jsp?owner=1409300838&amp;urltype=news.DownloadAttachUrl&amp;wbfileid=BF5DE04DE4249D2F03DE15E1B6D18D8A#page=9">组委会 2026 年 11 月 17 日发布的区赛参考细则，赛题二</a>。模型按目标最大外形 120 mm，B 类槽口和孔径下限 15 mm、相关深度上限 5 mm 校核。赛区补充条款与自动旋转许可须在参赛前另核。</small>
+<footer>定版条件　/　实机标定、合规复核与负载验证<span>01 / 05</span></footer></section>
+<section><header>仿真 01　/　取景与通光<span>相机姿态选择</span></header><h1>在画面裕量与孔口遮挡之间选机位</h1>
+<p>以载物台上表面中心为原点，+Y 朝快拆门，+Z 向上。偏航是从 +Y 绕 +Z 旋转的角度，俯角以水平面为零。下表给出机身与筒体的安装参考点，不能替代实测外参。</p>
+<table><tr><th>组件</th><th>X / Y / Z（mm）</th><th>偏航</th><th>俯角</th><th>轴线与转轴相交高度</th></tr>
+<tr><td>相机</td><td>−138.00 / −239.02 / 330</td><td>−30°</td><td>41.30°</td><td>87.53 mm</td></tr>
+<tr><td>激光 A</td><td>−165 / 0 / 245</td><td>−90°</td><td>48.27°</td><td>60 mm</td></tr>
+<tr><td>激光 B</td><td>20.84 / −118.18 / 295</td><td>10°</td><td>62.95°</td><td>60 mm</td></tr></table>
+<div class="pair"><figure><img src="evidence/view_top.png"><figcaption>图 2　两光面夹锐角 80°，均经过转轴。</figcaption></figure><figure><img src="evidence/view_alt.png"><figcaption>图 3　理想视锥、试块与最大目标包络。</figcaption></figure></div>
+<h2>搜索与独立复算</h2>
+<p>搜索 194～310 mm 水平距离、270～330 mm 高度和 32～60° 俯角，共 513949 个组合。以画幅、5 mm 偏心、入瞳前移和孔边净空的最小归一化指标排序，选定 276 / 330 / 41.3°。再用台面外接圆沿高度 25 层、每层 3600 点，共 90000 点独立复算。</p>
+<p>以 1440 × 1080、3.45 μm 像元、6 mm 焦距估算。居中目标的最近单边余量为 62.6 px，偏心 5 mm 约 33.2 px。若入瞳前移到 47.53 mm，同时偏心 5 mm、有效焦距 6.18 mm、俯角 40.8°，会有约 23.5 px 超框。实物应按台心摆放，优先做四边留量复核。</p>
+<h2>光平面与遮挡</h2>
+<p>相机参考点离 A、B 两光平面约 239.0、177.4 mm。按出光点在筒体前端估算，对称光扇至少需约 51.1° 和 48.4°，采购与验收应留余量。名义机位的 600 条相机射线和每路 175 条激光射线未检出机架遮挡。此处检测外部结构，孔壁单独计算。</p>
+<small>硬件依据　<a href="https://www.hikrobotics.com/en2/source/vision/document/2023/9/19/MVL-HF0628M-6MPE_datasheet_20221022.pdf">MVL-HF0628M-6MPE 镜头数据表</a>　<a href="https://www.brigtrack.com/upload/files/CAMERA/HK/CSU/MV-CS016-10UMUC.pdf">MV-CS016-10UM/UC 相机图纸</a></small>
+<footer>参数搜索　/　evidence/grid.csv、sensor.json、sensitivity.csv<span>02 / 05</span></footer></section>
+<section><header>仿真 02　/　孔槽遮挡<span>光源与相机共同可见</span></header><h1>最难的区域在偏心孔槽的边缘</h1>
+<p>取孔底一点，在回转过程中分别求它与两个竖直光平面的交点时刻。对每个时刻，把该点到入瞳、到激光出光点的两条线段投到孔口平面；两条线段都通过开口才计入。旋转一周后再合并两只激光的观测结果。</p>
+<figure><img src="evidence/optics_bore.png" style="height:323px"><figcaption>图 4　孔口高 120、中心偏置 12.5。红色为无法直接扫描的点。双光面提高了底部覆盖，边缘仍有盲区。</figcaption></figure>
+<table><tr><th>上沿 120、深 5 mm</th><th>仅 A</th><th>仅 B</th><th>两路并集</th></tr>
+<tr><td>居中 Ø15 圆孔</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr>
+<tr><td>Ø15 圆孔，偏心 12.5</td><td>57.64%</td><td>83.36%</td><td>95.07%</td></tr>
+<tr><td>Ø15 圆孔，偏心 20</td><td>57.68%</td><td>83.44%</td><td>95.20%</td></tr>
+<tr><td>方槽，偏心 10，边沿径向</td><td>56.63%</td><td>80.51%</td><td>89.73%</td></tr></table>
+<p>上沿高 120 的中心孔，孔底中心到相机的视线在孔口横移从旧版 13.70 降到 6.49 mm，小于孔半径 7.50。两束激光到孔底中心的横移约为 6.59 和 3.42 mm。相机端仅余约 1.01 mm，孔口倒角、姿态和安装误差仍有影响。</p>
+<p>已比较 35 组激光布局。两版各计算 60 组圆孔与 340 组方槽条件。每个圆底取 11289 点，方底取 14641 点。上述百分比对应理想连续回转。在 0.25°、0.5°、1° 步距下另对切线做离散核算，指定测试组的最近有效线段离中心最远约 0.65 mm。</p>
+<aside>孤立直壁模型未包含相邻高台、复杂锥孔、噪声、过曝和表面反射。不得把未观测区域当作已测点。应分别拟合孔缘与可见底部，报告缺失面积及拟合残差。</aside>
+<footer>覆盖记录　/　evidence/visibility.csv、step_sampling.csv<span>03 / 05</span></footer></section>
+<section><header>SolidWorks 机械设计<span>结构紧凑化与装配</span></header><h1>缩小底板和罩体，保留关键金属支承</h1>
+<div class="pair"><figure><img src="evidence/model_internal.png"><figcaption>图 5　SolidWorks 内构装配视口。</figcaption></figure><figure><img src="evidence/view_drive.png"><figcaption>图 6　传动夹层示意，非实体齿形。</figcaption></figure></div>
+<table><tr><th>部件</th><th>V2.1</th><th>V2.2</th><th>重量变化</th></tr>
+<tr><td>底板</td><td>478 × 478 × 3</td><td>348 × 438 × 3</td><td>−616 g</td></tr>
+<tr><td>传动隔板</td><td>478 × 478 × 1.5</td><td>348 × 438 × 1.5</td><td>−308 g</td></tr>
+<tr><td>三角顶拉板</td><td>约 277 g</td><td>约 218 g</td><td>−59 g</td></tr>
+<tr><td>三根 2040 立柱</td><td>424 mm</td><td>476 mm</td><td>+160 g</td></tr>
+<tr><td>整机预算</td><td>9.738 kg</td><td>8.743 kg</td><td>−995 g</td></tr></table>
+<p>整机含模型件估算 7.896 kg 及线束、联锁等预留 0.847 kg。称重按现行参考规则的口径复核，外置笔记本和通用适配器未计入。质量按几何、选型与预留混合计算，非打印切片或秤量结果。</p>
+<h2>装配次序</h2>
+<p>1　从 A01D 底板开始。装 Ø12 主轴、两只 6001 轴承、限位夹环和法兰。用 Ø190 哑光盘检查径跳与端跳。盘面不得凸出紧固件，目标自然平放。</p>
+<p>2　张大头 42 系列电机带 Emm_V5.0，沿 −X 布置。按 48 机身长、20 尾板厚、侧出线估算，底部余 4。实测轴伸、止口、接头后确定桥板。16T / 72T 与 384-3M-9 开口带构成 4.5 倍减速，理论中心距 123.084。先校直张紧，再装零位检测和防夹环。</p>
+<p>3　型材预装滑块，穿过隔板定位，再装三角拉板。先装相机夹座和弯头，再锁紧双耳。USB 弯头已避开滑座螺钉。夹套孔径暂按 Ø12.16，适配名义 Ø12 筒。调滚转后分别标定两束光。最后装前门、联锁、错位过线盒及不透光侧盖。</p>
+<footer>零件表　/　BOM.csv、dimensions.csv、PLA_prototype/layout.csv<span>04 / 05</span></footer></section>
+<section><header>验收边界<span>数字模型与实机试验</span></header><h1>先用孔槽试块检验成像与深度</h1>
+<div class="pair"><figure><img src="evidence/view_gauge.png"><figcaption>图 7　Ø80 × 120 校验件。偏心圆孔与方槽分别位于 ±20 mm 处。</figcaption></figure><figure><img src="evidence/SW_full.png"><figcaption>图 8　封闭整机 SolidWorks 复开视口。</figcaption></figure></div>
+<h2>已完成的数字校核</h2>
+<p>63 种零件参与整机及包络校核，另有 1 个独立测试件。整机 176 件、带目标检查装配 177 件、内构 152 件。复开后核对各组件变换与零件重建记录。主装配与检查装配分别求解 10 个盘面角度，在 0°、45°、90°、180°、270°、359° 调用干涉检查。盘面与磁标同步回转。目标包络绕轴不变，另用带 5 mm 偏心的加大圆柱核对机架。</p>
+<p>采用原生同轴和端面配合，运动测试直接驱动刚性转子。同步轮及同步带用节径简化。未模拟齿面啮合、驱动闭环和软线变形。离散网格在轴孔配合面、螺钉及轮带界面有交叠候选，以 SolidWorks 实体检查和实物装配复核为准。</p>
+<h2>仍需实机验证</h2>
+<p>① V2.2 关门静态高度 497.5 mm，顶部螺钉至顶盖内表面约 3 mm。复核实际脚垫、顶盖翘曲及插头。USB 改用短弯头，预留直段 27 mm，旧直插线不可直接视为适配。不得让线材顶住相机。</p>
+<p>② 在断光状态下验证台面全圈、霍尔回零、机械防夹与硬件联锁。开门应让激光失电并取消运动许可，关门不能自动复光。完成防护与泄漏验收后才可进行光学实测。</p>
+<p>③ 以原始 1440 × 1080 采图，重新标定相机、转轴及双光面。实测试块的孔径、深度后，分别记录孔底有效像素、深度误差、缺失区域和重复性。用独立角度基准验证台面输出，不能把电机指令当成实测值。测试件不能代替赛场喷砂铝目标。</p>
+<aside>原型按允许载物台自动转动设计。承办方对台面、自动转动与现场配置的最终解释仍应核实。模型未通过物理安全、实物质量或比赛精度验收。</aside>
+<footer>验证依据　/　evidence/final_validation.json、step_readback.json<span>05 / 05</span></footer></section>
