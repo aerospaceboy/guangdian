@@ -32,6 +32,10 @@ $py = 'D:\anaconda\anaco\envs\yolov8\python.exe'
 
 已打 01 全盘和旧 04 的 14 件时，请按 [V3.5 补打清单](cad/fixed_optics_v3_5_clean/补打包使用说明.md) 选择 02、03、04B、05–13、14A、14B，共 14 盘 81 件。不要重复打印 01、04、14 和备用立柱盘。需要两个试块时用 14 替代 14A。保持铝型材和光学坐标不变。
 
+本轮按张大头 42ZDT48A 机身 48 mm、D 轴 22.5±0.5 mm 更新。与上一版相比，换用新版 **04B、06、09、11、14A**。X42S 尾板与插头需量实物，主轴座用 M5×35，电机用头高≤1.4 mm 的 M3×10。先锁法兰、撤出薄扳手，再落隔板。14 盘已用 Bambu Studio 的 A1 配置离线试切，预计 1.664 kg、50.4 h。
+
+[电机实测试配表](cad/fixed_optics_v3_5_clean/10_关键尺寸参数表/V35_X42S_现场试配.html) · [A1 逐盘试切](cad/fixed_optics_v3_5_clean/08_打印排版3MF/V35_A1_试切配置与估算.csv) · [装配及验证手册](cad/fixed_optics_v3_5_clean/12_光学仿真与机械设计验证报告PDF/V35_光学仿真与机械设计验证报告.pdf)
+
 [总 BOM](cad/fixed_optics_v3_5_clean/09_完整BOM采购清单/V35_BOM.csv) · [紧固件与工具要求](cad/fixed_optics_v3_5_clean/09_完整BOM采购清单/V35_紧固件逐处核算.csv) · [13 步装配说明](cad/fixed_optics_v3_5_clean/11_装配说明/V35_装配与调试说明.md) · [离线三维工作台](cad/fixed_optics_v3_5_clean/14_整机交互三维预览HTML/V35_Assembly_Animation.html)
 
 ## 测试与复核

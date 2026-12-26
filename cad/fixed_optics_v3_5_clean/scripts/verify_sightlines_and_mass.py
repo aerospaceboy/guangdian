@@ -180,7 +180,7 @@ def build_bom_and_dimensions():
     fixed_unit_mass = {
         "T01_Bearing": 22.0,
         "T09_Hall": 4.0,
-        "T11_Emm42": 390.0,
+        "T11_Emm42": 364.0,
         "T12_Axis": 0.0,
         "T18_Driver": 90.0,
         "O01_Camera": 100.0,
@@ -210,20 +210,24 @@ def build_bom_and_dimensions():
             rho = density.get(v["mat"], 1.20)
             tot_g = vol_cm3 * rho * qty
             basis = f"SW净体积×{rho:.2f}g/cm³"
+        if k == "T18_Driver":
+            basis = "尾板及插头预算"
+        if k == "T12_Axis":
+            basis = "含于机身重量"
         cad_mass_g += tot_g
         if v["mat"] == "PLA":
             pla_mass_g += tot_g
         elif v["mat"] in ("Al", "BlackAl", "Shade", "Door"):
             al_mass_g += tot_g
         title = {
-            "T04_Table":"Ø190×5 台面（含0.6 mm定位凸台及M8沉孔）",
-            "S10_Tnut":"M5 薄型槽母，名义 2×8.2×10（核槽型）",
-            "S16_Nut":"M4 六角螺母 AF7×3.2",
-            "S21_ShellInsert":"外罩和联锁座 M3 嵌件 L6 / Ø4.2 包络",
-            "S17_Cap":"压盖及隔板走线罩 M3×8 头径≤5.5",
-            "S18_SeatInsert":"压盖、托盘及双走线罩 M3 嵌件 L6",
-            "S23_Floor":"底板连接块及底罩 M3×12",
-        }.get(k,v["title"])
+            "T04_Table": "Ø190×5 台面（含0.6 mm定位凸台及M8沉孔）",
+            "S10_Tnut": "M5 薄型槽母，名义 2×8.2×10（核槽型）",
+            "S16_Nut": "M4 六角螺母 AF7×3.2",
+            "S21_ShellInsert": "外罩和联锁座 M3 嵌件 L6 / Ø4.2 包络",
+            "S17_Cap": "隔板走线罩 M3×8 头径≤5.5",
+            "S18_SeatInsert": "托盘及双走线罩 M3 嵌件 L6",
+            "S23_Floor": "底板连接块及底罩 M3×12",
+        }.get(k, v["title"])
         bom_rows.append([k, title, qty, "件", v["mat"], size_str, round(tot_g, 1), basis])
 
     # Fasteners B01..B05 and shell attachments are explicit instance counts above.
@@ -250,22 +254,29 @@ def build_bom_and_dimensions():
         w.writerow(["编号", "零件/采购项", "数量", "单位", "材质/类别", "SW模型外廓(mm)", "合计质量(g)", "质量口径","已打印复用数","需打印数","处置和尺寸提示"])
         retained={"P03_Fork2020_R":2,"P03_Fork2020_L":1,"P01_CamCage":1,"P02_LaserCollar":2,
                   "P02_LaserJaw":2,"T14_Tension":1,"T07_Retainer":1,"A03_Standoff":4,"A07_Splice":8}
-        notes={
-            "T01_Bearing":"沿用 S6001-2Z 12×28×8，确认内圈接触带",
-            "T02_Spindle":"沿用双端 M8 光轴，量有效牙深",
-            "T05_Pulley":"沿用 Ø75×15 / 孔12；核对锁紧孔和挡边",
-            "T13_Pin":"沿用 Ø20×15；实测轴孔与锁轴件",
-            "T16_Belt":"沿用 384-3M-9；按厂家要求安装张紧",
-            "T17_Collar":"沿用 SCCAW；核顶丝方向、实际中心高",
-            "T11_Emm42":"机身48、尾板20、轴伸21.5为核算包络",
-            "T12_Axis":"电机自带，不单独买",
-            "T18_Driver":"电机尾板及插头包络，勿重复采购",
-            "G07_Interlock":"背装孔距待核，按实物定位",
-            "G08_Key":"配套触发舌，待核行程和孔距",
-            "E03_STM32":"板厚 / 孔距按实板复核",
-            "A05_2020":"沿用466型材，端面有效攻牙深度核对",
-            "S10_Tnut":"按槽宽及厚度核实，预装后再封顶",
-            "S16_Nut":"M4 AF7×3.2，装机总数含法兰5颗",
+        notes = {
+            "T01_Bearing": "沿用 S6001-2Z 12×28×8，确认内圈接触带",
+            "T02_Spindle": "沿用双端 M8 光轴，量有效牙深",
+            "T05_Pulley": "沿用 Ø75×15 / 孔12；核对锁紧孔和挡边",
+            "T13_Pin": "沿用 Ø20×15；实测轴孔与锁轴件",
+            "T16_Belt": "沿用 384-3M-9；按厂家要求安装张紧",
+            "T17_Collar": "沿用 SCCAW；核顶丝方向、实际中心高",
+            "T11_Emm42": "42ZDT48A 机身48、轴伸22.5±0.5；尾板20为假设",
+            "T12_Axis": "电机自带，不单独买",
+            "T18_Driver": "与电机配套，勿重复采购。按90 g预算，量尾盖至前端面总长、后/右插头和线弯",
+            "B01_Seat": "M5×35 低头，贯穿底板、T21、T06 共26。M5×25 不够长",
+            "S12_Motor": "M3×10 头高≤1.4，直径≤5.5，配S19单片。实量后试滑",
+            "S20_SlideShim": "外径≤8.5，试推相机并检查槽底余量",
+            "T06_Seat": "与13厚T21成套，取消座内嵌件",
+            "T21_Cap": "Ø6.4横孔沿X。先调好止动环，再装底板",
+            "A02_Deck_RL": "轴端盲槽打印朝上，装机朝下",
+            "A06_Brace_L": "16宽开口引出左激光尾线，先量实物弯曲半径",
+            "G07_Interlock": "背装孔距待核，按实物定位",
+            "G08_Key": "配套触发舌，待核行程和孔距",
+            "E03_STM32": "板厚 / 孔距按实板复核",
+            "A05_2020": "沿用466型材，端面有效攻牙深度核对",
+            "S10_Tnut": "按槽宽及厚度核实，预装后再封顶",
+            "S16_Nut": "M4 AF7×3.2，装机总数含法兰5颗",
         }
         for row in bom_rows:
             k=row[0]
@@ -285,23 +296,132 @@ def build_bom_and_dimensions():
         return "×".join(f"{v:.1f}" for v in dims)
 
     dim_rows = [
-        ["版本", "设计代号", "V3.5_ZeroCNC_3DPrint", "-", "完全继承V3.2光学布局，0个CNC加工件，极限3D打印重构"],
-        ["规则依据", "竞赛参考细则", "2026-11-17区赛细则", "-", "120×120×120mm最大外接，500mm/10kg/10min"],
-        ["整机尺寸", "封闭外形(长×宽×高)", bbox("full"),"mm","SW 重开，含侧盖及顶盖螺钉和增高块"],
-        ["整机尺寸", "内构外形(不含外罩)", bbox("internal"), "mm", "SolidWorks FX35_internal重开BBOX实测"],
-        ["整机重量", f"整机总预算(含{aux_mass_g:g}g辅件)", f"{total_mass_kg:.3f}", "kg", f"距10kg红线余量{10.0-total_mass_kg:.3f}kg，较V3.2再轻{6.687-total_mass_kg:.2f}kg"],
-        ["加工模式", "定制CNC金属件数量", "0", "件", "底板/隔板/顶板/载物盘/轴承座/电机桥板/隔柱/护角全PLA+打印"],
-        ["市售标准金属", "免CNC低成本标准件", "3×2020型材+6001轴承+Ø12光轴+3M轮+0.5铝片", "-", "按到货图核对实际牙深及轮毂锁紧结构"],
-        ["坐标系", "全局原点", "转盘上表面中心(0,0,0)", "mm", "+Y朝前门，+Z向上(光学坐标与V3.2 100%完全一致!)"],
-        ["相机", "机身中心 / 俯角 / 姿态", "(0,-200,315) / 51.89° / 横装", "mm/°", "海康MV-CS016-10UC + 现有4mm镜头，焦距标定估计4.196mm"],
-        ["双激光", "100%镜像正交C+", "(±82.02,-82.02,326) / 66.44°", "mm/°", "R=116/116，圆孔99.05%/方槽96.19%/侧壁100%(+3.04°)"],
-        ["底板/隔板", "错缝搭接4块2×2 PLA+", "338×378×6.0 / 3.0", "mm", "前后X拼缝错开130mm无弱十字缝，中间一片移至底面"],
-        ["顶三角拉板", "两半对拼6mm PLA+", "A06_Brace_L/R + 2压片", "mm", "单片≤150×199mm，轻松上256×256平台"],
-        ["载物台/轴承座", "全PLA+打印加强设计", "Ø190×5盘 / Ø44×75双6001座", "mm", "保留46mm轴承跨距与Ø12标准钢光轴"],
-        ["内圈","上 / 下隔套","Ø15×12.3×2 / 8.8","mm","下套止动环端预留0.10，按窜动调节"],
-        ["外圈","T21压盖","Ø41.6×23×2.5","mm","复用T07；M3×8四颗"],
-        ["安装","名义中心距 / 无带机械行程",f"{C:.5f} / ±4","mm","装带后按厂家张力停在行程内，勿强拉至极限"],
-        ["外罩", "激光安全剪板铝片", "0.5mm 消光铝 + 16段PLA护角", "mm", "遮光与联锁待实测"],
+        [
+            "版本",
+            "设计代号",
+            "V3.5_X42S_42ZDT48A",
+            "-",
+            "光学布局不变，沿用三根466型材及22件已打印件",
+        ],
+        [
+            "规则依据",
+            "竞赛参考细则",
+            "2026-11-17区赛细则",
+            "-",
+            "120×120×120mm最大外接，500mm/10kg/10min",
+        ],
+        ["整机尺寸", "封闭外形(长×宽×高)", bbox("full"), "mm", "SW 重开，含侧盖及顶盖螺钉和增高块"],
+        [
+            "整机尺寸",
+            "内构外形(不含外罩)",
+            bbox("internal"),
+            "mm",
+            "SolidWorks FX35_internal重开BBOX实测",
+        ],
+        [
+            "整机重量",
+            f"整机总预算(含{aux_mass_g:g}g辅件)",
+            f"{total_mass_kg:.3f}",
+            "kg",
+            f"距10kg红线余量{10.0-total_mass_kg:.3f}kg，较V3.2再轻{6.687-total_mass_kg:.2f}kg",
+        ],
+        [
+            "加工模式",
+            "定制CNC金属件数量",
+            "0",
+            "件",
+            "底板/隔板/顶板/载物盘/轴承座/电机桥板/隔柱/护角全PLA+打印",
+        ],
+        [
+            "市售标准金属",
+            "免CNC低成本标准件",
+            "3×2020型材+6001轴承+Ø12光轴+3M轮+0.5铝片",
+            "-",
+            "按到货图核对实际牙深及轮毂锁紧结构",
+        ],
+        ["坐标系", "全局原点", "转盘上表面中心(0,0,0)", "mm", "+Y朝前门，+Z向上"],
+        [
+            "相机",
+            "机身中心 / 俯角 / 姿态",
+            "(0,-200,315) / 51.892° / 横装",
+            "mm/°",
+            "海康MV-CS016-10UC + 现有4mm镜头，焦距标定估计4.196mm",
+        ],
+        [
+            "双激光",
+            "100%镜像正交C+",
+            "(±82.0244,-82.0244,326) / 66.438°",
+            "mm/°",
+            "R=116/116，圆孔99.05%/方槽96.19%/侧壁100%(+3.04°)",
+        ],
+        [
+            "底板/隔板",
+            "错缝搭接4块2×2 PLA+",
+            "338×378×6.0 / 3.0",
+            "mm",
+            "前后X拼缝错开130mm无弱十字缝，中间一片移至底面",
+        ],
+        [
+            "顶三角拉板",
+            "两半对拼6mm PLA+",
+            "A06_Brace_L/R + 2压片",
+            "mm",
+            "单片≤150×199mm，平台256×256",
+        ],
+        [
+            "载物台/轴承座",
+            "全PLA+打印加强设计",
+            "Ø190×5盘 / Ø44筒含Ø74法兰总高62 + 高13底环",
+            "mm",
+            "保留46mm轴承跨距与Ø12标准钢光轴",
+        ],
+        ["内圈", "上 / 下隔套", "Ø15×12.3×2 / 8.8", "mm", "下套止动环端预留0.10，按窜动调节"],
+        ["外圈", "T21压盖", "Ø74×23.6×13", "mm", "T21 承力底环直接支承旧 T07，与 T06 共用四颗 M5×35"],
+        [
+            "安装",
+            "名义中心距 / 无带机械行程",
+            f"{C:.5f} / ±4",
+            "mm",
+            "装带后按厂家张力停在行程内，勿强拉至极限",
+        ],
+        [
+            "电机",
+            "42ZDT48A / X42S",
+            "42×42×48，31±0.1孔距",
+            "mm",
+            "1.8°，2 A，保持力矩0.55 N·m，机身364 g；驱动板外形需实测",
+        ],
+        [
+            "电机",
+            "D轴与盲槽",
+            "Ø5×22.5±0.5 / 10×18×深1.5",
+            "mm",
+            "机面起算，扁位18±0.1；槽中心(0,-123.08421)，槽口向下",
+        ],
+        [
+            "电机",
+            "尾部总长 / 安装面至后中央螺头",
+            "68 / 69.7",
+            "mm",
+            "从机身安装面算。尾板厚20是假设，须量带接头实物并留余量",
+        ],
+        ["电机", "S12 头径×高 / S19 垫高", "≤5.5×1.4 / 0.6", "mm", "下偏1时余0.5，M3×10旋入3.4"],
+        ["法兰", "先锁再落隔板", "Ø57 / Ø60", "mm", "前者为保守量规，沿+X抽出薄扳手再落板"],
+        [
+            "右激光",
+            "A06 右侧内引",
+            "(89.74,-106.91)",
+            "mm",
+            "向后略偏左再下引。Ø6软线、R8时离顶盖约0.53，不可镜像照搬左线",
+        ],
+        [
+            "左激光",
+            "A06 左半开口槽",
+            "16 / 根部(-88.5,-88.5)",
+            "mm",
+            "向(-X,-Y)敞开；线径和弯曲半径以实物为准",
+        ],
+        ["外罩", "消光铝片", "0.5mm 消光铝 + 16段PLA护角", "mm", "遮光与联锁待实测"],
     ]
     with (ROOT / "10_关键尺寸参数表" / "V35_dimensions.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
@@ -322,18 +442,23 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
     out_dir = ROOT / "08_打印排版3MF"
     out_dir.mkdir(exist_ok=True)
 
-
     def oriented_tris(k: str) -> np.ndarray:
         tris = mesh_cache[k].copy()
         if k == "P02_LaserCollar":
             tris = tris @ rotmat(90.0, 0).T
         elif k in ("P02_LaserJaw", "T04_Table"):
-            # Flip T04_Table upside down so flat top face prints on textured PEI plate (matte black + 0 support!)
+            # Flip T04_Table upside down so flat top face prints on textured PEI plate (review counterbore support)
             tris = tris @ rotmat(180.0, 0).T
         elif k == "T03_Hub":
-            # Flip so wide Ø54 flange sits flat on bed (0 support!)
+            # Flip so wide Ø54 flange sits flat on bed; review clamp slot support
             tris = tris @ rotmat(180.0, 0).T
-        elif k in ("P11_Clip", "G05_Return", "A05_2020_PrintHalf"):
+        elif k == "P11_Clip":
+            # Broad back on the bed, open jaws up. Do not bridge between the feet.
+            tris = tris @ rotmat(-90.0, 1).T
+        elif k == "A02_Deck_RL":
+            # Print shaft recess open upward. In service the pocket faces the motor.
+            tris = tris @ rotmat(180.0, 0).T
+        elif k in ("G05_Return", "A05_2020_PrintHalf"):
             # Lay long bars flat along X on build plate!
             tris = tris @ rotmat(90.0, 1).T
         bmin = tris.reshape(-1, 3).min(axis=0)
@@ -348,10 +473,14 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
     # 8 reused, 8 + 4 + 3 via base and deck trays.
     plate_defs = {
         "01_V35_Optics_Mounts": [
-            ("P03_Fork2020_R", 48, 52), ("P03_Fork2020_R", 128, 52), ("P03_Fork2020_L", 208, 52),
+            ("P03_Fork2020_R", 48, 52),
+            ("P03_Fork2020_R", 128, 52),
+            ("P03_Fork2020_L", 208, 52),
             ("P01_CamCage", 48, 145),
-            ("P02_LaserCollar", 128, 145), ("P02_LaserCollar", 198, 145),
-            ("P02_LaserJaw", 128, 210), ("P02_LaserJaw", 198, 210),
+            ("P02_LaserCollar", 128, 145),
+            ("P02_LaserCollar", 198, 145),
+            ("P02_LaserJaw", 128, 210),
+            ("P02_LaserJaw", 198, 210),
         ],
         "02_V35_Turntable_MatteBlack": [
             ("T04_Table", 128, 128),
@@ -360,62 +489,107 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
             ("A04_Lip", 128, 128),
         ],
         "04_V35_Drive_Core_Pillars": [
-            ("T06_Seat", 48, 52), ("T14_Tension", 132, 48), ("T03_Hub", 206, 48), ("T07_Retainer", 206, 102), ("T19_Shim", 152, 102), ("T19_Shim", 152, 128), ("T20_Sleeve",128,97), ("T21_Cap",205,151),
-            ("T15_Pillar", 28, 122), ("T15_Pillar", 54, 122), ("T15_Pillar", 80, 122), ("T15_Pillar", 106, 122),
-            ("A03_Standoff", 28, 154), ("A03_Standoff", 54, 154), ("A03_Standoff", 80, 154), ("A03_Standoff", 106, 154),
-            ("A07_Splice", 34, 192), ("A07_Splice", 76, 192), ("A07_Splice", 118, 192), ("A07_Splice", 160, 192),
-            ("A07_Splice", 34, 222), ("A07_Splice", 76, 222), ("A07_Splice", 118, 222), ("A07_Splice", 160, 222),
+            ("T06_Seat", 48, 52),
+            ("T14_Tension", 132, 48),
+            ("T03_Hub", 206, 37),
+            ("T07_Retainer", 206, 85),
+            ("T19_Shim", 152, 102),
+            ("T19_Shim", 152, 128),
+            ("T20_Sleeve", 128, 97),
+            ("T21_Cap", 210, 142),
+            ("T15_Pillar", 28, 122),
+            ("T15_Pillar", 54, 122),
+            ("T15_Pillar", 80, 122),
+            ("T15_Pillar", 106, 122),
+            ("A03_Standoff", 28, 154),
+            ("A03_Standoff", 54, 154),
+            ("A03_Standoff", 80, 154),
+            ("A03_Standoff", 106, 154),
+            ("A07_Splice", 34, 192),
+            ("A07_Splice", 76, 192),
+            ("A07_Splice", 118, 192),
+            ("A07_Splice", 160, 192),
+            ("A07_Splice", 34, 222),
+            ("A07_Splice", 76, 222),
+            ("A07_Splice", 118, 222),
+            ("A07_Splice", 160, 222),
         ],
         "04B_V35_15mmAF_Patch": [
-            ("T06_Seat", 60, 80), ("T03_Hub", 144, 144),
-            ("T15_Pillar", 130, 56), ("T15_Pillar", 160, 56), ("T15_Pillar", 130, 90), ("T15_Pillar", 160, 90),
-            ("T19_Shim", 195, 56), ("T19_Shim", 195, 90), ("T20_Sleeve",195,135), ("T21_Cap",60,155),
+            ("T06_Seat", 60, 80),
+            ("T03_Hub", 144, 144),
+            ("T15_Pillar", 130, 56),
+            ("T15_Pillar", 160, 56),
+            ("T15_Pillar", 130, 90),
+            ("T15_Pillar", 160, 90),
+            ("T19_Shim", 195, 56),
+            ("T19_Shim", 195, 90),
+            ("T20_Sleeve", 195, 135),
+            ("T21_Cap", 60, 180),
         ],
         "05_V35_Base_FR_Big": [
             ("A01_Base_FR", 128, 128),
         ],
         "06_V35_Base_RL_Big": [
             ("A01_Base_RL", 128, 96),
-            ("A07_Splice", 34, 200), ("A07_Splice", 76, 200), ("A07_Splice", 118, 200), ("A07_Splice", 160, 200),
-            ("A07_Splice", 34, 230), ("A07_Splice", 76, 230), ("A07_Splice", 118, 230), ("A07_Splice", 160, 230),
+            ("A07_Splice", 34, 200),
+            ("A07_Splice", 76, 200),
+            ("A07_Splice", 118, 200),
+            ("A07_Splice", 160, 200),
+            ("A07_Splice", 34, 230),
+            ("A07_Splice", 76, 230),
+            ("A07_Splice", 118, 230),
+            ("A07_Splice", 160, 230),
         ],
         "07_V35_Base_FL_RR_Pair": [
-            ("A01_Base_FL", 68, 128), ("A01_Base_RR", 184, 108),
-            ("A07_Splice", 164, 212), ("A07_Splice", 206, 212),
-            ("A07_Splice", 164, 236), ("A07_Splice", 206, 236),
+            ("A01_Base_FL", 68, 128),
+            ("A01_Base_RR", 184, 108),
+            ("A07_Splice", 164, 212),
+            ("A07_Splice", 206, 212),
+            ("A07_Splice", 164, 236),
+            ("A07_Splice", 206, 236),
         ],
         "08_V35_Deck_FR_Big": [
             ("A02_Deck_FR", 128, 128),
         ],
         "09_V35_Deck_RL_Big": [
             ("A02_Deck_RL", 128, 96),
-            ("A07_Splice", 34, 200), ("A07_Splice", 76, 200), ("A07_Splice", 118, 200),
+            ("A07_Splice", 34, 200),
+            ("A07_Splice", 76, 200),
+            ("A07_Splice", 118, 200),
         ],
         "10_V35_Deck_FL_RR_Pair": [
-            ("A02_Deck_FL", 68, 128), ("A02_Deck_RR", 184, 128),
+            ("A02_Deck_FL", 68, 128),
+            ("A02_Deck_RR", 184, 128),
         ],
         "11_V35_Top_Brace_Left_Channels": [
             ("A06_Brace_L", 90, 90),
-            ("G05_Return", 128, 186), ("G05_Return", 128, 208), ("G05_Return", 128, 230),
+            ("G05_Return", 128, 186),
+            ("G05_Return", 128, 208),
+            ("G05_Return", 128, 230),
         ],
         "12_V35_Top_Brace_Right_Channels": [
             ("A06_Brace_R", 92, 110),
-            ("G05_Return", 128, 224), ("G05_Return", 128, 242),
+            ("G05_Return", 128, 224),
+            ("G05_Return", 128, 242),
         ],
-        "13_V35_Enclosure_Channels_11pcs": [
-            ("G05_Return", 128, 18 + 20 * i) for i in range(11)
-        ],
+        "13_V35_Enclosure_Channels_11pcs": [("G05_Return", 128, 18 + 20 * i) for i in range(11)],
         "14_V35_Wiring_Safety_Specimens": [
-            ("P10_Control", 72, 60), ("E05_Baffle", 174, 44), ("E06_Hood", 174, 98),
-            ("P11_Clip", 26, 130), ("P11_Clip", 60, 130), ("P11_Clip", 94, 130),
-
-            ("X02_HoleSlotGauge", 68, 200), ("X03_FreeformTest", 176, 198),
+            ("P10_Control", 72, 60),
+            ("E05_Baffle", 174, 44),
+            ("E06_Hood", 174, 98),
+            ("P11_Clip", 26, 130),
+            ("P11_Clip", 60, 130),
+            ("P11_Clip", 94, 130),
+            ("X02_HoleSlotGauge", 68, 200),
+            ("X03_FreeformTest", 176, 198),
         ],
         "14B_V35_Shell_Hall": [
-            ("G09_Support", 68,54), ("T10_HallClip",158,54),
-            *[("P12_Corner", x,y) for x in (28,60,92,124,156,188,220) for y in (100,145)],
-            *[("A08_Riser", x,195) for x in (55,98,141,184)],
-            ("P12_Corner",228,45),("P12_Corner",228,195),
+            ("G09_Support", 68, 54),
+            ("T10_HallClip", 158, 54),
+            *[("P12_Corner", x, y) for x in (28, 60, 92, 124, 156, 188, 220) for y in (100, 145)],
+            *[("A08_Riser", x, 195) for x in (55, 98, 141, 184)],
+            ("P12_Corner", 228, 45),
+            ("P12_Corner", 228, 195),
         ],
         "15_V35_Optional_Printed_2020_HalfPosts": [
             ("A05_2020_PrintHalf", 128, 30 + 36 * i) for i in range(6)
@@ -525,7 +699,7 @@ def main():
             reopen = json.loads((ROOT/"evidence"/(name+"_reopen.json")).read_text("utf-8"))
             assert not reopen["errors"] and all(p["solve"] and not p.get("interference") for p in reopen["poses"])
     final_val = {
-        "version": "V3.5_ZeroCNC_3DPrint",
+        "version": "V3.5_X42S_42ZDT48A",
         "solidworks_parts_verified": len(spec),
         "pla_unique_parts": sum(1 for v in spec.values() if v["mat"] == "PLA"),
         "cnc_custom_metal_parts": 0,
@@ -533,7 +707,13 @@ def main():
         "solidworks_check_R_interference_count": len(check_sw["interference"]),
         "solidworks_full_bbox_mm": full_reopen.get("bbox_mm"),
         "solidworks_motion_poses_verified": len(check_reopen["poses"]),
-        "solidworks_motion_max_angle_err_deg": round(max(abs(((p["readback_deg"] - p["command_deg"] + 180) % 360) - 180) for p in check_reopen["poses"]), 6),
+        "solidworks_motion_max_angle_err_deg": round(
+            max(
+                abs(((p["readback_deg"] - p["command_deg"] + 180) % 360) - 180)
+                for p in check_reopen["poses"]
+            ),
+            6,
+        ),
         "stl_count": len(stl_rep),
         "stl_watertight_count": sum(1 for v in stl_rep.values() if v["watertight"]),
         "step_count": len(step_rep),
@@ -541,8 +721,10 @@ def main():
         "sightlines": sight_rep,
         "mass_budget": mass_rep,
         "catalog_instances_including_alternatives": len(plates_rep),
-        "print_kit_3mf_items": sum(1 for r in plates_rep if not r[0].startswith(("01_","04_","14_","15_"))),
-        "installed_pla": sum(1 for a in items if spec[a["k"]]["mat"]=="PLA"),
+        "print_kit_3mf_items": sum(
+            1 for r in plates_rep if not r[0].startswith(("01_", "04_", "14_", "15_"))
+        ),
+        "installed_pla": sum(1 for a in items if spec[a["k"]]["mat"] == "PLA"),
         "reused_instances": 22,
     }
     (ROOT / "evidence" / "final_validation_v3.json").write_text(json.dumps(final_val, indent=2, ensure_ascii=False), encoding="utf-8")

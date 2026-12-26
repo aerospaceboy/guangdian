@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3.5 · 42ZDT48A 断电试配</title>
+<style>
+*{box-sizing:border-box}
+body{background:#edf2f3;margin:0;color:#173548;font:15px/1.6 'Microsoft YaHei',sans-serif}
+main{max-width:1140px;margin:22px auto;padding:0 18px}header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:.2px}h2{font-size:18px;margin-bottom:8px}header p,small{color:#526979}
+a{color:#087569}button{font:inherit;color:#125568;background:white;border-radius:6px;border:1px solid #acbfc8;padding:6px 15px;cursor:pointer}button:hover{border-color:#005f63}
+.badge{font: bold 13px/2 Consolas,monospace;color:#007163;letter-spacing:1px}
+section{background:white;border:1px solid #d4e0e4;border-radius:10px;padding:18px}
+.columns{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #dfebee;padding:5px 6px;text-align:left;vertical-align:middle}
+th{color:#546a79;font-weight:normal;background:#f3f7f8}td:last-child,th:last-child{text-align:right}
+input{width:84px;font:15px Consolas,monospace;border-radius:5px;border:1px solid #a4b9bf;padding:6px;background:#fbfdfd;color:#193951}
+input:focus{background:#fff;outline:2px solid #228776}
+#results td{padding:10px 5px;font-size:15px}#results td:last-child{white-space:nowrap;font:600 18px Consolas,monospace}
+#results small{display:block;font-size:12px}.risk, .risk small{color:#9c2917;background:#fff0eb}
+.warn,.warn small{color:#8b4802;background:#fff5db}
+#note{background:#e1f3f0;color:#006655;border-left:4px solid #087a68;padding:10px;margin:10px 0}
+#note.risk{background:#fff0eb;color:#982810;border-color:#b34126}
+#note.warn{background:#fff5db;color:#8b4802;border-color:#a96212}
+ul{margin:6px 0;padding-left:20px}footer{font-size:13px;color:#526979;margin:12px 0}
+@media(max-width:840px){.columns{grid-template-columns:1fr}main{padding:0 10px}section{padding:12px}}
+@media print{@page{size:A4 landscape;margin:8mm}body{background:white}body,td,th,#results td{font-size:11px!important}main{margin:0;max-width:none}.columns{grid-template-columns:1fr 1fr;margin:6px 0}header div:last-child,footer{display:none}section{padding:8px}td,th,#results td{padding:2px 4px}input{font-size:12px;padding:2px}h1,h2{font-size:16px}#results small{font-size:10px}*{print-color-adjust:exact}}
+</style>
+<main>
+<header><div><div class="badge">OPTO3D　 /　 V3.5　·　X42S</div>
+<h1>42ZDT48A 断电试配记录</h1>
+<p>单位为毫米。先量实物，再按下表核对。留空项使用模型参考值。</p></div>
+<div><button type="button" onclick="window.print()">打印记录</button> <button type="button" id="reset">清空实测</button></div></header>
+<div class="columns">
+<section>
+<h2>01　从同一基准量取尺寸</h2>
+<table><thead><tr><th>位置</th><th>参考</th><th>实测</th></tr></thead><tbody id="inputs"></tbody></table>
+<small>安装面取电机正面平面，避开 Ø22 止口。底板上表面为高度零点。量尾部时装好插头，计入硬弯和所有凸出物。使用四根柱分别复算，记录最小净距。</small>
+</section>
+<section aria-live="polite">
+<h2>02　检查轴向余量</h2>
+<p id="note"></p>
+<table id="results"><thead><tr><th>检查项与算法</th><th>结果 / mm</th></tr></thead><tbody></tbody></table>
+<small>红色表示零余量、尺寸冲突或无有效旋入，橙色表示余量小于模型参考或超出图示范围。正值仍需考虑板翘、轴跳、安装偏差和线束。螺纹底隙需另扣攻牙退刀和孔底无效牙。</small>
+</section></div>
+<section><h2>03　现场复核</h2>
+<ul>
+<li>先拆带断电试滑。确认后、右两侧插头在 ±4 行程内均不顶柱、不压线。尾端按最低点覆盖后螺钉保守估算，如有负值，先检查横向位置及实物干涉。</li>
+<li>仅适用于两轮总厚 15、挡边厚 2、带宽 9，按带向下偏 1 的极限位置计算。核对顶丝落在 D 轴扁位内、两轮中面对齐。张力按厂家要求设置。</li>
+<li>使用 06 后螺钉沉孔、09 轴端盲槽，装机槽口向下。模型仅计算轴向尺寸，未核对侧向、受力、牙型与安全防护。发现顶底或摩擦时保持断电。</li></ul>
+</section>
+<footer>仅在此页本地计算，刷新后不保留数值。可打印留档。　<a href="../11_装配说明/V35_装配与调试说明.md">装配说明</a>　<a href="../09_完整BOM采购清单/V35_紧固件逐处核算.csv">紧固件核算</a></footer>
+</main>
+<script>
+const specs = [
+ ['rear','安装面至驱动板和线束最低点',68],
+ ['shaft','安装面至轴尖',22.5],
+ ['pillar','T15 柱高',70.5],
+ ['bridge','T14 厚度',6],
+ ['bolt','后中央螺头高出底板量',0.8],
+ ['deck','底板至隔板下平面',93.5],
+ ['slot','09 盲槽深度',1.5],
+ ['pulley','底板至小轮下挡边底面',77],
+ ['head','电机 M3 螺头高度',1.4],
+ ['washer','电机 M3 平垫厚度',0.6],
+ ['length','电机螺钉头下长度',10],
+ ['depth','电机 M3 有效牙深',4]
+];
+const inputs = document.querySelector('#inputs');
+const results = document.querySelector('#results tbody');
+const note = document.querySelector('#note');
+for(const [id,label,reference] of specs){
+ const row=inputs.insertRow();
+ row.innerHTML='<td><label for="'+id+'">'+label+'</label></td><td>'+reference+'</td><td><input type="number" step="any" min="0" id="'+id+'" placeholder="—" autocomplete="off"></td>';
+}
+function calculate(v){
+ const engagement=v.length-v.washer-v.bridge;
+ return [
+  ['尾部至底板','柱高 − 尾部总长',v.pillar-v.rear,2.5],
+  ['尾部至后中央螺头','尾部至底板 − 螺头突出量',v.pillar-v.rear-v.bolt,1.7],
+  ['轴尖至盲槽底','隔板高度 + 槽深 − 柱高 − 轴伸',v.deck+v.slot-v.pillar-v.shaft,1.5],
+  ['轴尖高出小轮','柱高 + 轴伸 − 小轮底高 − 15',v.pillar+v.shaft-v.pulley-15,.5],
+  ['小轮下挡边至桥板','小轮底高 − 柱高 − 桥板厚度',v.pulley-v.pillar-v.bridge,.5],
+  ['带下边至电机螺头','小轮底高 + 2 − 柱高 − 桥板 − 平垫 − 头高',v.pulley+2-v.pillar-v.bridge-v.washer-v.head,.5],
+  ['M3 旋入长度','头下长 − 桥板 − 平垫',engagement,3.4],
+  ['M3 牙底余量','有效牙深 − 旋入长度',v.depth-engagement,.6]
+ ];
+}
+function recalc(){
+ const v={};
+ let used=0;
+ results.replaceChildren();
+ for(const [id,,reference] of specs){
+  const el=document.getElementById(id);
+  if(!el.validity.valid || (el.value!=='' && (el.valueAsNumber>200 || (el.valueAsNumber===0 && !['washer','bolt','slot'].includes(id))))){
+    note.className='risk'; note.textContent='请核对输入值与毫米单位，当前结果已暂停。'; return;
+  }
+  if(el.value!=='') used++;
+  v[id]=el.value===''?reference:el.valueAsNumber;
+ }
+ const reasons=[];
+ if(v.shaft<22||v.shaft>23) reasons.push('轴伸超出 22–23');
+ if(v.head>1.4) reasons.push('螺头高于 1.4');
+ if(v.slot>=3) reasons.push('槽深达到隔板厚度');
+ if(v.depth<4) reasons.push('有效牙深小于 4');
+ let critical=false, caution=reasons.length>0;
+ for(const [key,expr,raw,target] of calculate(v)){
+  const tr=results.insertRow();
+  const value=Math.round(raw*1000)/1000;
+  if(value<=0){critical=true;tr.className='risk'}
+  else if(value<target){caution=true;tr.className='warn'}
+  tr.innerHTML='<td>'+key+'<small>'+expr+'</small></td><td>'+value.toFixed(3)+'</td>';
+ }
+ const status=used===0?'全为参考值，未录入实测。':'已填 '+used+' / '+specs.length+' 项。';
+ note.className=critical?'risk':caution?'warn':'';
+ note.textContent=status+(critical?' 存在非正余量，暂停装配。':caution?' 核查偏差后再试装。':' 还需断电试滑及手转复核。')+reasons.join('，');
+}
+inputs.addEventListener('input',recalc);
+document.getElementById('reset').onclick=()=>{for(const input of inputs.querySelectorAll('input'))input.value='';recalc()};
+recalc();
+</script>
+</html>

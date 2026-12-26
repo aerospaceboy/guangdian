@@ -181,20 +181,18 @@ add(
     g="spin",
 )
 
-# 3D-Printed Reinforced Dual-6001 Bearing Cartridge (upper bore lowered 4mm to Z=-42..-34 for 15mm AF pulley!)
+# The cylinder flange rests on T21 across its full annulus. Both are
+# flat-bed prints. Keep old T07 and all axial/radial bearing datums.
 add(
     "T06_Seat",
-    "3D打印加强双6001轴承座(适配15mm AF轮)",
+    "双6001轴承座 平底厚法兰 Ø74×7",
     p,
     [
-        ring(44, 20, 62, -96.0),
-        ("fblind", "XY", -34.0, [(0, 0)], 28.10, 8),
-        ("fup", "XY", -96.0, [(0, 0)], 28.10, 16),
-        ("fup", "XY", -96.0, circle(18, 4, 45), 4.3, 6.6),
-        ring(45, 42.4, 3, -99.0),
-        ring(74, 42.4, 10, -109.0),
-        facehole("YZ", 39, 4.6, [(0,-101.0)]),
-        drill(5.4, circle(28, 4, 45), -95.0),
+        ring(74, 24.4, 7, -96),
+        ring(44, 24.4, 55, -89),
+        ("fblind", "XY", -34, [(0, 0)], 28.10, 8),
+        ("fup", "XY", -96, [(0, 0)], 28.10, 16),
+        drill(5.4, circle(28, 4, 45), -88),
     ],
     g="drive",
 )
@@ -204,11 +202,14 @@ add("T17_Collar", "实购 SCCAW-Φ12×20×8 止动环", st, [ring(20, shaft, 8)]
 # T19 is the installed upper inner-race spacer. Print one spare per set.
 add("T19_Shim","上内圈隔套 Ø15×12.3×2",p,[ring(15,12.3,2,-34)],g="spin")
 add("T20_Sleeve","下内圈限位套 Ø15×12.3×8.8",p,[ring(15,12.3,8.8,-96.8)],g="spin")
-add("T21_Cap","静止下压盖 Ø41.6×23×2.5",p,
-    [ring(41.6,23,2.5),drill(3.5,circle(18,4,45),3)],(0,0,-98.5))
-for x,y in circle(18,4,45):
-    add("S17_Cap","压盖 M3×8 头径≤5.5",st,bolt_ops(3,8,5.5,2.5),(x,y,-98.5),"bolt",180)
-    add("S18_SeatInsert","压盖及托盘 M3 滚花嵌件 L6 (包络)", "Brass",[ring(4.2,3.1,6)],(x,y,-96),"bolt")
+# Lower static foot and cap are one piece. No hot inserts in the bearing seat.
+add(
+    "T21_Cap",
+    "轴承座承力底环兼下压盖 Ø74×23.6×13",
+    p,
+    [ring(74, 23.6, 13), drill(5.4, circle(28, 4, 45), 14), facehole("YZ", 39, 6.4, [(0, 8.1)])],
+    (0, 0, -109),
+)
 for x, y in circle(19, 4, 45):
     add("S09_Table", "台面低头 M4×8", st, bolt_ops(4, 8, 7.6, 2.4), (x, y, -2.65), "spin")
 
@@ -231,28 +232,60 @@ add(
     (0, 82, -12.5),
 )
 
-# Motor sub-assembly lowered 4.0mm (bridge Z=-38.5..-32.5) for real 15.0mm 3M16-11AF pulley!
+# 42ZDT48A vendor drawing. Front face, not pilot end, is the axial datum.
+# Rear shell/plug shapes are clearance assumptions, not supplier dimensions.
 motor_start = len(items)
+motor = cfg["motor_drawing"]
+half_pitch = motor["pitch"] / 2
+z_face = -38.5
+z_rear = z_face - cfg["motor_L"]
+z_tip = z_face + motor["extension"]
 add(
     "T11_Emm42",
-    "张大头 42 Emm_V5.0 机身暂定",
+    "张大头 42ZDT48A 机身48 / 不含驱动板",
     "Motor",
     [
-        box(42, 42, cfg["motor_L"], -38.5 - cfg["motor_L"]),
-        cy(22, 2, -38.5),
-        ("fblind", "XY", -38.5, grid([-15.5, 15.5], [-15.5, 15.5]), 3, 4),
-        drill(5, [(0, 0)], -36.5),
+        box(motor["body_width"], motor["body_width"], cfg["motor_L"], z_rear),
+        cy(motor["pilot_d"], motor["pilot_h"], z_face),
+        (
+            "fblind",
+            "XY",
+            z_face,
+            grid([-half_pitch, half_pitch], [-half_pitch, half_pitch]),
+            3,
+            motor["thread_min"],
+        ),
+        drill(motor["shaft_d"], [(0, 0)], z_face + motor["pilot_h"]),
     ],
     (C, 0, 0),
 )
 add(
     "T18_Driver",
-    "Emm V5.0 尾板与侧插包络",
+    "X42S 尾板与后/右双侧接头假设包络",
     "Driver",
-    [box(44, 44, cfg["motor_driver"]), box(14, 20, 10, 4, 29)],
-    (C, 0, -38.5 - cfg["motor_L"] - cfg["motor_driver"]),
+    [box(44, 44, cfg["motor_driver"]), box(14, 20, 10, 4, 29), box(28, 14, 10, 4, 0, 29)],
+    (C, 0, z_rear - cfg["motor_driver"]),
 )
-add("T12_Axis", "电机轴参考", st, [cy(5, 21.5, -38.5)], (C, 0, 0))
+add(
+    "T12_Axis",
+    "电机 D 轴 Ø5 伸出22.5±0.5 扁位18",
+    "Steel",
+    [
+        cy(motor["shaft_d"], motor["extension"], z_face),
+        (
+            "blind_rect",
+            "XY",
+            z_tip,
+            motor["flat_height"] - motor["shaft_d"] / 2,
+            4,
+            -4,
+            4,
+            motor["flat_length"],
+            True,
+        ),
+    ],
+    (C, 0, 0),
+)
 add(
     "T13_Pin",
     "实购 3M16-11AF-孔5 主动轮(15mm厚)",
@@ -278,7 +311,14 @@ for x, y in grid([-29, 29], [-25, 25]):
     add("T15_Pillar", "桥板让位隔柱 L70.5 / Ø7.4腰", p, [ring(12,4.5,1.5),ring(7.4,4.5,22,1.5),ring(10,4.5,47,23.5)], (C + x, y, -109.0))
 add("T16_Belt", "实购 盖茨 384-3M-9 同步带", "Belt", [("belt", u_pul, r_pul, C, 1.8, 9.0)], (0, 0, -29.0))
 for x, y in grid([-15.5, 15.5], [-15.5, 15.5]):
-    add("S12_Motor", "电机低头锁紧 M3×10", st, bolt_ops(3, 10, 5.5, 2.4), (C + x, y, -31.9), "bolt")
+    add(
+        "S12_Motor",
+        "电机超低头 M3×10 头Ø5.5×1.4",
+        st,
+        bolt_ops(3, 10, 5.5, 1.4),
+        (C + x, y, -31.9),
+        "bolt",
+    )
     add("S19_MotorWasher", "电机 M3 平垫 Ø7×0.6", st,[ring(7,3.3,.6)],(C+x,y,-32.5),"bolt")
 
 for it in items[motor_start:]:
@@ -410,6 +450,9 @@ for tname, (x0, x1, y0, y1, tdesc) in TILES.items():
         ops.append(drill(4.5, m4_pts, -107.0))
     if x0 < 135.0 < x1 and y0 < -195.0 < y1:
         ops += [drill(18.0, [(135.0, -195.0)], -107.0),drill(3.5,gland_fix,-107.)]
+    if tname == "RL":
+        # Countersink only the rear inverted splice fastener under the driver.
+        ops.append(("fblind", "XY", -109, [(0, -94)], 9.6, 1.2))
     # Solid opaque floor. Only cable exit is under a closed, side-fed baffle.
     ops.append(drill(3.5,pts_in_tile(bottom_fix,x0,x1,y0,y1),-107))
     add(f"A01_Base_{tname}", f"3D打印底板-{tdesc} 6mm(PLA+)", p, ops, g="frame")
@@ -434,6 +477,12 @@ for tname, (x0, x1, y0, y1, tdesc) in TILES.items():
     for pname, (px, py), poly in post_cutouts:
         if x0 < px < x1 and y0 < py < y1:
             ops.append(("polycut", -11.0, poly))
+    if tname == "RL":
+        relief = cfg["x42s_recess"]
+        h = relief["travel"] / 2
+        ops.append(
+            ("slot_up", "XY", -15.5, [((0, -C - h), (0, -C + h))], relief["width"], relief["depth"])
+        )
     # Omit coaxial cutouts; retain the wiring gland only.
     add(f"A02_Deck_{tname}", f"3D打印隔板-{tdesc} 3mm(PLA+)", p, ops, g="frame")
 
@@ -483,6 +532,16 @@ BRACE_SPLICES = [
 ]
 brace_splice_pts = splice_holes(BRACE_SPLICES)
 
+# Reinforce the inside of the diagonal before notching its outside.
+# The outward mouth allows fitting the brace around a connected harness.
+exit_cfg = cfg["laser_exit"]
+wire_end = np.array(exit_cfg["root"], float)
+u = np.array([cos(radians(ang_diag)), sin(radians(ang_diag))])
+n = np.array([-u[1], u[0]])
+pad = [
+    tuple((wire_end + u * x + n * y).tolist())
+    for x, y in [(-27, -6), (27, -6), (27, 5), (13, 21), (-13, 21), (-27, 5)]
+]
 brace_L_ops = [
     ("poly", "XY", 357.0, outer_tri, 6.0),
     ("polycut", 365.0, inner_tri),
@@ -501,7 +560,13 @@ brace_R_ops = [
     ("fblind","XY",363,[pt for pt in brace_splice_pts if pt[0] > 0],9,1.8),
     ("fblind","XY",363,[pt for pt in post_anchors if pt[0] > 0],12,2.5),
 ]
-add("A06_Brace_L", "3D打印顶部三角拉板-左半 6mm(PLA+)", p, brace_L_ops, g="frame")
+brace_L_ops.extend(
+    [
+        ("poly", "XY", 357.0, pad, 6.0),
+        slot("XY", 365, [(tuple(exit_cfg["mouth"]), tuple(exit_cfg["root"]))], exit_cfg["width"]),
+    ]
+)
+add("A06_Brace_L", "顶部左拉板 6mm 加强开口线槽", p, brace_L_ops, g="frame")
 add("A06_Brace_R", "3D打印顶部三角拉板-右半 6mm(PLA+)", p, brace_R_ops, g="frame")
 for sx, sy, ang in BRACE_SPLICES:
     place("A07_Splice", (sx, sy, 353.0), "frame", 0.0, ang)
@@ -627,7 +692,17 @@ for name, (v, az, pitch, sgn) in layout.items():
 
     for dz in (-14, 14):
         add("S04_Slide", "滑槽螺栓 M5×20", st, bolt_ops(5, 20.0, 8.5, 4.0), pos_local(v, az, sgn * 24.7, -21.0, v[2] + dz), "bolt", 0, az, -sgn * 90)
-        add("S20_SlideShim","滑槽调节垫 Ø9×5.3×0.6",st,[ring(9,5.3,.6)],pos_local(v,az,sgn*24.7,-21,v[2]+dz),"bolt",0,az,sgn*90)
+        add(
+            "S20_SlideShim",
+            "滑槽调节垫 Ø8.5×5.3×0.6",
+            st,
+            [ring(8.5, 5.3, 0.6)],
+            pos_local(v, az, sgn * 24.7, -21, v[2] + dz),
+            "bolt",
+            0,
+            az,
+            sgn * 90,
+        )
         add("S10_Tnut", "2020 槽螺母 M5", st, [box(2.0, 8.2, 10.0, -5.0, 0, 0), facehole("YZ", 2, 5, [(0, 0)])], pos_local(v, az, sgn * 43.7, -21.0, v[2] + dz), "bolt", 0, az)
 
     for s in (-1, 1):
@@ -649,7 +724,7 @@ tray_ops.append(("fblind","XY",11,pcb_holes,4.3,6.6))
 for dx,dy in pcb_holes:
     x,y=stm_xy[0]+dx,stm_xy[1]+dy
     add("S24_PCB","控制板 M3×6 头Ø6×2",st,bolt_ops(3,6,6,2),(x,y,-96.4),"bolt")
-    place("S18_SeatInsert",(x,y,-104),"bolt")
+    add("S18_SeatInsert", "托盘及走线罩 M3 嵌件 L6", "Brass", [ring(4.2, 3.1, 6)], (x, y, -104), "bolt")
 add("P10_Control", "控制板可拆PLA支架", p, tray_ops, (stm_xy[0], stm_xy[1], -109.0), "electric")
 
 add("E04_Boot", "不透光双层穿线胶套", "Seal", [ring(17.8, 10, 4)], (135, -195, -114.0), "electric")
@@ -668,7 +743,14 @@ for key,height,z,rx in (("E05_Baffle",36,-51.5,0), ("E06_Hood",27,-82,180)):
         if rx:
             place("S23_Floor",(x,y,-115),"bolt",180)
         else:
-            place("S17_Cap",(x,y,-12.5),"bolt")
+            add(
+                "S17_Cap",
+                "隔板走线罩 M3×8 头Ø5.5×2.5",
+                st,
+                bolt_ops(3, 8, 5.5, 2.5),
+                (x, y, -12.5),
+                "bolt",
+            )
 
 clip_ops = [box(6, 18, 20, 0, 3), box(10, 14, 4, 0, 10.5), box(10, 14, 4, 16, 10.5), facehole("YZ", 7, 5.4, [(0, 10)])]
 for name, (v, az, pitch, sgn) in layout.items():
@@ -795,11 +877,18 @@ add(
 )
 
 # 8. Fastener stacks. Threaded pairs use nominal smooth envelopes.
-# Seat through-bolts from below. Washer OD10 clears the OD45 lower step.
+# Seat through-bolts from below. Washer OD10 clears the OD44 body.
 for x,y in circle(28,4,45):
-    add("B01_Seat","轴承座 M5×25 低头 Ø9×3.5",st,bolt_ops(5,25,9,3.5),(x,y,-115),"bolt",180)
-    add("B01_Washer","M5 平垫 Ø10×5.3×1",st,[ring(10,5.3,1)],(x,y,-99),"bolt")
-    add("B01_Nut","M5 防松螺母 AF8×5",st,[("poly","XY",0,circle(8/sqrt(3),6,30),5),drill(5,[(0,0)],6)],(x,y,-98),"bolt")
+    add("B01_Seat", "轴承座 M5×35 低头 Ø9×3.5", st, bolt_ops(5, 35, 9, 3.5), (x, y, -115), "bolt", 180)
+    add("B01_Washer", "M5 平垫 Ø10×5.3×1", st, [ring(10, 5.3, 1)], (x, y, -89), "bolt")
+    add(
+        "B01_Nut",
+        "M5 防松螺母 AF8×5",
+        st,
+        [("poly", "XY", 0, circle(8 / sqrt(3), 6, 30), 5), drill(5, [(0, 0)], 6)],
+        (x, y, -88),
+        "bolt",
+    )
 
 # Standard M4 with 7 mm AF through nut. Do not count a blind thread as a nut.
 def m4_stack(pt,z,length,top,down=False,head=2.4):
@@ -814,7 +903,7 @@ for pt in corners:
     m4_stack(pt,-115,115,-12.5)
 for pt in base_splice_pts:
     if pt[0] == 0:
-        m4_stack(pt,-109,14,-119,True,2)
+        m4_stack(pt, -110.2 if pt[1] == -94 else -109, 14, -119, True, 2)
     else:
         m4_stack(pt,-115,16,-105)
 for pt in deck_splice_pts:

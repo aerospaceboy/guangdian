@@ -1,5 +1,5 @@
 {
-  "version": "V3.5_ZeroCNC_3DPrint",
+  "version": "V3.5_X42S_42ZDT48A",
   "solidworks_parts_verified": 105,
   "pla_unique_parts": 39,
   "cnc_custom_metal_parts": 0,
@@ -31,11 +31,11 @@
     }
   },
   "mass_budget": {
-    "cad_mass_kg": 5.648,
+    "cad_mass_kg": 5.646,
     "aux_mass_kg": 0.673,
-    "total_mass_kg": 6.321,
+    "total_mass_kg": 6.319,
     "al_mass_kg": 2.138,
-    "pla_mass_kg": 1.907
+    "pla_mass_kg": 1.931
   },
   "catalog_instances_including_alternatives": 127,
   "print_kit_3mf_items": 81,

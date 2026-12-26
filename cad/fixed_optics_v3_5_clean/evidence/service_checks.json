@@ -66,8 +66,69 @@
     "hub_envelope": [
       [
         "c",
-        56,
+        57,
         9,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ],
+    "hub_path": [
+      [
+        "c",
+        57,
+        80,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ],
+    "wire_peak": [
+      [
+        "c",
+        6,
+        6,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ],
+    "wire_drop": [
+      [
+        "c",
+        6,
+        55.5,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ],
+    "wire_corridor": [
+      [
+        "b",
+        45,
+        8,
+        9.5,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ],
+    "shaft_limit": [
+      [
+        "c",
+        5,
+        23,
         [
           0,
           0
@@ -211,7 +272,7 @@
   },
   "stages": {
     "retainer_before_base": {
-      "instances": 16,
+      "instances": 8,
       "parts": {
         "T01_Bearing": 2,
         "T02_Spindle": 1,
@@ -219,13 +280,11 @@
         "T07_Retainer": 1,
         "T17_Collar": 1,
         "T20_Sleeve": 1,
-        "T21_Cap": 1,
-        "S17_Cap": 4,
-        "S18_SeatInsert": 4
+        "T21_Cap": 1
       },
       "probes": [
         {
-          "k": "bit4",
+          "k": "bit5",
           "pos": [
             10.1,
             0,
@@ -239,48 +298,12 @@
         {
           "k": "bit5",
           "pos": [
-            12.727922061357857,
-            12.727922061357857,
-            -101.05
+            -10.1,
+            0,
+            -100.9
           ],
-          "rx": 180,
-          "ry": 0,
-          "rz": 0,
-          "g": "gauge"
-        },
-        {
-          "k": "bit5",
-          "pos": [
-            -12.727922061357855,
-            12.727922061357857,
-            -101.05
-          ],
-          "rx": 180,
-          "ry": 0,
-          "rz": 0,
-          "g": "gauge"
-        },
-        {
-          "k": "bit5",
-          "pos": [
-            -12.727922061357859,
-            -12.727922061357855,
-            -101.05
-          ],
-          "rx": 180,
-          "ry": 0,
-          "rz": 0,
-          "g": "gauge"
-        },
-        {
-          "k": "bit5",
-          "pos": [
-            12.727922061357852,
-            -12.727922061357859,
-            -101.05
-          ],
-          "rx": 180,
-          "ry": 0,
+          "rx": 0,
+          "ry": -90,
           "rz": 0,
           "g": "gauge"
         }
@@ -289,7 +312,7 @@
       "errors": []
     },
     "seat_before_pulley": {
-      "instances": 32,
+      "instances": 24,
       "parts": {
         "T01_Bearing": 2,
         "T02_Spindle": 1,
@@ -298,8 +321,6 @@
         "T17_Collar": 1,
         "T20_Sleeve": 1,
         "T21_Cap": 1,
-        "S17_Cap": 4,
-        "S18_SeatInsert": 4,
         "A01_Base_FL": 1,
         "A01_Base_FR": 1,
         "A01_Base_RL": 1,
@@ -314,7 +335,7 @@
           "pos": [
             19.79898987322333,
             19.79898987322333,
-            -97.95
+            -87.95
           ],
           "rx": 0,
           "ry": 0,
@@ -326,7 +347,7 @@
           "pos": [
             -19.798989873223327,
             19.79898987322333,
-            -97.95
+            -87.95
           ],
           "rx": 0,
           "ry": 0,
@@ -338,7 +359,7 @@
           "pos": [
             -19.798989873223334,
             -19.798989873223327,
-            -97.95
+            -87.95
           ],
           "rx": 0,
           "ry": 0,
@@ -350,7 +371,7 @@
           "pos": [
             19.798989873223327,
             -19.798989873223334,
-            -97.95
+            -87.95
           ],
           "rx": 0,
           "ry": 0,
@@ -490,20 +511,20 @@
       "errors": []
     },
     "hub_before_table": {
-      "instances": 74,
+      "instances": 17,
       "parts": {
+        "T01_Bearing": 2,
         "T02_Spindle": 1,
+        "T06_Seat": 1,
+        "T07_Retainer": 1,
+        "T17_Collar": 1,
+        "T20_Sleeve": 1,
+        "T21_Cap": 1,
         "T03_Hub": 1,
         "T05_Pulley": 1,
+        "T19_Shim": 1,
         "S15_Pinch": 1,
-        "S16_Nut": 63,
-        "T09_Hall": 1,
-        "T10_HallClip": 1,
-        "A04_Lip": 1,
-        "A02_Deck_FL": 1,
-        "A02_Deck_FR": 1,
-        "A02_Deck_RL": 1,
-        "A02_Deck_RR": 1
+        "S16_Nut": 5
       },
       "probes": [
         {
@@ -524,6 +545,186 @@
             22.45,
             -7.6,
             -9.1
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "g": "gauge"
+        }
+      ],
+      "interference": [],
+      "errors": []
+    },
+    "withdraw_8": {
+      "instances": 17,
+      "parts": {
+        "T01_Bearing": 2,
+        "T02_Spindle": 1,
+        "T06_Seat": 1,
+        "T07_Retainer": 1,
+        "T17_Collar": 1,
+        "T20_Sleeve": 1,
+        "T21_Cap": 1,
+        "T03_Hub": 1,
+        "T05_Pulley": 1,
+        "T19_Shim": 1,
+        "S15_Pinch": 1,
+        "S16_Nut": 5
+      },
+      "probes": [
+        {
+          "k": "jaw7",
+          "pos": [
+            30.45,
+            -7.6,
+            -9.1
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "g": "gauge"
+        }
+      ],
+      "interference": [],
+      "errors": []
+    },
+    "withdraw_35": {
+      "instances": 17,
+      "parts": {
+        "T01_Bearing": 2,
+        "T02_Spindle": 1,
+        "T06_Seat": 1,
+        "T07_Retainer": 1,
+        "T17_Collar": 1,
+        "T20_Sleeve": 1,
+        "T21_Cap": 1,
+        "T03_Hub": 1,
+        "T05_Pulley": 1,
+        "T19_Shim": 1,
+        "S15_Pinch": 1,
+        "S16_Nut": 5
+      },
+      "probes": [
+        {
+          "k": "jaw7",
+          "pos": [
+            57.45,
+            -7.6,
+            -9.1
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "g": "gauge"
+        }
+      ],
+      "interference": [],
+      "errors": []
+    },
+    "deck_over_locked_hub": {
+      "instances": 75,
+      "parts": {
+        "T09_Hall": 1,
+        "T10_HallClip": 1,
+        "A02_Deck_FL": 1,
+        "A02_Deck_FR": 1,
+        "A02_Deck_RL": 1,
+        "A02_Deck_RR": 1,
+        "A04_Lip": 1,
+        "E05_Baffle": 1,
+        "B04_M4x12": 20,
+        "B05_M3x10": 4,
+        "B05_Nut": 6,
+        "B05_M3x8": 2,
+        "A07_Splice": 10,
+        "S16_Nut": 20,
+        "E04_Boot": 1,
+        "S18_SeatInsert": 2,
+        "S17_Cap": 2
+      },
+      "probes": [
+        {
+          "k": "hub_path",
+          "pos": [
+            0,
+            0,
+            -65
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "g": "gauge"
+        }
+      ],
+      "interference": [],
+      "errors": []
+    },
+    "left_laser_wire": {
+      "instances": 18,
+      "parts": {
+        "A06_Brace_L": 1,
+        "A06_Brace_R": 1,
+        "A05_2020": 3,
+        "S13_Top": 3,
+        "P03_Fork2020_R": 2,
+        "P03_Fork2020_L": 1,
+        "P02_LaserCollar": 2,
+        "P02_LaserJaw": 2,
+        "O04_Laser": 2,
+        "G04_Roof": 1
+      },
+      "probes": [
+        {
+          "k": "wire_corridor",
+          "pos": [
+            -104,
+            -104,
+            354
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 45,
+          "g": "gauge"
+        }
+      ],
+      "interference": [],
+      "errors": []
+    },
+    "right_laser_wire": {
+      "instances": 32,
+      "parts": {
+        "A06_Brace_L": 1,
+        "A06_Brace_R": 1,
+        "A05_2020": 3,
+        "S13_Top": 3,
+        "P03_Fork2020_R": 2,
+        "S05_Pivot": 12,
+        "P03_Fork2020_L": 1,
+        "P02_LaserCollar": 2,
+        "P02_LaserJaw": 2,
+        "O04_Laser": 2,
+        "O05_Wire": 2,
+        "G04_Roof": 1
+      },
+      "probes": [
+        {
+          "k": "wire_peak",
+          "pos": [
+            92.385,
+            -98.704,
+            358.0
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "g": "gauge"
+        },
+        {
+          "k": "wire_drop",
+          "pos": [
+            89.743,
+            -106.91,
+            297.0
           ],
           "rx": 0,
           "ry": 0,
@@ -2407,7 +2608,7 @@
           "pos": [
             -15.5,
             -107.58421,
-            -29.45
+            -30.45
           ],
           "rx": 0.0,
           "ry": 0.0,
@@ -2419,7 +2620,7 @@
           "pos": [
             15.5,
             -107.58421,
-            -29.45
+            -30.45
           ],
           "rx": 0.0,
           "ry": 0.0,
@@ -2431,7 +2632,7 @@
           "pos": [
             -15.5,
             -138.58420999999998,
-            -29.45
+            -30.45
           ],
           "rx": 0.0,
           "ry": 0.0,
@@ -2443,7 +2644,7 @@
           "pos": [
             15.5,
             -138.58420999999998,
-            -29.45
+            -30.45
           ],
           "rx": 0.0,
           "ry": 0.0,
@@ -2451,6 +2652,40 @@
           "g": "gauge"
         }
       ],
+      "interference": [],
+      "errors": []
+    },
+    "belt_shift_-1": {
+      "instances": 18,
+      "parts": {
+        "T05_Pulley": 1,
+        "T13_Pin": 1,
+        "T14_Tension": 1,
+        "S12_Motor": 4,
+        "S19_MotorWasher": 4,
+        "A02_Deck_FR": 1,
+        "A02_Deck_RL": 1,
+        "B04_M4x95": 4,
+        "T16_Belt": 1
+      },
+      "probes": [],
+      "interference": [],
+      "errors": []
+    },
+    "belt_shift_+1": {
+      "instances": 18,
+      "parts": {
+        "T05_Pulley": 1,
+        "T13_Pin": 1,
+        "T14_Tension": 1,
+        "S12_Motor": 4,
+        "S19_MotorWasher": 4,
+        "A02_Deck_FR": 1,
+        "A02_Deck_RL": 1,
+        "B04_M4x95": 4,
+        "T16_Belt": 1
+      },
+      "probes": [],
       "interference": [],
       "errors": []
     },
@@ -2578,7 +2813,7 @@
           "pos": [
             -15.5,
             -103.58421,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2590,7 +2825,7 @@
           "pos": [
             15.5,
             -103.58421,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2602,7 +2837,7 @@
           "pos": [
             -15.5,
             -134.58420999999998,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2614,7 +2849,7 @@
           "pos": [
             15.5,
             -134.58420999999998,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2651,6 +2886,43 @@
       "errors": [],
       "center_mm": 119.08421,
       "theoretical_path_mm": 376.1975
+    },
+    "shaft_max_-4": {
+      "instances": 54,
+      "parts": {
+        "T14_Tension": 1,
+        "T15_Pillar": 4,
+        "A01_Base_RL": 1,
+        "A02_Deck_RL": 1,
+        "E03_STM32": 1,
+        "P10_Control": 1,
+        "B04_M4x95": 4,
+        "A07_Splice": 5,
+        "S16_Nut": 17,
+        "B04_M4x16": 6,
+        "B04_M4x14": 2,
+        "T11_Emm42": 1,
+        "T18_Driver": 1,
+        "T13_Pin": 1,
+        "S12_Motor": 4,
+        "S19_MotorWasher": 4
+      },
+      "probes": [
+        {
+          "k": "shaft_limit",
+          "pos": [
+            0,
+            -119.08421,
+            -38.5
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "g": "gauge"
+        }
+      ],
+      "interference": [],
+      "errors": []
     },
     "travel_-3": {
       "instances": 55,
@@ -2759,7 +3031,7 @@
           "pos": [
             -15.5,
             -107.58421,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2771,7 +3043,7 @@
           "pos": [
             15.5,
             -107.58421,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2783,7 +3055,7 @@
           "pos": [
             -15.5,
             -138.58420999999998,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2795,7 +3067,7 @@
           "pos": [
             15.5,
             -138.58420999999998,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2832,6 +3104,43 @@
       "errors": [],
       "center_mm": 123.08421,
       "theoretical_path_mm": 384.0
+    },
+    "shaft_max_+0": {
+      "instances": 54,
+      "parts": {
+        "T14_Tension": 1,
+        "T15_Pillar": 4,
+        "A01_Base_RL": 1,
+        "A02_Deck_RL": 1,
+        "E03_STM32": 1,
+        "P10_Control": 1,
+        "B04_M4x95": 4,
+        "A07_Splice": 5,
+        "S16_Nut": 17,
+        "B04_M4x16": 6,
+        "B04_M4x14": 2,
+        "T11_Emm42": 1,
+        "T18_Driver": 1,
+        "T13_Pin": 1,
+        "S12_Motor": 4,
+        "S19_MotorWasher": 4
+      },
+      "probes": [
+        {
+          "k": "shaft_limit",
+          "pos": [
+            0,
+            -123.08421,
+            -38.5
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "g": "gauge"
+        }
+      ],
+      "interference": [],
+      "errors": []
     },
     "travel_+1": {
       "instances": 55,
@@ -2940,7 +3249,7 @@
           "pos": [
             -15.5,
             -111.58421,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2952,7 +3261,7 @@
           "pos": [
             15.5,
             -111.58421,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2964,7 +3273,7 @@
           "pos": [
             -15.5,
             -142.58420999999998,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -2976,7 +3285,7 @@
           "pos": [
             15.5,
             -142.58420999999998,
-            -29.45
+            -30.45
           ],
           "rx": 0,
           "ry": 0,
@@ -3013,6 +3322,43 @@
       "errors": [],
       "center_mm": 127.08421,
       "theoretical_path_mm": 391.815
+    },
+    "shaft_max_+4": {
+      "instances": 54,
+      "parts": {
+        "T14_Tension": 1,
+        "T15_Pillar": 4,
+        "A01_Base_RL": 1,
+        "A02_Deck_RL": 1,
+        "E03_STM32": 1,
+        "P10_Control": 1,
+        "B04_M4x95": 4,
+        "A07_Splice": 5,
+        "S16_Nut": 17,
+        "B04_M4x16": 6,
+        "B04_M4x14": 2,
+        "T11_Emm42": 1,
+        "T18_Driver": 1,
+        "T13_Pin": 1,
+        "S12_Motor": 4,
+        "S19_MotorWasher": 4
+      },
+      "probes": [
+        {
+          "k": "shaft_limit",
+          "pos": [
+            0,
+            -127.08421,
+            -38.5
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "g": "gauge"
+        }
+      ],
+      "interference": [],
+      "errors": []
     }
   }
 }

@@ -2,19 +2,19 @@
   "revision": "32.5.0",
   "assemblies": {
     "check_R": {
-      "features": 502,
+      "features": 494,
       "warnings": [],
-      "resolved_instances": 506
+      "resolved_instances": 498
     },
     "full": {
-      "features": 501,
+      "features": 493,
       "warnings": [],
-      "resolved_instances": 505
+      "resolved_instances": 497
     },
     "internal": {
-      "features": 365,
+      "features": 357,
       "warnings": [],
-      "resolved_instances": 369
+      "resolved_instances": 361
     },
     "ROTOR_R": {
       "features": 34,
@@ -36,10 +36,10 @@
       "volume_mm3": 282962.718064
     },
     "A01_Base_RL": {
-      "features": 30,
+      "features": 33,
       "warnings": [],
       "bodies": 1,
-      "volume_mm3": 242485.510116
+      "volume_mm3": 242417.736538
     },
     "A01_Base_RR": {
       "features": 32,
@@ -60,10 +60,10 @@
       "volume_mm3": 132023.375736
     },
     "A02_Deck_RL": {
-      "features": 26,
+      "features": 28,
       "warnings": [],
       "bodies": 1,
-      "volume_mm3": 120479.129431
+      "volume_mm3": 120241.319707
     },
     "A02_Deck_RR": {
       "features": 28,
@@ -96,10 +96,10 @@
       "volume_mm3": 48003.197203
     },
     "A06_Brace_L": {
-      "features": 35,
+      "features": 39,
       "warnings": [],
       "bodies": 1,
-      "volume_mm3": 50094.324583
+      "volume_mm3": 49911.838922
     },
     "A06_Brace_R": {
       "features": 35,
@@ -129,7 +129,7 @@
       "features": 23,
       "warnings": [],
       "bodies": 1,
-      "volume_mm3": 713.534231
+      "volume_mm3": 909.883772
     },
     "B01_Washer": {
       "features": 20,
@@ -417,7 +417,7 @@
       "features": 23,
       "warnings": [],
       "bodies": 1,
-      "volume_mm3": 127.705741
+      "volume_mm3": 103.947447
     },
     "S13_Top": {
       "features": 23,
@@ -465,7 +465,7 @@
       "features": 20,
       "warnings": [],
       "bodies": 1,
-      "volume_mm3": 24.93325
+      "volume_mm3": 20.80991
     },
     "S21_ShellInsert": {
       "features": 20,
@@ -540,10 +540,10 @@
       "volume_mm3": 42961.006678
     },
     "T06_Seat": {
-      "features": 40,
+      "features": 32,
       "warnings": [],
       "bodies": 1,
-      "volume_mm3": 95063.718505
+      "volume_mm3": 80441.422373
     },
     "T07_Retainer": {
       "features": 21,
@@ -576,10 +576,10 @@
       "volume_mm3": 84337.420382
     },
     "T12_Axis": {
-      "features": 21,
+      "features": 24,
       "warnings": [],
       "bodies": 1,
-      "volume_mm3": 422.151513
+      "volume_mm3": 423.392592
     },
     "T13_Pin": {
       "features": 26,
@@ -612,10 +612,10 @@
       "volume_mm3": 1608.495439
     },
     "T18_Driver": {
-      "features": 23,
+      "features": 25,
       "warnings": [],
       "bodies": 1,
-      "volume_mm3": 41520.0
+      "volume_mm3": 45440.0
     },
     "T19_Shim": {
       "features": 21,
@@ -630,10 +630,10 @@
       "volume_mm3": 509.446948
     },
     "T21_Cap": {
-      "features": 23,
+      "features": 26,
       "warnings": [],
       "bodies": 1,
-      "volume_mm3": 2263.046268
+      "volume_mm3": 47407.3737
     },
     "X01_Sweep": {
       "features": 20,

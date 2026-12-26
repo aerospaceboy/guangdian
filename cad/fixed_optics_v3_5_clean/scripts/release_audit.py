@@ -173,11 +173,39 @@ def main(check_only=False):
     assert audit_print(write=False)==read("print_audit")
     result = {"constraints": baseline(), "assemblies": assembly(), "printing": plates()}
     services = read("service_checks")["stages"]
-    assert len(services) == 35 and all(
+    assert len(services) == 45 and all(
         not s["errors"] and not s["interference"] for s in services.values()
     )
     assert all(f"travel_{n:+d}" in services for n in range(-4, 5))
-    assert "gland_hoods" in services
+    assert {
+        "gland_hoods",
+        "shaft_max_-4",
+        "shaft_max_+0",
+        "shaft_max_+4",
+        "belt_shift_-1",
+        "belt_shift_+1",
+        "right_laser_wire",
+        "left_laser_wire",
+        "withdraw_8",
+        "withdraw_35",
+        "deck_over_locked_hub",
+        "retainer_before_base",
+    } <= services.keys()
+    assert not any(k.startswith("A02_") for k in services["hub_before_table"]["parts"])
+    trials = read("a1_slice")["plates"]
+    assert {k: r["count"] for k, r in trials.items()} == result["printing"]["kit"]
+    for k, row in trials.items():
+        fn = next((R / "08_打印排版3MF").glob(k + "_*.3mf"))
+        assert row["file"] == fn.name and hashlib.sha256(fn.read_bytes()).hexdigest() == row["sha256"]
+        assert row["walls"] == 4 and row["infill"] == "35%" and not row["warning"]
+    assert trials["04B"]["heights_mm"] == [2, 2, 8.8, 9, 13, 62, 70.5, 70.5, 70.5, 70.5]
+    assert trials["14B"]["heights_mm"].count(7.5) == 4
+    assert trials["14A"]["first_layer_mm2"].count(337.512) == 3
+    result["a1"] = dict(
+        plates=len(trials),
+        grams=round(sum(r["grams"] for r in trials.values()), 3),
+        hours=round(sum(r["seconds"] for r in trials.values()) / 3600, 3),
+    )
     result["operations"] = len(services)
     result["probe_instances"] = sum(len(s["probes"]) for s in services.values())
     result["fastener_stacks"] = len(JOINTS)
@@ -185,6 +213,19 @@ def main(check_only=False):
     checks = read("sweep_clearance")
     assert all(v["gap_mm"] > 0.001 for v in checks.values() if isinstance(v, dict) and "gap_mm" in v)
     assert all(v["closest"]["gap_mm"] > 0.001 for v in checks["horizontal_insertion"].values())
+    for name, limit in {
+        "shaft_23": 1.49,
+        "belt_offset_-1": 0.49,
+        "driver_joint_head": 1.69,
+        "left_laser_tail": 1.30,
+        "right_laser_tail": 0.5,
+        "deck_over_prelocked_hub": 1.35,
+        "motor_body_driver_plug": 0.53,
+        "wire_slot": 4.9,
+    }.items():
+        assert checks[name]["gap_mm"] >= limit, name
+    assert checks["prelocked_hub_radius_mm"] < 28.5 and checks["seat_interface_mm2"] > 3500
+    assert result["screws"] == 173
     result["fastener_limitations"] = (
         "Nominal thread envelopes. Check tapped depths, insert specifications and real tools before use."
     )

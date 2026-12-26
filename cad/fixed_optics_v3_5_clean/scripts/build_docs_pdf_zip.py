@@ -51,15 +51,17 @@ figcaption,.fine{font-size:8.6pt;color:#425f70;line-height:1.5;margin-top:4px}
 .metric b{display:block;font-size:15pt;color:#0a5f5e;font-family:"Segoe UI","Microsoft YaHei"}
 .svg{padding:6px;background:#eff5f6;margin:10px 0}svg{display:block;width:100%}
 svg text{font-family:'Microsoft YaHei';font-size:12px;fill:#19354a}svg .label{font-weight:bold;font-size:13px}
-.stacks td,.stacks th{font-size:8.7pt;padding:6px 5px}
+.deck .svg svg{height:202px}.deck figure img{height:147px}
+.deck p,.deck li,.deck .tips{font-size:9.3pt;line-height:1.45}
+.stacks td,.stacks th{font-size:8.7pt;padding:5px 5px}
 .stacks td:first-child{white-space:normal;min-width:102px}
 .stacks td:nth-child(n+2):nth-child(-n+5){font-family:Consolas;white-space:nowrap;text-align:center}
 .stacks small{display:block;font-size:8pt;color:#526e7a;font-family:Consolas}
 .notes p,.notes li{font-size:9.6pt;line-height:1.56}
 .notes h3{font-size:11.5pt;margin:10px 0 4px}
-.record table{font-size:8.7pt}.record td{padding:4px 6px}.record p{font-size:9.4pt;line-height:1.43}.record h2{margin-top:8px}
+.record table{font-size:8.7pt}.record td{padding:3px 6px}.record p{font-size:9.4pt;line-height:1.43}.record h2{margin-top:8px}
 .record td:last-child{width:71px}
-.record li{font-size:9.2pt;line-height:1.4;margin-bottom:4px}
+.record li{font-size:9.2pt;line-height:1.37;margin-bottom:2px}
 @media print{body{background:white}section{margin:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 """
 
@@ -122,21 +124,21 @@ def section_drawing():
     for x in (109, 147):
         rect(x, 206, 18, 16, "#515c71")
     for x in (80, 177):
-        rect(x, 54, 17, 158, "#348c89")
+        rect(x, 54, 17, 150, "#348c89")
     for x in (97, 157):
         rect(x, 72, 20, 78, "#348c89")
     for x in (45, 194):
-        rect(x, 211, 35, 26, "#348c89")
+        rect(x, 185, 35, 19, "#348c89")
     for x in (97, 167):
         rect(x, 168, 10, 36, "#46aa9a")
-    for x in (83, 166):
-        rect(x, 204, 25, 7, "#1872a1")
+    for x in (45, 171):
+        rect(x, 204, 58, 33, "#1872a1")
     for y in (54, 150):
         for x in (97, 147):
             rect(x, y, 30, 18, "#9cabb7")
         for x in (97, 117, 147, 167):
             rect(x, y, 10, 18, "#536a80")
-    rect(174, 212, 80, 5, "#ffb652")
+    rect(166, 212, 88, 5, "#ffb652")
     text(56, 265, "剖面示意 · 局部刻意放大")
     for x, y, ty, s in [
         (220, 32, 24, "T05   72T 轮，Z = −32 至 −17"),
@@ -146,8 +148,8 @@ def section_drawing():
         (177, 159, 137, "下轴承 · Z = −88 至 −80"),
         (176, 179, 160, "T07   旧压环，只接触外圈"),
         (155, 194, 183, "T20   下内圈限位套 8.8，名义留 0.10"),
-        (190, 207, 206, "T21   静止压盖，中心 Ø23 避让"),
-        (249, 214, 229, "Ø4.6 工具口 · 调整 Ø20 固定环"),
+        (190, 207, 206, "T21   厚 13 底环，中心 Ø23.6 避让"),
+        (249, 214, 229, "Ø6.4 工具口 · 调整 Ø20 固定环"),
         (251, 242, 252, "底板上表面 Z = −109，轴端高出 4"),
     ]:
         a.append(f'<path d="M{x} {y} L260 {y} L281 {ty-4} H307" stroke="#6d8995" fill="none"/>')
@@ -185,13 +187,64 @@ def deck_drawing():
             "先穿 4 颗 M3×10，在隔板底部锁螺母",
             "紫色虚线　磁标中心路径，半径 82",
             "传感器到磁标仅 0.5，实测胶层及端跳",
-            "中央 Ø60　留给法兰和侧锁工具",
-            "保持盘面横向居中，贴标前先检查座高",
+            "中央 Ø60　套过已锁紧的法兰",
+            "落板前先抽出扳手，贴标前检查座高",
         ]
     ):
         weight = 'class="label"' if i in (0, 1, 3, 5, 7) else ""
         svg.append(f'<text x="310" y="{24+i*27}" {weight}>{line}</text>')
     return '<div class="svg">' + "".join(svg) + "</svg></div>"
+
+
+def wire_drawing(report):
+    """Plan of the two routes, plus a magnified rearward projection of B."""
+    import layout as l
+
+    def points(xy):
+        return " ".join(f"{x:.3f},{y:.3f}" for x, y in xy)
+
+    wires = report["wire_centerlines_mm"]
+    s = ['<svg viewBox="0 0 680 276"><g transform="translate(184,-36) scale(1.13,-1.13)">']
+    for poly, colour in ((l.outer_tri, "#99bec6"), (l.inner_tri, "#eff5f6"), (l.pad, "#99bec6")):
+        s.append(f'<polygon points="{points(poly)}" fill="{colour}"/>')
+    slot = l.cfg["laser_exit"]
+    s.append(
+        f'<polyline points="{points([slot["root"],slot["mouth"]])}" stroke="#eff5f6" stroke-width="{slot["width"]}" stroke-linecap="round"/>'
+    )
+    for x, y in l.post_anchors:
+        s.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#355466"/>')
+    s.append(
+        '<path d="M91 -91 L126 -126 M120 -132 l12 12 M132 -132 l-12 12" fill="none" stroke="#b24835" stroke-width="2" stroke-dasharray="4 2"/>'
+    )
+    for k, colour in (("A", "#027962"), ("B", "#bb6206")):
+        line = wires[k]
+        path = points([(x, y) for x, y, z in line])
+        s.append(
+            f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'
+        )
+        x, y, z = line[-1]
+        s.append(f'<circle cx="{x}" cy="{y}" r="4" stroke="{colour}" stroke-width="2" fill="white"/>')
+    s.append(
+        '</g><text x="56" y="56" class="label">A</text><text x="303" y="56" class="label">B</text>'
+        '<text x="8" y="142">左后引出</text><text x="212" y="113">内侧下引</text>'
+        '<text x="262" y="141" style="fill:#b24835">勿镜像</text>'
+        '<text x="12" y="264" class="label">俯视 · +Y 朝上</text>'
+    )
+    s.append(
+        '<g transform="translate(416,41) scale(6.8)">'
+        '<path d="M-2 0 H34" stroke="#344e60" stroke-width=".5"/>'
+    )
+    side = points([(-y - 86, 364.5 - z) for x, y, z in wires["B"] if z >= 345] + [(20.91, 26)])
+    s.append(
+        f'<polyline points="{side}" fill="none" stroke="#bb6206" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<polyline points="{side}" fill="none" stroke="white" stroke-width=".24" stroke-dasharray=".85 .55"/></g>'
+    )
+    s.append(
+        '<text x="403" y="28" class="label">顶盖内表面 Z = 364.5</text>'
+        '<text x="405" y="152">护套末端</text><text x="590" y="89">向后弯</text>'
+        '<text x="590" y="182">向下</text><text x="402" y="264" class="label">B 侧视放大 · 向右为 −Y</text></svg>'
+    )
+    return '<div class="svg">' + "".join(s) + "</div>"
 
 
 def pages():
@@ -202,7 +255,8 @@ def pages():
     sw = data("sweep_clearance")
     holes = data("sheet_holes")
     guide = GUIDE.read_text("utf8")
-    steps = guide.split("## 装配顺序")[1].split("## 验收边界")[0]
+    motor = guide.split("## X42S 实物核对")[1].split("## 装配顺序")[0]
+    steps = guide.split("## 装配顺序")[1].split("## 双激光尾线试合")[0]
     step = re.split(r"(?m)(?=^### \d{2})", steps.strip())
     sections = [s.strip() for s in step if s.strip()]
     assert len(sections) == 13
@@ -210,14 +264,14 @@ def pages():
     p.append(
         (
             "PRINT  /  备料",
-            "V3.5 机械装配与打印手册",
+            "V3.5 机械装配与打印手册 · X42S",
             '<div class="limits">'
             + measure("已有 22 件时补打", "14 盘 · 81 件")
             + measure("封闭外廓 / mm", box)
             + measure("质量预算", f"{mass:.3f} kg")
             + "</div>"
             + callout(
-                "<b>优先试配主轴。</b> 可先打 9.5 mm 高轴承孔试片，再打 04B。已有 01 和旧 04 的 14 件，跳过 01、完整 04、15。14A 和 14B 都要打。仅在需要两件校验块时，以 14 替换 14A。",
+                "<b>先量尾板和接头，再试配主轴。</b> 电机为 42ZDT48A。已有 22 件时，按下表选盘。相对上一版，须用新版 04B、06、09、11、14A。主轴座改用四颗 M5×35，电机用超低头 M3×10。",
                 True,
             )
             + pair(
@@ -229,14 +283,86 @@ def pages():
             "",
         )
     )
+    trials = data("a1_slice")["plates"]
+    supports = trials["04B"]["support_top_z_mm"]
+    rows = []
+    for key, q in trials.items():
+        minutes = round(q["seconds"] / 60)
+        rows.append(
+            [
+                key,
+                q["count"],
+                f'{q["layer_mm"]:.2f}',
+                "开" if q["support"] else "关",
+                f'{max(q["heights_mm"]):g}',
+                f'{q["grams"]:.1f}',
+                f"{minutes//60} h {minutes%60:02d} min",
+            ]
+        )
+    p.append(
+        (
+            "SLICING  /  打印工艺",
+            "A1 离线试切与打印方向",
+            '<div class="limits">'
+            + measure("喷嘴与首层 / mm", "0.4　/　0.20")
+            + measure("含支撑的耗材估算", f'{sum(r["grams"] for r in trials.values())/1000:.3f} kg')
+            + measure("14 盘合计估时", f'{sum(r["seconds"] for r in trials.values())/3600:.1f} h')
+            + "</div>"
+            + callout(
+                f'{trials["04B"]["version"]} · A1 · PLA Basic · 4 道墙 · 35% 填充 · 自动裙边。开启支撑的盘使用普通自动支撑，可从模型上起支撑。以下数据是离线切片结果，现场须另设参数。'
+            )
+            + table(["盘号", "件数", "层高", "支撑", "最高层 Z", "耗材 / g", "估计用时"], rows)
+            + "<h3>打开 3MF 后先检查这四处</h3>"
+            + "<p>保留 mm 单位、100% 比例和原始方向。关闭重新排布、自动摆正。大板距床边最少约 7.5，核对擦嘴区域。先用同材料、同工艺打印 9.5 高的独立轴承孔试片。</p>"
+            + f"<p><b>04B</b>　T06 宽法兰贴床，四根 T15 大端朝下，高 70.5。试切支撑最高层为 T06 的 {supports['T06_Seat']}、T21 的 {supports['T21_Cap']}、T03 的 {supports['T03_Hub']}。清除孔肩、横孔、螺母槽和夹缝内支撑，试穿 Ø5 工具杆。</p>"
+            + "<p><b>06 和 09</b>　后压片沉孔和电机轴盲槽打印时均开口朝上。09 装机时翻面，让槽口对准电机轴。检查平板冷却后的翘曲。</p>"
+            + "<p><b>11、14A 和 14B</b>　左拉板保留 16 宽尾线口。三件 P11 宽背贴床，四件 A08 高 7.5。孔内支撑与粘床边料全部清理后再试装。</p>"
+            + callout(
+                "3MF 仅含几何与摆位。耗材估算不含试片、失败重印及选装试块。切片成功不能证实收缩率、表面质量或装配强度。",
+                True,
+            ),
+            "notes",
+        )
+    )
+    p.append(
+        (
+            "MOTOR  /  实物边界",
+            "42ZDT48A 与 X42S 的安装空间",
+            pair(
+                ("SW_stage_shaft_max_+4", "电机最外位置 · Ø5×23 轴量规，隐去隔板"),
+                ("SW_stage_belt_shift_-1", "带下移 1 · 复查电机螺钉头和垫片"),
+            )
+            + md(motor)
+            + table(
+                ["检查部位", "几何净距 / mm", "模型依据"],
+                [
+                    [title, f'{sw[key]["gap_mm"]:.3f}', method]
+                    for key, title, method in [
+                        ("shaft_22.5", "轴端与隔板", "轴伸 22.5，沿槽滑动 ±4"),
+                        ("shaft_23", "最长轴与槽底", "轴伸 23，按完整 Ø5 圆柱扫掠"),
+                        ("driver_joint_head", "尾盖与后中央螺钉", "头高 2，沉入 1.2"),
+                        ("motor_body_driver_plug", "电机组件与 T15", "含假设接头，未含活动线束"),
+                        ("belt_offset_-1", "同步带与 S12", "带下移 1，螺头与平垫合计 2"),
+                        ("belt_offset_+0", "同步带与 S12", "两轮中面对正，带不偏移"),
+                    ]
+                ],
+            )
+            + callout(
+                "按装有线束的实物测量。尾板按 44×44×20 假设，后、右两面接头各突出 14。检查插拔和线材弯曲半径，确认全行程不挤压，方可固定。",
+                True,
+            )
+            + md(sections[0]),
+            "notes",
+        )
+    )
     p.append(
         (
             "BEARINGS  /  定位",
             "先分清静止压盖与旋转隔套",
             section_drawing()
             + pair(
-                ("SW_stage_retainer_before_base", "工具装配 · 橙色为轴向批杆和径向量杆"),
-                ("FX35_T21_Cap", "T21 静止压盖 · 装在 T07 下方"),
+                ("SW_stage_retainer_before_base", "台外调节 · 橙色为固定环径向量杆"),
+                ("FX35_T21_Cap", "T21 承力底环 · 支承 T06 和旧 T07"),
             )
             + md(sections[1])
             + callout(
@@ -249,12 +375,12 @@ def pages():
     p.append(
         (
             "DRIVE  /  传动",
-            "底板、桥板与 4.5 倍减速机构",
+            "主轴、电机桥与 4.5 倍减速机构",
             pair(
                 ("SW_ROTOR_R_iso", "转子与法兰 · 光轴使用独立隔套"),
                 ("SW_stage_belt_installed_adjustment", "橙色为装带后的 Ø3.2 直杆工具"),
             )
-            + md("\n\n".join([sections[0], sections[2], sections[3]]))
+            + md("\n\n".join([sections[2], sections[3], sections[4]]))
             + table(
                 ["位置", "中心距", "理论节线路径", "用途"],
                 [
@@ -269,32 +395,45 @@ def pages():
     p.append(
         (
             "DECK  /  测量平台",
-            "先落隔板，再装法兰与台面",
+            "先锁法兰，撤出扳手再落隔板",
             deck_drawing()
             + pair(
-                ("FX35_A04_Lip", "A04 · 外移四耳与三处拼接避让"),
-                ("SW_stage_hub_detail", "法兰锁紧工具 · 该步暂不装盘"),
+                ("SW_stage_hub_detail", "锁紧 T03，沿 +X 退出薄扳手"),
+                ("SW_stage_deck_over_locked_hub", "隔板中心孔套过法兰 · Ø57 量规"),
             )
-            + md("\n\n".join([sections[6], sections[7]]))
+            + md("\n\n".join([sections[5], sections[6], sections[7]]))
             + callout(
                 "模型整周扫掠净距约为盘至防夹环 %.2f、抱紧组件包络至隔板 %.2f、磁标至霍尔 %.2f。手转验收时考虑端跳、胶厚和装配偏心。"
                 % (sw["table_360"]["gap_mm"], sw["hub_360"]["gap_mm"], sw["magnet_360"]["gap_mm"])
+            ),
+            "notes deck",
+        )
+    )
+    p.append(
+        (
+            "OPTICS  /  安装方向",
+            "光学头、尾线与顶拉板",
+            pair(
+                ("SW_internal_front", "型材保持原长 466，端孔攻 M6"),
+                ("FX35_A06_Brace_L", "左拉板靠外开槽，槽根内侧局部加宽"),
+            )
+            + md("\n\n".join([sections[8], sections[9], sections[10]]))
+            + callout(
+                "各光学头从局部 +Y 叉口水平插入，按每 0.5 mm 共 151 个位置检查。相机与激光夹最小局部余量均约 0.30。若把相机架从上方竖直下落，距终点 8 mm 时会碰到 M5 紧固件。按外径 6、弯曲半径 8 的左尾线扫掠，距顶盖约 1.34。尾套与实线弯曲半径须另量。",
+                True,
             ),
             "notes",
         )
     )
     p.append(
         (
-            "OPTICS  /  安装方向",
-            "立柱、光学头与顶拉板",
-            pair(
-                ("SW_internal_front", "型材保持原长 466，端孔攻 M6"),
-                ("SW_internal_side", "闭合顶拉板之前完成水平插入和接线"),
-            )
-            + md("\n\n".join([sections[5], sections[8], sections[9], sections[10]]))
-            + callout(
-                "各光学头从局部 +Y 叉口水平插入，按每 0.5 mm 共 151 个位置检查。相机最小局部余量约 0.16，激光夹约 0.30。若把相机架从上方竖直下落，距终点 8 mm 时会碰到 M5 紧固件。先清毛刺、保持俯角，禁止硬压。",
-                True,
+            "WIRING  /  左右分路",
+            "左线穿槽，右线从三角拉板内侧向下",
+            wire_drawing(sw)
+            + md(guide.split("## 双激光尾线试合")[1].split("## 验收边界")[0])
+            + pair(
+                ("SW_stage_left_laser_wire", "A 侧开槽方向 · 通道量规，隐去顶盖"),
+                ("SW_stage_right_laser_wire", "B 侧内引 · 最高点和下引段，隐去顶盖"),
             ),
             "notes",
         )
@@ -307,7 +446,7 @@ def pages():
                 ("SW_stage_gland_hoods", "两罩端面相对，侧口均朝后板"),
                 ("SW_stage_shell_external", "面板安装方向及外部工具空间"),
             )
-            + md("\n\n".join([sections[4], sections[11], sections[12]]))
+            + md("\n\n".join([sections[11], sections[12]]))
             + table(
                 ["面板", "下料宽 × 高", "DXF 确定孔", "暂缓开孔", "从板外看左下原点"],
                 [
@@ -359,7 +498,7 @@ def pages():
                     (
                         "配套 M4 螺母共 63 颗，含上法兰 5 颗。M5 槽母 9 颗。光学夹具 M3 嵌件 L8 共 8 颗，M4 嵌件 L7.8 共 12 颗。核对实际滚花与底孔，先用试件验证锁紧后不跟转。"
                         if not ix
-                        else "M3 嵌件 L6 共 58 颗，压盖 4、托盘 4、上下挡光罩 4、外罩 46。M3 六角螺母 6 颗，M5 防松螺母 4 颗。配套垫片、底脚与密封件见 BOM。"
+                        else "M3 嵌件 L6 共 54 颗，托盘 4、上下挡光罩 4、外罩 46。M3 六角螺母 6 颗，M5 防松螺母 4 颗。配套垫片、底脚与密封件见 BOM。"
                     )
                 ),
                 "stacks",
@@ -415,11 +554,15 @@ def validation_table(sw, total):
             [
                 [title, f'{sw[key]["gap_mm"]:.3f}', method]
                 for key, title, method in [
-                    ("motor_body_driver_plug", "尾板 / 中央紧固件", "无带全行程，含尾部插头包络"),
+                    ("motor_body_driver_plug", "电机组件 / T15", "无带全行程，含尾部插头包络"),
                     ("pilot", "电机凸台 / T14", "检查已打印槽口和毛刺"),
                     ("motor_threads_in_slots", "电机螺杆 / T14", "保留实际打印的桥板接口"),
                     ("tool_3.2_vs_nominal_belt", "细杆 / 带", "按名义带轮中心距，未计皮带挠度"),
-                    ("belt_vs_posts_and_fasteners", "同步带 / 紧固件", "头高受限，垫片厚度不可任意增加"),
+                    (
+                        "belt_vs_posts_and_fasteners",
+                        "同步带 / 紧固件",
+                        "头高受限，垫片厚度不可任意增加",
+                    ),
                     ("lower_collar_vs_cap", "固定环 / 静止件", "另量 T20 下端的 0.10 名义间隙"),
                     ("upper_bolts_vs_roof", "顶螺钉 / 盖", "未计铝板下垂"),
                     ("downward_hardware_vs_ground", "底紧固件 / 台面", "未计脚垫受压变形"),
@@ -516,7 +659,16 @@ def publish():
     names = data("release_audit")["printing"]["kit"]
     selected = [next(PRINT.glob(prefix + "_*.3mf")) for prefix in names]
     assert len(selected) == 14 and sum(names.values()) == 81
-    selected.extend([next(PRINT.glob("*22*.csv")), GUIDE, CHECK, REPORT, ROOT / "补打包使用说明.md"])
+    selected.extend(
+        [
+            next(PRINT.glob("*22*.csv")),
+            next(PRINT.glob("*A1*.csv")),
+            GUIDE,
+            CHECK,
+            REPORT,
+            ROOT / "补打包使用说明.md",
+        ]
+    )
     selected.extend(f for f in final if f.is_relative_to(DIM) or f.is_relative_to(BOM))
     selected.extend(
         f for f in final if f.parent.name.startswith(("03_", "14_")) and f.suffix.lower() == ".html"

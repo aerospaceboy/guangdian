@@ -35,6 +35,8 @@ def build_op(b: PB, op):
         for (x, y), (u, v) in zip(points, points[1:] + points[:1]):
             b._sm.CreateLine(x / 1000.0, y / 1000.0, 0.0, u / 1000.0, v / 1000.0, 0.0)
         return b._extrude_cut(depth_mm=None, through_all=True, cut_downward=True)
+    if cmd == "slot_up":
+        return b.add_straight_slot_cut_on_plane(*a, through_all=False, cut_negative_normal=False)
     if cmd == "s2":
         return b.add_straight_slot_cut_on_plane(*a, through_all=False)
     if cmd == "belt":
@@ -131,8 +133,31 @@ def generate_one(sw, k: str):
             finally:
                 sw.close_document(doc)
         return
-    sw.precision_stl = k in {"T03_Hub", "T04_Table", "T06_Seat", "T15_Pillar", "T19_Shim",
-                            "X02_HoleSlotGauge", "X03_FreeformTest","T20_Sleeve","T21_Cap","T10_HallClip","A04_Lip","A06_Brace_L","A06_Brace_R","P12_Corner","S20_SlideShim","P10_Control","G09_Support","E05_Baffle","E06_Hood"}
+    sw.precision_stl = k in {
+        "T03_Hub",
+        "T04_Table",
+        "T06_Seat",
+        "T15_Pillar",
+        "T19_Shim",
+        "X02_HoleSlotGauge",
+        "X03_FreeformTest",
+        "T20_Sleeve",
+        "T21_Cap",
+        "T10_HallClip",
+        "A04_Lip",
+        "A06_Brace_L",
+        "A06_Brace_R",
+        "P12_Corner",
+        "S20_SlideShim",
+        "P10_Control",
+        "G09_Support",
+        "E05_Baffle",
+        "E06_Hood",
+        "A02_Deck_RL",
+        "T12_Axis",
+        "S12_Motor",
+        "A01_Base_RL",
+    }
     if ver.exists() and path.exists() and "--force" not in sys.argv and (R/"stl_all"/(stem(k)+".STL")).exists() and (
             not sw.precision_stl or json.loads(ver.read_text("utf-8")).get("stl_quality") == 3):
         if json.loads(ver.read_text(encoding="utf-8")).get("source") == json.loads(json.dumps(a)):
@@ -176,7 +201,26 @@ def generate_one(sw, k: str):
             dst = (R / "15_极限孔槽与自由曲面实物测试件" if k.startswith(("X02_", "X03_")) else R / "07_PLA打印STL") / (stem(k) + ".STL")
             dst.write_bytes(stl_all.read_bytes())
 
-        if k in ("T03_Hub","A04_Lip","T21_Cap","P01_CamCage", "P02_LaserCollar", "P03_Fork2020_R", "A01_Base_FR", "A01_Base_RL", "A06_Brace_R", "T04_Table", "T06_Seat", "T14_Tension", "X02_HoleSlotGauge", "X03_FreeformTest"):
+        if k in (
+            "T12_Axis",
+            "T18_Driver",
+            "A02_Deck_RL",
+            "A06_Brace_L",
+            "T03_Hub",
+            "A04_Lip",
+            "T21_Cap",
+            "P01_CamCage",
+            "P02_LaserCollar",
+            "P03_Fork2020_R",
+            "A01_Base_FR",
+            "A01_Base_RL",
+            "A06_Brace_R",
+            "T04_Table",
+            "T06_Seat",
+            "T14_Tension",
+            "X02_HoleSlotGauge",
+            "X03_FreeformTest",
+        ):
             shot_part(sw, d, stem(k))
 
         rec["stl_quality"] = sw.app.GetUserPreferenceIntegerValue(SW_STL_QUALITY)
@@ -228,4 +272,3 @@ if __name__ == "__main__":
             print("FAILED PARTS:", failed, flush=True)
             sys.exit(1)
         print("Requested V3.5 part export complete", flush=True)
-

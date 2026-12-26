@@ -1,0 +1,456 @@
+{
+  "profiles": [
+    "machine/Bambu Lab A1 0.4 nozzle.json",
+    "process/0.20mm Standard @BBL A1.json",
+    "filament/Bambu PLA Basic @BBL A1.json"
+  ],
+  "plates": {
+    "02": {
+      "file": "02_V35_Turntable_MatteBlack.3mf",
+      "sha256": "b36c85c9e97cfb8bf5ed9af34356a2a4caa2cf5597a58c2c904a80583f89e9b6",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 1,
+      "heights_mm": [
+        5.6
+      ],
+      "layer_mm": 0.1,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": true,
+      "brim": "auto_brim",
+      "support_seconds": 44.41,
+      "seconds": 10656.39,
+      "grams": 91.628,
+      "first_layer_mm2": [
+        27923.758
+      ],
+      "warning": ""
+    },
+    "03": {
+      "file": "03_V35_AntiPinch_Ring.3mf",
+      "sha256": "34770fcdd1a51f7cc16c4026424c08c9963fc92a9ff135b2e8a1e8d00d2bcdcf",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 1,
+      "heights_mm": [
+        10.0
+      ],
+      "layer_mm": 0.2,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": false,
+      "brim": "auto_brim",
+      "support_seconds": 0,
+      "seconds": 4388.11,
+      "grams": 42.273,
+      "first_layer_mm2": [
+        6760.932
+      ],
+      "warning": ""
+    },
+    "04B": {
+      "file": "04B_V35_15mmAF_Patch.3mf",
+      "sha256": "e98db715751ae59f20433f6ffcb37fd36f09ae9fae4047f42e20eeaaf9e1c045",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 10,
+      "heights_mm": [
+        2.0,
+        2.0,
+        8.8,
+        9.0,
+        13.0,
+        62.0,
+        70.5,
+        70.5,
+        70.5,
+        70.5
+      ],
+      "layer_mm": 0.1,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": true,
+      "brim": "auto_brim",
+      "support_seconds": 615.35,
+      "seconds": 23849.75,
+      "grams": 130.131,
+      "first_layer_mm2": [
+        3588.686,
+        1842.261,
+        97.175,
+        57.873,
+        57.873,
+        3771.352,
+        97.175,
+        97.175,
+        97.175,
+        57.873
+      ],
+      "warning": "",
+      "support_top_z_mm": {
+        "T03_Hub": 6.1,
+        "T21_Cap": 11.1,
+        "T06_Seat": 15.8
+      }
+    },
+    "05": {
+      "file": "05_V35_Base_FR_Big.3mf",
+      "sha256": "30d93d450f9fb62e34a46003a082dd7e4ea806d83bf09bf3a5f949dea065ef5c",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 1,
+      "heights_mm": [
+        6.0
+      ],
+      "layer_mm": 0.2,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": false,
+      "brim": "auto_brim",
+      "support_seconds": 0,
+      "seconds": 12237.98,
+      "grams": 194.564,
+      "first_layer_mm2": [
+        47161.887
+      ],
+      "warning": ""
+    },
+    "06": {
+      "file": "06_V35_Base_RL_Big.3mf",
+      "sha256": "3ad80cccd8a982b4d3fd71bbc9c2bd7219c09e1f706784778af75bdeb3daa12b",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 9,
+      "heights_mm": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        6.0
+      ],
+      "layer_mm": 0.2,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": false,
+      "brim": "auto_brim",
+      "support_seconds": 0,
+      "seconds": 13218.8,
+      "grams": 185.979,
+      "first_layer_mm2": [
+        40414.57,
+        582.366,
+        582.366,
+        582.366,
+        582.366,
+        582.366,
+        582.366,
+        582.366,
+        582.366
+      ],
+      "warning": ""
+    },
+    "07": {
+      "file": "07_V35_Base_FL_RR_Pair.3mf",
+      "sha256": "8863725aaa226378fc1c0784b490a3ed5e405b2610ed33a57139ceccdcacb6cb",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 6,
+      "heights_mm": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        6.0,
+        6.0
+      ],
+      "layer_mm": 0.2,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": false,
+      "brim": "auto_brim",
+      "support_seconds": 0,
+      "seconds": 12384.48,
+      "grams": 173.957,
+      "first_layer_mm2": [
+        23059.91,
+        16014.603,
+        582.366,
+        582.366,
+        582.366,
+        582.366
+      ],
+      "warning": ""
+    },
+    "08": {
+      "file": "08_V35_Deck_FR_Big.3mf",
+      "sha256": "b26e1cae39da79403bb8a55ba0b9009381c5761719ffc95374f4f9b972839c2b",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 1,
+      "heights_mm": [
+        3.0
+      ],
+      "layer_mm": 0.2,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": false,
+      "brim": "auto_brim",
+      "support_seconds": 0,
+      "seconds": 8563.45,
+      "grams": 120.548,
+      "first_layer_mm2": [
+        44022.898
+      ],
+      "warning": ""
+    },
+    "09": {
+      "file": "09_V35_Deck_RL_Big.3mf",
+      "sha256": "2f5e8d4a42b3645d48cfcc23fe657cfdacc7b7d3d769da94a0a996724b51c890",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 4,
+      "heights_mm": [
+        3.0,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "layer_mm": 0.1,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": false,
+      "brim": "auto_brim",
+      "support_seconds": 0,
+      "seconds": 12764.69,
+      "grams": 115.145,
+      "first_layer_mm2": [
+        40159.836,
+        582.366,
+        582.366,
+        582.366
+      ],
+      "warning": ""
+    },
+    "10": {
+      "file": "10_V35_Deck_FL_RR_Pair.3mf",
+      "sha256": "4b942c903323a6e2c8718bd97835dc56419c34007dd32006d096d5a8cc2271d7",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 2,
+      "heights_mm": [
+        3.0,
+        3.0
+      ],
+      "layer_mm": 0.2,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": false,
+      "brim": "auto_brim",
+      "support_seconds": 0,
+      "seconds": 7962.16,
+      "grams": 106.711,
+      "first_layer_mm2": [
+        22642.785,
+        16041.563
+      ],
+      "warning": ""
+    },
+    "11": {
+      "file": "11_V35_Top_Brace_Left_Channels.3mf",
+      "sha256": "155ae4d37c2fc61e2bdaadc8d370df9dbf25dfe61a0fdf12701f469123845c70",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 4,
+      "heights_mm": [
+        6.0,
+        13.0,
+        13.0,
+        13.0
+      ],
+      "layer_mm": 0.1,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": false,
+      "brim": "auto_brim",
+      "support_seconds": 0,
+      "seconds": 8681.43,
+      "grams": 63.046,
+      "first_layer_mm2": [
+        8380.637,
+        2441.4,
+        2441.4,
+        2441.4
+      ],
+      "warning": ""
+    },
+    "12": {
+      "file": "12_V35_Top_Brace_Right_Channels.3mf",
+      "sha256": "214a95afbae620c916d8c585e321f455d109d9903dd9b9eaa9300691e59d55f4",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 3,
+      "heights_mm": [
+        6.0,
+        13.0,
+        13.0
+      ],
+      "layer_mm": 0.1,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": false,
+      "brim": "auto_brim",
+      "support_seconds": 0,
+      "seconds": 8676.77,
+      "grams": 64.251,
+      "first_layer_mm2": [
+        10529.184,
+        2441.4,
+        2441.4
+      ],
+      "warning": ""
+    },
+    "13": {
+      "file": "13_V35_Enclosure_Channels_11pcs.3mf",
+      "sha256": "3f3c631666ac8b34fa6f879e4f205b3cc37cc813b3ebb9583fa77326b7e2727c",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 11,
+      "heights_mm": [
+        13.0,
+        13.0,
+        13.0,
+        13.0,
+        13.0,
+        13.0,
+        13.0,
+        13.0,
+        13.0,
+        13.0,
+        13.0
+      ],
+      "layer_mm": 0.2,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": false,
+      "brim": "auto_brim",
+      "support_seconds": 0,
+      "seconds": 8455.84,
+      "grams": 98.761,
+      "first_layer_mm2": [
+        2441.4,
+        2441.4,
+        2441.4,
+        2441.4,
+        2441.4,
+        2441.4,
+        2441.4,
+        2441.4,
+        2441.4,
+        2441.4,
+        2441.4
+      ],
+      "warning": ""
+    },
+    "14A": {
+      "file": "14A_V35_Wiring_Only.3mf",
+      "sha256": "9afeb835a9f69100323da539cb943f4f7ca7e85d529bff36e73ba249e85117d9",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 6,
+      "heights_mm": [
+        11.0,
+        15.5,
+        15.5,
+        15.5,
+        27.0,
+        36.0
+      ],
+      "layer_mm": 0.1,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": true,
+      "brim": "auto_brim",
+      "support_seconds": 90.01,
+      "seconds": 18200.93,
+      "grams": 111.864,
+      "first_layer_mm2": [
+        11809.651,
+        2496.0,
+        2496.0,
+        337.512,
+        337.512,
+        337.512
+      ],
+      "warning": ""
+    },
+    "14B": {
+      "file": "14B_V35_Shell_Hall.3mf",
+      "sha256": "5fc7a86b426ffd930641a97baa1b56987645cb0acf9551cd19b4dc273b67782b",
+      "version": "BambuStudio 02.08.02.61",
+      "count": 22,
+      "heights_mm": [
+        3.0,
+        7.5,
+        7.5,
+        7.5,
+        7.5,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        46.0
+      ],
+      "layer_mm": 0.1,
+      "first_layer_mm": 0.2,
+      "walls": 4,
+      "infill": "35%",
+      "support": true,
+      "brim": "auto_brim",
+      "support_seconds": 424.13,
+      "seconds": 31363.96,
+      "grams": 165.573,
+      "first_layer_mm2": [
+        902.0,
+        774.781,
+        480.0,
+        614.696,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        480.0,
+        614.696,
+        614.696,
+        614.696
+      ],
+      "warning": ""
+    }
+  }
+}

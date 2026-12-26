@@ -14,7 +14,7 @@ def main():
     seat = mesh["T06_Seat"]
     points, idx = np.unique(seat.reshape(-1, 3), axis=0, return_inverse=True)
     part = Manifold(Mesh64(points, idx.reshape(-1, 3).astype(np.uint64)))
-    top = part.trim_by_plane((0, 0, 1), 65.5).translate((0, 0, -65.5))
+    top = part.trim_by_plane((0, 0, 1), 52.5).translate((0, 0, -52.5))
     m = top.to_mesh64()
     pts = np.round(m.vert_properties[:, :3], 5)
     tri = m.tri_verts
@@ -43,7 +43,7 @@ def main():
         sample = Manifold(Mesh64(vertices, faces.astype(np.uint64)))
         assert sample.volume() > 0
         rec = bore(vertices[faces], 9.5, 14.05)
-        assert rec == bore(seat, 75, 14.05)
+        assert rec == bore(seat, 62, 14.05)
         rec["volume_mm3"] = round(sample.volume(), 3)
         rec["height_mm"] = 9.5
         rec["derived_from"] = "04B T06 upper 9.5 mm, not for installation"

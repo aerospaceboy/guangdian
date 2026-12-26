@@ -1,0 +1,15 @@
+﻿文件名,件数,层高mm,首层mm,墙层数,填充,普通自动支撑,裙边模式,耗材g,分钟,切片警告
+02_V35_Turntable_MatteBlack.3mf,1,0.1,0.2,4,35%,开,auto_brim,91.628,177.6,无
+03_V35_AntiPinch_Ring.3mf,1,0.2,0.2,4,35%,关,auto_brim,42.273,73.1,无
+04B_V35_15mmAF_Patch.3mf,10,0.1,0.2,4,35%,开,auto_brim,130.131,397.5,无
+05_V35_Base_FR_Big.3mf,1,0.2,0.2,4,35%,关,auto_brim,194.564,204.0,无
+06_V35_Base_RL_Big.3mf,9,0.2,0.2,4,35%,关,auto_brim,185.979,220.3,无
+07_V35_Base_FL_RR_Pair.3mf,6,0.2,0.2,4,35%,关,auto_brim,173.957,206.4,无
+08_V35_Deck_FR_Big.3mf,1,0.2,0.2,4,35%,关,auto_brim,120.548,142.7,无
+09_V35_Deck_RL_Big.3mf,4,0.1,0.2,4,35%,关,auto_brim,115.145,212.7,无
+10_V35_Deck_FL_RR_Pair.3mf,2,0.2,0.2,4,35%,关,auto_brim,106.711,132.7,无
+11_V35_Top_Brace_Left_Channels.3mf,4,0.1,0.2,4,35%,关,auto_brim,63.046,144.7,无
+12_V35_Top_Brace_Right_Channels.3mf,3,0.1,0.2,4,35%,关,auto_brim,64.251,144.6,无
+13_V35_Enclosure_Channels_11pcs.3mf,11,0.2,0.2,4,35%,关,auto_brim,98.761,140.9,无
+14A_V35_Wiring_Only.3mf,6,0.1,0.2,4,35%,开,auto_brim,111.864,303.3,无
+14B_V35_Shell_Hall.3mf,22,0.1,0.2,4,35%,开,auto_brim,165.573,522.7,无

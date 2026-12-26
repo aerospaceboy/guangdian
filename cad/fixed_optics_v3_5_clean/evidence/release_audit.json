@@ -10,8 +10,8 @@
       "top_level": 19
     },
     "internal": {
-      "top_level": 350,
-      "verified_part_transforms": 368,
+      "top_level": 342,
+      "verified_part_transforms": 360,
       "checked_poses": 1,
       "bbox_mm": [
         338.0,
@@ -20,8 +20,8 @@
       ]
     },
     "full": {
-      "top_level": 486,
-      "verified_part_transforms": 504,
+      "top_level": 478,
+      "verified_part_transforms": 496,
       "checked_poses": 13,
       "bbox_mm": [
         343.0,
@@ -30,8 +30,8 @@
       ]
     },
     "check_R": {
-      "top_level": 487,
-      "verified_part_transforms": 505,
+      "top_level": 479,
+      "verified_part_transforms": 497,
       "checked_poses": 13,
       "bbox_mm": [
         343.0,
@@ -206,10 +206,15 @@
       }
     }
   },
-  "operations": 35,
-  "probe_instances": 170,
+  "a1": {
+    "plates": 14,
+    "grams": 1664.431,
+    "hours": 50.39
+  },
+  "operations": 45,
+  "probe_instances": 176,
   "fastener_stacks": 33,
-  "screws": 177,
+  "screws": 173,
   "fastener_limitations": "Nominal thread envelopes. Check tapped depths, insert specifications and real tools before use.",
   "native": {
     "revision": "32.5.0",

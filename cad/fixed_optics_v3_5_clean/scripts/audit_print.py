@@ -69,26 +69,26 @@ def audit(write=True):
         == "809b54a48422c14020dc902e4a1fae279761379977cebaa3e53940cb9e9c9e45"
     )
     result = {"patch": dict(counts), "retained": dict(keep)}
-    for face, z in (("upper", 75), ("lower", 13)):
+    for face, z in (("upper", 62), ("lower", 0)):
         b = bore(patch["T06_Seat"], z, 14.05)
         assert b["edges"] >= 72 and 28 <= b["inscribed_d_mm"] <= 28.12, b
         result[face] = b
     result["hub"] = bore(patch["T03_Hub"], 9, 6.05)
     assert 12 <= result["hub"]["inscribed_d_mm"] <= 12.12
-    for k, r in (("T19_Shim", 6.15), ("T20_Sleeve", 6.15), ("T21_Cap", 11.5), ("T15_Pillar", 2.25)):
+    for k, r in (("T19_Shim", 6.15), ("T20_Sleeve", 6.15), ("T21_Cap", 11.8), ("T15_Pillar", 2.25)):
         result[k] = bore(patch[k], 0, r)
         assert 2 * r - 0.01 < result[k]["inscribed_d_mm"] <= 2 * r + 0.001
     assert np.isclose(np.ptp(patch["T20_Sleeve"][:, :, 2]), 8.8)
-    assert np.isclose(np.ptp(patch["T21_Cap"][:, :, 2]), 2.5)
+    assert np.isclose(np.ptp(patch["T21_Cap"][:, :, 2]), 13)
     # Test the seven revised locations in the saved print mesh, independently
     # of the source BREP features. Pixel/ray raster previews are not used.
     lip = plate("03")[0]["A04_Lip"]
 
-    def vertical_hits(xy):
-        t = lip[:, :, :2]
+    def vertical_hits(xy, triangles=lip):
+        t = triangles[:, :, :2]
         lo = t.min(axis=1)
         hi = t.max(axis=1)
-        m = lip[((lo <= xy) & (xy <= hi)).all(axis=1)]
+        m = triangles[((lo <= xy) & (xy <= hi)).all(axis=1)]
         a = m[:, 0, :]
         b = m[:, 1, :] - a
         c = m[:, 2, :] - a
@@ -112,6 +112,30 @@ def audit(write=True):
         for xy in center + 2.75 * unit:
             assert vertical_hits(xy) == [0.0, 3.0], ("M3 seat", xy)
     result["lip"] = dict(**bore(lip, 10, 96.5), checked_M4=3, checked_M3=4, angles_per_ring=len(unit))
+    # The packed RL deck is upside down, so both blind pockets must open
+    # upward in their respective print jobs. Check the floor AND its rim.
+    deck = plate("09")[0]["A02_Deck_RL"]
+    base = plate("06")[0]["A01_Base_RL"]
+    for y in (-4.0, 0.0, 4.0):
+        for xy in np.array([48.5, -45.4158 + y]) + 4.95 * unit:
+            assert vertical_hits(xy, deck) == [0.0, 1.5], ("motor slot", xy)
+    for xy in ((43.4, -45.4158), (53.6, -45.4158), (48.5, -54.5158), (48.5, -36.3158)):
+        assert vertical_hits(xy, deck) == [0.0, 3.0], ("motor slot rim", xy)
+    for r, upper in ((4.65, 4.8), (4.95, 6.0)):
+        for xy in np.array([48.5, 74.5]) + r * unit:
+            assert vertical_hits(xy, base) == [0.0, upper], ("rear M4 recess", xy)
+    # Permute X into the ray direction and check both sides of T21.
+    cap = patch["T21_Cap"][:, :, [1, 2, 0]]
+    for xy in np.array([0.0, 8.1]) + 3.15 * unit:
+        assert not vertical_hits(xy, cap), ("collar tool passage", xy)
+    for xy in np.array([0.0, 8.1]) + 3.25 * unit:
+        assert len(vertical_hits(xy, cap)) == 4, ("collar tool rim", xy)
+    result["x42s"] = dict(
+        deck_slot_mm=[10, 18, 1.5],
+        base_head_recess_mm=1.2,
+        collar_tool_bore_mm=6.4,
+        test_angles=len(unit),
+    )
     meshes, _ = plate("14")
     for key in ("X02_HoleSlotGauge", "X03_FreeformTest"):
         a, b, c = meshes[key].transpose(1, 0, 2)

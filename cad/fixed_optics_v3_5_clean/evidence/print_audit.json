@@ -35,7 +35,7 @@
   },
   "T21_Cap": {
     "edges": 144,
-    "inscribed_d_mm": 22.994428
+    "inscribed_d_mm": 23.594295
   },
   "T15_Pillar": {
     "edges": 144,
@@ -47,6 +47,16 @@
     "checked_M4": 3,
     "checked_M3": 4,
     "angles_per_ring": 72
+  },
+  "x42s": {
+    "deck_slot_mm": [
+      10,
+      18,
+      1.5
+    ],
+    "base_head_recess_mm": 1.2,
+    "collar_tool_bore_mm": 6.4,
+    "test_angles": 72
   },
   "X02_HoleSlotGauge": {
     "sw_mm3": 598793.6436215958,
