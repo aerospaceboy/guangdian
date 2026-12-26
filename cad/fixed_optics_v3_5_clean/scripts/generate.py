@@ -54,6 +54,10 @@ def build_op(b: PB, op):
         return b._extrude_boss(h, flip_dir=False, merge=True)
     if cmd in ("fblind", "fup"):
         return b.add_circle_cut_on_plane(*a, through_all=False, cut_negative_normal=(cmd == "fblind"))
+    if cmd == "blind_rect":
+        plane, offset, x1, x2, y1, y2, depth, negative = a
+        return b.add_rect_cut_on_plane(plane,offset,x1,x2,y1,y2,depth_mm=depth,
+                                       through_all=False,cut_negative_normal=negative)
     if cmd == "rect":
         return b.add_rect_cut_on_plane(*a, through_all=True)
     return {
@@ -108,8 +112,27 @@ def generate_one(sw, k: str):
     a = spec[k]
     path = npart(k)
     ver = R / "evidence" / (k + ".json")
+    if k in {"T14_Tension", "T07_Retainer", "A03_Standoff", "A07_Splice",
+             "P01_CamCage", "P02_LaserCollar", "P02_LaserJaw","P03_Fork2020_R","P03_Fork2020_L"}:
+        # Preserve the 22 physical parts, including the exact tessellation, even on
+        # a fresh checkout without STEP or stl_all. Do not re-tessellate their bodies.
+        if json.loads(ver.read_text("utf-8"))["source"] != json.loads(json.dumps(a)):
+            raise RuntimeError(f"{k} is a locked printed interface")
+        frozen = R / "07_PLA打印STL" / (stem(k) + ".STL")
+        cached = R / "stl_all" / frozen.name
+        cached.parent.mkdir(exist_ok=True)
+        if not cached.exists() or cached.read_bytes()!=frozen.read_bytes():
+            cached.write_bytes(frozen.read_bytes())
+        step = R / "06_STEP交换模型" / (stem(k) + ".STEP")
+        if not step.exists():
+            doc=sw.open_part(path)
+            try:
+                sw.save_document(doc,step)
+            finally:
+                sw.close_document(doc)
+        return
     sw.precision_stl = k in {"T03_Hub", "T04_Table", "T06_Seat", "T15_Pillar", "T19_Shim",
-                            "X02_HoleSlotGauge", "X03_FreeformTest"}
+                            "X02_HoleSlotGauge", "X03_FreeformTest","T20_Sleeve","T21_Cap","T10_HallClip","A04_Lip","A06_Brace_L","A06_Brace_R","P12_Corner","S20_SlideShim","P10_Control","G09_Support","E05_Baffle","E06_Hood"}
     if ver.exists() and path.exists() and "--force" not in sys.argv and (R/"stl_all"/(stem(k)+".STL")).exists() and (
             not sw.precision_stl or json.loads(ver.read_text("utf-8")).get("stl_quality") == 3):
         if json.loads(ver.read_text(encoding="utf-8")).get("source") == json.loads(json.dumps(a)):
@@ -153,7 +176,7 @@ def generate_one(sw, k: str):
             dst = (R / "15_极限孔槽与自由曲面实物测试件" if k.startswith(("X02_", "X03_")) else R / "07_PLA打印STL") / (stem(k) + ".STL")
             dst.write_bytes(stl_all.read_bytes())
 
-        if k in ("P01_CamCage", "P02_LaserCollar", "P03_Fork2020_R", "A01_Base_FR", "A01_Base_RL", "A06_Brace_R", "T04_Table", "T06_Seat", "T14_Tension", "X02_HoleSlotGauge", "X03_FreeformTest"):
+        if k in ("T03_Hub","A04_Lip","T21_Cap","P01_CamCage", "P02_LaserCollar", "P03_Fork2020_R", "A01_Base_FR", "A01_Base_RL", "A06_Brace_R", "T04_Table", "T06_Seat", "T14_Tension", "X02_HoleSlotGauge", "X03_FreeformTest"):
             shot_part(sw, d, stem(k))
 
         rec["stl_quality"] = sw.app.GetUserPreferenceIntegerValue(SW_STL_QUALITY)

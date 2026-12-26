@@ -1,0 +1,793 @@
+{
+  "base": "c9825ef",
+  "installed": [
+    "P01_CamCage",
+    "P02_LaserCollar",
+    "P02_LaserJaw",
+    "P03_Fork2020_R",
+    "P03_Fork2020_L",
+    "T14_Tension",
+    "T07_Retainer",
+    "A03_Standoff",
+    "A07_Splice"
+  ],
+  "stock": [
+    "T01_Bearing",
+    "T02_Spindle",
+    "T05_Pulley",
+    "T13_Pin",
+    "T16_Belt",
+    "T17_Collar",
+    "A05_2020"
+  ],
+  "hashes": {
+    "04_SolidWorks原生零件/FX35_P01_CamCage.SLDPRT": "5c388342eaea9f8a78d4a3741f41a8c390e2f68c9bcc162206be32617a3e79a8",
+    "07_PLA打印STL/FX35_P01_CamCage.STL": "a747b59eca3264a581cce86073e7d206f85ebd6181ba7479b9b8f0bd5785a55b",
+    "04_SolidWorks原生零件/FX35_P02_LaserCollar.SLDPRT": "bcd1efe9953548b8c67e3fbef9fc56afe58aacdc7e5363ea7373c8501e35b956",
+    "07_PLA打印STL/FX35_P02_LaserCollar.STL": "fb81efa89a623e7fd083ef6367cae89f135e1b3355282d2634326cc9b3ee6391",
+    "04_SolidWorks原生零件/FX35_P02_LaserJaw.SLDPRT": "43cc8fc21d370ae520e62fc1d15d8b9136647e21d3d78e32b4ed46f9fc08d4c1",
+    "07_PLA打印STL/FX35_P02_LaserJaw.STL": "31acc13f755f64b0e4dc6c76641892ee2395c32aa2b2150e069b3bc9220ac5ca",
+    "04_SolidWorks原生零件/FX35_P03_Fork2020_R.SLDPRT": "e295a0854ccd4e87eca835f16ca6b44b8a3af0978d5e9a0585ae47bafa295546",
+    "07_PLA打印STL/FX35_P03_Fork2020_R.STL": "f973335edc12b19aa6566e14bb4f5afafa4791e488e36c57bf930349a5d5c700",
+    "04_SolidWorks原生零件/FX35_P03_Fork2020_L.SLDPRT": "9ac03a20f234e522c08218f4f1c4d8bc1da1ca2d470371b2cc1bcb1f9432a4b2",
+    "07_PLA打印STL/FX35_P03_Fork2020_L.STL": "45cb6642402e25521c73313c0b02f76f2a90e8cde6da29fb5cdcc65abead0053",
+    "04_SolidWorks原生零件/FX35_T14_Tension.SLDPRT": "ae83484603e695dcd7fe1826662dfc4a00f23e86636c7e0672f38965f293d67b",
+    "07_PLA打印STL/FX35_T14_Tension.STL": "ff8bbf8d14e284117f2a9fd71b60589b045a818c9e62c320cecc3e7d4306a0cb",
+    "04_SolidWorks原生零件/FX35_T07_Retainer.SLDPRT": "940716913861c65f0ba70a047f20e233e6e1250d79e9e5d4b63a0a45eef2b018",
+    "07_PLA打印STL/FX35_T07_Retainer.STL": "341166f49d3e8de43a8715d85fae251385c91e356eed58d1042ffda60c49afcd",
+    "04_SolidWorks原生零件/FX35_A03_Standoff.SLDPRT": "d8aedace25966bb9a090fa1c11355d8f519745cbdbb0ff8e7da8b02e4e340594",
+    "07_PLA打印STL/FX35_A03_Standoff.STL": "f3bd5e013365a7529745f21abc14cee578eda78ca110f4b50695b39ab0520fc8",
+    "04_SolidWorks原生零件/FX35_A07_Splice.SLDPRT": "0fec48ad87ead405cb032cc97c9cd5cd8d570cc47b4d2e5f544cebb12b2a3474",
+    "07_PLA打印STL/FX35_A07_Splice.STL": "163e6616e471881046c111a02ec9316d9561676660c73e24fa17a2f1fa98ab37",
+    "04_SolidWorks原生零件/FX35_T01_Bearing.SLDPRT": "b20f4ffd63b6ff008d942caf30220157598a3e6606c25fdd96a2cf7a6b1e2076",
+    "04_SolidWorks原生零件/FX35_T02_Spindle.SLDPRT": "8008108c9a51065936b510e3555baae3898f290e57841bf5688a0da9545bd0c2",
+    "04_SolidWorks原生零件/FX35_T05_Pulley.SLDPRT": "60f6d2fdacaba728c090c085b62960756bf419504b240020ef8c09abc634b6fd",
+    "04_SolidWorks原生零件/FX35_T13_Pin.SLDPRT": "17422fb06d088186bf3d8119da48e92aca071bb9745d665541b7fa9389a146a5",
+    "04_SolidWorks原生零件/FX35_T16_Belt.SLDPRT": "3a2c37dfeeb4f2ba62cd8ba97ff7f80f2d6bf27c90608a7de89e0eb9dc174a46",
+    "04_SolidWorks原生零件/FX35_T17_Collar.SLDPRT": "d99d63dc4d9ea20b87d693785edf8a5e73dc4f768bf8e23e7dca324a805457fc",
+    "04_SolidWorks原生零件/FX35_A05_2020.SLDPRT": "fb6de0e5e36efb21309033d511ef4d2e56ce0b0bd5b5bbf3aec03ea2b9172909"
+  },
+  "parameters": {
+    "version": "V3.5_4mm_C_Plus_ZeroCNC_4PieceChassis_M6",
+    "rule_basis": "2026-11-17 第十五届全国大学生光电设计竞赛实物赛道区赛参考细则（赛题二）",
+    "table_d": 190.0,
+    "shaft": 12.0,
+    "pitch": 3.0,
+    "teeth1": 16,
+    "teeth2": 72,
+    "belt": 384.0,
+    "f_mm": 4.0,
+    "camera": [
+      0.0,
+      -200.0,
+      315.0
+    ],
+    "camera_aim": [
+      0.0,
+      0.0,
+      60.0
+    ],
+    "camera_pitch": 51.892,
+    "camera_roll": 0.0,
+    "A": [
+      -82.0244,
+      -82.0244,
+      326.0
+    ],
+    "B": [
+      82.0244,
+      -82.0244,
+      326.0
+    ],
+    "laser_pitch": 66.438,
+    "laser_aim": [
+      0.0,
+      0.0,
+      60.0
+    ],
+    "laser_d": 12.0,
+    "laser_l": 40.0,
+    "lens_model": "Existing 4.0mm 10MP 1/1.8\" F1.8-F16 (Real calibrated f=4.196mm, RMS=0.1031px)",
+    "lens_d": 42.0,
+    "lens_l": 56.0,
+    "pupil_fwd_nominal": 45.0,
+    "camera_hole_pitch": 20.0,
+    "camera_hole_edge": 2.25,
+    "body": [
+      29.0,
+      30.0,
+      29.0
+    ],
+    "target_d": 169.706,
+    "target_h": 120.0,
+    "box_center_xy": [
+      0.0,
+      -64.0
+    ],
+    "motor_L": 48.0,
+    "motor_driver": 20.0,
+    "motor_az_deg": -90.0,
+    "usb_plug_len": 28.0,
+    "post_size": 20.0,
+    "post_X": 50.3,
+    "post_Y": -21.0,
+    "pass2_roll_A_deg": 19.0,
+    "pass2_roll_B_deg": -21.0,
+    "camera_calibration_snapshot": {
+      "calibrated_at": "2026-12-25T19:04:12",
+      "source_image_count": 21,
+      "image_width": 1440,
+      "image_height": 1080,
+      "pixel_pitch_um": 3.45,
+      "rms_reproj_error_px": 0.103114,
+      "estimated_focal_mm": 4.196,
+      "fov_deg": {
+        "horizontal": 61.247,
+        "vertical": 47.885
+      },
+      "recommended_wd_for_200mm_target_mm": 288.7,
+      "camera_matrix": [
+        [
+          1216.3122270751128,
+          0.0,
+          720.2628883686078
+        ],
+        [
+          0.0,
+          1216.1322049518874,
+          516.7580825202801
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dist_coeffs": [
+        -0.08900591390043538,
+        0.12367560624992846,
+        -0.002304244550016202,
+        -0.0006657096586175335,
+        -0.0525873143211243
+      ]
+    }
+  },
+  "installation": [
+    {
+      "k": "T01_Bearing",
+      "pos": [
+        0.0,
+        0.0,
+        -42.0
+      ],
+      "g": "drive",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "T01_Bearing",
+      "pos": [
+        0.0,
+        0.0,
+        -88.0
+      ],
+      "g": "drive",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "T02_Spindle",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "g": "spin",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "T05_Pulley",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "g": "spin",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "T07_Retainer",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "g": "drive",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "T13_Pin",
+      "pos": [
+        0.0,
+        -123.08421,
+        0.0
+      ],
+      "g": "drive",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": -90.0
+    },
+    {
+      "k": "T14_Tension",
+      "pos": [
+        0.0,
+        -123.08421,
+        -38.5
+      ],
+      "g": "drive",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": -90.0
+    },
+    {
+      "k": "T16_Belt",
+      "pos": [
+        0.0,
+        -0.0,
+        -29.0
+      ],
+      "g": "drive",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": -90.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        -58.0,
+        95.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        -58.0,
+        15.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        -58.0,
+        -52.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        72.0,
+        -120.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        72.0,
+        -172.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        72.0,
+        -242.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        -92.0,
+        -84.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        -44.0,
+        -84.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        0.0,
+        -84.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        46.0,
+        -84.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        95.0,
+        -84.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        -58.0,
+        95.0,
+        -19.5
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        -58.0,
+        15.0,
+        -19.5
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        -58.0,
+        -52.0,
+        -19.5
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        72.0,
+        -120.0,
+        -19.5
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        72.0,
+        -172.0,
+        -19.5
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        72.0,
+        -242.0,
+        -19.5
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        -92.0,
+        -84.0,
+        -19.5
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        -48.0,
+        -84.0,
+        -19.5
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        48.0,
+        -84.0,
+        -19.5
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        95.0,
+        -84.0,
+        -19.5
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        0.0,
+        -61.30617131123416,
+        353.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A07_Splice",
+      "pos": [
+        0.0,
+        -177.04382927705853,
+        353.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": -41.14956453668053
+    },
+    {
+      "k": "A03_Standoff",
+      "pos": [
+        -157.0,
+        -241.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A03_Standoff",
+      "pos": [
+        -157.0,
+        113.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A03_Standoff",
+      "pos": [
+        157.0,
+        -241.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A03_Standoff",
+      "pos": [
+        157.0,
+        113.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A05_2020",
+      "pos": [
+        50.3,
+        -221.0,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "A05_2020",
+      "pos": [
+        -132.44111349860083,
+        -61.30617131123416,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": -45.0
+    },
+    {
+      "k": "A05_2020",
+      "pos": [
+        132.44111349860083,
+        -61.30617131123416,
+        -109.0
+      ],
+      "g": "frame",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 45.0
+    },
+    {
+      "k": "P03_Fork2020_R",
+      "pos": [
+        0.0,
+        -200.0,
+        315.0
+      ],
+      "g": "optic",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "P01_CamCage",
+      "pos": [
+        0.0,
+        -200.0,
+        315.0
+      ],
+      "g": "optic",
+      "rx": -51.892,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "O01_Camera",
+      "pos": [
+        0.0,
+        -200.0,
+        315.0
+      ],
+      "g": "optic",
+      "rx": -51.892,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "O02_Lens4mm",
+      "pos": [
+        0.0,
+        -200.0,
+        315.0
+      ],
+      "g": "optic",
+      "rx": -51.892,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "O03_USB",
+      "pos": [
+        0.0,
+        -200.0,
+        315.0
+      ],
+      "g": "optic",
+      "rx": -51.892,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    {
+      "k": "P03_Fork2020_L",
+      "pos": [
+        -82.0244,
+        -82.0244,
+        326.0
+      ],
+      "g": "optic",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": -45.0
+    },
+    {
+      "k": "P02_LaserCollar",
+      "pos": [
+        -82.0244,
+        -82.0244,
+        326.0
+      ],
+      "g": "optic",
+      "rx": -66.438,
+      "ry": 0.0,
+      "rz": -45.0
+    },
+    {
+      "k": "P02_LaserJaw",
+      "pos": [
+        -82.0244,
+        -82.0244,
+        326.0
+      ],
+      "g": "optic",
+      "rx": -66.438,
+      "ry": 0.0,
+      "rz": -45.0
+    },
+    {
+      "k": "O04_Laser",
+      "pos": [
+        -82.0244,
+        -82.0244,
+        326.0
+      ],
+      "g": "optic",
+      "rx": -66.438,
+      "ry": 0.0,
+      "rz": -45.0
+    },
+    {
+      "k": "O05_Wire",
+      "pos": [
+        -82.0244,
+        -82.0244,
+        326.0
+      ],
+      "g": "optic",
+      "rx": -66.438,
+      "ry": 0.0,
+      "rz": -45.0
+    },
+    {
+      "k": "P03_Fork2020_R",
+      "pos": [
+        82.0244,
+        -82.0244,
+        326.0
+      ],
+      "g": "optic",
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 45.0
+    },
+    {
+      "k": "P02_LaserCollar",
+      "pos": [
+        82.0244,
+        -82.0244,
+        326.0
+      ],
+      "g": "optic",
+      "rx": -66.438,
+      "ry": 0.0,
+      "rz": 45.0
+    },
+    {
+      "k": "P02_LaserJaw",
+      "pos": [
+        82.0244,
+        -82.0244,
+        326.0
+      ],
+      "g": "optic",
+      "rx": -66.438,
+      "ry": 0.0,
+      "rz": 45.0
+    },
+    {
+      "k": "O04_Laser",
+      "pos": [
+        82.0244,
+        -82.0244,
+        326.0
+      ],
+      "g": "optic",
+      "rx": -66.438,
+      "ry": 0.0,
+      "rz": 45.0
+    },
+    {
+      "k": "O05_Wire",
+      "pos": [
+        82.0244,
+        -82.0244,
+        326.0
+      ],
+      "g": "optic",
+      "rx": -66.438,
+      "ry": 0.0,
+      "rz": 45.0
+    }
+  ]
+}

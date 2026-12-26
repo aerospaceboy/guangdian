@@ -1,0 +1,57 @@
+{
+  "title": "FX35_B05_M3x10.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -2.75,
+    -2.75,
+    -10.0
+  ],
+  "bbox_max_mm": [
+    2.75,
+    2.75,
+    2.0
+  ],
+  "size_xyz_mm": [
+    5.5,
+    5.5,
+    12.0
+  ],
+  "volume_mm3": 118.20242359131595,
+  "surface_area_mm2": 176.32188768272712,
+  "center_of_mass_mm": [
+    1.6953719948162957e-17,
+    1.364083330783741e-32,
+    -2.5880398671096354
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "stl_quality": 2,
+  "export_deviation_mm": 0.006559793415630777,
+  "export_angle_rad": 0.17453292519943336,
+  "source": {
+    "title": "防夹环 M3×10 头Ø5.5×2",
+    "mat": "Steel",
+    "ops": [
+      [
+        "c",
+        3,
+        10,
+        [
+          0,
+          0
+        ],
+        -10
+      ],
+      [
+        "c",
+        5.5,
+        2,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

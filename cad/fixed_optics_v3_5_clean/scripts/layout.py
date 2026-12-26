@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-Fixed Optics V3.5 (Zero-CNC Maximum-3D-Print Redesign — 100% Identical Optical Geometry to V3.2!):
+Fixed optics V3.5. Assembly, fastener and access revision.
 - Optical layout UNCHANGED: 4.0mm Landscape Camera (0, -200, 315) pitch=51.892 deg +
   100% Symmetric 90-deg Orthogonal Dual Lasers R=116/116 Z=326 pitch=66.438 deg (grazing +3.04 deg >= 3 deg).
 - ZERO custom CNC metal parts: Base (4 staggered tiles), Deck (4 tiles), Top Brace (2 bolted halves),
   Turntable Ø190×5, Upper Hub, Dual-6001 Bearing Cartridge, Retainer, Motor Tension Bridge, 8 Pillars/Standoffs,
   and 16 Split Enclosure Channels are ALL 3D-printed PLA+/PETG fitting a 256×256mm Bambu build plate!
-- Only cheap off-the-shelf standard metal parts retained: 3× 2020 extrusions (¥25), dual 6001 bearings +
-  Ø12 ground shaft + 16T/72T 3M pulleys/belt (¥45), 0.5mm cut-to-size laser-safe Al sheets (¥40), fasteners.
+- Standard purchased parts retained: 3× 2020 extrusions, dual S6001-2Z bearings +
+  Ø12 ground shaft + 16T/72T 3M pulleys/belt, 0.5 mm Al sheets requiring separate leakage tests, fasteners.
 - Bonus backup printable 2020 half-post (A05_2020_PrintHalf, Ø8.4 core for M8 rod/carbon tube) exported as extra.
 Coordinate system: Turntable top surface center = (0, 0, 0), +Y = front door, +Z = up, units = mm.
 """
@@ -125,8 +125,8 @@ C = round(mid, 5)  # 123.08445 mm
 add("T01_Bearing", "S6001-2Z 标准深沟球轴承", "Bearing", [ring(28, shaft, 8)], (0, 0, -42.0))
 place("T01_Bearing", (0, 0, -88.0))
 
-# Real purchased GCr15 Ø12×100mm shaft (Z=-105..-5; shoulder ring Ø18×2.0 at Z=-34..-32 represents T19_Shim washer!)
-add("T02_Spindle", "GCr15 Ø12×100 双头内牙光轴(含2mm垫圈位)", st, [cy(shaft, 100.0, -105.0), cy(18, 2.0, -34.0), ("fblind","XY",-5,[(0,0)],8,12), ("fup","XY",-105,[(0,0)],8,12)], g="spin")
+# Real purchased GCr15 Ø12×100mm shaft (Z=-105..-5; end bores use nominal thread envelope)
+add("T02_Spindle", "GCr15 Ø12×100 双头 M8 内牙光轴", st, [cy(shaft, 100.0, -105.0), ("fblind","XY",-5,[(0,0)],8,12), ("fup","XY",-105,[(0,0)],8,12)], g="spin")
 
 # 3D-Printed reinforced PLA upper flange hub (Z=-14..-5)
 add(
@@ -136,14 +136,14 @@ add(
     [
         ring(54, 12.10, 5, -10), ring(24, 12.10, 4, -14),
         # Twin ears extend to the lower face. Flats clear a 7 mm AF nut and low head.
-        box(16, 12, 1.8, -11.8, 18, 0),
+        box(16, 12, 3.5, -13.5, 18, 0),
         ("rect","XY",0,18.0,30,6,28), ("rect","XY",0,18.0,30,-28,-6),
         drill(4.4, circle(19, 4, 45), -3),
         *[("polycut", -6.65, [(x+u,y+w) for u,w in circle(7.3/sqrt(3),6,30)])
           for x,y in circle(19,4,45)],
         ("fblind","XY",-5,[(0,0)],16.4,0.7),
         ("rect","XY",0,0,30,-0.8,0.8),
-        facehole("XZ",29,4.4,[(22.45,-8.6)]),
+        facehole("XZ",29,4.4,[(22.45,-9.1)]),
     ],
     g="spin",
 )
@@ -162,7 +162,7 @@ add(
         drill(8.6, [(0,0)], 1.0),
         ("fblind", "XY", 0, [(0,0)], 16.6, 3.25),
         drill(4.4, circle(19, 4, 45), 1.0),
-        ("fblind", "XY", 0.0, circle(19, 4, 45), 8.2, 2.4),
+        ("fblind", "XY", 0.0, circle(19, 4, 45), 8.2, 2.65),
     ],
     g="spin",
 )
@@ -187,29 +187,38 @@ add(
     "3D打印加强双6001轴承座(适配15mm AF轮)",
     p,
     [
-        ring(44, 20, 65, -99.0),
+        ring(44, 20, 62, -96.0),
         ("fblind", "XY", -34.0, [(0, 0)], 28.10, 8),
-        ("fup", "XY", -99.0, [(0, 0)], 28.10, 19),
-        ring(74, 34, 10, -109.0),
-        drill(5.4, circle(28, 4, 45), -96.0),
+        ("fup", "XY", -96.0, [(0, 0)], 28.10, 16),
+        ("fup", "XY", -96.0, circle(18, 4, 45), 4.3, 6.6),
+        ring(45, 42.4, 3, -99.0),
+        ring(74, 42.4, 10, -109.0),
+        facehole("YZ", 39, 4.6, [(0,-101.0)]),
+        drill(5.4, circle(28, 4, 45), -95.0),
     ],
     g="drive",
 )
 add("T07_Retainer", "3D打印轴承下压环(PLA+)", p, [ring(27.9, 20, 8, -96.0)])
-# Real purchased SCCAW-Φ12×20×8 collar at Z=-104..-96 (inside Ø34 cavity, 5mm clear above base!)
-add("T17_Collar", "实购 SCCAW-Φ12×20×8 止动环", st, [ring(20, shaft, 8)], (0, 0, -104.0), "spin")
-# Extra 2.0mm printable spacer ring for upper 6001 inner race -> 72T pulley (Z=-34..-32, exported for 04 plate!)
-add("T19_Shim", "3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间)", p, [ring(18.0, 12.3, 2.0)], extra=True)
+# SCCAW-Φ12×20×8 collar envelope at Z=-104.9..-96.9 (align radial set screw with side access)
+add("T17_Collar", "实购 SCCAW-Φ12×20×8 止动环", st, [ring(20, shaft, 8)], (0, 0, -104.9), "spin")
+# T19 is the installed upper inner-race spacer. Print one spare per set.
+add("T19_Shim","上内圈隔套 Ø15×12.3×2",p,[ring(15,12.3,2,-34)],g="spin")
+add("T20_Sleeve","下内圈限位套 Ø15×12.3×8.8",p,[ring(15,12.3,8.8,-96.8)],g="spin")
+add("T21_Cap","静止下压盖 Ø41.6×23×2.5",p,
+    [ring(41.6,23,2.5),drill(3.5,circle(18,4,45),3)],(0,0,-98.5))
+for x,y in circle(18,4,45):
+    add("S17_Cap","压盖 M3×8 头径≤5.5",st,bolt_ops(3,8,5.5,2.5),(x,y,-98.5),"bolt",180)
+    add("S18_SeatInsert","压盖及托盘 M3 滚花嵌件 L6 (包络)", "Brass",[ring(4.2,3.1,6)],(x,y,-96),"bolt")
 for x, y in circle(19, 4, 45):
-    add("S09_Table", "台面低头 M4×8", st, bolt_ops(4, 8, 7.6, 2.4), (x, y, -2.4), "spin")
+    add("S09_Table", "台面低头 M4×8", st, bolt_ops(4, 8, 7.6, 2.4), (x, y, -2.65), "spin")
 
 # Thread envelopes only. Check actual thread depth before fitting the M8.
 add("S14_Axial","M8×10 超薄头 Ø16×3 端压螺钉",st,bolt_ops(8,10,16,3),(0,0,-3.25),"spin")
-add("S15_Pinch","M4×16 侧锁螺钉 Ø7低头",st,bolt_ops(4,16,7,2.8),(22.45,6,-8.6),"spin",-90)
+add("S15_Pinch","M4×16 侧锁螺钉 Ø7低头",st,bolt_ops(4,16,7,2.8),(22.45,6,-9.1),"spin",-90)
 nut_ops = [("poly","XY",0,circle(7/sqrt(3),6,30),3.2),drill(4,[(0,0)],4)]
 for x,y in circle(19,4,45):
     add("S16_Nut","M4 六角螺母 AF7×3.2",st,nut_ops,(x,y,-9.85),"spin")
-place("S16_Nut",(22.45,-6,-8.6),"spin",rz=90,ry=-90)
+place("S16_Nut",(22.45,-6,-9.1),"spin",rz=90,ry=-90)
 
 # Home magnet at (0, 82, -8.0) flush under Ø190 rim (-5.0), Hall at -12.0 inside clip on deck (-12.5)
 add("T08_HomeMark", "下表面零位磁标", "Magnet", [cy(6, 3)], (0, 82, -8.0), "spin")
@@ -218,7 +227,7 @@ add(
     "T10_HallClip",
     "霍尔可调固定片(PLA)",
     p,
-    [box(44, 19, 3), pocket(16.5, 9.5, 2.5, 0, 0, 3), slot("XY", 3, [((-15, -3), (-15, 3)), ((15, -3), (15, 3))], 3.5)],
+    [box(44, 19, 3), pocket(16.5, 9.5, 2.5, 0, 0, 3), slot("XY", 3, [((-15, -3), (-15, 3)), ((15, -3), (15, 3))], 3.5), *[pocket(6.6,12.6,1.7,x,0,3) for x in (-15,15)]],
     (0, 82, -12.5),
 )
 
@@ -264,12 +273,13 @@ add(
     ],
     (C, 0, -38.5),
 )
-# 4× 3D-Printed Thick-Walled PLA+ Sleeves around M4×95 Steel Tie Rods (Z=-109..-38.5, L=70.5mm for 15mm AF pulleys!)
+# 4× stepped clearance sleeves around M4×95 steel through bolts (Z=-109..-38.5, L=70.5mm for 15mm AF pulleys!)
 for x, y in grid([-29, 29], [-25, 25]):
-    add("T15_Pillar", "3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮)", p, [ring(14, 4.5, 70.5)], (C + x, y, -109.0))
+    add("T15_Pillar", "桥板让位隔柱 L70.5 / Ø7.4腰", p, [ring(12,4.5,1.5),ring(7.4,4.5,22,1.5),ring(10,4.5,47,23.5)], (C + x, y, -109.0))
 add("T16_Belt", "实购 盖茨 384-3M-9 同步带", "Belt", [("belt", u_pul, r_pul, C, 1.8, 9.0)], (0, 0, -29.0))
 for x, y in grid([-15.5, 15.5], [-15.5, 15.5]):
-    add("S12_Motor", "电机低头锁紧 M3×10", st, bolt_ops(3, 9.8, 5.5, 2.4), (C + x, y, -32.5), "bolt")
+    add("S12_Motor", "电机低头锁紧 M3×10", st, bolt_ops(3, 10, 5.5, 2.4), (C + x, y, -31.9), "bolt")
+    add("S19_MotorWasher", "电机 M3 平垫 Ø7×0.6", st,[ring(7,3.3,.6)],(C+x,y,-32.5),"bolt")
 
 for it in items[motor_start:]:
     ox, oy = it["pos"][0], it["pos"][1]
@@ -303,7 +313,7 @@ for name, side_sign in [("camera", +1), ("A", -1), ("B", +1)]:
 #    Maximum extent 241 mm; check brim before slicing.
 #    Spindle and motor sit on FR and RL, connected by splice straps.
 # ---------------------------------------------------------------------------
-W_box, D_box = cfg["frame_xyz"][0], cfg["frame_xyz"][1]  # 339, 379
+W_box, D_box = cfg["shell_sheet_xy"]  # sheet dimensions, excluding heads and feet
 mx, my = cfg["box_center_xy"]  # 0, -64
 W_plate, D_plate = 338.0, 378.0
 xx, yy = cfg["post_X"], cfg["post_Y"]  # 50.3, -21.0
@@ -375,6 +385,13 @@ def splice_holes(splices):
 
 
 base_splice_pts = splice_holes(BASE_SPLICES)
+side_x = 159.0
+side_y = (-102.0,85.0)
+roof_y = (-218.0,85.0)
+# Additional front and rear blocks use the very same P12 part as the sides.
+end_anchors = [(-115.,-243.),(115.,-243.),(-85.,115.),(85.,115.)]
+bottom_fix = grid([-side_x,side_x],side_y)+end_anchors
+gland_fix=[(108.,-195.),(162.,-195.)]
 deck_splice_pts = splice_holes(DECK_SPLICES)
 
 # Build 4 modular 6.0mm PLA+ Base Tiles (Z = -115.0 .. -109.0)
@@ -392,28 +409,22 @@ for tname, (x0, x1, y0, y1, tdesc) in TILES.items():
     if m4_pts:
         ops.append(drill(4.5, m4_pts, -107.0))
     if x0 < 135.0 < x1 and y0 < -195.0 < y1:
-        ops.append(drill(18.0, [(135.0, -195.0)], -107.0))
-    # Safe ventilation/weight-relief holes well clear of bolts & seams
-    relief_base = {
-        "FL": [(-125.0, 45.0, 44.0)],
-        "FR": [( 125.0, 45.0, 44.0)],
-        "RR": [( 125.0, -135.0, 36.0)],
-    }.get(tname, [])
-    for rx_c, ry_c, rd in relief_base:
-        ops.append(drill(rd, [(rx_c, ry_c)], -107.0))
+        ops += [drill(18.0, [(135.0, -195.0)], -107.0),drill(3.5,gland_fix,-107.)]
+    # Solid opaque floor. Only cable exit is under a closed, side-fed baffle.
+    ops.append(drill(3.5,pts_in_tile(bottom_fix,x0,x1,y0,y1),-107))
     add(f"A01_Base_{tname}", f"3D打印底板-{tdesc} 6mm(PLA+)", p, ops, g="frame")
 
 # Build 4 modular 3.0mm PLA+ Deck Tiles (Z = -15.5 .. -12.5)
-lip_bolts = circle(102, 4, 45)
+lip_bolts = circle(106, 4, 45)
 hall_bolts = [(-15.0, 82.0), (15.0, 82.0)]
 for tname, (x0, x1, y0, y1, tdesc) in TILES.items():
     tw, td = x1 - x0, y1 - y0
     tcx, tcy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
     ops = [box(tw, td, 3.0, -15.5, tcx, tcy)]
     if x0 < 0.0 < x1 and y0 < 0.0 < y1:
-        ops.append(drill(35.0, [(0.0, 0.0)], -11.0))
+        ops.append(drill(60.0, [(0.0, 0.0)], -11.0))
     if x0 < 135.0 < x1 and y0 < -195.0 < y1:
-        ops.append(drill(18.0, [(135.0, -195.0)], -11.0))
+        ops += [drill(18.0, [(135.0, -195.0)], -11.0),drill(3.5,gland_fix,-11.)]
     m3_pts = pts_in_tile(hall_bolts + lip_bolts, x0, x1, y0, y1)
     if m3_pts:
         ops.append(drill(3.5, m3_pts, -11.0))
@@ -423,18 +434,12 @@ for tname, (x0, x1, y0, y1, tdesc) in TILES.items():
     for pname, (px, py), poly in post_cutouts:
         if x0 < px < x1 and y0 < py < y1:
             ops.append(("polycut", -11.0, poly))
-    relief_deck = {
-        "FL": [(-125.0, 45.0, 44.0)],
-        "FR": [( 125.0, 45.0, 44.0)],
-        "RL": [(-125.0, -172.0, 46.0)],
-    }.get(tname, [])
-    for rx_c, ry_c, rd in relief_deck:
-        ops.append(drill(rd, [(rx_c, ry_c)], -11.0))
+    # Omit coaxial cutouts; retain the wiring gland only.
     add(f"A02_Deck_{tname}", f"3D打印隔板-{tdesc} 3mm(PLA+)", p, ops, g="frame")
 
 # Place Base (top Z=-109) & Deck (bottom Z=-19.5) Splice Straps
 for sx, sy, ang in BASE_SPLICES:
-    add("A07_Splice", "3D打印拼块锁紧压片(PLA+)", p, splice_ops, (sx, sy, -109.0), "frame", 0.0, ang)
+    add("A07_Splice", "3D打印拼块锁紧压片(PLA+)", p, splice_ops, (sx, sy, -119.0 if sx == 0 else -109.0), "frame", 0.0, ang)
 for sx, sy, ang in DECK_SPLICES:
     place("A07_Splice", (sx, sy, -19.5), "frame", 0.0, ang)
 
@@ -484,6 +489,8 @@ brace_L_ops = [
     ("polycut", 365.0, [(0.0, -260.0), (200.0, -260.0), (200.0, -20.0), (0.0, -20.0)]),
     drill(6.5, [pt for pt in post_anchors if pt[0] < 0], 365.0),
     drill(4.5, [pt for pt in brace_splice_pts if pt[0] < 0], 365.0),
+    ("fblind","XY",363,[pt for pt in brace_splice_pts if pt[0] < 0],9,1.8),
+    ("fblind","XY",363,[pt for pt in post_anchors if pt[0] < 0],12,2.5),
 ]
 brace_R_ops = [
     ("poly", "XY", 357.0, outer_tri, 6.0),
@@ -491,6 +498,8 @@ brace_R_ops = [
     ("polycut", 365.0, [(-200.0, -260.0), (0.0, -260.0), (0.0, -20.0), (-200.0, -20.0)]),
     drill(6.5, [pt for pt in post_anchors if pt[0] > 0], 365.0),
     drill(4.5, [pt for pt in brace_splice_pts if pt[0] > 0], 365.0),
+    ("fblind","XY",363,[pt for pt in brace_splice_pts if pt[0] > 0],9,1.8),
+    ("fblind","XY",363,[pt for pt in post_anchors if pt[0] > 0],12,2.5),
 ]
 add("A06_Brace_L", "3D打印顶部三角拉板-左半 6mm(PLA+)", p, brace_L_ops, g="frame")
 add("A06_Brace_R", "3D打印顶部三角拉板-右半 6mm(PLA+)", p, brace_R_ops, g="frame")
@@ -502,7 +511,12 @@ for x, y in corners:
     add("A03_Standoff", "3D打印隔板支柱套筒 Ø14(PLA+)", p, [ring(14, 4.5, 93.5)], (x, y, -109.0), "frame")
 
 # Anti-pinch ring on deck (Z=-12.5..-2.5, ID=193 around Ø190 table)
-add("A04_Lip", "防夹环 侧隙1.5(PLA)", p, [ring(214, 193, 3), ring(202, 193, 10), drill(3.4, circle(102, 4, 45), 4)], (0, 0, -12.5), "frame")
+# Raised pads outside the wall; recesses clear existing M4 heads during vertical insertion.
+lip_relief = [pt for pt in deck_splice_pts if 100 < hypot(*pt) < 111]
+assert len(lip_relief)==3
+add("A04_Lip","防夹环 4外耳+3避让",p,
+    [ring(214,193,3),ring(202,193,10),*[cy(14,3,0,x,y) for x,y in lip_bolts],
+     drill(3.6,lip_bolts,11),drill(10.6,lip_relief,11)],(0,0,-12.5),"frame")
 
 # 3× Standard Off-The-Shelf 2020 Aluminum Extrusion Posts (20×20×466 mm, Z=-109.0..+357.0, ¥25 total, 0 CNC!)
 L_post = 466.0
@@ -517,7 +531,7 @@ post2020_ops.append(drill(5.0, [(0, 0)], L_post + 1))
 for name, (v, az, pitch, sgn) in layout.items():
     add("A05_2020", f"市售2020欧标铝型材 L{int(L_post)}(中心孔Ø5攻M6)", al, post2020_ops, pos_local(v, az, sgn * xx, yy, -109.0), "frame", 0, az)
     add("S11_Anchor", "型材底端 M6×20", st, bolt_ops(4.9, 20, 10.0, 4.0), pos_local(v, az, sgn * xx, yy, -115.0), "bolt", 180, az)
-    add("S13_Top", "型材顶端超薄 M6×16", st, bolt_ops(4.9, 16, 10.5, 1.2), pos_local(v, az, sgn * xx, yy, 363.0), "bolt", 0, az)
+    add("S13_Top", "型材顶端低头 M6×16 头Ø10.5×3", st, bolt_ops(4.9, 16, 10.5, 3), pos_local(v, az, sgn * xx, yy, 360.5), "bolt", 0, az)
 
 # Optional 100%-Printed Backup 2020 Half-Column (L=233mm, Ø8.4 core for M8 threaded rod/carbon tube; extra=True!)
 L_half = 233.0
@@ -601,7 +615,7 @@ for name, (v, az, pitch, sgn) in layout.items():
         )
         mounted("O03_USB", "USB3 弯头28mm占位", ref, [box(18, cfg["usb_plug_len"], 11, -5.5, 0, -15 - cfg["usb_plug_len"] / 2), box(12, 12, 14, -7, 12, -15 - cfg["usb_plug_len"] + 6)])
         for sx in (-hx, hx):
-            add("S01_M3_8", "相机底锁 M3×8", st, bolt_ops(3, 8, 5.5, 2.0), wpt(sx, hy, -20.5), "bolt", 180 - pitch, az)
+            add("S01_Camera6", "相机底锁 M3×6 头Ø5.5×2", st, bolt_ops(3, 6, 5.5, 2.0), wpt(sx, hy, -18.3), "bolt", 180 - pitch, az)
     else:
         mounted("P02_LaserCollar", "激光分体上夹(带滚转基准)", p, collar_ops)
         mounted("P02_LaserJaw", "激光分体下压块", p, jaw_ops)
@@ -612,8 +626,9 @@ for name, (v, az, pitch, sgn) in layout.items():
             add("S03_Bush", "M3 铜嵌件", "Brass", [ring(4.2, 3.1, 8)], wpt(lx, ly, 0.45), "bolt", -pitch, az)
 
     for dz in (-14, 14):
-        add("S04_Slide", "滑槽螺栓 M5×18", st, bolt_ops(5, 18.0, 8.5, 4.0), pos_local(v, az, sgn * 25.3, -21.0, v[2] + dz), "bolt", 0, az, -sgn * 90)
-        add("S10_Tnut", "2020 槽螺母 M5", st, [box(2.0, 8.2, 10.0, -5.0, 0, 0), facehole("YZ", 2, 5, [(0, 0)])], pos_local(v, az, sgn * 43.85, -21.0, v[2] + dz), "bolt", 0, az)
+        add("S04_Slide", "滑槽螺栓 M5×20", st, bolt_ops(5, 20.0, 8.5, 4.0), pos_local(v, az, sgn * 24.7, -21.0, v[2] + dz), "bolt", 0, az, -sgn * 90)
+        add("S20_SlideShim","滑槽调节垫 Ø9×5.3×0.6",st,[ring(9,5.3,.6)],pos_local(v,az,sgn*24.7,-21,v[2]+dz),"bolt",0,az,sgn*90)
+        add("S10_Tnut", "2020 槽螺母 M5", st, [box(2.0, 8.2, 10.0, -5.0, 0, 0), facehole("YZ", 2, 5, [(0, 0)])], pos_local(v, az, sgn * 43.7, -21.0, v[2] + dz), "bolt", 0, az)
 
     for s in (-1, 1):
         for dh in (0, 22):
@@ -624,31 +639,102 @@ for name, (v, az, pitch, sgn) in layout.items():
 # ---------------------------------------------------------------------------
 # 5. ELECTRONICS & WIRING
 # ---------------------------------------------------------------------------
-add("E03_STM32", "STM32 控制板占位", "PCB", [box(100, 72, 18)], (stm_xy[0], stm_xy[1], -98.0), "electric")
+pcb_holes=grid([-43,43],[-29,29])
+add("E03_STM32", "控制板包络 100×72，板厚1.6，孔距86×58待核","PCB",
+    [box(100,72,18),drill(3.5,pcb_holes,19),("fblind","XY",18,pcb_holes,8,16.4)], (stm_xy[0], stm_xy[1], -98.0), "electric")
 tray_ops = [box(124, 98, 4), pocket(104, 76, 2, 0, 0, 4), slot("XY", 4, [((x, y - 8), (x, y + 8)) for x, y in grid([-55, 55], [-29, 29])], 4.4)]
 for x, y in grid([-43, 43], [-29, 29]):
     tray_ops.append(cy(9, 9, 2, x, y))
-tray_ops.append(drill(3.3, grid([-43, 43], [-29, 29]), 12))
+tray_ops.append(("fblind","XY",11,pcb_holes,4.3,6.6))
+for dx,dy in pcb_holes:
+    x,y=stm_xy[0]+dx,stm_xy[1]+dy
+    add("S24_PCB","控制板 M3×6 头Ø6×2",st,bolt_ops(3,6,6,2),(x,y,-96.4),"bolt")
+    place("S18_SeatInsert",(x,y,-104),"bolt")
 add("P10_Control", "控制板可拆PLA支架", p, tray_ops, (stm_xy[0], stm_xy[1], -109.0), "electric")
 
 add("E04_Boot", "不透光双层穿线胶套", "Seal", [ring(17.8, 10, 4)], (135, -195, -114.0), "electric")
 place("E04_Boot", (135, -195, -16.0), "electric")
-add("E05_Baffle", "错位走线遮光盒(PLA)", p, [box(50, 58, 36), pocket(43, 51, 33, 0, 0, 36), ("rect", "XZ", 30, -8, 8, 10, 24)], (135, -195, -51.5), "electric")
+# Closed ends face one another; only the rear-facing side is cut.
+# Full-height ribs put the bosses on the print bed, without suspended lugs.
+for key,height,z,rx in (("E05_Baffle",36,-51.5,0), ("E06_Hood",27,-82,180)):
+    ears=[box(12,16,height,0,x) for x in (-26,26)]
+    add(key,"隔板后出线罩" if not rx else "底板后出线罩",p,[
+        box(46,48,height), *ears, pocket(39,41,height-3,0,0,height),
+        ("fblind","XY",height,[(-27,0),(27,0)],4.3,6.6),
+        ("blind_rect","XZ",24 if rx else -24,-8,8,7,21,4,bool(rx))],
+        (135,-195,z),"electric",rx)
+    for x,y in gland_fix:
+        place("S18_SeatInsert",(x,y,-103 if rx else -21.5),"bolt",rx)
+        if rx:
+            place("S23_Floor",(x,y,-115),"bolt",180)
+        else:
+            place("S17_Cap",(x,y,-12.5),"bolt")
 
 clip_ops = [box(6, 18, 20, 0, 3), box(10, 14, 4, 0, 10.5), box(10, 14, 4, 16, 10.5), facehole("YZ", 7, 5.4, [(0, 10)])]
 for name, (v, az, pitch, sgn) in layout.items():
     add("P11_Clip", "2020线缆扎带夹(PLA)", p, clip_ops, pos_local(v, az, sgn * (xx + 10.0), yy, 110.0), "electric", 0, az if sgn > 0 else az + 180)
+    place("S10_Tnut",pos_local(v,az,sgn*56.9,yy,120),"bolt",rz=az)
+    add("S25_Clip","理线 M5×12 头Ø8.5×4",st,bolt_ops(5,12,8.5,4),
+        pos_local(v,az,sgn*67.9,yy,120),"bolt",0,az,sgn*90)
+    add("S26_ClipShim","理线 M5 调节垫 Ø9×5.3×1.6",st,[ring(9,5.3,1.6)],
+        pos_local(v,az,sgn*66.3,yy,120),"bolt",0,az,sgn*90)
 
 # ---------------------------------------------------------------------------
-# 6. LASER-SAFE 0.5mm CUT-TO-SIZE AL ENCLOSURE + 3D-PRINTED PLA CORNER/MID CHANNELS (339×379×484.5mm)
-# ---------------------------------------------------------------------------
-H_side = 479.5  # Z = -115.0 to +364.5
+# 6. M3 bolted shell. Side and roof coordinates are also exported as drilling tables.
+H_side = 479.5
 t_sh = 0.5
+side_holes = [(y+d, z) for ys,z in [(side_y,-94.5),(roof_y,350)] for y in ys for d in (-5,5)]
+lock_holes = [(97,183),(97,207)]
+roof_holes = grid([-side_x,side_x],roof_y)+end_anchors
 for sx in (-1, 1):
-    add("G01_Side", "市售剪板消光铝遮光板 0.5mm(激光安全)", "Shade", [("boss", "YZ", -t_sh / 2, -D_plate / 2, D_plate / 2, 0, H_side, t_sh)], (mx + sx * (W_plate / 2 + t_sh / 2), my, -115.0), "cover")
-add("G02_Rear", "市售剪板消光铝背板 0.5mm(激光安全)", "Shade", [("boss", "XZ", -t_sh / 2, -W_box / 2, W_box / 2, 0, H_side, t_sh)], (mx, my - D_plate / 2 - t_sh / 2, -115.0), "cover")
-add("G03_Door", "前快拆消光铝遮光门 0.5mm(激光安全)", "Door", [("boss", "XZ", -t_sh / 2, -W_box / 2, W_box / 2, 0, H_side, t_sh)], (mx, my + D_plate / 2 + t_sh / 2, -115.0), "cover")
-add("G04_Roof", "消光铝顶盖 0.5mm(激光安全)", "Shade", [box(W_box, D_box, t_sh)], (mx, my, 364.5), "cover")
+    holes = side_holes + (lock_holes if sx>0 else [])
+    add("G01_Right" if sx>0 else "G01_Side", ("右" if sx>0 else "左")+"消光铝侧板 0.5 / Ø3.6",
+        "Shade", [("boss","YZ",-.25,-D_plate/2,D_plate/2,0,H_side,.5),
+                  facehole("YZ",1,3.6,[(y-my,z+115) for y,z in holes])],(sx*169.25,my,-115),"cover")
+    # Same anchor block flipped for the floor. Two inserts face outward.
+    for upper, ys in [(True,roof_y),(False,side_y)]:
+        for y in ys:
+            bottom_z = 344.5 if upper else -89
+            add("P12_Corner","侧板上下连接块 M3×3孔",p,
+                [box(20,24,20),("fblind","XY",20,[(0,0)],4.3,6.6),
+                 ("fblind","YZ",10,[(-5,5.5),(5,5.5)],4.3,6.6)],
+                (sx*side_x,y,bottom_z),"cover",0 if upper else 180,0 if sx>0 else 180)
+            add("S21_ShellInsert","外罩 M3 嵌件 L6 / Ø4.2 包络","Brass",[ring(4.2,3.1,6)],
+                (sx*side_x,y,358.5 if upper else -103),"cover",0 if upper else 180)
+            if upper:
+                add("S22_Sheet","罩板 M3×6 头Ø6×2",st,bolt_ops(3,6,6,2),(sx*side_x,y,365),"cover")
+            else:
+                add("S23_Floor","底座连接 M3×12",st,bolt_ops(3,12,6,2),(sx*side_x,y,-115),"cover",180)
+    for y,z in holes:
+        place("S21_ShellInsert",(sx*163,y,z),"cover",ry=sx*90)
+        place("S22_Sheet",(sx*169.5,y,z),"cover",ry=sx*90)
+# Rear is bolted; removable front uses four tool-free knobs. Key hole pair is a template.
+rear_holes,door_holes=[],[]
+key_holes=[(122.5,195),(129.5,195)]
+for x,y in end_anchors:
+    sign=1 if y>0 else -1
+    for upper in (True,False):
+        place("P12_Corner",(x,y,344.5 if upper else -89),"cover",0 if upper else 180,90*sign)
+        place("S21_ShellInsert",(x,y,358.5 if upper else -103),"cover",0 if upper else 180)
+        if upper:
+            place("S22_Sheet",(x,y,365),"cover")
+        else:
+            place("S23_Floor",(x,y,-115),"cover",180)
+        z=350 if upper else -94.5
+        for delta in ((5 if x>0 else -5,) if sign>0 else (-5,5)):
+            xc=x+delta
+            (door_holes if sign>0 else rear_holes).append((xc,z))
+            place("S21_ShellInsert",(xc,y+sign*4,z),"cover",-sign*90)
+            if sign>0:
+                add("G10_Knob","前门手拧 M3×6 头Ø12×6",st,bolt_ops(3,6,12,6),(xc,y+10.5,z),"cover",-90)
+            else:
+                place("S22_Sheet",(xc,y-10.5,z),"cover",90)
+for key,wall,coords,material in (("G02_Rear",-253.25,rear_holes,"Shade"),
+                                ("G03_Door",125.25,door_holes+key_holes,"Door")):
+    add(key,"后盖消光铝板 0.5" if wall<0 else "手拧门消光铝板 0.5",material,
+        [("boss","XZ",-.25,-W_box/2,W_box/2,0,H_side,.5),
+         facehole("XZ",1,3.6,[(x,z+115) for x,z in coords])],(0,wall,-115),"cover")
+add("G04_Roof", "消光铝顶盖 0.5mm(激光安全)", "Shade", [box(W_box,D_box,t_sh),drill(3.6,[(x,y-my) for x,y in roof_holes],1)], (mx, my, 364.5), "cover")
 
 # 3D-Printed Split PLA Corner & Mid-Panel Stiffener Channels (L=187.8mm each -> fits 256×256!)
 ret_ops = [("boss", "XZ", -1.5, -13, 0, 0, 187.8, 1.5), ("boss", "YZ", -1.5, -13, 0, 0, 187.8, 1.5)]
@@ -657,19 +743,27 @@ for sx in (-1, 1):
         az_c = {(1, 1): 0, (-1, 1): 90, (-1, -1): 180, (1, -1): 270}[(sx, sy)]
         add("G05_Return", "3D打印分体遮光护角条 L188(PLA)", p, ret_ops, (mx + sx * (W_plate / 2), my + sy * (D_plate / 2), -12.5), "cover", 0, az_c)
         place("G05_Return", (mx + sx * (W_plate / 2), my + sy * (D_plate / 2), 175.5), "cover", 0, az_c)
-        add("G06_Foot", "低矮减振脚垫 4.5mm", "Seal", [cy(26, 4.5)], (mx + sx * (W_plate / 2 - 24), my + sy * (D_plate / 2 - 24), -119.5), "frame")
-        add("P12_Corner", "顶罩内角连接块(PLA)", p, [box(18, 18, 12), drill(3.4, [(0, 0)], 12), facehole("YZ", 10, 3.3, [(0, 4)])], (mx + sx * (W_plate / 2 - 11), my + sy * (D_plate / 2 - 11), 351.0), "cover", 0, az_c)
+        foot_xy = (sx*138,my+sy*158)
+        add("G06_Foot","低矮减振脚垫 4.5mm","Seal",[cy(26,4.5)],(*foot_xy,-127),"frame")
+        add("A08_Riser","脚垫增高块 Ø28×7.5 双面固定",p,[cy(28,7.5)],(*foot_xy,-122.5),"frame")
 
 for sx_m, sy_m, ang_m in [(W_plate / 2, my, 0), (-W_plate / 2, my, 180), (mx, my + D_plate / 2, 0), (mx, my - D_plate / 2, 180)]:
     place("G05_Return", (sx_m, sy_m, -12.5), "cover", 0, ang_m)
     place("G05_Return", (sx_m, sy_m, 175.5), "cover", 0, ang_m)
 
-add("G07_Interlock", "门联锁强制断开开关", "Switch", [box(24, 18, 40)], (126, 102, 175), "cover")
-add("G08_Key", "门联锁触发舌", "Ins", [box(14, 14, 14)], (126, 118, 188), "cover")
-add("G09_Support", "联锁固定PLA角座", p, [box(16, 26, 46), box(24, 6, 46, 0, -20, -10)], (146, 97, 172), "cover")
-for lx in (-105, 105):
-    for lz in (-60, 225):
-        add("G10_Latch", "快拆门压扣", "Switch", [box(22, 12, 26)], (lx, 118, lz), "cover")
+# G07/G08 are mounting envelopes. Drill G09 / door to the actual part template only.
+add("G07_Interlock", "门联锁包络 24×18×40 / 背装孔距20待核", "Switch",
+    [box(24,18,40),("fup","XZ",-9,[(0,10),(0,30)],3,6)], (126,102,175),"cover")
+add("G08_Key","门联锁触发舌包络 / 孔距7待核","Ins",
+    [box(14,14,14),("fblind","XZ",7,[(-3.5,7),(3.5,7)],3,6)], (126,118,188),"cover")
+add("G09_Support","联锁侧板角座 M3 调整槽",p,
+    [box(16,26,46),box(24,9,46,0,-20,-8.5),box(15,18,46,0,15.5),
+     ("fblind","YZ",23,[(0,11),(0,35)],4.3,6.6),
+     slot("XZ",-3,[((-20,10),(-20,16)),((-20,30),(-20,36))],3.5)],(146,97,172),"cover")
+for x,z in key_holes:
+    place("S22_Sheet",(x,125.5,z),"cover",-90)
+for z in (185,205):
+    add("S27_Switch","联锁背装 M3×14 头Ø6×2",st,bolt_ops(3,14,6,2),(126,84,z),"cover",90)
 
 # ---------------------------------------------------------------------------
 # 7. STANDALONE PHYSICAL TEST SPECIMENS
@@ -699,3 +793,41 @@ add(
     ],
     extra=True,
 )
+
+# 8. Fastener stacks. Threaded pairs use nominal smooth envelopes.
+# Seat through-bolts from below. Washer OD10 clears the OD45 lower step.
+for x,y in circle(28,4,45):
+    add("B01_Seat","轴承座 M5×25 低头 Ø9×3.5",st,bolt_ops(5,25,9,3.5),(x,y,-115),"bolt",180)
+    add("B01_Washer","M5 平垫 Ø10×5.3×1",st,[ring(10,5.3,1)],(x,y,-99),"bolt")
+    add("B01_Nut","M5 防松螺母 AF8×5",st,[("poly","XY",0,circle(8/sqrt(3),6,30),5),drill(5,[(0,0)],6)],(x,y,-98),"bolt")
+
+# Standard M4 with 7 mm AF through nut. Do not count a blind thread as a nut.
+def m4_stack(pt,z,length,top,down=False,head=2.4):
+    x,y = pt
+    add(f"B04_M4x{length}",f"M4×{length} 低头 Ø8×{head:g}",st,bolt_ops(4,length,8,head),
+        (x,y,z),"bolt",0 if down else 180)
+    place("S16_Nut",(x,y,top-3.2 if down else top),"bolt")
+
+for pt in motor_pillars_xy:
+    m4_stack(pt,-115,95,-32.5)
+for pt in corners:
+    m4_stack(pt,-115,115,-12.5)
+for pt in base_splice_pts:
+    if pt[0] == 0:
+        m4_stack(pt,-109,14,-119,True,2)
+    else:
+        m4_stack(pt,-115,16,-105)
+for pt in deck_splice_pts:
+    m4_stack(pt,-12.5,12,-19.5,True)
+for pt in brace_splice_pts:
+    m4_stack(pt,361.2,14,353,True,2)
+for pt in stm_bolts:
+    m4_stack(pt,-115,16,-105)
+
+for x,y in lip_bolts+hall_bolts:
+    hall=(x,y) in hall_bolts
+    length=8 if hall else 10
+    add(f"B05_M3x{length}",("霍尔" if hall else "防夹环")+f" M3×{length} 头Ø5.5×2",st,
+        bolt_ops(3,length,5.5,2),(x,y,-11.2 if hall else -9.5),"bolt")
+    add("B05_Nut","M3 六角螺母 AF5.5×2.4",st,
+        [("poly","XY",0,circle(5.5/sqrt(3),6,30),2.4),drill(3,[(0,0)],3)],(x,y,-17.9),"bolt")

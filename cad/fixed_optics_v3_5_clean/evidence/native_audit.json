@@ -1,0 +1,660 @@
+{
+  "revision": "32.5.0",
+  "assemblies": {
+    "check_R": {
+      "features": 502,
+      "warnings": [],
+      "resolved_instances": 506
+    },
+    "full": {
+      "features": 501,
+      "warnings": [],
+      "resolved_instances": 505
+    },
+    "internal": {
+      "features": 365,
+      "warnings": [],
+      "resolved_instances": 369
+    },
+    "ROTOR_R": {
+      "features": 34,
+      "warnings": [],
+      "resolved_instances": 19
+    }
+  },
+  "parts": {
+    "A01_Base_FL": {
+      "features": 30,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 138355.194761
+    },
+    "A01_Base_FR": {
+      "features": 30,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 282962.718064
+    },
+    "A01_Base_RL": {
+      "features": 30,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 242485.510116
+    },
+    "A01_Base_RR": {
+      "features": 32,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 96076.025636
+    },
+    "A02_Deck_FL": {
+      "features": 28,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 67926.828543
+    },
+    "A02_Deck_FR": {
+      "features": 30,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 132023.375736
+    },
+    "A02_Deck_RL": {
+      "features": 26,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 120479.129431
+    },
+    "A02_Deck_RR": {
+      "features": 28,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 48119.301528
+    },
+    "A03_Standoff": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 12906.153495
+    },
+    "A04_Lip": {
+      "features": 35,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 39789.220708
+    },
+    "A05_2020": {
+      "features": 31,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 112681.151396
+    },
+    "A05_2020_PrintHalf": {
+      "features": 31,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 48003.197203
+    },
+    "A06_Brace_L": {
+      "features": 35,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 50094.324583
+    },
+    "A06_Brace_R": {
+      "features": 35,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 62603.379822
+    },
+    "A07_Splice": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 2326.357532
+    },
+    "A08_Riser": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 4618.141201
+    },
+    "B01_Nut": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 178.953359
+    },
+    "B01_Seat": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 713.534231
+    },
+    "B01_Washer": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 56.477982
+    },
+    "B04_M4x115": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 1565.769779
+    },
+    "B04_M4x12": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 271.433605
+    },
+    "B04_M4x14": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 276.460154
+    },
+    "B04_M4x16": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 321.699088
+    },
+    "B04_M4x95": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 1314.442366
+    },
+    "B05_M3x10": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 118.202424
+    },
+    "B05_M3x8": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 104.065257
+    },
+    "B05_Nut": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 45.908844
+    },
+    "E03_STM32": {
+      "features": 26,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 126241.009135
+    },
+    "E04_Boot": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 681.222951
+    },
+    "E05_Baffle": {
+      "features": 32,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 36113.309441
+    },
+    "E06_Hood": {
+      "features": 32,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 28040.309441
+    },
+    "G01_Right": {
+      "features": 24,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 90574.606199
+    },
+    "G01_Side": {
+      "features": 24,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 90584.784959
+    },
+    "G02_Rear": {
+      "features": 24,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 81234.534959
+    },
+    "G03_Door": {
+      "features": 24,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 81244.713719
+    },
+    "G04_Roof": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 64199.784959
+    },
+    "G05_Return": {
+      "features": 24,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 6901.65
+    },
+    "G06_Foot": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 2389.181213
+    },
+    "G07_Interlock": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 17195.176998
+    },
+    "G08_Key": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 2659.176998
+    },
+    "G09_Support": {
+      "features": 30,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 40749.129146
+    },
+    "G10_Knob": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 720.995514
+    },
+    "O01_Camera": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 25187.588499
+    },
+    "O02_Lens4mm": {
+      "features": 27,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 55046.986476
+    },
+    "O03_USB": {
+      "features": 24,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 7164.0
+    },
+    "O04_Laser": {
+      "features": 21,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 4523.893421
+    },
+    "O05_Wire": {
+      "features": 21,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 339.292007
+    },
+    "P01_CamCage": {
+      "features": 37,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 35032.146737
+    },
+    "P02_LaserCollar": {
+      "features": 38,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 26578.241535
+    },
+    "P02_LaserJaw": {
+      "features": 27,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 6214.548201
+    },
+    "P03_Fork2020_L": {
+      "features": 42,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 71306.305919
+    },
+    "P03_Fork2020_R": {
+      "features": 42,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 71306.305919
+    },
+    "P10_Control": {
+      "features": 37,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 33337.154991
+    },
+    "P11_Clip": {
+      "features": 28,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 3086.586737
+    },
+    "P12_Corner": {
+      "features": 26,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 9312.464162
+    },
+    "S01_Camera6": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 89.92809
+    },
+    "S02_Clamp": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 198.509386
+    },
+    "S03_Bush": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 50.453978
+    },
+    "S04_Slide": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 619.679151
+    },
+    "S05_Pivot": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 402.12386
+    },
+    "S06_Insert": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 94.096983
+    },
+    "S08_Washer": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 48.411943
+    },
+    "S09_Table": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 209.406
+    },
+    "S10_Tnut": {
+      "features": 24,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 124.730092
+    },
+    "S11_Anchor": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 691.307463
+    },
+    "S12_Motor": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 127.705741
+    },
+    "S13_Top": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 561.489001
+    },
+    "S14_Axial": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 1105.840614
+    },
+    "S15_Pinch": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 308.818558
+    },
+    "S16_Nut": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 95.580397
+    },
+    "S17_Cap": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 115.944404
+    },
+    "S18_SeatInsert": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 37.840484
+    },
+    "S19_MotorWasher": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 17.958914
+    },
+    "S20_SlideShim": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 24.93325
+    },
+    "S21_ShellInsert": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 37.840484
+    },
+    "S22_Sheet": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 98.960169
+    },
+    "S23_Floor": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 141.371669
+    },
+    "S24_PCB": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 98.960169
+    },
+    "S25_Clip": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 462.599518
+    },
+    "S26_ClipShim": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 66.488667
+    },
+    "S27_Switch": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 155.508836
+    },
+    "T01_Bearing": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 4021.238597
+    },
+    "T02_Spindle": {
+      "features": 26,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 10103.361974
+    },
+    "T03_Hub": {
+      "features": 51,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 10881.540112
+    },
+    "T04_Table": {
+      "features": 38,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 106193.781492
+    },
+    "T05_Pulley": {
+      "features": 29,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 42961.006678
+    },
+    "T06_Seat": {
+      "features": 40,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 95063.718505
+    },
+    "T07_Retainer": {
+      "features": 21,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 2377.620152
+    },
+    "T08_HomeMark": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 84.823002
+    },
+    "T09_Hall": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 504.0
+    },
+    "T10_HallClip": {
+      "features": 29,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 1753.766068
+    },
+    "T11_Emm42": {
+      "features": 29,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 84337.420382
+    },
+    "T12_Axis": {
+      "features": 21,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 422.151513
+    },
+    "T13_Pin": {
+      "features": 26,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 2978.924189
+    },
+    "T14_Tension": {
+      "features": 27,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 23607.106452
+    },
+    "T15_Pillar": {
+      "features": 26,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 3685.948194
+    },
+    "T16_Belt": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 6312.408707
+    },
+    "T17_Collar": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 1608.495439
+    },
+    "T18_Driver": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 41520.0
+    },
+    "T19_Shim": {
+      "features": 21,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 115.783397
+    },
+    "T20_Sleeve": {
+      "features": 21,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 509.446948
+    },
+    "T21_Cap": {
+      "features": 23,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 2263.046268
+    },
+    "X01_Sweep": {
+      "features": 20,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 2714347.969014
+    },
+    "X02_HoleSlotGauge": {
+      "features": 27,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 598793.643622
+    },
+    "X03_FreeformTest": {
+      "features": 30,
+      "warnings": [],
+      "bodies": 1,
+      "volume_mm3": 395202.931044
+    }
+  },
+  "unresolved": 0,
+  "errors": 0,
+  "warning_count": 0
+}

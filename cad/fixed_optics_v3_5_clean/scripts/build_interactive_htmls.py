@@ -23,7 +23,13 @@ from layout import cfg, items, layout, rotmat, spec
 from verify_sightlines_and_mass import load_stl_triangles, transform_tris
 
 
+def current_metrics():
+    val=json.loads((ROOT/"evidence"/"final_validation_v3.json").read_text(encoding="utf8"))
+    return val["solidworks_full_bbox_mm"], val["mass_budget"]["total_mass_kg"]
+
+
 def build_optical_sim_html():
+    bounds, mass=current_metrics()
     master = json.loads((ROOT / "02_光学仿真原始数据" / "v3_optical_master_summary.json").read_text(encoding="utf-8"))
     pr=master["primary"]
     camera=master["cam"]
@@ -170,8 +176,8 @@ def build_optical_sim_html():
           <tbody>
             <tr><td>V2.2 原版</td><td>6mm</td><td>94.93%</td><td>89.47%</td><td>+3.79°</td><td>497.5mm / 8.74kg</td></tr>
             <tr><td>V2.3 mixed2</td><td>6mm</td><td>99.08%</td><td>96.32%</td><td>+0.86°</td><td>497.5mm / ~8.9kg</td></tr>
-            <tr style="color:#22d3ee;font-weight:700"><td>V3.5 零CNC全打印 单圈</td><td>4mm</td><td>99.05%</td><td>96.19%</td><td>+3.04°</td><td>484.5mm / 6.08kg</td></tr>
-            <tr style="color:#10b981;font-weight:700"><td>V3.5 零CNC全打印 两圈</td><td>4mm</td><td>99.20%</td><td>96.63%+</td><td>+3.04°</td><td>484.5mm / 6.08kg</td></tr>
+            <tr style="color:#22d3ee;font-weight:700"><td>V3.5 零CNC全打印 单圈</td><td>4mm</td><td>99.05%</td><td>96.19%</td><td>+3.04°</td><td>{bounds[2]:g}mm / {mass:.3f}kg (预算)</td></tr>
+            <tr style="color:#10b981;font-weight:700"><td>V3.5 零CNC全打印 两圈</td><td>4mm</td><td>99.20%</td><td>96.63%+</td><td>+3.04°</td><td>{bounds[2]:g}mm / {mass:.3f}kg (预算)</td></tr>
           </tbody>
         </table>
       </div>
@@ -482,7 +488,15 @@ applyPreset('v3');
 def build_3d_viewer_html():
     """Build a 100% offline, zero-CDN interactive 3D CAD viewer using actual decimated SolidWorks V3.5 STL geometry."""
     # Select representative structural/optical/rotor/cover components for snappy real-time 60fps Canvas 3D rendering
+    bounds,mass=current_metrics()
     key_colors = {
+        "G01_Right": ("rgba(71,99,123,0.22)", "cover"),
+        "G10_Knob": ("#d6a85c","cover"), "P12_Corner": ("#78bcca","cover"),
+        "A08_Riser": ("#0d9488","frame"), "G06_Foot": ("#374151","frame"),
+        "T17_Collar": ("#d97706","spin"), "T19_Shim": ("#d97706","spin"),
+        "T20_Sleeve": ("#d97706","spin"), "T21_Cap": ("#199ccc","drive"),
+        "T07_Retainer": ("#0d9488","drive"), "T01_Bearing": ("#94a3b8","drive"),
+        "T13_Pin": ("#94a3b8","drive"), "E05_Baffle": ("#147e8c","frame"), "E06_Hood": ("#147e8c","frame"),
         "A01_Base_FL": ("#0f766e", "frame"), "A01_Base_FR": ("#0d9488", "frame"),
         "A01_Base_RL": ("#14b8a6", "frame"), "A01_Base_RR": ("#0f766e", "frame"),
         "A02_Deck_FL": ("#0d9488", "frame"), "A02_Deck_FR": ("#14b8a6", "frame"),
@@ -513,6 +527,8 @@ def build_3d_viewer_html():
         if k not in key_colors:
             continue
         col, grp = key_colors[k]
+        if k=="S16_Nut" and it["g"]!="spin":
+            grp="frame"
         if k not in stl_cache:
             raw_t = load_stl_triangles(ROOT / "stl_all" / f"FX35_{k}.STL")
             # Subsample dense cylindrical STLs cleanly (keep max ~120 triangles per part, preserving large faces!)
@@ -570,7 +586,7 @@ def build_3d_viewer_html():
 </head>
 <body>
 <div id="bar">
-  <h1>V3.5 整机三维预览 (4mm镜头)</h1>
+  <h1>V3.5 光路与结构预览（简化网格）</h1>
   <div>左键拖动旋转 · 滚轮缩放 · 右键平移</div>
   <label>转盘角度 θ <span id="vAng">0°</span></label>
   <input id="sAng" type="range" min="0" max="360" step="1" value="0">
@@ -586,11 +602,12 @@ def build_3d_viewer_html():
     <button id="btnPlay" onclick="togglePlay()">自动旋转</button>
   </div>
   <div class="meta">
-    封闭尺寸: <b>339 × 379 × 484.5 mm</b><br>
-    整机质量预算 <b>6.076 kg</b> (0 CNC件 · SW 0干涉)<br>
-    相机: (0, -200, 315) 俯角51.9° 横装<br>
-    100%对称正交C+: R116/116 Z326 (+3.04°掠射)
+    封闭尺寸 <b>{bounds[0]:g} × {bounds[1]:g} × {bounds[2]:g} mm</b><br>
+    整机质量预算 <b>{mass:.3f} kg</b> (0 CNC件 · SW 0干涉)<br>
+    相机 (0, −200, 315)　俯角 51.892°　横装<br>
+    对称正交 C+　R116/116　Z326　掠射角 +3.04°
   </div>
+  <a class="link" href="V35_Assembly_Animation.html">查看装配工作台与完整网格</a>
   <a class="link" href="../03_交互式光学仿真HTML/V35_optical_sim.html">← 返回交互式光学遮挡仿真</a>
 </div>
 <canvas id="cv"></canvas>

@@ -1,0 +1,47 @@
+[
+  {
+    "part": "G01_Side",
+    "outer_view_mm": [
+      378,
+      479.5
+    ],
+    "dxf_holes": 8,
+    "hold_for_hardware": 0
+  },
+  {
+    "part": "G01_Right",
+    "outer_view_mm": [
+      378,
+      479.5
+    ],
+    "dxf_holes": 8,
+    "hold_for_hardware": 2
+  },
+  {
+    "part": "G02_Rear",
+    "outer_view_mm": [
+      339,
+      479.5
+    ],
+    "dxf_holes": 8,
+    "hold_for_hardware": 0
+  },
+  {
+    "part": "G03_Door",
+    "outer_view_mm": [
+      339,
+      479.5
+    ],
+    "dxf_holes": 4,
+    "hold_for_hardware": 2
+  },
+  {
+    "part": "G04_Roof",
+    "outer_view_mm": [
+      339,
+      379
+    ],
+    "dxf_holes": 8,
+    "hold_for_hardware": 0
+  }
+]

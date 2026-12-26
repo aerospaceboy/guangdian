@@ -1,0 +1,57 @@
+{
+  "title": "FX35_S01_Camera6.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -2.75,
+    -2.75,
+    -6.0
+  ],
+  "bbox_max_mm": [
+    2.75,
+    2.75,
+    2.0
+  ],
+  "size_xyz_mm": [
+    5.5,
+    5.5,
+    8.0
+  ],
+  "volume_mm3": 89.9280897090078,
+  "surface_area_mm2": 138.62277583964962,
+  "center_of_mass_mm": [
+    3.147634276837344e-17,
+    1.0435011311792514e-32,
+    -0.8864628820960697
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "stl_quality": 2,
+  "export_deviation_mm": 0.005118328808353532,
+  "export_angle_rad": 0.17453292519943336,
+  "source": {
+    "title": "相机底锁 M3×6 头Ø5.5×2",
+    "mat": "Steel",
+    "ops": [
+      [
+        "c",
+        3,
+        6,
+        [
+          0,
+          0
+        ],
+        -6
+      ],
+      [
+        "c",
+        5.5,
+        2.0,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

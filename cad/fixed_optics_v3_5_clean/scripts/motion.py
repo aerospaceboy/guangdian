@@ -42,10 +42,13 @@ def validate_asm(sw, name: str, steps: list[float]):
                 t_deg = degrees(atan2(a[1], a[0])) % 360.0
                 mag = np.round(coords(dd["T08_HomeMark"])[9:12] * 1000.0, 4).tolist()
                 pose = dict(command_deg=angle, solve=bool(solved), readback_deg=round(t_deg, 5), magnet_mm=mag)
-                if angle in (0, 45, 90, 180, 270, 359):
+                if name in ("internal","full","check_R"):
                     pose["interference"] = idcheck(doc)
                 print(f"    angle={angle:6.2f}deg -> readback={t_deg:8.4f}deg mag={mag} inf={len(pose.get('interference', []))}", flush=True)
                 rec["poses"].append(pose)
+            if not all(p["solve"] and not p["interference"] and
+                       abs((p["command_deg"]-p["readback_deg"]+180)%360-180)<1e-4 for p in rec["poses"]):
+                raise RuntimeError(f"Motion rejected in {name}: {rec['poses']}")
             # Reset to 0
             sp.SetTransformAndSolve2(xform(sw, np.eye(3)))
             sw_get(doc, "EditRebuild3")
@@ -78,6 +81,6 @@ if __name__ == "__main__":
         if sw_get(sw.app, "GetDocumentCount"):
             raise RuntimeError("Use an empty SolidWorks session for assembly work")
         for arg in targets:
-            steps = [0, 0.25, 0.5, 1.0, 45, 90, 180, 270, 359, 360] if arg in ("full", "check_R") else [0]
+            steps = [0, 0.25, 0.5, 1.0, 10.37, 45, 90, 142.6, 180, 270, 349.63, 359, 360] if arg in ("full", "check_R") else [0]
             validate_asm(sw, arg, steps)
 

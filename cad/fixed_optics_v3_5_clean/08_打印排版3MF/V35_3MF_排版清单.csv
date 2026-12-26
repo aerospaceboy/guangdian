@@ -8,37 +8,41 @@
 01_V35_Optics_Mounts,7,P02_LaserJaw,激光分体下压块,128,210,29.0,26.0,10.6
 01_V35_Optics_Mounts,8,P02_LaserJaw,激光分体下压块,198,210,29.0,26.0,10.6
 02_V35_Turntable_MatteBlack,1,T04_Table,3D打印哑光黑载物盘 Ø190×5(PLA+),128,128,190.0,190.0,5.6
-03_V35_AntiPinch_Ring,1,A04_Lip,防夹环 侧隙1.5(PLA),128,128,214.0,214.0,10.0
+03_V35_AntiPinch_Ring,1,A04_Lip,防夹环 4外耳+3避让,128,128,214.0,214.0,10.0
 04_V35_Drive_Core_Pillars,1,T06_Seat,3D打印加强双6001轴承座(适配15mm AF轮),48,52,74.0,74.0,75.0
 04_V35_Drive_Core_Pillars,2,T14_Tension,3D打印加强电机张紧桥板 6mm(PLA+),132,48,74.0,64.0,6.0
 04_V35_Drive_Core_Pillars,3,T03_Hub,开缝抱紧法兰 Ø12.10 / M4侧锁 / M8端压定位沉台,206,48,53.99,54.0,9.0
 04_V35_Drive_Core_Pillars,4,T07_Retainer,3D打印轴承下压环(PLA+),206,102,27.9,27.8,8.0
-04_V35_Drive_Core_Pillars,5,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),152,102,18.0,18.0,2.0
-04_V35_Drive_Core_Pillars,6,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),152,128,18.0,18.0,2.0
-04_V35_Drive_Core_Pillars,7,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),28,122,14.0,14.0,70.5
-04_V35_Drive_Core_Pillars,8,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),54,122,14.0,14.0,70.5
-04_V35_Drive_Core_Pillars,9,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),80,122,14.0,14.0,70.5
-04_V35_Drive_Core_Pillars,10,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),106,122,14.0,14.0,70.5
-04_V35_Drive_Core_Pillars,11,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),28,154,14.0,13.79,93.5
-04_V35_Drive_Core_Pillars,12,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),54,154,14.0,13.79,93.5
-04_V35_Drive_Core_Pillars,13,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),80,154,14.0,13.79,93.5
-04_V35_Drive_Core_Pillars,14,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),106,154,14.0,13.79,93.5
-04_V35_Drive_Core_Pillars,15,A07_Splice,3D打印拼块锁紧压片(PLA+),34,192,34.0,18.0,4.0
-04_V35_Drive_Core_Pillars,16,A07_Splice,3D打印拼块锁紧压片(PLA+),76,192,34.0,18.0,4.0
-04_V35_Drive_Core_Pillars,17,A07_Splice,3D打印拼块锁紧压片(PLA+),118,192,34.0,18.0,4.0
-04_V35_Drive_Core_Pillars,18,A07_Splice,3D打印拼块锁紧压片(PLA+),160,192,34.0,18.0,4.0
-04_V35_Drive_Core_Pillars,19,A07_Splice,3D打印拼块锁紧压片(PLA+),34,222,34.0,18.0,4.0
-04_V35_Drive_Core_Pillars,20,A07_Splice,3D打印拼块锁紧压片(PLA+),76,222,34.0,18.0,4.0
-04_V35_Drive_Core_Pillars,21,A07_Splice,3D打印拼块锁紧压片(PLA+),118,222,34.0,18.0,4.0
-04_V35_Drive_Core_Pillars,22,A07_Splice,3D打印拼块锁紧压片(PLA+),160,222,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,5,T19_Shim,上内圈隔套 Ø15×12.3×2,152,102,15.0,15.0,2.0
+04_V35_Drive_Core_Pillars,6,T19_Shim,上内圈隔套 Ø15×12.3×2,152,128,15.0,15.0,2.0
+04_V35_Drive_Core_Pillars,7,T20_Sleeve,下内圈限位套 Ø15×12.3×8.8,128,97,15.0,15.0,8.8
+04_V35_Drive_Core_Pillars,8,T21_Cap,静止下压盖 Ø41.6×23×2.5,205,151,41.6,41.6,2.5
+04_V35_Drive_Core_Pillars,9,T15_Pillar,桥板让位隔柱 L70.5 / Ø7.4腰,28,122,12.0,12.0,70.5
+04_V35_Drive_Core_Pillars,10,T15_Pillar,桥板让位隔柱 L70.5 / Ø7.4腰,54,122,12.0,12.0,70.5
+04_V35_Drive_Core_Pillars,11,T15_Pillar,桥板让位隔柱 L70.5 / Ø7.4腰,80,122,12.0,12.0,70.5
+04_V35_Drive_Core_Pillars,12,T15_Pillar,桥板让位隔柱 L70.5 / Ø7.4腰,106,122,12.0,12.0,70.5
+04_V35_Drive_Core_Pillars,13,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),28,154,14.0,13.79,93.5
+04_V35_Drive_Core_Pillars,14,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),54,154,14.0,13.79,93.5
+04_V35_Drive_Core_Pillars,15,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),80,154,14.0,13.79,93.5
+04_V35_Drive_Core_Pillars,16,A03_Standoff,3D打印隔板支柱套筒 Ø14(PLA+),106,154,14.0,13.79,93.5
+04_V35_Drive_Core_Pillars,17,A07_Splice,3D打印拼块锁紧压片(PLA+),34,192,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,18,A07_Splice,3D打印拼块锁紧压片(PLA+),76,192,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,19,A07_Splice,3D打印拼块锁紧压片(PLA+),118,192,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,20,A07_Splice,3D打印拼块锁紧压片(PLA+),160,192,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,21,A07_Splice,3D打印拼块锁紧压片(PLA+),34,222,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,22,A07_Splice,3D打印拼块锁紧压片(PLA+),76,222,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,23,A07_Splice,3D打印拼块锁紧压片(PLA+),118,222,34.0,18.0,4.0
+04_V35_Drive_Core_Pillars,24,A07_Splice,3D打印拼块锁紧压片(PLA+),160,222,34.0,18.0,4.0
 04B_V35_15mmAF_Patch,1,T06_Seat,3D打印加强双6001轴承座(适配15mm AF轮),60,80,74.0,74.0,75.0
 04B_V35_15mmAF_Patch,2,T03_Hub,开缝抱紧法兰 Ø12.10 / M4侧锁 / M8端压定位沉台,144,144,53.99,54.0,9.0
-04B_V35_15mmAF_Patch,3,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),130,56,14.0,14.0,70.5
-04B_V35_15mmAF_Patch,4,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),160,56,14.0,14.0,70.5
-04B_V35_15mmAF_Patch,5,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),130,90,14.0,14.0,70.5
-04B_V35_15mmAF_Patch,6,T15_Pillar,3D打印桥板隔柱套筒 Ø14×70.5(适配15mm AF轮),160,90,14.0,14.0,70.5
-04B_V35_15mmAF_Patch,7,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),195,56,18.0,18.0,2.0
-04B_V35_15mmAF_Patch,8,T19_Shim,3D打印Ø12主轴2mm隔套(垫在轴承与72T轮间),195,90,18.0,18.0,2.0
+04B_V35_15mmAF_Patch,3,T15_Pillar,桥板让位隔柱 L70.5 / Ø7.4腰,130,56,12.0,12.0,70.5
+04B_V35_15mmAF_Patch,4,T15_Pillar,桥板让位隔柱 L70.5 / Ø7.4腰,160,56,12.0,12.0,70.5
+04B_V35_15mmAF_Patch,5,T15_Pillar,桥板让位隔柱 L70.5 / Ø7.4腰,130,90,12.0,12.0,70.5
+04B_V35_15mmAF_Patch,6,T15_Pillar,桥板让位隔柱 L70.5 / Ø7.4腰,160,90,12.0,12.0,70.5
+04B_V35_15mmAF_Patch,7,T19_Shim,上内圈隔套 Ø15×12.3×2,195,56,15.0,15.0,2.0
+04B_V35_15mmAF_Patch,8,T19_Shim,上内圈隔套 Ø15×12.3×2,195,90,15.0,15.0,2.0
+04B_V35_15mmAF_Patch,9,T20_Sleeve,下内圈限位套 Ø15×12.3×8.8,195,135,15.0,15.0,8.8
+04B_V35_15mmAF_Patch,10,T21_Cap,静止下压盖 Ø41.6×23×2.5,60,155,41.6,41.6,2.5
 05_V35_Base_FR_Big,1,A01_Base_FR,3D打印底板-右前主大块(主轴轴承座+霍尔+激光B立柱) 6mm(PLA+),128,128,227.0,209.0,6.0
 06_V35_Base_RL_Big,1,A01_Base_RL,3D打印底板-左后主大块(4电机柱+STM32+相机立柱一体) 6mm(PLA+),128,96,241.0,169.0,6.0
 06_V35_Base_RL_Big,2,A07_Splice,3D打印拼块锁紧压片(PLA+),34,200,34.0,18.0,4.0
@@ -81,18 +85,41 @@
 13_V35_Enclosure_Channels_11pcs,10,G05_Return,3D打印分体遮光护角条 L188(PLA),128,198,187.8,13.0,13.0
 13_V35_Enclosure_Channels_11pcs,11,G05_Return,3D打印分体遮光护角条 L188(PLA),128,218,187.8,13.0,13.0
 14_V35_Wiring_Safety_Specimens,1,P10_Control,控制板可拆PLA支架,72,60,124.0,98.0,11.0
-14_V35_Wiring_Safety_Specimens,2,E05_Baffle,错位走线遮光盒(PLA),174,54,50.0,58.0,36.0
-14_V35_Wiring_Safety_Specimens,3,G09_Support,联锁固定PLA角座,224,54,40.0,26.0,46.0
-14_V35_Wiring_Safety_Specimens,4,T10_HallClip,霍尔可调固定片(PLA),174,100,44.0,19.0,3.0
-14_V35_Wiring_Safety_Specimens,5,P11_Clip,2020线缆扎带夹(PLA),26,130,20.0,18.0,15.5
-14_V35_Wiring_Safety_Specimens,6,P11_Clip,2020线缆扎带夹(PLA),60,130,20.0,18.0,15.5
-14_V35_Wiring_Safety_Specimens,7,P11_Clip,2020线缆扎带夹(PLA),94,130,20.0,18.0,15.5
-14_V35_Wiring_Safety_Specimens,8,P12_Corner,顶罩内角连接块(PLA),130,130,18.0,18.0,12.0
-14_V35_Wiring_Safety_Specimens,9,P12_Corner,顶罩内角连接块(PLA),160,130,18.0,18.0,12.0
-14_V35_Wiring_Safety_Specimens,10,P12_Corner,顶罩内角连接块(PLA),190,130,18.0,18.0,12.0
-14_V35_Wiring_Safety_Specimens,11,P12_Corner,顶罩内角连接块(PLA),220,130,18.0,18.0,12.0
-14_V35_Wiring_Safety_Specimens,12,X02_HoleSlotGauge,极限孔槽实物校验试块 Ø80×120(PLA),68,200,80.0,80.0,120.0
-14_V35_Wiring_Safety_Specimens,13,X03_FreeformTest,多台阶双峰谷校验试块 Ø90×100(PLA),176,198,90.0,90.0,100.0
+14_V35_Wiring_Safety_Specimens,2,E05_Baffle,隔板后出线罩,174,44,64.0,48.0,36.0
+14_V35_Wiring_Safety_Specimens,3,E06_Hood,底板后出线罩,174,98,64.0,48.0,27.0
+14_V35_Wiring_Safety_Specimens,4,P11_Clip,2020线缆扎带夹(PLA),26,130,20.0,18.0,15.5
+14_V35_Wiring_Safety_Specimens,5,P11_Clip,2020线缆扎带夹(PLA),60,130,20.0,18.0,15.5
+14_V35_Wiring_Safety_Specimens,6,P11_Clip,2020线缆扎带夹(PLA),94,130,20.0,18.0,15.5
+14_V35_Wiring_Safety_Specimens,7,X02_HoleSlotGauge,极限孔槽实物校验试块 Ø80×120(PLA),68,200,80.0,80.0,120.0
+14_V35_Wiring_Safety_Specimens,8,X03_FreeformTest,多台阶双峰谷校验试块 Ø90×100(PLA),176,198,90.0,90.0,100.0
+14A_V35_Wiring_Only,1,P10_Control,控制板可拆PLA支架,72,60,124.0,98.0,11.0
+14A_V35_Wiring_Only,2,E05_Baffle,隔板后出线罩,174,44,64.0,48.0,36.0
+14A_V35_Wiring_Only,3,E06_Hood,底板后出线罩,174,98,64.0,48.0,27.0
+14A_V35_Wiring_Only,4,P11_Clip,2020线缆扎带夹(PLA),26,130,20.0,18.0,15.5
+14A_V35_Wiring_Only,5,P11_Clip,2020线缆扎带夹(PLA),60,130,20.0,18.0,15.5
+14A_V35_Wiring_Only,6,P11_Clip,2020线缆扎带夹(PLA),94,130,20.0,18.0,15.5
+14B_V35_Shell_Hall,1,G09_Support,联锁侧板角座 M3 调整槽,68,54,55.0,26.0,46.0
+14B_V35_Shell_Hall,2,T10_HallClip,霍尔可调固定片(PLA),158,54,44.0,19.0,3.0
+14B_V35_Shell_Hall,3,P12_Corner,侧板上下连接块 M3×3孔,28,100,20.0,24.0,20.0
+14B_V35_Shell_Hall,4,P12_Corner,侧板上下连接块 M3×3孔,28,145,20.0,24.0,20.0
+14B_V35_Shell_Hall,5,P12_Corner,侧板上下连接块 M3×3孔,60,100,20.0,24.0,20.0
+14B_V35_Shell_Hall,6,P12_Corner,侧板上下连接块 M3×3孔,60,145,20.0,24.0,20.0
+14B_V35_Shell_Hall,7,P12_Corner,侧板上下连接块 M3×3孔,92,100,20.0,24.0,20.0
+14B_V35_Shell_Hall,8,P12_Corner,侧板上下连接块 M3×3孔,92,145,20.0,24.0,20.0
+14B_V35_Shell_Hall,9,P12_Corner,侧板上下连接块 M3×3孔,124,100,20.0,24.0,20.0
+14B_V35_Shell_Hall,10,P12_Corner,侧板上下连接块 M3×3孔,124,145,20.0,24.0,20.0
+14B_V35_Shell_Hall,11,P12_Corner,侧板上下连接块 M3×3孔,156,100,20.0,24.0,20.0
+14B_V35_Shell_Hall,12,P12_Corner,侧板上下连接块 M3×3孔,156,145,20.0,24.0,20.0
+14B_V35_Shell_Hall,13,P12_Corner,侧板上下连接块 M3×3孔,188,100,20.0,24.0,20.0
+14B_V35_Shell_Hall,14,P12_Corner,侧板上下连接块 M3×3孔,188,145,20.0,24.0,20.0
+14B_V35_Shell_Hall,15,P12_Corner,侧板上下连接块 M3×3孔,220,100,20.0,24.0,20.0
+14B_V35_Shell_Hall,16,P12_Corner,侧板上下连接块 M3×3孔,220,145,20.0,24.0,20.0
+14B_V35_Shell_Hall,17,A08_Riser,脚垫增高块 Ø28×7.5 双面固定,55,195,28.0,27.96,7.5
+14B_V35_Shell_Hall,18,A08_Riser,脚垫增高块 Ø28×7.5 双面固定,98,195,28.0,27.96,7.5
+14B_V35_Shell_Hall,19,A08_Riser,脚垫增高块 Ø28×7.5 双面固定,141,195,28.0,27.96,7.5
+14B_V35_Shell_Hall,20,A08_Riser,脚垫增高块 Ø28×7.5 双面固定,184,195,28.0,27.96,7.5
+14B_V35_Shell_Hall,21,P12_Corner,侧板上下连接块 M3×3孔,228,45,20.0,24.0,20.0
+14B_V35_Shell_Hall,22,P12_Corner,侧板上下连接块 M3×3孔,228,195,20.0,24.0,20.0
 15_V35_Optional_Printed_2020_HalfPosts,1,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,30,233.0,20.0,20.0
 15_V35_Optional_Printed_2020_HalfPosts,2,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,66,233.0,20.0,20.0
 15_V35_Optional_Printed_2020_HalfPosts,3,A05_2020_PrintHalf,备用3D打印2020半段立柱 L233(内穿M8丝杆/碳管),128,102,233.0,20.0,20.0

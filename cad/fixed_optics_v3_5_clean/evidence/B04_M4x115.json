@@ -1,0 +1,57 @@
+{
+  "title": "FX35_B04_M4x115.SLDPRT",
+  "solid_body_count": 1,
+  "bbox_min_mm": [
+    -4.0,
+    -4.0,
+    -115.0
+  ],
+  "bbox_max_mm": [
+    4.0,
+    4.0,
+    2.4
+  ],
+  "size_xyz_mm": [
+    8.0,
+    8.0,
+    117.4
+  ],
+  "volume_mm3": 1565.7697785491532,
+  "surface_area_mm2": 1605.9821645151023,
+  "center_of_mass_mm": [
+    9.980792730321359e-17,
+    3.7761450379558313e-32,
+    -52.977367576243985
+  ],
+  "feature_error_count": 0,
+  "feature_errors": [],
+  "stl_quality": 2,
+  "export_deviation_mm": 0.05410269952399034,
+  "export_angle_rad": 0.17453292519943336,
+  "source": {
+    "title": "M4×115 低头 Ø8×2.4",
+    "mat": "Steel",
+    "ops": [
+      [
+        "c",
+        4,
+        115,
+        [
+          0,
+          0
+        ],
+        -115
+      ],
+      [
+        "c",
+        8,
+        2.4,
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+}

@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
 V3.5 Zero-CNC 3D-Printed Verification & Packaging:
-1. Pure-NumPy binary STL loader & watertight closed-volume check for all 80 V3.5 STLs.
+1. Pure-NumPy binary STL loader & watertight closed-volume check for the V3.5 STL set.
 2. Exact 3D ray-triangle sightline occlusion check (camera 600 rays, laser A 175 rays, laser B 175 rays).
 3. STEP file readback structural integrity check.
 4. Complete Zero-CNC BOM & exact mass budget (SolidWorks verified volumes x densities + full auxiliary budget).
 5. Key Dimensions CSV.
-6. Automated 14+1 and 04B Bambu 256x256mm 3MF print plates covering 100% of V3.5 PLA+ parts (+ backup printed 2020 posts!).
+6. Automated 01-14, 14B, optional 15 and 04B Bambu 256x256mm 3MF print plates covering 100% of V3.5 PLA+ parts (+ backup printed 2020 posts!).
 """
 from __future__ import annotations
 
@@ -170,7 +170,7 @@ def run_stl_and_sightline_checks():
 
 
 def build_bom_and_dimensions():
-    print("\n=== 4. Exact Zero-CNC BOM, Mass Budget & Key Dimensions Tables ===")
+    print("\n=== 4. Instance BOM, Mass Budget & Key Dimensions Tables ===")
     # PLA+ printed at 35% gyroid infill + 4 walls ~ 0.80 g/cm3 (structural tiles/cartridge conservative!)
     density = {
         "Al": 2.70, "BlackAl": 2.70, "Shade": 2.70, "Door": 2.70,
@@ -190,7 +190,7 @@ def build_bom_and_dimensions():
         "O05_Wire": 8.0,
         "E03_STM32": 85.0,
         "G07_Interlock": 48.0,
-        "G10_Latch": 18.0,
+        "G10_Knob": 6.0,
     }
     counts = Counter(it["k"] for it in items if it["g"] != "envelope")
     bom_rows = []
@@ -215,26 +215,27 @@ def build_bom_and_dimensions():
             pla_mass_g += tot_g
         elif v["mat"] in ("Al", "BlackAl", "Shade", "Door"):
             al_mass_g += tot_g
-        title = v["title"] if k != "T04_Table" else "Ø190×5 台面（含0.6 mm定位凸台及M8沉孔）"
+        title = {
+            "T04_Table":"Ø190×5 台面（含0.6 mm定位凸台及M8沉孔）",
+            "S10_Tnut":"M5 薄型槽母，名义 2×8.2×10（核槽型）",
+            "S16_Nut":"M4 六角螺母 AF7×3.2",
+            "S21_ShellInsert":"外罩和联锁座 M3 嵌件 L6 / Ø4.2 包络",
+            "S17_Cap":"压盖及隔板走线罩 M3×8 头径≤5.5",
+            "S18_SeatInsert":"压盖、托盘及双走线罩 M3 嵌件 L6",
+            "S23_Floor":"底板连接块及底罩 M3×12",
+        }.get(k,v["title"])
         bom_rows.append([k, title, qty, "件", v["mat"], size_str, round(tot_g, 1), basis])
 
-    # In the simplified assembly T02 already includes one upper shim envelope.
-    # One spare is printed but not carried on the machine.
-    bom_rows.append(["T19_Shim",spec["T19_Shim"]["title"],2,"件","PLA","18.00×18.00×2.00",0.0,
-                     "一用一备，装机质量已保守计入T02的钢质台阶包络"])
+    # Fasteners B01..B05 and shell attachments are explicit instance counts above.
+    bom_rows.append(["T19_spare","T19 上内圈隔套备用",1,"件","PLA","15×15×2",0,"不装机"])
     aux_items = [
-        ("B01", "M5×20 轴承座紧固螺钉、大垫圈与防松螺母", 4, "套", "标准紧固件", "-", 36.0, "预算预留"),
-        ("B02", "M4×95 电机桥板贯穿钢拉杆与防松螺母", 4, "套", "标准紧固件", "-", 48.0, "预算预留"),
-        ("B03", "M4×115 隔板支柱贯穿钢拉杆与防松螺母", 4, "套", "标准紧固件", "-", 54.0, "预算预留"),
-        ("B04", "M4×14/M4×12 拼块压片紧固螺钉与螺母(23压片×2)", 46, "套", "标准紧固件", "-", 92.0, "预算预留"),
-        ("B05", "M3 小头紧固件与螺母(防夹环/霍尔/STM32)", 10, "套", "标准紧固件", "-", 25.0, "预算预留"),
-        ("B06", "M4 控制板托盘固定螺钉螺母", 4, "套", "标准紧固件", "-", 18.0, "预算预留"),
-        ("B07", "遮光罩铆钉、角码与压扣五金", 1, "批", "外罩五金", "-", 100.0, "预算预留"),
+        ("B06","底板接缝压实黑铝箔胶带、挡光密封套、底脚垫固定胶",1,"批","密封辅件","-",28,"预算预留"),
+        ("B07", "外罩内沿遮光压条、护角胶和门边加固辅材", 1, "批", "外罩五金", "-", 100.0, "预算预留"),
         ("B08", "门缝遮光压条、密封条与过线胶圈", 1, "批", "遮光密封", "-", 80.0, "预算预留"),
         ("B09", "硬接线门联锁回路、急停开关、手动复位与激光断电继电器", 1, "套", "安全电控", "-", 160.0, "预算预留"),
         ("B10", "双路5V激光常关MOS互斥驱动与熔断保护板", 1, "套", "激光电控", "-", 45.0, "预算预留"),
         ("B11", "机内线束、USB3弯头数据线、控制线、扎带及应力释放", 1, "批", "线束", "-", 165.0, "预算预留"),
-        ("B12", "同步轮顶丝/主轴止动环与垫片辅件", 1, "批", "传动辅件", "-", 40.0, "预算预留"),
+        ("B12", "同步轮配套锁轴件、轴向调隙垫（T17另计）", 1, "批", "传动辅件", "-", 40.0, "预算预留"),
         ("B13", "外置通用电源适配器(规则不计入整机重量)", 1, "套", "外置电源", "-", 0.0, "规则除外"),
         ("B14", "外置Windows笔记本电脑与离线软件(规则不计入)", 1, "台", "外置上位机", "-", 0.0, "规则除外"),
         ("B15", "2020角码、端盖及螺纹胶辅材", 1, "批", "框架辅件", "-", 55.0, "预算预留"),
@@ -243,29 +244,63 @@ def build_bom_and_dimensions():
     bom_rows.extend(aux_items)
     total_mass_kg = (cad_mass_g + aux_mass_g) / 1000.0
 
-    with (ROOT / "09_完整BOM采购清单" / "V35_BOM.csv").open("w", encoding="utf-8-sig", newline="") as f:
+    bom_path = ROOT / "09_完整BOM采购清单" / "V35_BOM.csv"
+    with bom_path.with_suffix(".pending").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["编号", "零件/采购项", "数量", "单位", "材质/类别", "SW实测外廓(mm)", "合计质量(g)", "质量口径"])
-        w.writerows(bom_rows)
+        w.writerow(["编号", "零件/采购项", "数量", "单位", "材质/类别", "SW模型外廓(mm)", "合计质量(g)", "质量口径","已打印复用数","需打印数","处置和尺寸提示"])
+        retained={"P03_Fork2020_R":2,"P03_Fork2020_L":1,"P01_CamCage":1,"P02_LaserCollar":2,
+                  "P02_LaserJaw":2,"T14_Tension":1,"T07_Retainer":1,"A03_Standoff":4,"A07_Splice":8}
+        notes={
+            "T01_Bearing":"沿用 S6001-2Z 12×28×8，确认内圈接触带",
+            "T02_Spindle":"沿用双端 M8 光轴，量有效牙深",
+            "T05_Pulley":"沿用 Ø75×15 / 孔12；核对锁紧孔和挡边",
+            "T13_Pin":"沿用 Ø20×15；实测轴孔与锁轴件",
+            "T16_Belt":"沿用 384-3M-9；按厂家要求安装张紧",
+            "T17_Collar":"沿用 SCCAW；核顶丝方向、实际中心高",
+            "T11_Emm42":"机身48、尾板20、轴伸21.5为核算包络",
+            "T12_Axis":"电机自带，不单独买",
+            "T18_Driver":"电机尾板及插头包络，勿重复采购",
+            "G07_Interlock":"背装孔距待核，按实物定位",
+            "G08_Key":"配套触发舌，待核行程和孔距",
+            "E03_STM32":"板厚 / 孔距按实板复核",
+            "A05_2020":"沿用466型材，端面有效攻牙深度核对",
+            "S10_Tnut":"按槽宽及厚度核实，预装后再封顶",
+            "S16_Nut":"M4 AF7×3.2，装机总数含法兰5颗",
+        }
+        for row in bom_rows:
+            k=row[0]
+            n=retained.get(k,0)
+            todo=row[2]-n if row[4]=="PLA" else 0
+            default="仅补缺数，参照已有22件补打清单" if todo else "复用" if n else "核库存及实物规格"
+            w.writerow(list(row)+[n,todo,notes.get(k,default)])
 
+    bom_path.with_suffix(".pending").replace(bom_path)
     print(f"  CAD modeled mass: {cad_mass_g/1000:.3f} kg (Stock Al/Sheet={al_mass_g/1000:.3f} kg, 3D-Print PLA+={pla_mass_g/1000:.3f} kg)")
     print(f"  Auxiliary budget: {aux_mass_g/1000:.3f} kg")
     print(f"  TOTAL V3.5 MASS : {total_mass_kg:.3f} kg (vs V3.2 6.687 kg -> saved {6.687 - total_mass_kg:.3f} kg; vs V2.2 8.743 kg -> saved {8.7425 - total_mass_kg:.3f} kg!)")
 
+    def bbox(asm):
+        dims = json.loads((ROOT/"evidence"/(asm+"_reopen.json")).read_text("utf8"))["bbox_mm"]
+        assert max(dims)<=500 and total_mass_kg<=10
+        return "×".join(f"{v:.1f}" for v in dims)
+
     dim_rows = [
         ["版本", "设计代号", "V3.5_ZeroCNC_3DPrint", "-", "完全继承V3.2光学布局，0个CNC加工件，极限3D打印重构"],
         ["规则依据", "竞赛参考细则", "2026-11-17区赛细则", "-", "120×120×120mm最大外接，500mm/10kg/10min"],
-        ["整机尺寸", "封闭外形(长×宽×高)", "339.0×379.0×484.5", "mm", "SolidWorks FX35_full重开BBOX实测(余量161/121/15.5mm)"],
-        ["整机尺寸", "内构外形(不含外罩)", "338.0×378.0×483.7", "mm", "SolidWorks FX35_internal重开BBOX实测"],
-        ["整机重量", "整机总预算(含918g辅件)", f"{total_mass_kg:.3f}", "kg", f"距10kg红线余量{10.0-total_mass_kg:.3f}kg，较V3.2再轻{6.687-total_mass_kg:.2f}kg"],
+        ["整机尺寸", "封闭外形(长×宽×高)", bbox("full"),"mm","SW 重开，含侧盖及顶盖螺钉和增高块"],
+        ["整机尺寸", "内构外形(不含外罩)", bbox("internal"), "mm", "SolidWorks FX35_internal重开BBOX实测"],
+        ["整机重量", f"整机总预算(含{aux_mass_g:g}g辅件)", f"{total_mass_kg:.3f}", "kg", f"距10kg红线余量{10.0-total_mass_kg:.3f}kg，较V3.2再轻{6.687-total_mass_kg:.2f}kg"],
         ["加工模式", "定制CNC金属件数量", "0", "件", "底板/隔板/顶板/载物盘/轴承座/电机桥板/隔柱/护角全PLA+打印"],
-        ["市售标准金属", "免CNC低成本标准件", "3×2020型材+6001轴承+Ø12光轴+3M轮+0.5铝片", "-", "淘宝直购免加工总价约¥150-220(含紧固件)"],
+        ["市售标准金属", "免CNC低成本标准件", "3×2020型材+6001轴承+Ø12光轴+3M轮+0.5铝片", "-", "按到货图核对实际牙深及轮毂锁紧结构"],
         ["坐标系", "全局原点", "转盘上表面中心(0,0,0)", "mm", "+Y朝前门，+Z向上(光学坐标与V3.2 100%完全一致!)"],
         ["相机", "机身中心 / 俯角 / 姿态", "(0,-200,315) / 51.89° / 横装", "mm/°", "海康MV-CS016-10UC + 现有4mm镜头，焦距标定估计4.196mm"],
         ["双激光", "100%镜像正交C+", "(±82.02,-82.02,326) / 66.44°", "mm/°", "R=116/116，圆孔99.05%/方槽96.19%/侧壁100%(+3.04°)"],
-        ["底板/隔板", "错缝搭接4块2×2 PLA+", "338×378×6.0 / 3.0", "mm", "前后X拼缝错开130mm无弱十字缝，主轴电机间3片并排拉桥！"],
+        ["底板/隔板", "错缝搭接4块2×2 PLA+", "338×378×6.0 / 3.0", "mm", "前后X拼缝错开130mm无弱十字缝，中间一片移至底面"],
         ["顶三角拉板", "两半对拼6mm PLA+", "A06_Brace_L/R + 2压片", "mm", "单片≤150×199mm，轻松上256×256平台"],
         ["载物台/轴承座", "全PLA+打印加强设计", "Ø190×5盘 / Ø44×75双6001座", "mm", "保留46mm轴承跨距与Ø12标准钢光轴"],
+        ["内圈","上 / 下隔套","Ø15×12.3×2 / 8.8","mm","下套止动环端预留0.10，按窜动调节"],
+        ["外圈","T21压盖","Ø41.6×23×2.5","mm","复用T07；M3×8四颗"],
+        ["安装","名义中心距 / 无带机械行程",f"{C:.5f} / ±4","mm","装带后按厂家张力停在行程内，勿强拉至极限"],
         ["外罩", "激光安全剪板铝片", "0.5mm 消光铝 + 16段PLA护角", "mm", "遮光与联锁待实测"],
     ]
     with (ROOT / "10_关键尺寸参数表" / "V35_dimensions.csv").open("w", encoding="utf-8-sig", newline="") as f:
@@ -283,7 +318,7 @@ def build_bom_and_dimensions():
 
 
 def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
-    print("\n=== 5. Generating Verified 14+1 and 04B Bambu 256x256mm 3MF Print Plates (100% of V3.5 PLA Parts) ===")
+    print("\n=== 5. Generating Verified 01-14, 14B, optional 15 and 04B Bambu 256x256mm 3MF Print Plates (100% of V3.5 PLA Parts) ===")
     out_dir = ROOT / "08_打印排版3MF"
     out_dir.mkdir(exist_ok=True)
 
@@ -310,7 +345,7 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
         return tris
 
     # Total A07_Splice needed = 11 (base) + 10 (deck) + 2 (brace) = 23 pieces!
-    # Distributed cleanly across plates (8 + 8 + 7 = 23 pieces -> ONLY 13 main plates total!).
+    # 8 reused, 8 + 4 + 3 via base and deck trays.
     plate_defs = {
         "01_V35_Optics_Mounts": [
             ("P03_Fork2020_R", 48, 52), ("P03_Fork2020_R", 128, 52), ("P03_Fork2020_L", 208, 52),
@@ -325,7 +360,7 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
             ("A04_Lip", 128, 128),
         ],
         "04_V35_Drive_Core_Pillars": [
-            ("T06_Seat", 48, 52), ("T14_Tension", 132, 48), ("T03_Hub", 206, 48), ("T07_Retainer", 206, 102), ("T19_Shim", 152, 102), ("T19_Shim", 152, 128),
+            ("T06_Seat", 48, 52), ("T14_Tension", 132, 48), ("T03_Hub", 206, 48), ("T07_Retainer", 206, 102), ("T19_Shim", 152, 102), ("T19_Shim", 152, 128), ("T20_Sleeve",128,97), ("T21_Cap",205,151),
             ("T15_Pillar", 28, 122), ("T15_Pillar", 54, 122), ("T15_Pillar", 80, 122), ("T15_Pillar", 106, 122),
             ("A03_Standoff", 28, 154), ("A03_Standoff", 54, 154), ("A03_Standoff", 80, 154), ("A03_Standoff", 106, 154),
             ("A07_Splice", 34, 192), ("A07_Splice", 76, 192), ("A07_Splice", 118, 192), ("A07_Splice", 160, 192),
@@ -334,7 +369,7 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
         "04B_V35_15mmAF_Patch": [
             ("T06_Seat", 60, 80), ("T03_Hub", 144, 144),
             ("T15_Pillar", 130, 56), ("T15_Pillar", 160, 56), ("T15_Pillar", 130, 90), ("T15_Pillar", 160, 90),
-            ("T19_Shim", 195, 56), ("T19_Shim", 195, 90),
+            ("T19_Shim", 195, 56), ("T19_Shim", 195, 90), ("T20_Sleeve",195,135), ("T21_Cap",60,155),
         ],
         "05_V35_Base_FR_Big": [
             ("A01_Base_FR", 128, 128),
@@ -371,22 +406,35 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
             ("G05_Return", 128, 18 + 20 * i) for i in range(11)
         ],
         "14_V35_Wiring_Safety_Specimens": [
-            ("P10_Control", 72, 60), ("E05_Baffle", 174, 54), ("G09_Support", 224, 54), ("T10_HallClip", 174, 100),
+            ("P10_Control", 72, 60), ("E05_Baffle", 174, 44), ("E06_Hood", 174, 98),
             ("P11_Clip", 26, 130), ("P11_Clip", 60, 130), ("P11_Clip", 94, 130),
-            ("P12_Corner", 130, 130), ("P12_Corner", 160, 130), ("P12_Corner", 190, 130), ("P12_Corner", 220, 130),
+
             ("X02_HoleSlotGauge", 68, 200), ("X03_FreeformTest", 176, 198),
+        ],
+        "14B_V35_Shell_Hall": [
+            ("G09_Support", 68,54), ("T10_HallClip",158,54),
+            *[("P12_Corner", x,y) for x in (28,60,92,124,156,188,220) for y in (100,145)],
+            *[("A08_Riser", x,195) for x in (55,98,141,184)],
+            ("P12_Corner",228,45),("P12_Corner",228,195),
         ],
         "15_V35_Optional_Printed_2020_HalfPosts": [
             ("A05_2020_PrintHalf", 128, 30 + 36 * i) for i in range(6)
         ],
     }
 
+    # Production alternative: avoid printing the two large metrology test objects unnecessarily.
+    plate_defs["14A_V35_Wiring_Only"] = [
+        item for item in plate_defs["14_V35_Wiring_Safety_Specimens"] if not item[0].startswith("X")
+    ]
+    plate_defs=dict(sorted(plate_defs.items(),key=lambda row: (int(row[0][:2]),row[0][2]!="_",row[0])))
     # Verify every non-extra PLA part count matches assembly exactly!
     asm_pla = Counter(it["k"] for it in items if spec[it["k"]]["mat"] == "PLA")
-    plated = Counter(k for pname, pl in plate_defs.items() if not pname.startswith(("15_", "04B_")) for k, _, _ in pl if k not in ("X02_HoleSlotGauge", "X03_FreeformTest", "T19_Shim"))
+    plated = Counter(k for pname, pl in plate_defs.items() if not pname.startswith(("15_", "04B_", "14A_")) for k, _, _ in pl if k not in ("X02_HoleSlotGauge", "X03_FreeformTest"))
+    plated["T19_Shim"] -= 1  # spare, only one installed
+    assert plated == asm_pla, (plated-asm_pla,asm_pla-plated)
     for k, need in asm_pla.items():
         assert plated[k] == need, f"3MF count mismatch for {k}: plated={plated[k]} vs needed={need}"
-    print(f"  3MF Part-Count Audit PASSED: all {sum(asm_pla.values())} PLA assembly instances accounted for across 14 main plates!")
+    print(f"  3MF Part-Count Audit PASSED: all {sum(asm_pla.values())} PLA assembly instances accounted for across 14 + 14B plates!")
 
     layout_rows = []
     for pname, placements in plate_defs.items():
@@ -441,6 +489,16 @@ def build_3mf_plates(mesh_cache: dict[str, np.ndarray]):
         w = csv.writer(f)
         w.writerow(["打印盘", "序号", "图号", "名称", "中心X(mm)", "中心Y(mm)", "长(mm)", "宽(mm)", "高(mm)"])
         w.writerows(layout_rows)
+    patch_rows=[r for r in layout_rows if not r[0].startswith(("01_","04_","14_","15_"))]
+    retained = Counter(k for k,_,_ in plate_defs["01_V35_Optics_Mounts"])
+    retained.update(T14_Tension=1,T07_Retainer=1,A03_Standoff=4,A07_Splice=8)
+    assert sum(retained.values())==22 and len(patch_rows)==81
+    assert Counter(row[2] for row in patch_rows)+retained == asm_pla+Counter(T19_Shim=1)
+    with (out_dir / "V35_已有22件_补打清单.csv").open("w",encoding="utf-8-sig",newline="") as f:
+        w=csv.writer(f)
+        w.writerow(["打印盘","序号","图号","名称","中心X(mm)","中心Y(mm)","长(mm)","宽(mm)","高(mm)","装机说明"])
+        for row in patch_rows:
+            w.writerow(row+["备用" if row[2]=="T19_Shim" and row[1]==7 else "装机"])
     return layout_rows
 
 
@@ -456,6 +514,8 @@ def main():
 
     from audit_print import audit
     audit()
+    assert len(step_rep)==len(spec)+4
+    assert len(stl_rep)==len(spec)
     assert all(r["watertight"] for r in stl_rep.values())
     assert not any(r["hits"] for r in sight_rep.values())
     for name in ("ROTOR_R", "internal", "full", "check_R"):
@@ -480,7 +540,10 @@ def main():
         "step_valid_count": sum(1 for v in step_rep.values() if v["valid"]),
         "sightlines": sight_rep,
         "mass_budget": mass_rep,
-        "plates_3mf_items": len(plates_rep),
+        "catalog_instances_including_alternatives": len(plates_rep),
+        "print_kit_3mf_items": sum(1 for r in plates_rep if not r[0].startswith(("01_","04_","14_","15_"))),
+        "installed_pla": sum(1 for a in items if spec[a["k"]]["mat"]=="PLA"),
+        "reused_instances": 22,
     }
     (ROOT / "evidence" / "final_validation_v3.json").write_text(json.dumps(final_val, indent=2, ensure_ascii=False), encoding="utf-8")
     print("\n=== V3.5 FINAL VERIFICATION PASSED ===")

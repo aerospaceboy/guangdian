@@ -1,234 +1,535 @@
-# -*- coding: utf-8 -*-
+"""Publish a print-ready shop guide, CAD ZIP and a separate nonduplicating print kit.
+Requires Python-Markdown and local Chrome or Edge. No SolidWorks document is opened.
 """
-V3.5 Zero-CNC 3D-Printed Final Delivery Packager:
-1. 11_装配说明/V35_装配与调试说明.md
-2. 17_未确认参数与风险清单/V35_未确认参数与风险清单.md
-3. README.md (V3.5 master index)
-4. 12_光学仿真与机械设计验证报告PDF/V35_光学仿真与机械设计验证报告.pdf (via Chrome headless)
-5. 16_完整工程ZIP/V35_fixed_optics_complete.zip + SHA256SUMS.txt
-"""
-from __future__ import annotations
 
+from __future__ import annotations
+import argparse
+import csv
 import hashlib
+import html
 import json
-import subprocess
-import zipfile
 from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+import zipfile
+
+import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def write_docs():
-    val = json.loads((ROOT / "evidence" / "final_validation_v3.json").read_text(encoding="utf-8"))
-    audit = json.loads((ROOT/"evidence"/"print_audit.json").read_text("utf8"))
-    mb = val["mass_budget"]
-    bbox = val["solidworks_full_bbox_mm"]
-    bbox_str = f"{bbox[0]:.1f}×{bbox[1]:.1f}×{bbox[2]:.1f}"
-
-    asm_md = f"""# 光电设计大赛赛题二 · V3.5 精简 4 块 2×2 底盘（零 CNC 全 3D 打印 + M6 端孔）装配说明
-
-## 补打与装配
-
-- 保留 01 盘及旧 04 盘的 T14、T07、4 根 A03、8 片 A07。04B 是补丁，已有上述零件无需再打完整 04。首次打印使用新版 04 即可。
-- 04B 包含 T06、T03、4 根 70.5 mm T15、2 件 2 mm T19（一用一备）。02 盘配合端压螺钉，14 盘更新试块。3 根 2020×466 立柱、M6 端孔、四块底板和四块隔板保持原位。
-- 先试打轴承孔和开口法兰。S6001-2Z 双轴承跨距 46 mm，SCCAW-Φ12×20×8 固定环在下端，上轴承与 72T 轮间只装一只 T19。光轴模型的 Ø18 台阶表示该隔套，不加工轴肩。实购 3M72-11AF-P12、3M16-11AF 及盖茨 384-3M-9 保持原位置。
-- 先装隔板再装法兰。先将 4 颗对边 7、高 3.2 mm 的 M4 螺母预置在底面 7.3 mm 六角槽并临时防脱。轴端与法兰上表面齐平，侧锁 M4×16（头径不超过 7 mm）配第五颗螺母，螺母上下两面须平行于台面。检查夹缝仍有余量。台面定位凸台落入 Ø16.4 沉台，4 颗低头 M4×8 交叉拧紧。
-- GCr15 Ø12×100 轴端与法兰顶面均在 Z=-5 mm。中心 M8 经台面 Ø8.6 孔进入轴内牙。螺钉按 Ø16×3 超薄头 M8×10 建模，沉孔深 3.25 mm，理论旋入 8.25 mm，轴孔仅为螺纹包络。实测有效牙深、头高及不顶底后再紧固。不能以模型代替防滑和承载试验。
-- 先断电手转检查摩擦和磁标间隙。随后验证端跳、径跳、满载角度重复性、开门断光、急停与复位。网格公差见 evidence/print_audit.json，实打印件需另测。
+PRINT = ROOT / "08_打印排版3MF"
+BOM = ROOT / "09_完整BOM采购清单"
+DIM = ROOT / "10_关键尺寸参数表"
+GUIDE = ROOT / "11_装配说明" / "V35_装配与调试说明.md"
+REPORT = ROOT / "12_光学仿真与机械设计验证报告PDF" / "V35_光学仿真与机械设计验证报告.pdf"
+SHOTS = ROOT / "13_SolidWorks真实验证截图"
+PACK = ROOT / "16_完整工程ZIP"
+CHECK = ROOT / "17_未确认参数与风险清单" / "V35_未确认参数与风险清单.md"
+MD = markdown.Markdown(extensions=["tables", "sane_lists"])
+CSS = """
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{background:#e6eef0;color:#19354a;font:10.3pt/1.59 "Microsoft YaHei","SimHei",sans-serif;margin:0}
+section{background:white;position:relative;padding:13mm 15mm 16mm;margin:12px auto;width:210mm;height:296.5mm;break-after:page}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;font-size:9pt;color:#46697a;letter-spacing:.6px}
+header{border-bottom:2px solid #0c776d;padding-bottom:7px}
+footer{position:absolute;bottom:9mm;left:15mm;right:15mm;border-top:1px solid #bfcdd5;padding-top:5px}
+h1{font-size:19pt;line-height:1.33;margin:13px 0 10px;color:#112e42}h2,h3{font-size:12.4pt;line-height:1.5;margin:12px 0 5px;color:#07675e}
+p{margin:5px 0 7px}b,strong{font-weight:700}a{color:#006e67}
+table{font-size:9pt;line-height:1.45;border-collapse:collapse;width:100%;margin:7px 0 11px}
+td,th{padding:5px 7px;border-bottom:1px solid #d6e1e4;vertical-align:middle;text-align:left}
+th{background:#204457;color:white;white-space:nowrap}tr:nth-child(even) td{background:#f0f6f6}td:first-child{font-weight:bold;white-space:nowrap}
+ol,ul{padding-left:20px;margin:5px 0}li{margin:3px 0 6px}li::marker{color:#087668;font-weight:bold}
+.tips,.hold{background:#eaf6f4;border-left:4px solid #137a6e;padding:8px 12px;margin:10px 0}
+.hold{background:#fff3dd;border-color:#d5762b}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin:10px 0}
+figure{margin:0;border:1px solid #d2dde1;padding:5px;text-align:center;break-inside:avoid}
+figure img{width:100%;height:194px;object-fit:contain;display:block}
+figcaption,.fine{font-size:8.6pt;color:#425f70;line-height:1.5;margin-top:4px}
+.limits{display:flex;align-items:stretch;justify-content:space-between;gap:8px;margin:11px 0 12px}
+.metric{padding:7px 11px;flex:1;border-top:2px solid #137a6e;background:#f0f6f6;font-size:9pt;white-space:nowrap}
+.metric b{display:block;font-size:15pt;color:#0a5f5e;font-family:"Segoe UI","Microsoft YaHei"}
+.svg{padding:6px;background:#eff5f6;margin:10px 0}svg{display:block;width:100%}
+svg text{font-family:'Microsoft YaHei';font-size:12px;fill:#19354a}svg .label{font-weight:bold;font-size:13px}
+.stacks td,.stacks th{font-size:8.7pt;padding:6px 5px}
+.stacks td:first-child{white-space:normal;min-width:102px}
+.stacks td:nth-child(n+2):nth-child(-n+5){font-family:Consolas;white-space:nowrap;text-align:center}
+.stacks small{display:block;font-size:8pt;color:#526e7a;font-family:Consolas}
+.notes p,.notes li{font-size:9.6pt;line-height:1.56}
+.notes h3{font-size:11.5pt;margin:10px 0 4px}
+.record table{font-size:8.7pt}.record td{padding:4px 6px}.record p{font-size:9.4pt;line-height:1.43}.record h2{margin-top:8px}
+.record td:last-child{width:71px}
+.record li{font-size:9.2pt;line-height:1.4;margin-bottom:4px}
+@media print{body{background:white}section{margin:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 """
-    (ROOT / "11_装配说明" / "V35_装配与调试说明.md").write_text(asm_md, encoding="utf-8")
 
-    risk_md = """# V3.5 零 CNC 全 3D 打印版 未确认参数与工程风险清单
 
-## 一、打印与装配前必查的 7 项实物参数
+def data(name):
+    return json.loads((ROOT / "evidence" / (name + ".json")).read_text("utf8"))
 
-| 序号 | 待确认项 | V3.5 暂定参数 | 风险与处理方法 |
-|---:|---|---|---|
-| 1 | **现有 4.0 mm 镜头外形与质量** | `Ø42 × 56 mm`，质量暂估 `95 g` | 真实内参已标定。待卡尺核对外径、长度及锁焦状态 |
-| 2 | **6001 轴承在 PLA 轴承座的过盈公差** | 孔径名义 `Ø28.10 mm` | 不同打印机收缩率差 `±0.10 mm`，建议先截打 `T06_Seat` 顶部 15 mm 试片测试轴承手感，按需在切片软件调“孔洞补偿 ±0.08 mm” |
-| 3 | **Ø12 激光器外径与全扇角** | 夹孔 `12.20 mm`，需有效扇角 `≥ 44.5°` | 距白墙 30 cm 垂直照射，墙面红线长 `≥ 25 cm` 即满足覆盖 |
-| 4 | **张大头 Emm_V5.0 实物总高与出线** | 机身 `48 + 20 mm`，底部净空 `2.5 mm` | 实测确认是否 48 mm 机身及侧出线，不得改动 70.5 mm 的 T15，若不符请暂停并复核安装净空 |
-| 5 | **USB3.0 相机数据线弯头** | `28 mm` 弯头占位 | 换用工业 USB3.0 Micro-B 弯头锁紧线，避免直插头顶到后板 |
-| 6 | **PLA 打印平整度与翘边** | 4 块 2×2 错缝底板/隔板拼装 | 必须使用 PEI 热床 + Brim 打印大底板拼块，并采用 **PLA+ 或 PETG** 降低长期蠕变 |
-| 7 | **喷砂铝表面掠入射回波** | 120 方件最小几何掠射角 `+3.04°` | 实物搭好后在喷砂铝样件上实测 Steger 提取信噪比与最佳曝光 |
 
-## 二、为什么仍保留这 3 类廉价市售金属件？
+def md(value):
+    return MD.reset().convert(value)
 
-1. **3 根 `2020×466 mm` 铝型材（¥25，中心孔 Ø5.0 攻 M6 丝）**：蒙特卡洛仿真证明立柱长期蠕变（0.12 mm）是体积误差头号来源（0.45%）；¥25 铝型材免加工，漂移仍需实测（同时也附赠了可打印备用半柱 `15_V35_Optional_Printed_2020_HalfPosts.3mf`）。
-2. **双 `6001` 轴承 + `Ø12` 光轴 + 3M 同步轮（¥45）**：径向/端面跳动与角度分度精度待测，无任何 CNC 加工。
-3. **`0.5 mm` 消光铝剪板（¥40）**：遮光和门联锁仍需实测。
-"""
-    (ROOT / "17_未确认参数与风险清单" / "V35_未确认参数与风险清单.md").write_text(risk_md, encoding="utf-8")
 
-    readme = f"""# 固定光路机械结构 V3.5（精简 4 块 2×2 错缝底盘 · 全 M6 立柱端孔 · 零 CNC 全 3D 打印版）
-
-本项目在 **100% 保持 V3.2 光学坐标、俯角与 90° 对称正交布局完全不变** 的前提下，将底板与隔板各精简为 **4 块 2×2 错缝大板**（压片由 33 片精简至 **23 片**，四角脚垫与立柱 100% 实板落地，2020 端孔全面升级为 **M6 `Ø6.5 mm`**），完成 SolidWorks 2024 真实建模、0 干涉验证、360° 运动复核与 **14+1 盘及 04B 补丁** `.3mf` 自动排版。
-
-{asm_md[asm_md.index("## 补打"):]}
-## V3.2 (铝板CNC) vs V3.5 (4 块 2×2 零CNC全打印) 核心实测对比
-
-| 核心指标 | V3.2 (铝板轻量化版) | **V3.5 (4 块 2×2 零 CNC 全打印版)** | 变化说明 |
-|---|---:|---:|---|
-| 光学坐标与俯角 | 相机`(0,-200,315) 51.89°`<br>激光`(±82.02,-82.02,326) 66.44°` | **100% 完全不变** | 圆孔 99.05%–99.10%、方槽 96.19%–96.30%、侧壁 100% (`+3.04°`) 全部继承 |
-| 定制 CNC 加工件 | 9 类（底板/隔板/顶板/转盘/轴承座等） | **`0` 件（全部改 3D 打印！）** | 省去全部外发加工费与等待周期 |
-| 3D 打印 PLA+ 零件 | 12 种（21 实例） | **35 种（82 主体实例 + 2 隔套 + 2 试块 + 6 备用柱）** | **14+1 盘及 04B 补丁**拓竹 256×256 `.3mf` 全部校验通过 |
-| 整机封闭尺寸 (SW 实测) | `339.0 × 379.0 × 472.0 mm` | **`{bbox_str} mm`** | 距 500 mm 限制仍有 `15.5 mm` 余量 |
-| 整机总重预算 (含全部辅件) | `6.687 kg` | **`{mb['total_mass_kg']:.3f} kg`** | **再减重 `{6.687 - mb['total_mass_kg']:.2f} kg`（距 10 kg 余 `{10.0 - mb['total_mass_kg']:.2f} kg`）** |
-| SolidWorks 干涉与运动验证 | 0 干涉 / 0.0000° 误差 | **`ROTOR_R(17) / internal(161) / full(193) / check_R(194)` 全 0 干涉 · 10 姿态 0.0000° 误差** | 78/78 单实体零错误，950 光路 0 遮挡 |
-
-## 交付目录（17 项全套齐全）
-
-- `01_光学仿真程序/` & `02_光学仿真原始数据/` & `03_交互式光学仿真HTML/V35_optical_sim.html`
-- `04_SolidWorks原生零件/`（76 整机零件含 `A05_2020_PrintHalf`）与 `05_SolidWorks整机装配体/`
-- `06_STEP交换模型/`（{val['step_count']} 个已校验 STEP）与 `07_PLA打印STL/`（全部封闭流形 PLA STL）
-- `08_打印排版3MF/`：**14 盘主结构 + 1 盘备用打印立柱**，全套 256×256 `.3mf` 可直接拖入 Bambu Studio 切片
-- `09_完整BOM采购清单/V35_BOM.csv` & `10_关键尺寸参数表/V35_dimensions.csv`
-- `11_装配说明/V35_装配与调试说明.md` & `12_光学仿真与机械设计验证报告PDF/V35_光学仿真与机械设计验证报告.pdf`
-- `13_SolidWorks真实验证截图/` & `14_整机交互三维预览HTML/V35_Assembly_Animation.html`（10步拼装动画）& `V35_3D_Viewer.html`
-- `15_极限孔槽与自由曲面实物测试件/` & `16_完整工程ZIP/` & `17_未确认参数与风险清单/`
-"""
-    (ROOT / "README.md").write_text(readme, encoding="utf-8")
-
-    report_html = f"""<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<title>光电设计大赛赛题二 V3.5 零CNC全3D打印版 设计验证报告</title>
-<style>
-  @page {{ size: A4; margin: 14mm 14mm 15mm 14mm; }}
-  body {{ font-family:"Microsoft YaHei","SimHei",sans-serif; color:#1e293b; font-size:10.5pt; line-height:1.5; margin:0; }}
-  h1 {{ font-size:17.5pt; color:#0f172a; border-bottom:2.5px solid #0d9488; padding-bottom:6px; margin-top:0; }}
-  h2 {{ font-size:13pt; color:#0f766e; border-left:4px solid #0d9488; padding-left:8px; margin-top:14px; margin-bottom:8px; page-break-after:avoid; }}
-  .meta {{ background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:8px 12px; font-size:9.5pt; margin-bottom:12px; }}
-  table {{ width:100%; border-collapse:collapse; font-size:9pt; margin:8px 0 12px 0; page-break-inside:avoid; }}
-  th, td {{ border:1px solid #cbd5e1; padding:4.5px 6px; text-align:left; }}
-  th {{ background:#e2e8f0; color:#0f172a; font-weight:700; }}
-  tr.hl {{ background:#ecfdf5; font-weight:700; }}
-  .imgs2 {{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:8px 0; page-break-inside:avoid; }}
-  .fig {{ border:1px solid #cbd5e1; border-radius:6px; padding:6px; text-align:center; background:#fff; page-break-inside:avoid; margin:8px 0; }}
-  .fig img {{ max-width:100%; max-height:225px; object-fit:contain; }}
-  .fig .cap {{ font-size:8.5pt; color:#475569; margin-top:4px; }}
-  .okbox {{ background:#ecfdf5; border:1px solid #10b981; border-radius:6px; padding:8px 10px; font-size:9.5pt; margin:8px 0; }}
-  .box {{ background:#fffbeb; border:1px solid #f59e0b; border-radius:6px; padding:8px 10px; font-size:9.5pt; margin:8px 0; }}
-  .pb {{ page-break-before:always; }}
-</style>
-</head>
-<body>
-<h1>第十五届全国大学生光电设计竞赛（赛题二）<br>V3.5 传动与打印件设计验证报告</h1>
-<div class="meta">
-  <b>工程目录</b> cad/fixed_optics_v3_5_clean &nbsp;|&nbsp;
-  <b>光学基准：</b>100% 沿用 V3.2 候选 C+（现有 4.0mm 镜头实测标定 f=4.196mm / RMS=0.1031px + 100% 左右对称 90° 正交双激光 R116/116 Z326）<br>
-  <b>装配方案：</b><b>4 块 2×2 错缝底板 + 4 块 2×2 错缝隔板（全 M6 立柱端孔、0 CNC 件、压片减至 23 片、14+1 盘及 04B 补丁 3MF）</b>，整机预算 <b>{mb['total_mass_kg']:.3f} kg</b>！<br>
-  <b>SolidWorks 2024 实测验收：</b>{val['solidworks_parts_verified']}/{val['solidworks_parts_verified']} 单实体零错 · 194 实例 0 干涉 · 360° 10 姿态 0.0000° 误差 · 950 条光路 0 遮挡
-</div>
-
-<h2>一、V3.2 铝板版 vs V3.5 零 CNC 全 3D 打印版 核心对比</h2>
-<table>
-  <thead><tr><th>指标</th><th>V2.2 (6mm)</th><th>V3.2 (4mm 铝板CNC)</th><th>V3.5 (4mm 零CNC全打印)</th><th>改进收益</th></tr></thead>
-  <tbody>
-    <tr><td>光学坐标与俯角</td><td>非对称 6mm</td><td>(0,-200,315) / (±82,-82,326)</td><td><b>与 V3.2 100% 完全一致</b></td><td>保留全部最优光学覆盖与 +3.04° 掠射角</td></tr>
-    <tr><td>定制 CNC 金属加工件</td><td>10+ 件</td><td>9 件</td><td><b>0 件（全部 3D 打印！）</b></td><td>零 CNC 外发成本，校内打印机直接做</td></tr>
-    <tr><td>封闭外形尺寸 (SW实测)</td><td>349×439×497.5 mm</td><td>339.0×379.0×472.0 mm</td><td><b>{bbox_str} mm</b></td><td>严守 500 mm 限制（余量 15.5 mm）</td></tr>
-    <tr class="hl"><td>整机总重预算 (含全部辅件)</td><td>8.743 kg</td><td>6.687 kg</td><td><b>{mb['total_mass_kg']:.3f} kg</b></td><td>较 V2.2 减重 {8.7425 - mb['total_mass_kg']:.2f} kg，低于 10 kg 预算</td></tr>
-    <tr><td>3D 打印零件与 3MF 盘数</td><td>少量辅件</td><td>12 种 / 4 盘</td><td><b>35 种 / 14+1 盘及 04B 补丁 (256×256)</b></td><td>全自动无碰撞排版，可直接拖入拓竹切片</td></tr>
-    <tr><td>SolidWorks 干涉/运动验证</td><td>0 干涉</td><td>0 干涉 / 0.0000°</td><td><b>0 干涉 (194 实例) / 0.0000°</b></td><td>78/78 封闭 STL，{val['step_count']}/{val['step_count']} 有效 STEP</td></tr>
-  </tbody>
-</table>
-
-<h2>二、零 CNC 核心结构创新设计（兼顾刚度、可打印性与精度）</h2>
-<ul>
-  <li><b>错缝搭接 4 块 2×2 底板 (6mm) 与 4 块 2×2 隔板 (3mm)：</b>突破 256×256 打印尺寸限制，前后 X 拼缝错开 130 mm（<code>X=-58 / +72</code>，无弱十字缝），四角脚垫与立柱 100% 实板落地；右前主大块 <code>FR</code>（227×209 mm）承载轴承座+激光B，左后主大块 <code>RL</code>（241×169 mm）一体承载 4 根电机柱+STM32+相机立柱；整机仅需 <b>23 片</b> <code>A07_Splice</code> 压片（含 3 片并排跨越主轴-电机皮带拉力缝）。</li>
-  <li><b>贯穿钢拉杆 + PLA 厚壁套筒复合立柱：</b>电机桥柱 <code>T15_Pillar</code>（Ø14×70.5）与四角隔板柱 <code>A03_Standoff</code>（Ø14×93.5）均内穿 M4×95 / M4×115 全牙钢拉杆，由钢拉杆承受预紧拉力、PLA 套筒承受压力，降低层间拉伸风险。</li>
-  <li><b>3D 打印加强传动件：</b><code>T04_Table</code>（Ø190×5 哑光黑 PLA+，倒扣打印直接获得雾面 PEI 顶面防反光）、<code>T06_Seat</code>（Ø44 厚壁双 6001 轴承座 + Ø74×10 法兰，完整保留 46 mm 轴承跨距）、<code>T14_Tension</code>（6 mm 厚电机张紧桥板）、<code>T03_Hub</code> 与 <code>T07_Retainer</code> 全部打印成型。</li>
-  <li><b>两半对拼 6mm 顶三角拉板（M6 端孔）& 16 段分体护角：</b><code>A06_Brace_L/R</code> 在 X=0 处拆分（单片 ≤150×199 mm），立柱端孔全面升级为 <b>M6（Ø6.5 mm）</b>；外罩 16 段护角 <code>G05_Return</code>（每段 187.8 mm）全部平放无支撑打印。</li>
-  <li><b>科学保留 3 类免加工廉价金属件：</b>3 根 <code>2020×466</code> 市售铝型材（¥25，中心孔 Ø5.0 攻 M6 丝，降低蠕变风险）、双 <code>6001</code> 轴承 + <code>Ø12</code> 光轴 + 3M 同步轮（¥45，回转精度待测）、<code>0.5 mm</code> 消光铝剪板（¥40，实物遮光和联锁待测）。另附 <code>15_V35_Optional_Printed_2020_HalfPosts.3mf</code> 供纯打印快速搭台备用。</li>
-</ul>
-
-<div class="pb"></div>
-<h2>装配视图与补打清单</h2>
-<div class="imgs2">
-  <div class="fig"><img src="../13_SolidWorks真实验证截图/SW_internal_iso.png"><div class="cap">图 1：V3.5 精简 4 块 2×2 底盘内构轴测图（青色均为 3D 打印 PLA+，0 干涉）</div></div>
-  <div class="fig"><img src="../13_SolidWorks真实验证截图/SW_internal_side.png"><div class="cap">图 2：V3.5 内构侧视图（可见打印双轴承座、4 块 2×2 错缝底板、4mm 镜头与双激光）</div></div>
-  <div class="fig"><img src="../13_SolidWorks真实验证截图/SW_internal_top.png"><div class="cap">图 3：V3.5 内构俯视图（可见两半对拼顶三角拉板与 100% 对称双激光）</div></div>
-  <div class="fig"><img src="../13_SolidWorks真实验证截图/SW_full_iso.png"><div class="cap">图 4：V3.5 完整装配体（339.0×379.0×484.5 mm，193 实例 0 干涉）</div></div>
-</div>
-
-<table>
-<thead><tr><th>打印盘</th><th>零件和数量</th><th>本轮处置</th></tr></thead>
-<tr><td>01</td><td>光学夹具</td><td>全部沿用</td></tr>
-<tr><td>旧 04</td><td>T14、T07、4 × A03、8 × A07</td><td>14 件原样沿用</td></tr>
-<tr class="hl"><td>04B</td><td>1 × T06、1 × T03、4 × T15、2 × T19</td><td>补打 8 件，T19 一用一备</td></tr>
-<tr><td>02</td><td>端压款 T04 台面</td><td>与新法兰配套</td></tr>
-<tr><td>14</td><td>X02 孔槽、X03 多台阶试块</td><td>本轮提高网格精度</td></tr>
-</table>
-<div class="box">首次整套打印选择新版 04，已有 14 件时只需 04B 补齐传动件。两盘不要重复打印。型材端面中心孔攻 M6，底板和顶拉板通孔为 Ø6.5 mm。</div>
-<div class="pb"></div>
-<h2>三、SolidWorks 2024 真实校验与质量预算汇总</h2>
-<div class="okbox">
-  <b>SolidWorks 2024 SP5.0 实测验收结果：</b><br>
-  • 零件级：<b>{val['solidworks_parts_verified']} / {val['solidworks_parts_verified']}</b> 单实体零错误（其中 3D 打印 PLA+ 零件 <b>{val['pla_unique_parts']}</b> 种，定制 CNC 件 <b>0</b> 种）；<br>
-  • 装配干涉：<code>FX35_ROTOR_R</code> (17)、<code>FX35_internal</code> (161)、<code>FX35_full</code> (193)、<code>FX35_check_R</code> (194) 全部 <b>0 干涉</b>；<br>
-  • 360° 运动验证：10 个测试姿态（含 0.25°/0.5°/1°）回读最大误差 <b>{val['solidworks_motion_max_angle_err_deg']:.4f}°</b>，其中六个干涉检查姿态 <b>0 干涉</b>；<br>
-  • 网格与光路：<b>{val['stl_watertight_count']}/{val['stl_count']}</b> 封闭流形 STL，<b>{val['step_valid_count']}/{val['step_count']}</b> 有效 STEP，相机 600 + 双激光 350 共 950 条三维射线 <b>0 遮挡</b>。
-</div>
-
-<table>
-  <thead><tr><th>质量分项</th><th>质量 (kg)</th><th>占比</th><th>说明</th></tr></thead>
-  <tbody>
-    <tr><td>3D 打印 PLA+ 全部结构与功能件（35 种，82 主体实例）</td><td>{mb['pla_mass_kg']:.3f}</td><td>{mb['pla_mass_kg']/mb['total_mass_kg']*100:.1f}%</td><td>35% 填充 + 4–5 层壁（0.80 g/cm³），含 4 块底板/4 块隔板/顶板/转盘/轴承座/桥板/护角/光学支架</td></tr>
-    <tr><td>市售免 CNC 铝型材、同步轮与 0.5mm 激光安全剪板</td><td>{mb['al_mass_kg']:.3f}</td><td>{mb['al_mass_kg']/mb['total_mass_kg']*100:.1f}%</td><td>3×2020×466 型材 + 16T/72T 轮 + 0.5mm 消光铝罩（无 CNC）</td></tr>
-    <tr><td>外购机电与光学件（相机/4mm 镜头/Emm_V5.0/轴承/光轴/STM32/激光）</td><td>{mb['cad_mass_kg']-mb['al_mass_kg']-mb['pla_mass_kg']:.3f}</td><td>{(mb['cad_mass_kg']-mb['al_mass_kg']-mb['pla_mass_kg'])/mb['total_mass_kg']*100:.1f}%</td><td>全标准外购件</td></tr>
-    <tr><td>完整辅件预算（M4 钢拉杆/46 套拼块螺栓/门联锁急停/线束/密封条）</td><td>{mb['aux_mass_kg']:.3f}</td><td>{mb['aux_mass_kg']/mb['total_mass_kg']*100:.1f}%</td><td>严格足额预留，绝不省安全件</td></tr>
-    <tr class="hl"><td>V3.5 整机总重量预算（不含外置电脑与电源）</td><td>{mb['total_mass_kg']:.3f} kg</td><td>100%</td><td>距 10 kg 红线余量 <b>{10.0 - mb['total_mass_kg']:.3f} kg</b>！</td></tr>
-  </tbody>
-</table>
-
-<div class="box">
-  <b>打印网格复验</b> 轴承孔 {audit['upper']['edges']} 边，内切直径 {audit['upper']['inscribed_d_mm']:.4f} mm。抱紧孔 {audit['hub']['inscribed_d_mm']:.4f} mm。X02 体积离散误差 {audit['X02_HoleSlotGauge']['abs_error_pct']:.4f}%。<br>
-  <b>补打说明</b> 01 和旧 04 的 14 件沿用。补打 04B（轴承座、抱紧法兰、4 隔柱、2 隔套）。使用新版 02 台面、14 试块。先试配并验证 M4 侧锁、M8 端压和加载防滑。孔径与试块误差详见 print_audit.json。
-</div>
-<h2>四、法兰和转台装配复核</h2>
-<ol>
-<li>隔板安装到位后装法兰。法兰轴向范围为 −14 至 −5 mm，底面四个防转槽预置 M4 螺母，对边 7 mm、厚 3.2 mm。</li>
-<li>检查轴端与法兰上平面齐平。M4×16 侧锁螺钉头径 ≤7 mm，螺母上下两面平行台面。按本模型，侧锁组件离隔板的最小名义间隙为 0.4 mm。</li>
-<li>定位凸台与法兰沉台对正，四颗台面 M4×8 交叉拧紧。M8×10 超薄头螺钉经台面 Ø8.6 mm 孔旋入轴端，确认实际有效牙深大于旋入量 8.25 mm，头部不突出。</li>
-<li>装配后检查磁标间隙、端面跳动、满载打滑和定位重复性。单独验证遮光、急停与开门断光。实物验证完成前，不能将 CAD 数值作为测量能力或安全验收记录。</li>
-</ol>
-</body>
-</html>"""
-    rep_html_path = ROOT / "study" / "V35_report_source.html"
-    rep_html_path.write_text(report_html, encoding="utf-8")
-
-    pdf_out = ROOT / "12_光学仿真与机械设计验证报告PDF" / "V35_光学仿真与机械设计验证报告.pdf"
-    chrome = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
-    if not chrome.exists():
-        chrome = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
-    import tempfile
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        subprocess.run(
-            [str(chrome), "--headless=new", "--disable-gpu", f"--user-data-dir={profile}", f"--print-to-pdf={pdf_out}", "--no-pdf-header-footer", rep_html_path.as_uri()],
-            check=True, timeout=90,
+def pair(*photos):
+    figs = []
+    for name, caption in photos:
+        img = SHOTS / (name + ".png")
+        if not img.exists():
+            raise FileNotFoundError(img)
+        figs.append(
+            f'<figure><img src="../{SHOTS.name}/{img.name}"><figcaption>{caption}</figcaption></figure>'
         )
-    assert pdf_out.exists() and pdf_out.stat().st_size > 20000, "PDF generation failed"
-    print(f"Generated PDF report: {pdf_out} ({pdf_out.stat().st_size/1024:.1f} KB)")
+    return '<div class="pair">' + "".join(figs) + "</div>"
 
-    zip_out = ROOT / "16_完整工程ZIP" / "V35_fixed_optics_complete.zip"
-    sha_lines = []
-    with zipfile.ZipFile(zip_out, "w", zipfile.ZIP_DEFLATED) as zf:
-        for fp in sorted(ROOT.rglob("*")):
-            if fp.is_dir() or fp.name.startswith("~$"):
-                continue
-            rel = fp.relative_to(ROOT)
-            if rel.parts[0] in ("16_完整工程ZIP", "stl_all") or "__pycache__" in rel.parts or fp.suffix.lower() == ".bmp":
-                continue
-            zf.write(fp, rel.as_posix())
-            h = hashlib.sha256(fp.read_bytes()).hexdigest()
-            sha_lines.append(f"{h}  {rel.as_posix()}")
 
-    sha_path = ROOT / "16_完整工程ZIP" / "SHA256SUMS.txt"
-    sha_path.write_text("\n".join(sha_lines) + "\n", encoding="utf-8")
-    print(f"Generated complete ZIP: {zip_out} ({zip_out.stat().st_size/(1024*1024):.2f} MB, {len(sha_lines)} files archived)")
+def callout(msg, flag=False):
+    return f'<div class="{"hold" if flag else "tips"}">{msg}</div>'
+
+
+def measure(title, value):
+    return '<div class="metric">' + title + "<b>" + value + "</b></div>"
+
+
+def table(headers, rows):
+    return (
+        "<table><thead><tr>"
+        + "".join("<th>" + h + "</th>" for h in headers)
+        + "</tr></thead><tbody>"
+        + "".join("<tr>" + "".join("<td>" + str(t) + "</td>" for t in row) + "</tr>" for row in rows)
+        + "</tbody></table>"
+    )
+
+
+def section_drawing():
+    # The two axial stacks are shown within one unscaled radial section.
+    a = ['<svg viewBox="0 0 680 274">']
+
+    def rect(x, y, w, h, color):
+        a.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>')
+
+    def text(x, y, value):
+        a.append(f'<text x="{x}" y="{y}">{value}</text>')
+
+    rect(22, 237, 230, 12, "#7894a0")
+    rect(127, 12, 20, 215, "#244658")
+    for x in (32, 147):
+        rect(x, 22, 95, 25, "#568293")
+    for x in (117, 147):
+        rect(x, 47, 10, 7, "#df912b")
+        rect(x, 168, 10, 36, "#df912b")
+    for x in (109, 147):
+        rect(x, 206, 18, 16, "#515c71")
+    for x in (80, 177):
+        rect(x, 54, 17, 158, "#348c89")
+    for x in (97, 157):
+        rect(x, 72, 20, 78, "#348c89")
+    for x in (45, 194):
+        rect(x, 211, 35, 26, "#348c89")
+    for x in (97, 167):
+        rect(x, 168, 10, 36, "#46aa9a")
+    for x in (83, 166):
+        rect(x, 204, 25, 7, "#1872a1")
+    for y in (54, 150):
+        for x in (97, 147):
+            rect(x, y, 30, 18, "#9cabb7")
+        for x in (97, 117, 147, 167):
+            rect(x, y, 10, 18, "#536a80")
+    rect(174, 212, 80, 5, "#ffb652")
+    text(56, 265, "剖面示意 · 局部刻意放大")
+    for x, y, ty, s in [
+        (220, 32, 24, "T05   72T 轮，Z = −32 至 −17"),
+        (156, 50, 48, "T19   上内圈隔套 2，仅装一件"),
+        (177, 63, 72, "上轴承 · Z = −42 至 −34"),
+        (186, 110, 104, "T06   两轴承中心相隔 46"),
+        (177, 159, 137, "下轴承 · Z = −88 至 −80"),
+        (176, 179, 160, "T07   旧压环，只接触外圈"),
+        (155, 194, 183, "T20   下内圈限位套 8.8，名义留 0.10"),
+        (190, 207, 206, "T21   静止压盖，中心 Ø23 避让"),
+        (249, 214, 229, "Ø4.6 工具口 · 调整 Ø20 固定环"),
+        (251, 242, 252, "底板上表面 Z = −109，轴端高出 4"),
+    ]:
+        a.append(f'<path d="M{x} {y} L260 {y} L281 {ty-4} H307" stroke="#6d8995" fill="none"/>')
+        text(316, ty, s)
+    return '<div class="svg">' + "".join(a) + "</svg></div>"
+
+
+def deck_drawing():
+    import layout as l
+
+    svg = [
+        '<svg viewBox="0 0 680 266"><g transform="translate(155,134) scale(1,-1)">',
+        '<rect x="-137" y="-124" width="274" height="246" fill="#e0ecee"/>',
+        '<path d="M-58 122V-84M72 -84V-124M-137 -84H137" stroke="#668591" stroke-dasharray="4 3"/>',
+        '<circle r="102" fill="none" stroke="#2f9388" stroke-width="10"/>',
+        '<circle r="95" fill="none" stroke="#365770" stroke-width="1.4"/>',
+        '<circle r="82" fill="none" stroke="#7066ad" stroke-dasharray="5 2"/>',
+        '<circle r="30" fill="#f8fbfc" stroke="#456577"/>',
+    ]
+    for x, y in l.lip_relief:
+        svg.append(f'<circle cx="{x}" cy="{y}" r="5.3" stroke="#c3522c" stroke-width="2" fill="#fff"/>')
+    for x, y in l.lip_bolts:
+        svg.append(
+            f'<circle cx="{x}" cy="{y}" r="7" fill="#2f9388"/><circle cx="{x}" cy="{y}" r="2.6" fill="#ffcd65"/>'
+        )
+    for x, y in l.hall_bolts:
+        svg.append(f'<circle cx="{x}" cy="{y}" r="3" fill="#624b9e"/>')
+    svg.append("</g>")
+    for i, line in enumerate(
+        [
+            "俯视局部，+Y 在上，主轴为原点",
+            "橙色描边　3 个拼缝头部避让孔 Ø10.6",
+            "(−48,95)  /  (−48,−94)  /  (48,−94)",
+            "绿色外耳　4 个 Ø3.6 孔，半径 106",
+            "先穿 4 颗 M3×10，在隔板底部锁螺母",
+            "紫色虚线　磁标中心路径，半径 82",
+            "传感器到磁标仅 0.5，实测胶层及端跳",
+            "中央 Ø60　留给法兰和侧锁工具",
+            "保持盘面横向居中，贴标前先检查座高",
+        ]
+    ):
+        weight = 'class="label"' if i in (0, 1, 3, 5, 7) else ""
+        svg.append(f'<text x="310" y="{24+i*27}" {weight}>{line}</text>')
+    return '<div class="svg">' + "".join(svg) + "</svg></div>"
+
+
+def pages():
+    total = data("final_validation_v3")
+    mass = total["mass_budget"]["total_mass_kg"]
+    box = " × ".join(f"{x:g}" for x in total["solidworks_full_bbox_mm"])
+    audit = data("print_audit")
+    sw = data("sweep_clearance")
+    holes = data("sheet_holes")
+    guide = GUIDE.read_text("utf8")
+    steps = guide.split("## 装配顺序")[1].split("## 验收边界")[0]
+    step = re.split(r"(?m)(?=^### \d{2})", steps.strip())
+    sections = [s.strip() for s in step if s.strip()]
+    assert len(sections) == 13
+    p = []
+    p.append(
+        (
+            "PRINT  /  备料",
+            "V3.5 机械装配与打印手册",
+            '<div class="limits">'
+            + measure("已有 22 件时补打", "14 盘 · 81 件")
+            + measure("封闭外廓 / mm", box)
+            + measure("质量预算", f"{mass:.3f} kg")
+            + "</div>"
+            + callout(
+                "<b>优先试配主轴。</b> 可先打 9.5 mm 高轴承孔试片，再打 04B。已有 01 和旧 04 的 14 件，跳过 01、完整 04、15。14A 和 14B 都要打。仅在需要两件校验块时，以 14 替换 14A。",
+                True,
+            )
+            + pair(
+                ("SW_internal_iso", "内部装配体 · 4 块底板和 4 块隔板"),
+                ("SW_full_iso", "封闭整机 · 手拧门与紧固件计入外廓"),
+            )
+            + md(guide.split("## 打印和备料")[1].split("1. 选装")[0])
+            + '<p class="fine">图号均以 FX35 为前缀。补打数包含一件备用 T19，实际装机使用 80 件新件。原尺寸光轴、轴承、双轮、同步带、固定环、三根型材与 22 件已打印件继续沿用。封闭高度余量 6 mm，实际外廓和总质量须复测。</p>',
+            "",
+        )
+    )
+    p.append(
+        (
+            "BEARINGS  /  定位",
+            "先分清静止压盖与旋转隔套",
+            section_drawing()
+            + pair(
+                ("SW_stage_retainer_before_base", "工具装配 · 橙色为轴向批杆和径向量杆"),
+                ("FX35_T21_Cap", "T21 静止压盖 · 装在 T07 下方"),
+            )
+            + md(sections[1])
+            + callout(
+                "试片取自最终 04B 的上端。T06 两个轴承孔网格内切 Ø%.4f，T03 轴孔内切 Ø%.4f。3MF 网格值不含材料收缩和压配变形。"
+                % (audit["upper"]["inscribed_d_mm"], audit["hub"]["inscribed_d_mm"])
+            ),
+            "notes",
+        )
+    )
+    p.append(
+        (
+            "DRIVE  /  传动",
+            "底板、桥板与 4.5 倍减速机构",
+            pair(
+                ("SW_ROTOR_R_iso", "转子与法兰 · 光轴使用独立隔套"),
+                ("SW_stage_belt_installed_adjustment", "橙色为装带后的 Ø3.2 直杆工具"),
+            )
+            + md("\n\n".join([sections[0], sections[2], sections[3]]))
+            + table(
+                ["位置", "中心距", "理论节线路径", "用途"],
+                [
+                    ("内端", "119.084", "376.198", "装带或拆卸时向内退让"),
+                    ("基准", "123.084", "384.000", "按制造商方法设置实际张力"),
+                    ("外端", "127.084", "391.815", "只验证机械空间，禁止强拉至此"),
+                ],
+            ),
+            "notes",
+        )
+    )
+    p.append(
+        (
+            "DECK  /  测量平台",
+            "先落隔板，再装法兰与台面",
+            deck_drawing()
+            + pair(
+                ("FX35_A04_Lip", "A04 · 外移四耳与三处拼接避让"),
+                ("SW_stage_hub_detail", "法兰锁紧工具 · 该步暂不装盘"),
+            )
+            + md("\n\n".join([sections[6], sections[7]]))
+            + callout(
+                "模型整周扫掠净距约为盘至防夹环 %.2f、抱紧组件包络至隔板 %.2f、磁标至霍尔 %.2f。手转验收时考虑端跳、胶厚和装配偏心。"
+                % (sw["table_360"]["gap_mm"], sw["hub_360"]["gap_mm"], sw["magnet_360"]["gap_mm"])
+            ),
+            "notes",
+        )
+    )
+    p.append(
+        (
+            "OPTICS  /  安装方向",
+            "立柱、光学头与顶拉板",
+            pair(
+                ("SW_internal_front", "型材保持原长 466，端孔攻 M6"),
+                ("SW_internal_side", "闭合顶拉板之前完成水平插入和接线"),
+            )
+            + md("\n\n".join([sections[5], sections[8], sections[9], sections[10]]))
+            + callout(
+                "各光学头从局部 +Y 叉口水平插入，按每 0.5 mm 共 151 个位置检查。相机最小局部余量约 0.16，激光夹约 0.30。若把相机架从上方竖直下落，距终点 8 mm 时会碰到 M5 紧固件。先清毛刺、保持俯角，禁止硬压。",
+                True,
+            ),
+            "notes",
+        )
+    )
+    p.append(
+        (
+            "ENCLOSURE  /  遮光",
+            "走线、铝板开孔和门联锁",
+            pair(
+                ("SW_stage_gland_hoods", "两罩端面相对，侧口均朝后板"),
+                ("SW_stage_shell_external", "面板安装方向及外部工具空间"),
+            )
+            + md("\n\n".join([sections[4], sections[11], sections[12]]))
+            + table(
+                ["面板", "下料宽 × 高", "DXF 确定孔", "暂缓开孔", "从板外看左下原点"],
+                [
+                    [
+                        name,
+                        " × ".join(f"{v:g}" for v in q["outer_view_mm"]),
+                        q["dxf_holes"],
+                        q["hold_for_hardware"],
+                        desc,
+                    ]
+                    for q, name, desc in zip(
+                        holes,
+                        ["左侧", "右侧", "背板", "前门", "顶板"],
+                        [
+                            "U 向后，V 向上",
+                            "U 向前，V 向上",
+                            "U 向 +X，V 向上",
+                            "U 向 −X，V 向上",
+                            "U 向 +X，V 向前",
+                        ],
+                    )
+                ],
+            )
+            + '<p class="fine">板厚 0.5。外罩开孔目录为 R12 ASCII DXF。全部按 1:1 毫米导入，先对照下料宽高并清除孔缘毛刺。门联锁器件的安装图与动作测试优先。</p>',
+            "notes",
+        )
+    )
+    with (BOM / "V35_紧固件逐处核算.csv").open(encoding="utf-8-sig") as stream:
+        joints = list(csv.reader(stream))[1:]
+    products = {r[0]: r for r in csv.reader((BOM / "V35_BOM.csv").read_text("utf-8-sig").splitlines())}
+    dims = {r[0]: re.search(r"M[34568]×\d+", products[r[0]][1]).group() for r in joints}
+    for ix, (sub, title) in enumerate(
+        ((joints[:16], "光学夹具、转子与外罩"), (joints[16:], "电控、底板与隔板"))
+    ):
+        rows = []
+        for code, name, n, L, t, depth, engagement, protrude, remain, msg in sub:
+            label = f"{name}<small>{code}</small>"
+            allowance = (
+                "出 " + protrude if protrude else "量牙深" if remain == "实测" else "余 " + remain
+            )
+            rows.append((label, dims[code] + " × " + n, t, depth, allowance, msg))
+        p.append(
+            (
+                "FASTENERS  /  %d" % (ix + 1),
+                "紧固件核算 · " + title,
+                '<p class="fine">规格按头下长度。夹厚量至首牙，进入量包含穿出部分。“出”表示穿出螺母长度，“余”表示模型中的孔底或槽底余量。不得把未建模的弹垫、沉头或大垫圈直接替换进去。</p>'
+                + table(["安装位置", "规格 × 数量", "夹厚", "进入量", "出 / 余", "实装要点"], rows)
+                + callout(
+                    (
+                        "配套 M4 螺母共 63 颗，含上法兰 5 颗。M5 槽母 9 颗。光学夹具 M3 嵌件 L8 共 8 颗，M4 嵌件 L7.8 共 12 颗。核对实际滚花与底孔，先用试件验证锁紧后不跟转。"
+                        if not ix
+                        else "M3 嵌件 L6 共 58 颗，压盖 4、托盘 4、上下挡光罩 4、外罩 46。M3 六角螺母 6 颗，M5 防松螺母 4 颗。配套垫片、底脚与密封件见 BOM。"
+                    )
+                ),
+                "stacks",
+            )
+        )
+    p.append(("VALIDATION  /  数字复核", "装配验证与上机边界", validation_table(sw, total), ""))
+    p.append(
+        (
+            "BENCH  /  实测记录",
+            "实物放行记录　________ 年 ____ 月 ____ 日",
+            md(CHECK.read_text("utf8").split("\n", 1)[1].replace("______", "&nbsp;＿＿＿＿"))
+            + "<p>复核人 ______________________　　设备编号 ______________________</p>",
+            "record",
+        )
+    )
+    return p
+
+
+def validation_table(sw, total):
+    stages = data("service_checks")["stages"]
+    rows = []
+    for key, info in [
+        ("ROTOR_R", "转子子装配"),
+        ("internal", "内部结构"),
+        ("full", "封闭整机"),
+        ("check_R", "最大旋转包络"),
+    ]:
+        rec = data(key)
+        pre = data(key + "_reopen") if key != "ROTOR_R" else None
+        n = rec["count"] if pre is None else pre["instances"] - 1
+        rows.append(
+            [
+                key,
+                info,
+                rec["count"],
+                n,
+                len(rec["interference"]),
+                len(rec["issues"]),
+                len(pre["poses"]) if pre else "静态",
+            ]
+        )
+    return (
+        table(["图号", "对象", "顶层件数", "展开零件", "干涉", "特征错误", "姿态数"], rows)
+        + pair(
+            ("SW_stage_travel_-4", "无带内端 · 119.084 mm"),
+            ("SW_stage_travel_+4", "无带外端 · 127.084 mm"),
+        )
+        + callout(
+            f"SolidWorks 2024 SP5 · {len(stages)} 组分步检查，合计 {sum(len(s['probes']) for s in stages.values())} 个工具或运动包络实例，包含 9 个无带位置。转台角度回读最大差 {total['solidworks_motion_max_angle_err_deg']:.4f}°。模型回读无法替代实物分度精度。"
+        )
+        + table(
+            ["检查部位", "最小几何距离 / mm", "操作条件"],
+            [
+                [title, f'{sw[key]["gap_mm"]:.3f}', method]
+                for key, title, method in [
+                    ("motor_body_driver_plug", "尾板 / 中央紧固件", "无带全行程，含尾部插头包络"),
+                    ("pilot", "电机凸台 / T14", "检查已打印槽口和毛刺"),
+                    ("motor_threads_in_slots", "电机螺杆 / T14", "保留实际打印的桥板接口"),
+                    ("tool_3.2_vs_nominal_belt", "细杆 / 带", "按名义带轮中心距，未计皮带挠度"),
+                    ("belt_vs_posts_and_fasteners", "同步带 / 紧固件", "头高受限，垫片厚度不可任意增加"),
+                    ("lower_collar_vs_cap", "固定环 / 静止件", "另量 T20 下端的 0.10 名义间隙"),
+                    ("upper_bolts_vs_roof", "顶螺钉 / 盖", "未计铝板下垂"),
+                    ("downward_hardware_vs_ground", "底紧固件 / 台面", "未计脚垫受压变形"),
+                ]
+            ],
+        )
+        + "<p>已复查 105 个闭合 STL、109 个 STEP 文件结构及 950 条采样光路。几何复核未发现结构遮挡。门联锁、线缆拖拽、热漂移、紧固力和载荷寿命仍需实测。</p>"
+        + '<p class="fine">孔径数据来自重新读取的 3MF。X02 与 X03 网格相对实体体积差分别为 0.01317% 与 0.01484%。测量试块实际体积需要独立定值。每个工位的量杆和组件列表见 evidence/service_checks.json，独立包络结果见 evidence/sweep_clearance.json。</p>'
+    )
+
+
+def render():
+    contents = pages()
+    sections = []
+    for i, (tag, title, body, style) in enumerate(contents, 1):
+        sections.append(
+            f'<section class="{style}"><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>{tag}</span></header>'
+            f"<h1>{title}</h1>{body}<footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>{i:02d}　/　{len(contents):02d}</span></footer></section>"
+        )
+    source = ROOT / "study" / "V35_report_source.html"
+    source.write_text(
+        '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>V3.5 装配与验证手册</title><style>'
+        + CSS
+        + "</style>"
+        + "".join(sections)
+        + "</html>",
+        encoding="utf8",
+    )
+    chrome = next(
+        p
+        for p in (
+            Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+            Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+        )
+        if p.exists()
+    )
+    with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        pdf = Path(tmp) / "manual.pdf"
+        subprocess.run(
+            [
+                str(chrome),
+                "--headless=new",
+                "--disable-gpu",
+                f"--user-data-dir={tmp}",
+                f"--print-to-pdf={pdf}",
+                "--no-pdf-header-footer",
+                source.as_uri(),
+            ],
+            check=True,
+            timeout=90,
+        )
+        assert pdf.stat().st_size > 100_000
+        REPORT.write_bytes(pdf.read_bytes())
+    print(REPORT, len(contents), "pages")
+
+
+def archive(name, paths, manifest):
+    entries = []
+    with zipfile.ZipFile(PACK / name, "w", zipfile.ZIP_DEFLATED) as out:
+        for path in sorted(set(paths)):
+            rel = path.relative_to(ROOT).as_posix()
+            payload = path.read_bytes()
+            out.writestr(rel, payload)
+            entries.append(hashlib.sha256(payload).hexdigest() + "  " + rel)
+    (PACK / manifest).write_text("\n".join(entries) + "\n", "utf8")
+    with zipfile.ZipFile(PACK / name) as package:
+        assert package.testzip() is None
+        assert len(set(package.namelist())) == len(entries)
+        for line in entries:
+            digest, rel = line.split("  ", 1)
+            assert hashlib.sha256(package.read(rel)).hexdigest() == digest
+    print(name, len(entries), "verified")
+
+
+def publish():
+    from release_audit import main as validate
+
+    validate()
+    assert data("native_audit")["errors"] == 0
+    assert data("native_audit")["unresolved"] == 0
+    render()
+    final = []
+    for f in ROOT.rglob("*"):
+        if not f.is_file() or f.name.startswith("~$"):
+            continue
+        rel = f.relative_to(ROOT)
+        if (
+            rel.parts[0] in (PACK.name, "stl_all")
+            or "__pycache__" in rel.parts
+            or f.suffix.lower() in (".bmp", ".pyc", ".tmp", ".pending")
+        ):
+            continue
+        final.append(f)
+    names = data("release_audit")["printing"]["kit"]
+    selected = [next(PRINT.glob(prefix + "_*.3mf")) for prefix in names]
+    assert len(selected) == 14 and sum(names.values()) == 81
+    selected.extend([next(PRINT.glob("*22*.csv")), GUIDE, CHECK, REPORT, ROOT / "补打包使用说明.md"])
+    selected.extend(f for f in final if f.is_relative_to(DIM) or f.is_relative_to(BOM))
+    selected.extend(
+        f for f in final if f.parent.name.startswith(("03_", "14_")) and f.suffix.lower() == ".html"
+    )
+    archive("V35_已有22件_补打包.zip", selected, "V35_补打包_SHA256SUMS.txt")
+    final.extend([PACK/"V35_已有22件_补打包.zip",PACK/"V35_补打包_SHA256SUMS.txt"])
+    archive("V35_fixed_optics_complete.zip", final, "SHA256SUMS.txt")
 
 
 if __name__ == "__main__":
-    write_docs()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report-only", action="store_true")
+    if parser.parse_args().report_only:
+        render()
+    else:
+        publish()

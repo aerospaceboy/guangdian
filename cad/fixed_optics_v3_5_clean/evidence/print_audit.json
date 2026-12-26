@@ -3,7 +3,9 @@
     "T06_Seat": 1,
     "T03_Hub": 1,
     "T15_Pillar": 4,
-    "T19_Shim": 2
+    "T19_Shim": 2,
+    "T20_Sleeve": 1,
+    "T21_Cap": 1
   },
   "retained": {
     "T14_Tension": 1,
@@ -22,6 +24,29 @@
   "hub": {
     "edges": 138,
     "inscribed_d_mm": 12.097042
+  },
+  "T19_Shim": {
+    "edges": 144,
+    "inscribed_d_mm": 12.297001
+  },
+  "T20_Sleeve": {
+    "edges": 144,
+    "inscribed_d_mm": 12.297001
+  },
+  "T21_Cap": {
+    "edges": 144,
+    "inscribed_d_mm": 22.994428
+  },
+  "T15_Pillar": {
+    "edges": 144,
+    "inscribed_d_mm": 4.498863
+  },
+  "lip": {
+    "edges": 346,
+    "inscribed_d_mm": 192.991968,
+    "checked_M4": 3,
+    "checked_M3": 4,
+    "angles_per_ring": 72
   },
   "X02_HoleSlotGauge": {
     "sw_mm3": 598793.6436215958,

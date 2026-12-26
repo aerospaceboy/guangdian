@@ -28,7 +28,11 @@ $py = 'D:\anaconda\anaco\envs\yolov8\python.exe'
 
 ## 机械补打
 
-沿用 01 和旧 04 的 14 件。使用 [04B 补丁盘](cad/fixed_optics_v3_5_clean/08_打印排版3MF/04B_V35_15mmAF_Patch.3mf) 和配套新版 [02 台面](cad/fixed_optics_v3_5_clean/08_打印排版3MF/02_V35_Turntable_MatteBlack.3mf)。[14 盘](cad/fixed_optics_v3_5_clean/08_打印排版3MF/14_V35_Wiring_Safety_Specimens.3mf) 已更新校验试件。装配前核对[紧固件与间隙](cad/fixed_optics_v3_5_clean/11_装配说明/V35_装配与调试说明.md)。新打整套时使用新版 04，不重复打印 04B。
+[下载 V3.5 已有 22 件专用补打包](cad/fixed_optics_v3_5_clean/16_完整工程ZIP/V35_已有22件_补打包.zip)
+
+已打 01 全盘和旧 04 的 14 件时，请按 [V3.5 补打清单](cad/fixed_optics_v3_5_clean/补打包使用说明.md) 选择 02、03、04B、05–13、14A、14B，共 14 盘 81 件。不要重复打印 01、04、14 和备用立柱盘。需要两个试块时用 14 替代 14A。保持铝型材和光学坐标不变。
+
+[总 BOM](cad/fixed_optics_v3_5_clean/09_完整BOM采购清单/V35_BOM.csv) · [紧固件与工具要求](cad/fixed_optics_v3_5_clean/09_完整BOM采购清单/V35_紧固件逐处核算.csv) · [13 步装配说明](cad/fixed_optics_v3_5_clean/11_装配说明/V35_装配与调试说明.md) · [离线三维工作台](cad/fixed_optics_v3_5_clean/14_整机交互三维预览HTML/V35_Assembly_Animation.html)
 
 ## 测试与复核
 
@@ -40,6 +44,7 @@ $cases = Get-ChildItem -File tests/test_*.py | ForEach-Object { $_.FullName }
 $sw = 'D:\anaconda\anaconda3\python.exe'
 & $sw -m pytest tests/test_solidworks_parametric.py -v -rs
 & $sw cad/fixed_optics_v3_5_clean/scripts/audit_print.py
+& $sw cad/fixed_optics_v3_5_clean/scripts/release_audit.py --check-only
 ```
 
 - 核心软件依赖见 requirements.txt，光学研究脚本另需 matplotlib。CAD 自动化使用安装 pywin32 的独立环境及 SolidWorks 2024。全量测试中的抓帧项会在枚举到相机时尝试打开设备。CAD 实时测试会新建和回读临时测试件。

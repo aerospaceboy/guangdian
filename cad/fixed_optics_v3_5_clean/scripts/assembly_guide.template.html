@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opto3D · V3.5 装配工作台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f5;color:#173549;font:14px/1.55 "Microsoft YaHei",sans-serif;display:grid;grid-template-columns:360px 1fr;height:100dvh}
+button,input,select{font:inherit;color:inherit}button,select{border:1px solid #b8c9ce;background:white;border-radius:6px;padding:6px 10px;cursor:pointer}button:hover{background:#e0eeed}button:disabled{opacity:.45;cursor:default}
+button.primary{background:#006961;color:white;border-color:#006961}
+aside{overflow:auto;padding:22px 20px 18px;background:white;border-right:1px solid #c9d8dc;z-index:2}
+h1,h2,p{margin:0}h1{font-size:22px;margin:0 0 5px;letter-spacing:1px}h2{font-size:17px;margin:14px 0 7px}small,.sub{font-size:12px;color:#526e7a}
+.kicker{color:#006961;font:600 13px/1.8 Consolas,monospace;letter-spacing:1.7px}#cart{margin:12px 0 7px;border-radius:5px;padding:8px 10px;font-size:13px;color:#614100;background:#fff4da}
+nav,.buttons{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{margin:12px 0 8px}nav button{flex:1}#index{display:grid;gap:3px;margin-top:9px}#index button{display:grid;grid-template-columns:27px 1fr auto;text-align:left;align-items:center;border-color:transparent;padding:6px 7px;font-size:13px}#index button.active{background:#e1f3ef;color:#005c55;font-weight:bold}#index span:first-child{font-family:Consolas;color:#447785}#index b{font-weight:400;font-size:11px}
+input{accent-color:#00756d;cursor:pointer}input[type=range]{width:100%;margin:8px 0;display:block}
+main{position:relative;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#fff,#e4edf0)}
+canvas{height:100%;width:100%;display:block;cursor:grab;touch-action:none}
+#toolbar{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#part{max-width:min(330px,90vw);font-size:13px}
+#controls{position:absolute;left:16px;right:16px;bottom:14px;background:rgba(255,255,255,.94);box-shadow:0 2px 12px #3449550c;border:1px solid #ccd9dd;padding:10px 14px;border-radius:8px}
+#controls .buttons{justify-content:space-between}
+label{display:flex;align-items:center;gap:5px;font-size:13px}
+#sliders{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:4px}
+.bar{display:grid;align-items:center;grid-template-columns:auto 1fr 52px;gap:10px;font-size:12px}
+.bar output{text-align:right;font-family:Consolas}
+#state{position:absolute;left:20px;top:70px;background:#ffffffc7;color:#375260;border-radius:4px;padding:4px 9px;pointer-events:none}
+a{color:#006961;text-decoration:none}a:hover{text-decoration:underline}
+footer{margin-top:12px;border-top:1px solid #cedbdc;padding-top:9px}
+@media(max-width:920px){body{grid-template-columns:310px 1fr}#state{display:none}#sliders{gap:6px;grid-template-columns:1fr}#toolbar{top:6px;left:8px}#toolbar button{font-size:11px;padding:4px 8px}}
+@media(max-width:690px){body{display:flex;flex-direction:column-reverse;height:100dvh}aside{flex:1;padding:12px 15px}main{height:54dvh}#controls{bottom:2px;left:3px;right:3px;padding:6px}#controls .buttons small{display:none}#part{max-width:80vw}.bar{line-height:1.1}h1{font-size:17px}.kicker{display:none}}
+</style>
+<aside>
+ <div class="kicker">OPTO3D　/　FX35</div>
+ <h1>V3.5 装配工作台</h1>
+ <div class="sub">已有 22 件复用 · 先断电试装 · 尺寸单位 mm</div>
+ <nav><button id="prev">上一步</button><button class="primary" id="play">播放装配</button><button id="next">下一步</button></nav>
+ <input aria-label="装配进度" type="range" id="progress" min="0" max="13" value="11" step=".01">
+ <h2 id="title"></h2><p id="desc"></p><div id="cart"></div>
+ <div class="sub">选择步骤可跳转，展开方向仅作示意。实际工具和装配顺序请核对随附说明。</div>
+ <div id="index"></div>
+ <footer><a href="../11_装配说明/V35_装配与调试说明.md">装配说明</a>　<a href="V35_3D_Viewer.html">光路预览</a>　<a href="../12_光学仿真与机械设计验证报告PDF/V35_光学仿真与机械设计验证报告.pdf">验证报告</a></footer>
+</aside>
+<main>
+ <canvas id="cv"></canvas>
+ <div id="toolbar">
+  <div class="buttons"><button id="iso">轴测</button><button id="front">前视</button><button id="top">俯视</button><button id="lower">看底面</button><button id="focus">聚焦本步</button></div>
+  <select id="part" aria-label="零件筛选"><option value="">全部图号</option></select>
+ </div>
+ <div id="state">加载离线网格…</div>
+ <div id="controls">
+  <div class="buttons"><label><input id="isolate" type="checkbox">仅本步</label><label><input id="sheets" type="checkbox">隐藏铝板</label><label><input id="highlight" type="checkbox" checked>高亮本步</label><small>拖动旋转　右键平移　滚轮缩放</small></div>
+  <div id="sliders"><div class="bar">分解<input id="explode" type="range" min="0" max="100" value="0"><output id="exval">0%</output></div><div class="bar">转盘<input id="angle" type="range" min="0" max="360" value="0" step=".25"><output id="angval">0°</output></div></div>
+ </div>
+</main>
+<script>
+"use strict";
+const steps=%%STEPS%%;
+const $=id=>document.getElementById(id), cv=$("cv");
+let progress=11,playing=false,yaw=0.73,pitch=0.40,zoom=1,panX=0,panY=0;
+let target=[0,-64,113],modelScale=680,ready=false,scene=[],geometry={},draw=()=>{},lastActive=0;
+const nowStep=()=>Math.min(steps.length,Math.max(1,Math.ceil(progress)));
+function sync(){
+ const cur=nowStep(),[label,cart,desc]=steps[cur-1];
+ $("title").textContent=String(cur).padStart(2,"0")+"　"+label;
+ $("desc").textContent=desc;$("cart").textContent=cart;
+ $("play").textContent=playing?"暂停":"播放装配";$("progress").value=progress;
+ $("prev").disabled=progress<=1;$("next").disabled=progress>=steps.length;
+ if(lastActive!==cur){for(const b of $("index").children) b.classList.toggle("active",+b.dataset.id===cur);lastActive=cur}
+}
+function go(n){playing=false;progress=n;$("part").value="";sync();draw()}
+steps.forEach(([name],i)=>{let b=document.createElement("button");b.dataset.id=i+1;b.innerHTML="<span>"+String(i+1).padStart(2,"0")+"</span><span>"+name+"</span><b></b>";b.onclick=()=>{go(i+1);fit()};$("index").appendChild(b)});
+function view(a,b){yaw=a;pitch=b;fit()}
+function fit(){target=[0,-64,113];modelScale=680;panX=panY=0;zoom=1;draw()}
+$("iso").onclick=()=>view(.73,.4);$("front").onclick=()=>view(0,0);$("top").onclick=()=>view(Math.PI,1.57079);$("lower").onclick=()=>view(.4,-1.25);
+$("prev").onclick=()=>{go(Math.max(1,Math.ceil(progress)-1));fit()};
+$("next").onclick=()=>{go(Math.min(steps.length,Math.floor(progress)+1));fit()};
+$("progress").oninput=()=>go(+$("progress").value);
+$("isolate").oninput=()=>{if($("isolate").checked) focusStage();else fit()};
+for(const id of ["sheets","highlight","explode","angle"]) $(id).oninput=()=>draw();
+$("play").onclick=()=>{if(!playing){$("part").value="";$("isolate").checked=false;if(progress>=steps.length||progress===11)progress=0;fit()} playing=!playing;sync()};
+let then=0;
+function loop(t){const dt=Math.min(.075,(t-then)/1000);then=t;
+ if(playing){progress=Math.min(steps.length,progress+dt/3);if(progress>=steps.length)playing=false;sync();draw()}
+ requestAnimationFrame(loop)}
+sync();requestAnimationFrame(loop);
+let drag=null;
+cv.oncontextmenu=e=>e.preventDefault();
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,e.button===2||e.shiftKey]};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(drag[2]){panX+=dx;panY+=dy}else{yaw+=dx*.008;pitch=Math.max(-1.571,Math.min(1.571,pitch+dy*.008))}drag[0]=e.clientX;drag[1]=e.clientY;draw()};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.18,Math.min(15,zoom*Math.exp(-.001*e.deltaY)));draw()};
+window.onresize=()=>draw();
+function active([k,step,spin,m,fly,sheet]){return (!$("part").value||$("part").value===k)&&step<progress+1&&(!$("isolate").checked||step===nowStep())&&(!sheet||!$("sheets").checked)}
+function focusStage(){
+ if(!ready)return;let lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x),count=0;
+ for(const part of scene){
+  const [k,step,spin,m]=part;if(!active(part)||(!$("part").value&&step!==nowStep()))continue;
+  for(const p of geometry[k][0])for(let j=0;j<3;j++){
+   const t=m[j]*p[0]+m[j+4]*p[1]+m[j+8]*p[2]+m[j+12];
+   lo[j]=Math.min(lo[j],t);hi[j]=Math.max(hi[j],t)}
+  count++
+ }
+ if(count){target=lo.map((x,i)=>(x+hi[i])/2);modelScale=Math.max(20,Math.hypot(...lo.map((x,i)=>hi[i]-x))*1.04);panX=panY=0;zoom=1}
+ draw()
+}
+$("focus").onclick=focusStage;
+$("part").onchange=()=>{const part=scene.find(x=>x[0]===$("part").value);if(!part){fit();return}
+ playing=false;progress=Math.max(...scene.filter(x=>x[0]===part[0]).map(x=>x[1]));$("isolate").checked=false;$("sheets").checked=false;sync();focusStage()};
+function startRenderer(){
+ const gl=cv.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true});
+ if(!gl)throw Error("需要 WebGL 2，可直接打开同目录的验证报告。");
+ const vs=`#version 300 es
+ layout(location=0) in vec3 xyz;
+ uniform mat4 model;
+ uniform mat3 view;
+ uniform vec3 origin, shift;
+ uniform vec2 scale, pan, spin;
+ out vec3 camera;
+ void main(){
+    vec3 p=(model*vec4(xyz,1.)).xyz;
+    p.xy=mat2(spin.x,spin.y,-spin.y,spin.x)*p.xy;
+    camera=view*(p+shift-origin);
+    gl_Position=vec4(camera.xy*scale+pan,-camera.z/1500.,1.);
+ }`;
+ const fs=`#version 300 es
+ precision highp float;
+ in vec3 camera;
+ uniform vec3 color;
+ out vec4 pixel;
+ void main(){
+    vec3 n=normalize(cross(dFdx(camera),dFdy(camera)));
+    if(n.z<0.) n=-n;
+    vec3 light=normalize(vec3(-.55,.70,.68));
+    float lambert=max(dot(n,light),0.);
+    float rim=pow(1.-abs(n.z),3.);
+    float highlight=pow(max(dot(n,normalize(light+vec3(0,0,1))),0.),32.);
+    pixel=vec4(color*(.57+.55*lambert+.12*n.y)+.13*highlight+.13*rim,1.);
+ }`;
+ const program=gl.createProgram();
+ for(const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+  const shader=gl.createShader(type);gl.shaderSource(shader,src);gl.compileShader(shader);
+  if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
+  gl.attachShader(program,shader)
+ }
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+ const loc=Object.fromEntries(["model","view","origin","shift","scale","pan","spin","color"].map(n=>[n,gl.getUniformLocation(program,n)]));
+ const gpu={};
+ for(const [k,[vertices,indices,title,hex]] of Object.entries(geometry)){
+    const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+    const vertexBuffer=gl.createBuffer(),indexBuffer=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices.flat()),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+    gpu[k]={vao,n:indices.length,c:hex.match(/../g).map(s=>parseInt(s,16)/255)}
+ }
+ gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+ draw=()=>{
+    const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+    if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+    gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+    gl.uniformMatrix3fv(loc.view,false,[-cy,-sy*sp,sy*cp, sy,-cy*sp,cy*cp, 0,cp,sp]);
+    const size=Math.max(50,Math.min(W-52,H-174))*zoom/modelScale;
+    gl.uniform2f(loc.scale,2*size/W,2*size/H);
+    gl.uniform2f(loc.pan,2*panX/W,2*(20-panY)/H);
+    gl.uniform3fv(loc.origin,target);
+    const rot=+$("angle").value*Math.PI/180,exp=+$("explode").value/100;
+    $("angval").textContent=$("angle").value+"°";$("exval").textContent=$("explode").value+"%";
+    let count=0;
+    for(const obj of scene){
+      if(!active(obj))continue;
+      const [k,step,spins,m,fly,sheet]=obj, mesh=gpu[k],a=spins?rot:0;
+      const t=Math.min(1,progress-step+1);
+      const off=(1-t)**3+exp;
+      gl.uniform2f(loc.spin,Math.cos(a),Math.sin(a));gl.uniformMatrix4fv(loc.model,false,m);
+      gl.uniform3fv(loc.shift,fly.map(v=>off*v));
+      const selected=step===nowStep()&&$("highlight").checked&&!$("part").value;
+      gl.uniform3fv(loc.color,selected?[.96,.58,.19]:mesh.c);
+      gl.bindVertexArray(mesh.vao);gl.drawElements(gl.TRIANGLES,mesh.n,gl.UNSIGNED_SHORT,0);count++;
+    }
+    $("state").textContent="显示 "+count+" / "+scene.length+" 件　·　步骤 "+nowStep()+" / "+steps.length+"　·　"+($("part").value||"实模网格");
+ };
+ ready=true;cv.dataset.ready="true";draw();
+}
+(async()=>{
+ try{
+  const bytes=Uint8Array.from(atob("%%MESH%%"),x=>x.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+  [geometry,scene]=JSON.parse(await new Response(stream).text());
+  for(const k of Object.keys(geometry).sort()){
+   const option=document.createElement('option');option.value=k;option.textContent=k+" · "+geometry[k][2];$("part").appendChild(option)
+  }
+  for(let i=0;i<steps.length;i++)$("index").children[i].querySelector("b").textContent=scene.filter(a=>a[1]===i+1).length+" 件";
+  startRenderer();
+ }catch(e){$("state").style.display="block";$("state").textContent="三维显示未启用。"+e.message+" 请使用近期版 Chrome 或 Edge，或查看装配说明。";console.error(e)}
+})();
+</script></html>

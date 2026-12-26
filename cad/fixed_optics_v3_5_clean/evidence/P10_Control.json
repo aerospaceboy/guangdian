@@ -1,5 +1,5 @@
 {
-  "title": "FX33_P10_Control.SLDPRT",
+  "title": "FX35_P10_Control.SLDPRT",
   "solid_body_count": 1,
   "bbox_min_mm": [
     -62.0,
@@ -16,15 +16,18 @@
     98.0,
     11.000000000000002
   ],
-  "volume_mm3": 33344.204725399446,
-  "surface_area_mm2": 28253.93704033489,
+  "volume_mm3": 33337.154991484764,
+  "surface_area_mm2": 28222.835273064353,
   "center_of_mass_mm": [
-    5.2095388109171615e-16,
-    -1.0171004345123982e-15,
-    1.7954917443686473
+    2.481257362136369e-17,
+    -7.940023558836381e-16,
+    1.7694081071457681
   ],
   "feature_error_count": 0,
   "feature_errors": [],
+  "stl_quality": 3,
+  "export_deviation_mm": 0.004000832098942696,
+  "export_angle_rad": 0.0436332313,
   "source": {
     "title": "控制板可拆PLA支架",
     "mat": "PLA",
@@ -140,8 +143,9 @@
         2
       ],
       [
-        "h",
-        3.3,
+        "fblind",
+        "XY",
+        11,
         [
           [
             -43,
@@ -160,7 +164,8 @@
             29
           ]
         ],
-        12
+        4.3,
+        6.6
       ]
     ]
   }

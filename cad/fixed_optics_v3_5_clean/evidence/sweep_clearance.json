@@ -1,0 +1,162 @@
+{
+  "motor_body_driver_plug": {
+    "gap_mm": 0.5,
+    "nearest": "B04_M4x14"
+  },
+  "pilot": {
+    "gap_mm": 0.18351,
+    "nearest": "T14_Tension"
+  },
+  "shaft_and_flanges": {
+    "gap_mm": 1.28492,
+    "nearest": "T14_Tension"
+  },
+  "motor_threads_in_slots": {
+    "gap_mm": 0.23847,
+    "nearest": "T14_Tension"
+  },
+  "heads_washers": {
+    "gap_mm": 6.08838,
+    "nearest": "S16_Nut"
+  },
+  "tool_4_vs_nominal_belt": {
+    "gap_mm": 0.32313,
+    "nearest": "T16_Belt"
+  },
+  "tool_3.2_vs_nominal_belt": {
+    "gap_mm": 0.72316,
+    "nearest": "T16_Belt"
+  },
+  "tensioning_range": {
+    "-4": {
+      "center": 119.08421,
+      "pitch_path": 376.19753
+    },
+    "0": {
+      "center": 123.08421,
+      "pitch_path": 383.99999
+    },
+    "4": {
+      "center": 127.08421,
+      "pitch_path": 391.81503
+    }
+  },
+  "magnet_360": {
+    "gap_mm": 0.5,
+    "nearest": "T09_Hall"
+  },
+  "table_360": {
+    "gap_mm": 1.48331,
+    "nearest": "A04_Lip"
+  },
+  "hub_360": {
+    "gap_mm": 1.88209,
+    "nearest": "A02_Deck_FR"
+  },
+  "lower_collar_vs_cap": {
+    "gap_mm": 0.9,
+    "nearest": "T07_Retainer"
+  },
+  "belt_vs_posts_and_fasteners": {
+    "gap_mm": 0.5,
+    "nearest": "S12_Motor"
+  },
+  "deck_lowering": {
+    "gap_mm": 0.24903,
+    "nearest": "A02_Deck_RL"
+  },
+  "upper_bolts_vs_roof": {
+    "gap_mm": 1.0,
+    "nearest": "G04_Roof"
+  },
+  "M6_passage_base": {
+    "gap_mm": 0.23723,
+    "nearest": "A01_Base_RL"
+  },
+  "M6_passage_brace": {
+    "gap_mm": 0.24882,
+    "nearest": "A06_Brace_R"
+  },
+  "downward_hardware_vs_ground": {
+    "gap_mm": 4.0,
+    "nearest": "B04_M4x14"
+  },
+  "motor_insertion_at_nominal": {
+    "gap_mm": 1.9011,
+    "nearest": "T15_Pillar"
+  },
+  "horizontal_insertion": {
+    "camera": {
+      "n": 9,
+      "samples": 151,
+      "direction_from": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "closest": {
+        "gap_mm": 0.16412,
+        "nearest": "S20_SlideShim",
+        "offset_mm": 0.0
+      }
+    },
+    "A": {
+      "n": 16,
+      "samples": 151,
+      "direction_from": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "closest": {
+        "gap_mm": 0.3,
+        "nearest": "P03_Fork2020_L",
+        "offset_mm": 41.0
+      }
+    },
+    "B": {
+      "n": 16,
+      "samples": 151,
+      "direction_from": [
+        -0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "closest": {
+        "gap_mm": 0.3,
+        "nearest": "P03_Fork2020_R",
+        "offset_mm": 41.0
+      }
+    }
+  },
+  "forbidden_camera_drop_at_plus_8_overlap_mm3": 31.3216,
+  "light_baffles": {
+    "floor_openings_closed": 2,
+    "hoods": [
+      {
+        "part": "E05_Baffle",
+        "closed_skin_mm": 3,
+        "exit_side": "-Y",
+        "clear_passage_test_mm": [
+          14,
+          12
+        ]
+      },
+      {
+        "part": "E06_Hood",
+        "closed_skin_mm": 3,
+        "exit_side": "-Y",
+        "clear_passage_test_mm": [
+          14,
+          12
+        ]
+      }
+    ],
+    "laser_safety_tested": false
+  },
+  "front_knob_to_sheet_edges_mm": 8.5,
+  "cover_clearance_minus_risers": {
+    "gap_mm": 1.5,
+    "nearest": "A06_Brace_L"
+  }
+}

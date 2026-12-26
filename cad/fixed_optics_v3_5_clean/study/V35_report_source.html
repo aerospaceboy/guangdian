@@ -1,107 +1,209 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<title>光电设计大赛赛题二 V3.5 零CNC全3D打印版 设计验证报告</title>
-<style>
-  @page { size: A4; margin: 14mm 14mm 15mm 14mm; }
-  body { font-family:"Microsoft YaHei","SimHei",sans-serif; color:#1e293b; font-size:10.5pt; line-height:1.5; margin:0; }
-  h1 { font-size:17.5pt; color:#0f172a; border-bottom:2.5px solid #0d9488; padding-bottom:6px; margin-top:0; }
-  h2 { font-size:13pt; color:#0f766e; border-left:4px solid #0d9488; padding-left:8px; margin-top:14px; margin-bottom:8px; page-break-after:avoid; }
-  .meta { background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:8px 12px; font-size:9.5pt; margin-bottom:12px; }
-  table { width:100%; border-collapse:collapse; font-size:9pt; margin:8px 0 12px 0; page-break-inside:avoid; }
-  th, td { border:1px solid #cbd5e1; padding:4.5px 6px; text-align:left; }
-  th { background:#e2e8f0; color:#0f172a; font-weight:700; }
-  tr.hl { background:#ecfdf5; font-weight:700; }
-  .imgs2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:8px 0; page-break-inside:avoid; }
-  .fig { border:1px solid #cbd5e1; border-radius:6px; padding:6px; text-align:center; background:#fff; page-break-inside:avoid; margin:8px 0; }
-  .fig img { max-width:100%; max-height:225px; object-fit:contain; }
-  .fig .cap { font-size:8.5pt; color:#475569; margin-top:4px; }
-  .okbox { background:#ecfdf5; border:1px solid #10b981; border-radius:6px; padding:8px 10px; font-size:9.5pt; margin:8px 0; }
-  .box { background:#fffbeb; border:1px solid #f59e0b; border-radius:6px; padding:8px 10px; font-size:9.5pt; margin:8px 0; }
-  .pb { page-break-before:always; }
-</style>
-</head>
-<body>
-<h1>第十五届全国大学生光电设计竞赛（赛题二）<br>V3.5 传动与打印件设计验证报告</h1>
-<div class="meta">
-  <b>工程目录</b> cad/fixed_optics_v3_5_clean &nbsp;|&nbsp;
-  <b>光学基准：</b>100% 沿用 V3.2 候选 C+（现有 4.0mm 镜头实测标定 f=4.196mm / RMS=0.1031px + 100% 左右对称 90° 正交双激光 R116/116 Z326）<br>
-  <b>装配方案：</b><b>4 块 2×2 错缝底板 + 4 块 2×2 错缝隔板（全 M6 立柱端孔、0 CNC 件、压片减至 23 片、14+1 盘及 04B 补丁 3MF）</b>，整机预算 <b>6.076 kg</b>！<br>
-  <b>SolidWorks 2024 实测验收：</b>78/78 单实体零错 · 194 实例 0 干涉 · 360° 10 姿态 0.0000° 误差 · 950 条光路 0 遮挡
-</div>
-
-<h2>一、V3.2 铝板版 vs V3.5 零 CNC 全 3D 打印版 核心对比</h2>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>V3.5 装配与验证手册</title><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{background:#e6eef0;color:#19354a;font:10.3pt/1.59 "Microsoft YaHei","SimHei",sans-serif;margin:0}
+section{background:white;position:relative;padding:13mm 15mm 16mm;margin:12px auto;width:210mm;height:296.5mm;break-after:page}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;font-size:9pt;color:#46697a;letter-spacing:.6px}
+header{border-bottom:2px solid #0c776d;padding-bottom:7px}
+footer{position:absolute;bottom:9mm;left:15mm;right:15mm;border-top:1px solid #bfcdd5;padding-top:5px}
+h1{font-size:19pt;line-height:1.33;margin:13px 0 10px;color:#112e42}h2,h3{font-size:12.4pt;line-height:1.5;margin:12px 0 5px;color:#07675e}
+p{margin:5px 0 7px}b,strong{font-weight:700}a{color:#006e67}
+table{font-size:9pt;line-height:1.45;border-collapse:collapse;width:100%;margin:7px 0 11px}
+td,th{padding:5px 7px;border-bottom:1px solid #d6e1e4;vertical-align:middle;text-align:left}
+th{background:#204457;color:white;white-space:nowrap}tr:nth-child(even) td{background:#f0f6f6}td:first-child{font-weight:bold;white-space:nowrap}
+ol,ul{padding-left:20px;margin:5px 0}li{margin:3px 0 6px}li::marker{color:#087668;font-weight:bold}
+.tips,.hold{background:#eaf6f4;border-left:4px solid #137a6e;padding:8px 12px;margin:10px 0}
+.hold{background:#fff3dd;border-color:#d5762b}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin:10px 0}
+figure{margin:0;border:1px solid #d2dde1;padding:5px;text-align:center;break-inside:avoid}
+figure img{width:100%;height:194px;object-fit:contain;display:block}
+figcaption,.fine{font-size:8.6pt;color:#425f70;line-height:1.5;margin-top:4px}
+.limits{display:flex;align-items:stretch;justify-content:space-between;gap:8px;margin:11px 0 12px}
+.metric{padding:7px 11px;flex:1;border-top:2px solid #137a6e;background:#f0f6f6;font-size:9pt;white-space:nowrap}
+.metric b{display:block;font-size:15pt;color:#0a5f5e;font-family:"Segoe UI","Microsoft YaHei"}
+.svg{padding:6px;background:#eff5f6;margin:10px 0}svg{display:block;width:100%}
+svg text{font-family:'Microsoft YaHei';font-size:12px;fill:#19354a}svg .label{font-weight:bold;font-size:13px}
+.stacks td,.stacks th{font-size:8.7pt;padding:6px 5px}
+.stacks td:first-child{white-space:normal;min-width:102px}
+.stacks td:nth-child(n+2):nth-child(-n+5){font-family:Consolas;white-space:nowrap;text-align:center}
+.stacks small{display:block;font-size:8pt;color:#526e7a;font-family:Consolas}
+.notes p,.notes li{font-size:9.6pt;line-height:1.56}
+.notes h3{font-size:11.5pt;margin:10px 0 4px}
+.record table{font-size:8.7pt}.record td{padding:4px 6px}.record p{font-size:9.4pt;line-height:1.43}.record h2{margin-top:8px}
+.record td:last-child{width:71px}
+.record li{font-size:9.2pt;line-height:1.4;margin-bottom:4px}
+@media print{body{background:white}section{margin:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><section class=""><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>PRINT  /  备料</span></header><h1>V3.5 机械装配与打印手册</h1><div class="limits"><div class="metric">已有 22 件时补打<b>14 盘 · 81 件</b></div><div class="metric">封闭外廓 / mm<b>343 × 387 × 494</b></div><div class="metric">质量预算<b>6.321 kg</b></div></div><div class="hold"><b>优先试配主轴。</b> 可先打 9.5 mm 高轴承孔试片，再打 04B。已有 01 和旧 04 的 14 件，跳过 01、完整 04、15。14A 和 14B 都要打。仅在需要两件校验块时，以 14 替换 14A。</div><div class="pair"><figure><img src="../13_SolidWorks真实验证截图/SW_internal_iso.png"><figcaption>内部装配体 · 4 块底板和 4 块隔板</figcaption></figure><figure><img src="../13_SolidWorks真实验证截图/SW_full_iso.png"><figcaption>封闭整机 · 手拧门与紧固件计入外廓</figcaption></figure></div><p><strong>只需要补打 14 盘，共 81 件。</strong> 其中 80 件装机、1 件 T19 备用。已打印 22 件全部保留后，整机共 102 件打印件。大面积拼板、圆孔和嵌件都需要按实际打印机验证。</p>
 <table>
-  <thead><tr><th>指标</th><th>V2.2 (6mm)</th><th>V3.2 (4mm 铝板CNC)</th><th>V3.5 (4mm 零CNC全打印)</th><th>改进收益</th></tr></thead>
-  <tbody>
-    <tr><td>光学坐标与俯角</td><td>非对称 6mm</td><td>(0,-200,315) / (±82,-82,326)</td><td><b>与 V3.2 100% 完全一致</b></td><td>保留全部最优光学覆盖与 +3.04° 掠射角</td></tr>
-    <tr><td>定制 CNC 金属加工件</td><td>10+ 件</td><td>9 件</td><td><b>0 件（全部 3D 打印！）</b></td><td>零 CNC 外发成本，校内打印机直接做</td></tr>
-    <tr><td>封闭外形尺寸 (SW实测)</td><td>349×439×497.5 mm</td><td>339.0×379.0×472.0 mm</td><td><b>339.0×379.0×484.5 mm</b></td><td>严守 500 mm 限制（余量 15.5 mm）</td></tr>
-    <tr class="hl"><td>整机总重预算 (含全部辅件)</td><td>8.743 kg</td><td>6.687 kg</td><td><b>6.076 kg</b></td><td>较 V2.2 减重 2.67 kg，低于 10 kg 预算</td></tr>
-    <tr><td>3D 打印零件与 3MF 盘数</td><td>少量辅件</td><td>12 种 / 4 盘</td><td><b>35 种 / 14+1 盘及 04B 补丁 (256×256)</b></td><td>全自动无碰撞排版，可直接拖入拓竹切片</td></tr>
-    <tr><td>SolidWorks 干涉/运动验证</td><td>0 干涉</td><td>0 干涉 / 0.0000°</td><td><b>0 干涉 (194 实例) / 0.0000°</b></td><td>78/78 封闭 STL，82/82 有效 STEP</td></tr>
-  </tbody>
-</table>
-
-<h2>二、零 CNC 核心结构创新设计（兼顾刚度、可打印性与精度）</h2>
+<thead>
+<tr>
+<th>盘号</th>
+<th>本轮处理</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>保留 8 件</td>
+<td>3 个叉座、1 个相机架、2 对激光夹。不要重新打印</td>
+</tr>
+<tr>
+<td>旧 04</td>
+<td>保留 14 件</td>
+<td>T14、T07、4×A03、8×A07。旧法兰、旧轴承座和旧长柱不能混装</td>
+</tr>
+<tr>
+<td>04B</td>
+<td>10 件，先试配</td>
+<td>T03、T06、4×T15、2×T19、T20、T21。完整 04 与 04B 二选一</td>
+</tr>
+<tr>
+<td>02、03</td>
+<td>各 1 件</td>
+<td>端压台面、四耳防夹环</td>
+</tr>
+<tr>
+<td>05、06、07</td>
+<td>1、9、6 件</td>
+<td>4 块底板及 12 片 A07</td>
+</tr>
+<tr>
+<td>08、09、10</td>
+<td>1、4、2 件</td>
+<td>4 块隔板及 3 片 A07</td>
+</tr>
+<tr>
+<td>11、12、13</td>
+<td>4、3、11 件</td>
+<td>两半顶拉板、16 段遮光护角</td>
+</tr>
+<tr>
+<td>14A</td>
+<td>6 件</td>
+<td>P10 托盘、3 件 P11、E05 和 E06 走线罩。需要 X02、X03 时用整盘 14 替代 14A</td>
+</tr>
+<tr>
+<td>14B</td>
+<td>22 件，必须补打</td>
+<td>P12 上下连接块各 8 件、A08 增高块 4 件、T10 霍尔座和 G09 联锁角座各 1</td>
+</tr>
+<tr>
+<td>15</td>
+<td>跳过</td>
+<td>继续使用原有的 3 根 2020×466 铝型材</td>
+</tr>
+</tbody>
+</table><p class="fine">图号均以 FX35 为前缀。补打数包含一件备用 T19，实际装机使用 80 件新件。原尺寸光轴、轴承、双轮、同步带、固定环、三根型材与 22 件已打印件继续沿用。封闭高度余量 6 mm，实际外廓和总质量须复测。</p><footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>01　/　10</span></footer></section><section class="notes"><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>BEARINGS  /  定位</span></header><h1>先分清静止压盖与旋转隔套</h1><div class="svg"><svg viewBox="0 0 680 274"><rect x="22" y="237" width="230" height="12" fill="#7894a0"/><rect x="127" y="12" width="20" height="215" fill="#244658"/><rect x="32" y="22" width="95" height="25" fill="#568293"/><rect x="147" y="22" width="95" height="25" fill="#568293"/><rect x="117" y="47" width="10" height="7" fill="#df912b"/><rect x="117" y="168" width="10" height="36" fill="#df912b"/><rect x="147" y="47" width="10" height="7" fill="#df912b"/><rect x="147" y="168" width="10" height="36" fill="#df912b"/><rect x="109" y="206" width="18" height="16" fill="#515c71"/><rect x="147" y="206" width="18" height="16" fill="#515c71"/><rect x="80" y="54" width="17" height="158" fill="#348c89"/><rect x="177" y="54" width="17" height="158" fill="#348c89"/><rect x="97" y="72" width="20" height="78" fill="#348c89"/><rect x="157" y="72" width="20" height="78" fill="#348c89"/><rect x="45" y="211" width="35" height="26" fill="#348c89"/><rect x="194" y="211" width="35" height="26" fill="#348c89"/><rect x="97" y="168" width="10" height="36" fill="#46aa9a"/><rect x="167" y="168" width="10" height="36" fill="#46aa9a"/><rect x="83" y="204" width="25" height="7" fill="#1872a1"/><rect x="166" y="204" width="25" height="7" fill="#1872a1"/><rect x="97" y="54" width="30" height="18" fill="#9cabb7"/><rect x="147" y="54" width="30" height="18" fill="#9cabb7"/><rect x="97" y="54" width="10" height="18" fill="#536a80"/><rect x="117" y="54" width="10" height="18" fill="#536a80"/><rect x="147" y="54" width="10" height="18" fill="#536a80"/><rect x="167" y="54" width="10" height="18" fill="#536a80"/><rect x="97" y="150" width="30" height="18" fill="#9cabb7"/><rect x="147" y="150" width="30" height="18" fill="#9cabb7"/><rect x="97" y="150" width="10" height="18" fill="#536a80"/><rect x="117" y="150" width="10" height="18" fill="#536a80"/><rect x="147" y="150" width="10" height="18" fill="#536a80"/><rect x="167" y="150" width="10" height="18" fill="#536a80"/><rect x="174" y="212" width="80" height="5" fill="#ffb652"/><text x="56" y="265">剖面示意 · 局部刻意放大</text><path d="M220 32 L260 32 L281 20 H307" stroke="#6d8995" fill="none"/><text x="316" y="24">T05   72T 轮，Z = −32 至 −17</text><path d="M156 50 L260 50 L281 44 H307" stroke="#6d8995" fill="none"/><text x="316" y="48">T19   上内圈隔套 2，仅装一件</text><path d="M177 63 L260 63 L281 68 H307" stroke="#6d8995" fill="none"/><text x="316" y="72">上轴承 · Z = −42 至 −34</text><path d="M186 110 L260 110 L281 100 H307" stroke="#6d8995" fill="none"/><text x="316" y="104">T06   两轴承中心相隔 46</text><path d="M177 159 L260 159 L281 133 H307" stroke="#6d8995" fill="none"/><text x="316" y="137">下轴承 · Z = −88 至 −80</text><path d="M176 179 L260 179 L281 156 H307" stroke="#6d8995" fill="none"/><text x="316" y="160">T07   旧压环，只接触外圈</text><path d="M155 194 L260 194 L281 179 H307" stroke="#6d8995" fill="none"/><text x="316" y="183">T20   下内圈限位套 8.8，名义留 0.10</text><path d="M190 207 L260 207 L281 202 H307" stroke="#6d8995" fill="none"/><text x="316" y="206">T21   静止压盖，中心 Ø23 避让</text><path d="M249 214 L260 214 L281 225 H307" stroke="#6d8995" fill="none"/><text x="316" y="229">Ø4.6 工具口 · 调整 Ø20 固定环</text><path d="M251 242 L260 242 L281 248 H307" stroke="#6d8995" fill="none"/><text x="316" y="252">底板上表面 Z = −109，轴端高出 4</text></svg></div><div class="pair"><figure><img src="../13_SolidWorks真实验证截图/SW_stage_retainer_before_base.png"><figcaption>工具装配 · 橙色为轴向批杆和径向量杆</figcaption></figure><figure><img src="../13_SolidWorks真实验证截图/FX35_T21_Cap.png"><figcaption>T21 静止压盖 · 装在 T07 下方</figcaption></figure></div><h3>02　独立装配主轴座</h3>
+<p>先在 T06 下方 Ø42.4 腔内安装四颗 M3 嵌件，长度 6。用对应直径的平压工具支承外圈，分别从上、下端装入两只 S6001-2Z，核对两孔同轴、两端坐实，轴承中心跨距 46。上轴承 Z=−42…−34，下轴承 Z=−88…−80。</p>
 <ul>
-  <li><b>错缝搭接 4 块 2×2 底板 (6mm) 与 4 块 2×2 隔板 (3mm)：</b>突破 256×256 打印尺寸限制，前后 X 拼缝错开 130 mm（<code>X=-58 / +72</code>，无弱十字缝），四角脚垫与立柱 100% 实板落地；右前主大块 <code>FR</code>（227×209 mm）承载轴承座+激光B，左后主大块 <code>RL</code>（241×169 mm）一体承载 4 根电机柱+STM32+相机立柱；整机仅需 <b>23 片</b> <code>A07_Splice</code> 压片（含 3 片并排跨越主轴-电机皮带拉力缝）。</li>
-  <li><b>贯穿钢拉杆 + PLA 厚壁套筒复合立柱：</b>电机桥柱 <code>T15_Pillar</code>（Ø14×70.5）与四角隔板柱 <code>A03_Standoff</code>（Ø14×93.5）均内穿 M4×95 / M4×115 全牙钢拉杆，由钢拉杆承受预紧拉力、PLA 套筒承受压力，降低层间拉伸风险。</li>
-  <li><b>3D 打印加强传动件：</b><code>T04_Table</code>（Ø190×5 哑光黑 PLA+，倒扣打印直接获得雾面 PEI 顶面防反光）、<code>T06_Seat</code>（Ø44 厚壁双 6001 轴承座 + Ø74×10 法兰，完整保留 46 mm 轴承跨距）、<code>T14_Tension</code>（6 mm 厚电机张紧桥板）、<code>T03_Hub</code> 与 <code>T07_Retainer</code> 全部打印成型。</li>
-  <li><b>两半对拼 6mm 顶三角拉板（M6 端孔）& 16 段分体护角：</b><code>A06_Brace_L/R</code> 在 X=0 处拆分（单片 ≤150×199 mm），立柱端孔全面升级为 <b>M6（Ø6.5 mm）</b>；外罩 16 段护角 <code>G05_Return</code>（每段 187.8 mm）全部平放无支撑打印。</li>
-  <li><b>科学保留 3 类免加工廉价金属件：</b>3 根 <code>2020×466</code> 市售铝型材（¥25，中心孔 Ø5.0 攻 M6 丝，降低蠕变风险）、双 <code>6001</code> 轴承 + <code>Ø12</code> 光轴 + 3M 同步轮（¥45，回转精度待测）、<code>0.5 mm</code> 消光铝剪板（¥40，实物遮光和联锁待测）。另附 <code>15_V35_Optional_Printed_2020_HalfPosts.3mf</code> 供纯打印快速搭台备用。</li>
+<li><strong>静止件</strong>从下轴承外圈向下为旧 T07、T21。T21 外径 41.6、内径 23、厚 2.5，4×M3×8 自下向上锁紧。确认 T07 端面只压外圈，不能碰到内圈或防尘盖。对角逐步紧固，手转不得发涩。</li>
+<li><strong>旋转件</strong>由上至下为 72T 轮、T19、上轴承内圈、光轴、下轴承内圈、T20、SCCAW。上 T19 外径 15、内径 12.3、厚 2，仅装一件。下 T20 长 8.8。两套同轴套筒不传递驱动扭矩，不允许接触外圈或防尘盖。先确认实物轴承内圈可承压台阶覆盖套筒端面。</li>
+<li><strong>止动环</strong>从底端装到 Ø12×100 光轴上，名义位置 Z=−104.9…−96.9。轴端目标 Z=−105 和 −5。对应 T06 的两侧 Ø4.6 贯通工具口，中心 Z=−101。先把实际顶丝逐个转到侧孔，用直杆外接圆≤4 的内六角操作。安装时可用量块校正轴端伸出长度。T20 到环留 0.10 名义间隙，不能把这个数当作实测游隙。按实际内圈、铜件及端面误差调整止动环位置，必要时选配薄调整垫。轴端必须留在环内有效夹持区，顶丝不可露出旋转包络。</li>
+</ul><div class="tips">试片取自最终 04B 的上端。T06 两个轴承孔网格内切 Ø28.0932，T03 轴孔内切 Ø12.0970。3MF 网格值不含材料收缩和压配变形。</div><footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>02　/　10</span></footer></section><section class="notes"><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>DRIVE  /  传动</span></header><h1>底板、桥板与 4.5 倍减速机构</h1><div class="pair"><figure><img src="../13_SolidWorks真实验证截图/SW_ROTOR_R_iso.png"><figcaption>转子与法兰 · 光轴使用独立隔套</figcaption></figure><figure><img src="../13_SolidWorks真实验证截图/SW_stage_belt_installed_adjustment.png"><figcaption>橙色为装带后的 Ø3.2 直杆工具</figcaption></figure></div><h3>01　底板和中央压片</h3>
+<p>先将 05 的 FR、06 的 RL、07 的 FL/RR 放在平板上对齐。前后横缝在 Y=−84。A07 总数 23，底板 11、隔板 10、顶板 2。先在底面安装中心位于 (0,−84) 的压片。两颗 M4×14 从上向下，头高不超过 2，螺母朝底面。其余 10 片在上面，用 20 颗 M4×16 自下向上穿。中央压片及电机下方不要加厚垫片。</p>
+<p>四个 A08 增高块中心位于 X=±138、Y=−222 或 94，平底粘贴在底面，再固定原 Ø26×4.5 脚垫。左右各两件。按安装胶说明固化后承载。最低紧固件名义离桌 4，脚垫压缩后要重新量。底板接缝及未用孔用不透光黑铝箔分段密封，避开螺纹和电气触点。检查四脚同时着地。</p>
+<h3>03　固定轴承座和电机桥</h3>
+<p>大轮装上前先固定轴承座。4×M5×25 低头螺钉从底板下方穿入，座顶每处一片 Ø10×1 平垫及 AF8×5 防松螺母。套筒外径按 10.5 校核，先确认实物工具能到位，再装同步轮。禁止在座壁旁换成 Ø15 大平垫。</p>
+<p>T14 继续使用原件，槽长方向沿 Y。电机先和桥板松装，4×M3×10 配 Ø7×0.6 垫片，实际进入机身约 3.4。由底向上穿 4 根 M4×95，装好 T15，宽端朝下。将电机放在槽中位与桥板一同落入柱间，M4 螺母在上。先锁四柱再调电机。尾板按 44×44×20、机身 48、轴伸 21.5 建模。尾线向后，穿线前确认插头和弯曲空间。</p>
+<h3>04　装带和张紧</h3>
+<p>确认 72T 轮孔 Ø12、16T 轮孔与电机轴匹配，轮带齿形一致，轮毂带有适用的顶丝或夹紧装置。同步轮用节径和挡边包络模拟；轮上的减重孔不是安装孔。若实物只有光孔、没有可传扭锁轴方式，先停止上电，按供应商结构配锁轴件，不能靠端压台面代替驱动轮锁紧。</p>
+<p>先将中心距往小调，在轴外把 384-3M-9 与两轮一起啮合，再沿两轴落装；必要时保持一轮可轴向移动。不要硬撬挡边。15 mm 的两轮上下面为 Z=−17、−32，带宽 9，齿槽中面在 −24.5。核对同高、平行、轴端和挡边。用外接圆≤3.2 的细直内六角杆操作靠主轴的两颗电机螺钉，直段至少覆盖模型中的 50。</p>
+<p>中心距 123.084 是几何基准。119.084 至 127.084 是无带避让范围。禁止张紧到槽终点。遵照厂家张力方法，沿同一方向渐调，对角锁紧，手转多圈查看跑偏、爬边和异响，再复测底板拼缝与两轴平行度。给两个轮毂和对应轴做见证线，分度往返复查。参考 <a href="https://www.gates.com/content/dam/documents-library/catalogs/powergrip-gt3-drive-design-manual-en.pdf#page=184">Gates 安装与张紧说明</a>。</p><table><thead><tr><th>位置</th><th>中心距</th><th>理论节线路径</th><th>用途</th></tr></thead><tbody><tr><td>内端</td><td>119.084</td><td>376.198</td><td>装带或拆卸时向内退让</td></tr><tr><td>基准</td><td>123.084</td><td>384.000</td><td>按制造商方法设置实际张力</td></tr><tr><td>外端</td><td>127.084</td><td>391.815</td><td>只验证机械空间，禁止强拉至此</td></tr></tbody></table><footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>03　/　10</span></footer></section><section class="notes"><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>DECK  /  测量平台</span></header><h1>先落隔板，再装法兰与台面</h1><div class="svg"><svg viewBox="0 0 680 266"><g transform="translate(155,134) scale(1,-1)"><rect x="-137" y="-124" width="274" height="246" fill="#e0ecee"/><path d="M-58 122V-84M72 -84V-124M-137 -84H137" stroke="#668591" stroke-dasharray="4 3"/><circle r="102" fill="none" stroke="#2f9388" stroke-width="10"/><circle r="95" fill="none" stroke="#365770" stroke-width="1.4"/><circle r="82" fill="none" stroke="#7066ad" stroke-dasharray="5 2"/><circle r="30" fill="#f8fbfc" stroke="#456577"/><circle cx="-48.0" cy="95.0" r="5.3" stroke="#c3522c" stroke-width="2" fill="#fff"/><circle cx="-48.0" cy="-94.0" r="5.3" stroke="#c3522c" stroke-width="2" fill="#fff"/><circle cx="48.0" cy="-94.0" r="5.3" stroke="#c3522c" stroke-width="2" fill="#fff"/><circle cx="74.95331880577405" cy="74.95331880577405" r="7" fill="#2f9388"/><circle cx="74.95331880577405" cy="74.95331880577405" r="2.6" fill="#ffcd65"/><circle cx="-74.95331880577403" cy="74.95331880577405" r="7" fill="#2f9388"/><circle cx="-74.95331880577403" cy="74.95331880577405" r="2.6" fill="#ffcd65"/><circle cx="-74.95331880577406" cy="-74.95331880577403" r="7" fill="#2f9388"/><circle cx="-74.95331880577406" cy="-74.95331880577403" r="2.6" fill="#ffcd65"/><circle cx="74.95331880577402" cy="-74.95331880577406" r="7" fill="#2f9388"/><circle cx="74.95331880577402" cy="-74.95331880577406" r="2.6" fill="#ffcd65"/><circle cx="-15.0" cy="82.0" r="3" fill="#624b9e"/><circle cx="15.0" cy="82.0" r="3" fill="#624b9e"/></g><text x="310" y="24" class="label">俯视局部，+Y 在上，主轴为原点</text><text x="310" y="51" class="label">橙色描边　3 个拼缝头部避让孔 Ø10.6</text><text x="310" y="78" >(−48,95)  /  (−48,−94)  /  (48,−94)</text><text x="310" y="105" class="label">绿色外耳　4 个 Ø3.6 孔，半径 106</text><text x="310" y="132" >先穿 4 颗 M3×10，在隔板底部锁螺母</text><text x="310" y="159" class="label">紫色虚线　磁标中心路径，半径 82</text><text x="310" y="186" >传感器到磁标仅 0.5，实测胶层及端跳</text><text x="310" y="213" class="label">中央 Ø60　留给法兰和侧锁工具</text><text x="310" y="240" >保持盘面横向居中，贴标前先检查座高</text></svg></div><div class="pair"><figure><img src="../13_SolidWorks真实验证截图/FX35_A04_Lip.png"><figcaption>A04 · 外移四耳与三处拼接避让</figcaption></figure><figure><img src="../13_SolidWorks真实验证截图/SW_stage_hub_detail.png"><figcaption>法兰锁紧工具 · 该步暂不装盘</figcaption></figure></div><h3>07　隔板、防夹环与走线罩</h3>
+<p>在台外将四块隔板用 10 片 A07、20 颗 M4×12 拼好，螺母在下。先装隔板螺钉，再让 A04 的三处避让分别对正 (−48,95)、(−48,−94)、(48,−94)。四个耳孔中心半径 106，4×M3×10 向下。T10 两颗 M3×8 头部落入深 1.7 的沉槽。霍尔感应面高度必须复核。上述 6 处均配 M3 螺母。</p>
+<p>E05 罩开口朝隔板，封闭面向下，2×M3×8 由上锁入。上下罩的侧口均朝 −Y，两个 3 mm 封闭端相对。线由隔板胶套进入 E05、绕出后侧，再从后侧进入 E06，从底部胶套引出。胶套孔径 10，先穿无插头线端，使用遮光封套和应力释放，不能留下直通缝。将整层沿立柱和角杆垂直落下，接好线并锁紧四角。禁止用螺钉把翘曲板强压进位。</p>
+<h3>08　法兰与台面</h3>
+<p>T03 下方预放四个 AF7×3.2 螺母，孔距圆 Ø38。先使光轴顶端与法兰上表面齐平并检查 T19 / T20 轴向位置。用一颗 M4×16、头径≤7、高≤2.8 侧锁，配第 5 颗 M4 螺母。两平面与台面平行。薄扳手按开口 7.2、外高 10.2、厚 2.4 验证。先夹紧再装盘，保留夹缝，确认法兰承载时不滑。</p>
+<p>固定 Ø6×3 磁标于盘底半径 82，避免胶层侵占磁隙。定位凸台对准法兰沉台。四颗平底低头 M4×8 交叉锁紧，沉孔深 2.65。中心 M8×10 取 Ø16×3 超薄头，沉孔深 3.25，理论旋入 8.25。轴孔模型为名义螺纹包络，逐件量有效牙深。用直尺确认全部头部低于盘面。先手转一圈，再测端跳、径跳和磁标净距。</p><div class="tips">模型整周扫掠净距约为盘至防夹环 1.48、抱紧组件包络至隔板 1.88、磁标至霍尔 0.50。手转验收时考虑端跳、胶厚和装配偏心。</div><footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>04　/　10</span></footer></section><section class="notes"><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>OPTICS  /  安装方向</span></header><h1>立柱、光学头与顶拉板</h1><div class="pair"><figure><img src="../13_SolidWorks真实验证截图/SW_internal_front.png"><figcaption>型材保持原长 466，端孔攻 M6</figcaption></figure><figure><img src="../13_SolidWorks真实验证截图/SW_internal_side.png"><figcaption>闭合顶拉板之前完成水平插入和接线</figcaption></figure></div><h3>06　立柱与四角支撑</h3>
+<p>保持三根 2020×466 原长。型材中心 (50.3,−221)、(−132.441,−61.306)、(132.441,−61.306)，Z=−109…357。端面 Ø5 底孔攻 M6；端板 Ø6.5 为通孔。M6 公称螺纹外径按 Ø6 复核通孔，模型内的旋合段以 Ø4.9 光杆表示。底端 M6×20 旋入 14，顶端 M6×16 旋入 12.5，实际通牙深度须大于进入量。检查毛刺与攻牙退刀余量。四角用旧 A03×4，M4×115 从下向上穿。底板四角孔径 5.5，先居中找正再锁紧。隔板装好前不得安装高于型材截面的附件。</p>
+<h3>09　空叉座和滑槽</h3>
+<p>每柱预装 3 个槽母，内侧 2 个给空叉座、外侧 1 个给 P11。M5×20 配 Ø9×0.6 调整垫，按叉厚 15、槽口至首牙 2.4 核算。有效旋合 2、到槽底余 0.3。实际槽母若带凸台，按实际首牙和槽底重新选垫。先锁空叉，用外径≤5、直段 36 的短工具，不能先把头部装在叉内。理线座用 M5×12 和 Ø9×1.6 调整垫。</p>
+<h3>10　装入光学头</h3>
+<p>台外将相机用 2 颗 M3×6 固定，沉孔深 2.2，实际旋入约 2.2。确认机身牙深和头下贴合。激光夹用 8 颗 M3×18，夹口留缝。三套夹具保持原俯角，由各自叉口<strong>水平推入</strong>。先相机，后 A、B。相机从 +Y 侧推向 −Y，A 从 (+X,+Y)、B 从 (−X,+Y) 侧向叉内推。不要从正上方下落相机架。枢轴和弧槽使用 12 颗 M4×16、12 片厚 1 的平垫、12 个 M4 嵌件。随后接 USB 弯头与线夹。</p>
+<p>相机中心 (0,−200,315)，横装俯角 51.892°。A/B 分别在 (−82.0244,−82.0244,326)、(82.0244,−82.0244,326)，俯角 66.438°。夹紧后重新测量实际姿态，结构变化或移动后重新核对内参、光平面和轴线。</p>
+<h3>11　顶部两半拉板</h3>
+<p>剩余 2 片 A07 放在顶拉板下方，4×M4×14 低头由上穿，头高≤2，台阶深 1.8。先合成一体，再用三颗 M6×16 低头（头径≤10.5、高≤3）固定，沉台深 2.5。与顶盖的最小名义余量为 1。不要在这里另叠平垫、线束或厚胶层。</p><div class="hold">各光学头从局部 +Y 叉口水平插入，按每 0.5 mm 共 151 个位置检查。相机最小局部余量约 0.16，激光夹约 0.30。若把相机架从上方竖直下落，距终点 8 mm 时会碰到 M5 紧固件。先清毛刺、保持俯角，禁止硬压。</div><footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>05　/　10</span></footer></section><section class="notes"><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>ENCLOSURE  /  遮光</span></header><h1>走线、铝板开孔和门联锁</h1><div class="pair"><figure><img src="../13_SolidWorks真实验证截图/SW_stage_gland_hoods.png"><figcaption>两罩端面相对，侧口均朝后板</figcaption></figure><figure><img src="../13_SolidWorks真实验证截图/SW_stage_shell_external.png"><figcaption>面板安装方向及外部工具空间</figcaption></figure></div><h3>05　下层线束和托盘</h3>
+<p>右后底板先安装过线胶套，E06 开口朝底板，封闭面朝上，侧口向后板。两颗 M3×12 从底板下方锁进罩体嵌件。P10 用 4 颗 M4×16 由下向上，先锁托盘，再装控制板。按 100×72、孔距 86×58、板厚 1.6 预留，4×M3×6。实板不同只调整托盘或加绝缘转接片，不在 PCB 上扩孔。</p>
+<h3>12　侧板、后盖和开关</h3>
+<p>P12 共 16 块，每块 1 个端孔、2 个侧孔。上排端孔向上，下排向下。左右板、背板每个连接块装 3 个嵌件，前门每块只装端孔及与手拧头对应的外侧孔。共 44 个 L6 嵌件。G09 再用 2 个。侧板和后板每张 8 个 M3×6，底板到 P12 用 8 个 M3×12。G05 护角按模型装在四角和四边中部各两段，用适配铝板和打印材料的固定胶、连续金属遮光压条封边，不得将前门粘死。</p>
+<p>从板外观察，用 V35_外视开孔坐标.csv 与各板 DXF。单位 mm，1:1。DXF 只含 36 个确定孔。右侧联锁角座两孔和前门触发舌两孔只在 CSV、装配模型保留，按实物和触发行程核准后再开。G07 与 G08 是安装包络。G09 先调好开关和触发舌，再锁右板。不得在联锁器本体上自行钻孔。</p>
+<h3>13　封顶与验收</h3>
+<p>8 颗 M3×6 固定顶盖。前门先装触发舌，再装 4 颗 M3×6 手拧头。门缝和底板接缝错缝遮光，全部通孔装齐螺钉或用不透光材料封堵。禁止用打印件或关闭门的外观代替漏光检测。按实验室规程验收遮光、门联锁、急停、断电保持和手动复位。再进行空载、加载、换向、连续运行试验，检查传动、温升和外廓。</p><table><thead><tr><th>面板</th><th>下料宽 × 高</th><th>DXF 确定孔</th><th>暂缓开孔</th><th>从板外看左下原点</th></tr></thead><tbody><tr><td>左侧</td><td>378 × 479.5</td><td>8</td><td>0</td><td>U 向后，V 向上</td></tr><tr><td>右侧</td><td>378 × 479.5</td><td>8</td><td>2</td><td>U 向前，V 向上</td></tr><tr><td>背板</td><td>339 × 479.5</td><td>8</td><td>0</td><td>U 向 +X，V 向上</td></tr><tr><td>前门</td><td>339 × 479.5</td><td>4</td><td>2</td><td>U 向 −X，V 向上</td></tr><tr><td>顶板</td><td>339 × 379</td><td>8</td><td>0</td><td>U 向 +X，V 向前</td></tr></tbody></table><p class="fine">板厚 0.5。外罩开孔目录为 R12 ASCII DXF。全部按 1:1 毫米导入，先对照下料宽高并清除孔缘毛刺。门联锁器件的安装图与动作测试优先。</p><footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>06　/　10</span></footer></section><section class="stacks"><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>FASTENERS  /  1</span></header><h1>紧固件核算 · 光学夹具、转子与外罩</h1><p class="fine">规格按头下长度。夹厚量至首牙，进入量包含穿出部分。“出”表示穿出螺母长度，“余”表示模型中的孔底或槽底余量。不得把未建模的弹垫、沉头或大垫圈直接替换进去。</p><table><thead><tr><th>安装位置</th><th>规格 × 数量</th><th>夹厚</th><th>进入量</th><th>出 / 余</th><th>实装要点</th></tr></thead><tbody><tr><td>相机底锁<small>S01_Camera6</small></td><td>M3×6 × 2</td><td>3.8</td><td>2.2</td><td>余 0.8</td><td>头Ø5.5×2，机身孔深按3。原M3×8勿直接装。</td></tr><tr><td>激光压块<small>S02_Clamp</small></td><td>M3×18 × 8</td><td>11.45</td><td>6.55</td><td>余 2.35</td><td>M3嵌件L8，量夹缝和滚花，确认不滑转。</td></tr><tr><td>空叉座至型材<small>S04_Slide</small></td><td>M5×20 × 6</td><td>18.0</td><td>2.0</td><td>余 0.3</td><td>Ø9×0.6垫，槽口至槽母2.4，需量槽底深度。</td></tr><tr><td>三组俯仰枢轴和弧槽<small>S05_Pivot</small></td><td>M4×16 × 12</td><td>9.3</td><td>6.7</td><td>余 1.5</td><td>Ø9×1垫，M4嵌件。锁紧后复测俯角。</td></tr><tr><td>台面四孔<small>S09_Table</small></td><td>M4×8 × 4</td><td>4.0</td><td>4.0</td><td>出 0.8</td><td>头Ø7.6×2.4，沉孔深2.65，四头低于盘面。</td></tr><tr><td>型材底端<small>S11_Anchor</small></td><td>M6×20 × 3</td><td>6</td><td>14</td><td>量牙深</td><td>M6头Ø10×4。端孔有效深度须大于14并留退刀余量。</td></tr><tr><td>T14电机锁紧<small>S12_Motor</small></td><td>M3×10 × 4</td><td>6.6</td><td>3.4</td><td>余 0.6</td><td>垫片Ø7×0.6；头高≤2.4。实际电机孔深待量。</td></tr><tr><td>型材顶端<small>S13_Top</small></td><td>M6×16 × 3</td><td>3.5</td><td>12.5</td><td>量牙深</td><td>头Ø10.5×3，沉台深2.5。端孔须大于12.5并留余量。</td></tr><tr><td>光轴顶端<small>S14_Axial</small></td><td>M8×10 × 1</td><td>1.75</td><td>8.25</td><td>量牙深</td><td>超薄头Ø16×3，实测有效牙深大于8.25。CAD刀孔深12仅为包络。</td></tr><tr><td>法兰侧锁<small>S15_Pinch</small></td><td>M4×16 × 1</td><td>12</td><td>4</td><td>出 0.8</td><td>头Ø7×2.8，AF7螺母两平面平行盘面。</td></tr><tr><td>静止下压盖<small>S17_Cap</small></td><td>M3×8 × 4</td><td>2.5</td><td>5.5</td><td>余 1.1</td><td>头Ø5.5×2.5，嵌件齐平，不压转动内套。</td></tr><tr><td>隔板走线罩<small>S17_Cap</small></td><td>M3×8 × 2</td><td>3</td><td>5</td><td>余 1.6</td><td>向下穿，左右各一颗。</td></tr><tr><td>底板走线罩<small>S23_Floor</small></td><td>M3×12 × 2</td><td>6</td><td>6</td><td>余 0.6</td><td>底面向上穿。</td></tr><tr><td>左右板固定<small>S22_Sheet</small></td><td>M3×6 × 16</td><td>0.5</td><td>5.5</td><td>余 1.1</td><td>两块侧板各8。</td></tr><tr><td>后板固定<small>S22_Sheet</small></td><td>M3×6 × 8</td><td>0.5</td><td>5.5</td><td>余 1.1</td><td>板边密封，不叠加未计厚垫片。</td></tr><tr><td>顶盖固定<small>S22_Sheet</small></td><td>M3×6 × 8</td><td>0.5</td><td>5.5</td><td>余 1.1</td><td>八处连接块，压实封边后核对外廓。</td></tr></tbody></table><div class="tips">配套 M4 螺母共 63 颗，含上法兰 5 颗。M5 槽母 9 颗。光学夹具 M3 嵌件 L8 共 8 颗，M4 嵌件 L7.8 共 12 颗。核对实际滚花与底孔，先用试件验证锁紧后不跟转。</div><footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>07　/　10</span></footer></section><section class="stacks"><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>FASTENERS  /  2</span></header><h1>紧固件核算 · 电控、底板与隔板</h1><p class="fine">规格按头下长度。夹厚量至首牙，进入量包含穿出部分。“出”表示穿出螺母长度，“余”表示模型中的孔底或槽底余量。不得把未建模的弹垫、沉头或大垫圈直接替换进去。</p><table><thead><tr><th>安装位置</th><th>规格 × 数量</th><th>夹厚</th><th>进入量</th><th>出 / 余</th><th>实装要点</th></tr></thead><tbody><tr><td>右侧板联锁角座<small>S22_Sheet</small></td><td>M3×6 × 2</td><td>0.5</td><td>5.5</td><td>余 1.1</td><td>先按实物确定触发舌行程。</td></tr><tr><td>前门触发舌<small>S22_Sheet</small></td><td>M3×6 × 2</td><td>0.5</td><td>5.5</td><td>余 0.5</td><td>安装模板，按采购件复核。</td></tr><tr><td>连接块到底板<small>S23_Floor</small></td><td>M3×12 × 8</td><td>6</td><td>6</td><td>余 0.6</td><td>旋至嵌件末端，确认不顶底。</td></tr><tr><td>控制板至托盘<small>S24_PCB</small></td><td>M3×6 × 4</td><td>1.6</td><td>4.4</td><td>余 2.2</td><td>PCB按1.6，孔距86×58待实测。</td></tr><tr><td>理线座至型材<small>S25_Clip</small></td><td>M5×12 × 3</td><td>10.0</td><td>2.0</td><td>余 0.3</td><td>Ø9×1.6垫，复核槽深。</td></tr><tr><td>门联锁背装<small>S27_Switch</small></td><td>M3×14 × 2</td><td>9</td><td>5</td><td>余 1</td><td>背装孔距20为模板。按开关厂家安装面操作。</td></tr><tr><td>快拆门手拧<small>G10_Knob</small></td><td>M3×6 × 4</td><td>0.5</td><td>5.5</td><td>余 1.1</td><td>螺纹M3，头Ø12×6，逐件实测。</td></tr><tr><td>主轴座到底板<small>B01_Seat</small></td><td>M5×25 × 4</td><td>17</td><td>8</td><td>出 3</td><td>底面向上穿，Ø10×1垫和AF8防松螺母在上。</td></tr><tr><td>电机柱<small>B04_M4x95</small></td><td>M4×95 × 4</td><td>82.5</td><td>12.5</td><td>出 9.3</td><td>由底向上，全牙杆，T15大端朝底。</td></tr><tr><td>四角隔柱<small>B04_M4x115</small></td><td>M4×115 × 4</td><td>102.5</td><td>12.5</td><td>出 9.3</td><td>由底向上，先定位再锁，注意底孔有径向余量。</td></tr><tr><td>常规底板压片<small>B04_M4x16</small></td><td>M4×16 × 20</td><td>10</td><td>6</td><td>出 2.8</td><td>10片，底面向上穿。</td></tr><tr><td>控制托盘<small>B04_M4x16</small></td><td>M4×16 × 4</td><td>10</td><td>6</td><td>出 2.8</td><td>由底向上穿，先于电控板。</td></tr><tr><td>底板中央倒装压片<small>B04_M4x14</small></td><td>M4×14 × 2</td><td>10</td><td>4</td><td>出 0.8</td><td>头Ø8×2朝上，严禁加高，靠电机净距0.5。</td></tr><tr><td>顶部压片<small>B04_M4x14</small></td><td>M4×14 × 4</td><td>8.2</td><td>5.8</td><td>出 2.6</td><td>头Ø8×2朝上，沉孔深1.8，螺母在下。</td></tr><tr><td>隔板压片<small>B04_M4x12</small></td><td>M4×12 × 20</td><td>7</td><td>5</td><td>出 1.8</td><td>头Ø8×2.4向上，螺母在下。</td></tr><tr><td>A04防夹环<small>B05_M3x10</small></td><td>M3×10 × 4</td><td>6</td><td>4</td><td>出 1.6</td><td>外耳安装，先锁底部螺母再落隔板。</td></tr><tr><td>T10霍尔座<small>B05_M3x8</small></td><td>M3×8 × 2</td><td>4.3</td><td>3.7</td><td>出 1.3</td><td>头Ø5.5×2，必须进入沉槽。</td></tr></tbody></table><div class="tips">M3 嵌件 L6 共 58 颗，压盖 4、托盘 4、上下挡光罩 4、外罩 46。M3 六角螺母 6 颗，M5 防松螺母 4 颗。配套垫片、底脚与密封件见 BOM。</div><footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>08　/　10</span></footer></section><section class=""><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>VALIDATION  /  数字复核</span></header><h1>装配验证与上机边界</h1><table><thead><tr><th>图号</th><th>对象</th><th>顶层件数</th><th>展开零件</th><th>干涉</th><th>特征错误</th><th>姿态数</th></tr></thead><tbody><tr><td>ROTOR_R</td><td>转子子装配</td><td>19</td><td>19</td><td>0</td><td>0</td><td>静态</td></tr><tr><td>internal</td><td>内部结构</td><td>350</td><td>368</td><td>0</td><td>0</td><td>1</td></tr><tr><td>full</td><td>封闭整机</td><td>486</td><td>504</td><td>0</td><td>0</td><td>13</td></tr><tr><td>check_R</td><td>最大旋转包络</td><td>487</td><td>505</td><td>0</td><td>0</td><td>13</td></tr></tbody></table><div class="pair"><figure><img src="../13_SolidWorks真实验证截图/SW_stage_travel_-4.png"><figcaption>无带内端 · 119.084 mm</figcaption></figure><figure><img src="../13_SolidWorks真实验证截图/SW_stage_travel_+4.png"><figcaption>无带外端 · 127.084 mm</figcaption></figure></div><div class="tips">SolidWorks 2024 SP5 · 35 组分步检查，合计 170 个工具或运动包络实例，包含 9 个无带位置。转台角度回读最大差 0.0000°。模型回读无法替代实物分度精度。</div><table><thead><tr><th>检查部位</th><th>最小几何距离 / mm</th><th>操作条件</th></tr></thead><tbody><tr><td>尾板 / 中央紧固件</td><td>0.500</td><td>无带全行程，含尾部插头包络</td></tr><tr><td>电机凸台 / T14</td><td>0.184</td><td>检查已打印槽口和毛刺</td></tr><tr><td>电机螺杆 / T14</td><td>0.238</td><td>保留实际打印的桥板接口</td></tr><tr><td>细杆 / 带</td><td>0.723</td><td>按名义带轮中心距，未计皮带挠度</td></tr><tr><td>同步带 / 紧固件</td><td>0.500</td><td>头高受限，垫片厚度不可任意增加</td></tr><tr><td>固定环 / 静止件</td><td>0.900</td><td>另量 T20 下端的 0.10 名义间隙</td></tr><tr><td>顶螺钉 / 盖</td><td>1.000</td><td>未计铝板下垂</td></tr><tr><td>底紧固件 / 台面</td><td>4.000</td><td>未计脚垫受压变形</td></tr></tbody></table><p>已复查 105 个闭合 STL、109 个 STEP 文件结构及 950 条采样光路。几何复核未发现结构遮挡。门联锁、线缆拖拽、热漂移、紧固力和载荷寿命仍需实测。</p><p class="fine">孔径数据来自重新读取的 3MF。X02 与 X03 网格相对实体体积差分别为 0.01317% 与 0.01484%。测量试块实际体积需要独立定值。每个工位的量杆和组件列表见 evidence/service_checks.json，独立包络结果见 evidence/sweep_clearance.json。</p><footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>09　/　10</span></footer></section><section class="record"><header><strong>Opto3D　 /　 V3.5　·　赛题二</strong><span>BENCH  /  实测记录</span></header><h1>实物放行记录　________ 年 ____ 月 ____ 日</h1><p>本表用于样机试装。空白项表示尚无实测记录。模型中转台平面为 Z = 0，名义尺寸均为 mm。</p>
+<h2>先量到货件，再放行耗时打印</h2>
+<table>
+<thead>
+<tr>
+<th>检查对象</th>
+<th>模型输入与验收动作</th>
+<th>实测值 / 处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两只 S6001-2Z</td>
+<td>12×28×8，分别核内圈承压面、外圈及防尘盖。T19、T20 外径 15，仅允许接触内圈。推荐先用可选试片试配外径</td>
+<td>&nbsp;＿＿＿＿</td>
+</tr>
+<tr>
+<td>GCr15 主轴</td>
+<td>Ø12×100，量两端实际通牙深度。M8×10 顶端需旋入 8.25，手试无顶底。端面不得高于法兰</td>
+<td>&nbsp;＿＿＿＿</td>
+</tr>
+<tr>
+<td>SCCAW 固定环</td>
+<td>Ø12×20×8，量顶丝中心高、数量、扳手外接圆和锁紧后凸出。侧孔 Ø4.6。先试穿 Ø4 量杆</td>
+<td>&nbsp;＿＿＿＿</td>
+</tr>
+<tr>
+<td>72T 与 16T 轮</td>
+<td>两轮厚 15，挡边 Ø75、Ø20，轴孔 Ø12、Ø5。核齿形、挡边、顶丝、夹紧结构、轮毂凸出和锁轴工具入口</td>
+<td>&nbsp;＿＿＿＿</td>
+</tr>
+<tr>
+<td>电机</td>
+<td>42×42×48、轴伸 21.5、Ø22 凸台、31 方孔距、M3 有效牙深须大于 3.4</td>
+<td>&nbsp;＿＿＿＿</td>
+</tr>
+<tr>
+<td>尾板插头和线束</td>
+<td>44×44×20 加后向插头，插头平面总包络 58×44。尾板至中央低头最高处 0.5。不得跨压片走线</td>
+<td>&nbsp;＿＿＿＿</td>
+</tr>
+<tr>
+<td>2020 型材</td>
+<td>实量 466，端孔攻牙深度须大于底部 14、顶部 12.5。实测槽口到首牙、槽底和滑块厚度，按实际调垫</td>
+<td>&nbsp;＿＿＿＿</td>
+</tr>
+<tr>
+<td>相机和夹具</td>
+<td>相机底部 M3 孔深按 3，实际进入 2.2。镜头 Ø42×56、USB 弯头 28 为包络。相机架至滑槽垫片约 0.16 的局部余量，去毛刺后水平试推</td>
+<td>&nbsp;＿＿＿＿</td>
+</tr>
+<tr>
+<td>激光器与霍尔</td>
+<td>激光器 Ø12×40，确认滚转锁紧。霍尔 16×9×3.5，磁标 Ø6×3，传感器到磁标 0.5 为几何值，胶层和轴跳动需计入</td>
+<td>&nbsp;＿＿＿＿</td>
+</tr>
+<tr>
+<td>电控和门开关</td>
+<td>PCB 孔距 86×58、开关背装 20、触发舌 7 为暂定接口，先核实实际孔距、动作点和接线，DXF 未下发四个条件孔</td>
+<td>&nbsp;＿＿＿＿</td>
+</tr>
+</tbody>
+</table>
+<h2>断电装配检查</h2>
+<ul>
+<li>[ ] T06 上下孔同轴，端面平行。T07 与 T21 静止，SCCAW 与轴一起转动。检查下内套 0.10 名义游隙，不强压、不轴向顶死。</li>
+<li>[ ] 所有盲孔螺钉留有底隙，铜嵌件不跟转，台面四颗 M4 和一颗 M8 头部全部低于盘面。确认低头螺钉的扳手规格能通过工具通道。</li>
+<li>[ ] 传动系统先做无带试滑。量实际内外极限 &nbsp;＿＿＿＿ / &nbsp;＿＿＿＿，装带后中心距 &nbsp;＿＿＿＿。根据所用同步带和应用载荷调张力，不按机械极限或理论路径长度强拉。</li>
+<li>[ ] 断电手转，检视带轮夹持、跑偏、磁标、霍尔、线束、夹环的全周净距。记录最小间隙 &nbsp;＿＿＿＿，端跳 &nbsp;＿＿＿＿，径跳 &nbsp;＿＿＿＿。</li>
+<li>[ ] 沿底板接缝、穿线口、门边、窥缝、装配孔完成遮光封堵。控制线应力释放，金属箔和电气部件绝缘隔开，核对散热与温升。</li>
+<li>[ ] 实测外廓 &nbsp;＿＿＿＿×&nbsp;＿＿＿＿×&nbsp;＿＿＿＿，质量 &nbsp;＿＿＿＿ kg。含外露螺钉、线束和实际脚垫。高度预算余量仅 6。</li>
 </ul>
-
-<div class="pb"></div>
-<h2>装配视图与补打清单</h2>
-<div class="imgs2">
-  <div class="fig"><img src="../13_SolidWorks真实验证截图/SW_internal_iso.png"><div class="cap">图 1：V3.5 精简 4 块 2×2 底盘内构轴测图（青色均为 3D 打印 PLA+，0 干涉）</div></div>
-  <div class="fig"><img src="../13_SolidWorks真实验证截图/SW_internal_side.png"><div class="cap">图 2：V3.5 内构侧视图（可见打印双轴承座、4 块 2×2 错缝底板、4mm 镜头与双激光）</div></div>
-  <div class="fig"><img src="../13_SolidWorks真实验证截图/SW_internal_top.png"><div class="cap">图 3：V3.5 内构俯视图（可见两半对拼顶三角拉板与 100% 对称双激光）</div></div>
-  <div class="fig"><img src="../13_SolidWorks真实验证截图/SW_full_iso.png"><div class="cap">图 4：V3.5 完整装配体（339.0×379.0×484.5 mm，193 实例 0 干涉）</div></div>
-</div>
-
-<table>
-<thead><tr><th>打印盘</th><th>零件和数量</th><th>本轮处置</th></tr></thead>
-<tr><td>01</td><td>光学夹具</td><td>全部沿用</td></tr>
-<tr><td>旧 04</td><td>T14、T07、4 × A03、8 × A07</td><td>14 件原样沿用</td></tr>
-<tr class="hl"><td>04B</td><td>1 × T06、1 × T03、4 × T15、2 × T19</td><td>补打 8 件，T19 一用一备</td></tr>
-<tr><td>02</td><td>端压款 T04 台面</td><td>与新法兰配套</td></tr>
-<tr><td>14</td><td>X02 孔槽、X03 多台阶试块</td><td>本轮提高网格精度</td></tr>
-</table>
-<div class="box">首次整套打印选择新版 04，已有 14 件时只需 04B 补齐传动件。两盘不要重复打印。型材端面中心孔攻 M6，底板和顶拉板通孔为 Ø6.5 mm。</div>
-<div class="pb"></div>
-<h2>三、SolidWorks 2024 真实校验与质量预算汇总</h2>
-<div class="okbox">
-  <b>SolidWorks 2024 SP5.0 实测验收结果：</b><br>
-  • 零件级：<b>78 / 78</b> 单实体零错误（其中 3D 打印 PLA+ 零件 <b>35</b> 种，定制 CNC 件 <b>0</b> 种）；<br>
-  • 装配干涉：<code>FX35_ROTOR_R</code> (17)、<code>FX35_internal</code> (161)、<code>FX35_full</code> (193)、<code>FX35_check_R</code> (194) 全部 <b>0 干涉</b>；<br>
-  • 360° 运动验证：10 个测试姿态（含 0.25°/0.5°/1°）回读最大误差 <b>0.0000°</b>，其中六个干涉检查姿态 <b>0 干涉</b>；<br>
-  • 网格与光路：<b>78/78</b> 封闭流形 STL，<b>82/82</b> 有效 STEP，相机 600 + 双激光 350 共 950 条三维射线 <b>0 遮挡</b>。
-</div>
-
-<table>
-  <thead><tr><th>质量分项</th><th>质量 (kg)</th><th>占比</th><th>说明</th></tr></thead>
-  <tbody>
-    <tr><td>3D 打印 PLA+ 全部结构与功能件（35 种，82 主体实例）</td><td>1.744</td><td>28.7%</td><td>35% 填充 + 4–5 层壁（0.80 g/cm³），含 4 块底板/4 块隔板/顶板/转盘/轴承座/桥板/护角/光学支架</td></tr>
-    <tr><td>市售免 CNC 铝型材、同步轮与 0.5mm 激光安全剪板</td><td>2.138</td><td>35.2%</td><td>3×2020×466 型材 + 16T/72T 轮 + 0.5mm 消光铝罩（无 CNC）</td></tr>
-    <tr><td>外购机电与光学件（相机/4mm 镜头/Emm_V5.0/轴承/光轴/STM32/激光）</td><td>1.276</td><td>21.0%</td><td>全标准外购件</td></tr>
-    <tr><td>完整辅件预算（M4 钢拉杆/46 套拼块螺栓/门联锁急停/线束/密封条）</td><td>0.918</td><td>15.1%</td><td>严格足额预留，绝不省安全件</td></tr>
-    <tr class="hl"><td>V3.5 整机总重量预算（不含外置电脑与电源）</td><td>6.076 kg</td><td>100%</td><td>距 10 kg 红线余量 <b>3.924 kg</b>！</td></tr>
-  </tbody>
-</table>
-
-<div class="box">
-  <b>打印网格复验</b> 轴承孔 144 边，内切直径 28.0932 mm。抱紧孔 12.0970 mm。X02 体积离散误差 0.0132%。<br>
-  <b>补打说明</b> 01 和旧 04 的 14 件沿用。补打 04B（轴承座、抱紧法兰、4 隔柱、2 隔套）。使用新版 02 台面、14 试块。先试配并验证 M4 侧锁、M8 端压和加载防滑。孔径与试块误差详见 print_audit.json。
-</div>
-<h2>四、法兰和转台装配复核</h2>
-<ol>
-<li>隔板安装到位后装法兰。法兰轴向范围为 −14 至 −5 mm，底面四个防转槽预置 M4 螺母，对边 7 mm、厚 3.2 mm。</li>
-<li>检查轴端与法兰上平面齐平。M4×16 侧锁螺钉头径 ≤7 mm，螺母上下两面平行台面。按本模型，侧锁组件离隔板的最小名义间隙为 0.4 mm。</li>
-<li>定位凸台与法兰沉台对正，四颗台面 M4×8 交叉拧紧。M8×10 超薄头螺钉经台面 Ø8.6 mm 孔旋入轴端，确认实际有效牙深大于旋入量 8.25 mm，头部不突出。</li>
-<li>装配后检查磁标间隙、端面跳动、满载打滑和定位重复性。单独验证遮光、急停与开门断光。实物验证完成前，不能将 CAD 数值作为测量能力或安全验收记录。</li>
-</ol>
-</body>
-</html>
+<h2>功能验收</h2>
+<ul>
+<li>[ ] 按实验室流程独立验证急停、门联锁、故障断电和手动复位。遮光结构与运动包络验收不能代替激光防护验证。未通过前保持激光断电。</li>
+<li>[ ] 验证空载与最大实际负载的启动、反转、急停、重复回零和连续多圈运行。检查两同步轮、法兰、转盘的见证线无漂移。电机编码器不直接证明转盘角度。</li>
+<li>[ ] 完成联锁与防护测试后，重新核实相机焦距、光平面、回转轴及台面基准，再用标准件验收体积精度和时间。</li>
+</ul>
+<p>参考资料包括 <a href="https://www.gates.com/content/dam/documents-library/catalogs/powergrip-gt3-drive-design-manual-en.pdf#page=184">Gates 安装说明</a>、<a href="https://www.skf.com/uk/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-W%206001-2Z">SKF 同规格轴承的轴肩图</a>、<a href="https://www.hikrobotics.com/en2/source/vision/video/2026/1/20/Machine%20Vision%20Standard%20Product%20Catalog_2025Q4.pdf#page=10">海康 CS 系列相机尺寸图</a>和 <a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-6">OSHA 激光工程控制资料</a>。实际采购型号、紧固扭矩和安装公差以供应商资料及测量为准。</p><p>复核人 ______________________　　设备编号 ______________________</p><footer><span>FX35　 /　 尺寸单位 mm　 ·　 试制用，需实物验收</span><span>10　/　10</span></footer></section></html>

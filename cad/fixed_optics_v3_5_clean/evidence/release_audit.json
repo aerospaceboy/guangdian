@@ -1,0 +1,220 @@
+{
+  "constraints": {
+    "unchanged_native_and_stl": 18,
+    "retained_instances": 22,
+    "retained_datums": 52,
+    "changed": "one A07 inverted station; straight shaft now separate from T19; collar shifted down 0.9 mm"
+  },
+  "assemblies": {
+    "ROTOR_R": {
+      "top_level": 19
+    },
+    "internal": {
+      "top_level": 350,
+      "verified_part_transforms": 368,
+      "checked_poses": 1,
+      "bbox_mm": [
+        338.0,
+        378.0,
+        490.5
+      ]
+    },
+    "full": {
+      "top_level": 486,
+      "verified_part_transforms": 504,
+      "checked_poses": 13,
+      "bbox_mm": [
+        343.0,
+        387.0,
+        494.0
+      ]
+    },
+    "check_R": {
+      "top_level": 487,
+      "verified_part_transforms": 505,
+      "checked_poses": 13,
+      "bbox_mm": [
+        343.0,
+        387.0,
+        494.0
+      ]
+    }
+  },
+  "printing": {
+    "kit": {
+      "02": 1,
+      "03": 1,
+      "04B": 10,
+      "05": 1,
+      "06": 9,
+      "07": 6,
+      "08": 1,
+      "09": 4,
+      "10": 2,
+      "11": 4,
+      "12": 3,
+      "13": 11,
+      "14A": 6,
+      "14B": 22
+    },
+    "print_count": 81,
+    "installed_pla": 102,
+    "trays": {
+      "01": {
+        "count": 8,
+        "contents": {
+          "P03_Fork2020_R": 2,
+          "P03_Fork2020_L": 1,
+          "P01_CamCage": 1,
+          "P02_LaserCollar": 2,
+          "P02_LaserJaw": 2
+        }
+      },
+      "02": {
+        "count": 1,
+        "contents": {
+          "T04_Table": 1
+        }
+      },
+      "03": {
+        "count": 1,
+        "contents": {
+          "A04_Lip": 1
+        }
+      },
+      "04": {
+        "count": 24,
+        "contents": {
+          "T06_Seat": 1,
+          "T14_Tension": 1,
+          "T03_Hub": 1,
+          "T07_Retainer": 1,
+          "T19_Shim": 2,
+          "T20_Sleeve": 1,
+          "T21_Cap": 1,
+          "T15_Pillar": 4,
+          "A03_Standoff": 4,
+          "A07_Splice": 8
+        }
+      },
+      "04B": {
+        "count": 10,
+        "contents": {
+          "T06_Seat": 1,
+          "T03_Hub": 1,
+          "T15_Pillar": 4,
+          "T19_Shim": 2,
+          "T20_Sleeve": 1,
+          "T21_Cap": 1
+        }
+      },
+      "05": {
+        "count": 1,
+        "contents": {
+          "A01_Base_FR": 1
+        }
+      },
+      "06": {
+        "count": 9,
+        "contents": {
+          "A01_Base_RL": 1,
+          "A07_Splice": 8
+        }
+      },
+      "07": {
+        "count": 6,
+        "contents": {
+          "A01_Base_FL": 1,
+          "A01_Base_RR": 1,
+          "A07_Splice": 4
+        }
+      },
+      "08": {
+        "count": 1,
+        "contents": {
+          "A02_Deck_FR": 1
+        }
+      },
+      "09": {
+        "count": 4,
+        "contents": {
+          "A02_Deck_RL": 1,
+          "A07_Splice": 3
+        }
+      },
+      "10": {
+        "count": 2,
+        "contents": {
+          "A02_Deck_FL": 1,
+          "A02_Deck_RR": 1
+        }
+      },
+      "11": {
+        "count": 4,
+        "contents": {
+          "A06_Brace_L": 1,
+          "G05_Return": 3
+        }
+      },
+      "12": {
+        "count": 3,
+        "contents": {
+          "A06_Brace_R": 1,
+          "G05_Return": 2
+        }
+      },
+      "13": {
+        "count": 11,
+        "contents": {
+          "G05_Return": 11
+        }
+      },
+      "14": {
+        "count": 8,
+        "contents": {
+          "P10_Control": 1,
+          "E05_Baffle": 1,
+          "E06_Hood": 1,
+          "P11_Clip": 3,
+          "X02_HoleSlotGauge": 1,
+          "X03_FreeformTest": 1
+        }
+      },
+      "14A": {
+        "count": 6,
+        "contents": {
+          "P10_Control": 1,
+          "E05_Baffle": 1,
+          "E06_Hood": 1,
+          "P11_Clip": 3
+        }
+      },
+      "14B": {
+        "count": 22,
+        "contents": {
+          "G09_Support": 1,
+          "T10_HallClip": 1,
+          "P12_Corner": 16,
+          "A08_Riser": 4
+        }
+      },
+      "15": {
+        "count": 6,
+        "contents": {
+          "A05_2020_PrintHalf": 6
+        }
+      }
+    }
+  },
+  "operations": 35,
+  "probe_instances": 170,
+  "fastener_stacks": 33,
+  "screws": 177,
+  "fastener_limitations": "Nominal thread envelopes. Check tapped depths, insert specifications and real tools before use.",
+  "native": {
+    "revision": "32.5.0",
+    "files": 105,
+    "warnings": 0,
+    "errors": 0
+  }
+}
