@@ -43,3 +43,15 @@
 /docs/E6_QUICKSTART.md               text eol=lf
 /docs/validation/e6/*.json           text eol=lf
 /docs/validation/e6/*.md             text eol=lf
+
+# OptoLab source rebuilds should use the same template bytes on Windows.
+/optolab/**/*.py                     text eol=lf
+/optolab/**/*.html                   text eol=lf
+/optolab/**/*.js                     text eol=lf
+/optolab/**/*.cjs                    text eol=lf
+/optolab/**/*.md                     text eol=lf
+/optolab/**/*.txt                    text eol=lf
+/docs/OptoLab_使用指南.md             text eol=lf
+/docs/validation/lab1/*.md           text eol=lf
+/docs/validation/lab1/*.json         text eol=lf
+/docs/validation/lab1/*.html         text eol=lf

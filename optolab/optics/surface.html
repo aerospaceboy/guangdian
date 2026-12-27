@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>三维复核 · 光测实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e7f0f6;background:#081421;font:14px/1.55 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h1{font-size:19px}h2{font-size:16px}
+.flex,header,.actions,.modes{display:flex;gap:10px;align-items:center}
+.flex,header{justify-content:space-between}
+header{height:65px;padding:0 3%;background:#0f1d2c;border-bottom:1px solid #283b4c}
+.brand{font-size:15px;color:#91abba;border-left:1px solid #476275;padding-left:15px;margin-left:6px}
+.tag{font-size:12px;font-weight:600;padding:5px 11px;background:#3a3120;border-radius:15px;color:#fbc37b}
+.tag.measured{background:#153d3d;color:#8aeddb}
+small,.help{color:#9fb5c7;font-size:12px}
+main{max-width:1920px;height:calc(100dvh - 65px);min-height:642px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,30vw,440px);gap:15px}
+.panel{background:#112031;border-radius:13px;border:1px solid #293e52;overflow:hidden;min-width:0}
+#stage{background:radial-gradient(ellipse at 50% 50%,#233f53 0,#102234 62%,#0b1825 100%);position:relative}
+#view{position:absolute;inset:0}
+#view canvas{display:block;cursor:grab;touch-action:none}
+#view canvas:active{cursor:grabbing}
+#status{position:absolute;top:45%;left:5%;right:5%;text-align:center;font-size:16px;color:#9abecd;pointer-events:none}
+.toolbar,.legend{position:absolute;left:16px;right:16px;gap:8px;flex-wrap:wrap;pointer-events:none}
+.toolbar{top:16px}.toolbar>*{pointer-events:auto}
+.legend{bottom:14px;padding:12px 14px;border-radius:9px;background:#091623e6;font-size:12px;color:#a7c0cc}
+#scale{height:9px;width:140px;border-radius:5px;display:inline-block}
+button{color:#d3e4eb;font:inherit;background:#192e40;cursor:pointer;border:1px solid #395268;border-radius:7px;font-size:13px;padding:7px 12px}
+button:hover{background:#265064}
+button:disabled{opacity:.48;cursor:default}
+.modes{background:#0b1825;padding:3px;border:1px solid #344c60;gap:2px;border-radius:8px}
+.modes button{background:none;border:0}
+button[aria-pressed=true]{background:#165155;border-color:#297a74;color:#adfff0}
+aside{display:grid;grid-template-rows:auto minmax(180px,1fr) auto;gap:13px;min-height:0}
+.pad{padding:16px 18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 10px}
+.stats div{background:#1a2c3f;padding:10px 12px;border-radius:8px}
+.stats b{font:600 21px/1.4 "Consolas",monospace;display:block;color:#66e5d8}
+.stats div+div b{color:#ffb96e}
+.plot{display:flex;flex-direction:column}
+#graph{flex:1;min-height:124px;width:100%;position:relative}
+#graph canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+#location{color:#c0d6df;font:13px "Consolas","Microsoft YaHei",monospace;padding:11px 0}
+input{width:100%;margin:8px 0;accent-color:#31cab9}
+.a{color:#65dfd9}.b{color:#ffbb66}
+.options{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+#description{line-height:1.75}
+[hidden]{display:none!important}
+@media(max-height:790px)and (min-width:921px){main{padding:10px;gap:10px}.pad{padding:10px 14px}.stats{margin:8px 0}.stats div{padding:6px 9px}aside{gap:10px}.options{margin:6px 0}}
+@media(max-width:920px){main{height:auto;grid-template-columns:1fr;padding:11px;gap:10px}#stage{height:max(460px,57vh)}aside{grid-template-rows:auto 345px auto}.brand{display:none}header{height:58px}h1{font-size:17px}.toolbar{left:8px;right:8px;top:8px}.legend{bottom:7px;left:8px;right:8px;padding:8px 10px}.modes button,button{padding:6px 8px}#scale{width:90px}.actions{gap:5px}}
+@media(max-width:530px){.toolbar{justify-content:center}.legend{flex-direction:column}.help{font-size:11px}.stats b{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="actions">
+<svg width="31" height="31" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#126862"/><path d="m5 12 13-7 13 7-13 7zM5 18l13 7 13-7M5 24l13 7 13-7" stroke="#c2fff4" stroke-width="1.7" stroke-linejoin="round"/></svg>
+<h1 id="title">三维复核</h1><span class="brand">光测实验室</span></div><span id="tag" class="tag">导入数据</span></header>
+<main>
+<section class="panel" id="stage">
+<div id="view"></div><p id="status">正在读取高度图…</p>
+<div class="toolbar flex">
+<div class="modes" id="modes"><button id="viewA" aria-pressed="true">原始 A</button><button id="viewB">对照 B</button><button id="delta">高差图</button></div>
+<div class="actions"><button id="top">俯视</button><button id="fit">还原视角</button></div>
+</div>
+<div class="legend flex"><div class="actions"><span id="lo"></span><i id="scale"></i><span id="hi"></span></div>
+<span id="lineLegend">高度 / mm　·　拖动旋转，滚轮缩放</span></div>
+</section>
+<aside>
+<section class="panel pad">
+<div class="flex"><h2>体积对照</h2><small>cm³</small></div>
+<div class="stats"><div><small id="labelA">原始 A</small><b id="va"></b></div><div><small id="labelB">对照 B</small><b id="vb"></b></div></div>
+<p id="desc" class="help"></p>
+</section>
+<section class="panel pad plot">
+<div class="flex"><h2>横向截面</h2><span class="help"><span class="a">● A</span>　<span class="b">● B</span>　高度 / mm</span></div>
+<div id="graph"><canvas id="curve"></canvas></div>
+<div class="flex"><label for="row">选择位置</label><b id="yLabel"></b></div>
+<input type="range" id="row" min="0" max="100" step="1">
+<div id="location"></div>
+<p class="help">移动到曲线上读数。缺测格不参与高差，曲线在此断开。</p>
+</section>
+<section class="panel pad">
+<div class="flex"><h2>表面显示</h2><small id="pitch"></small></div>
+<div class="options">
+<button id="cut" aria-pressed="false">截去前侧</button><button id="walls" aria-pressed="false">示意侧壁</button><button id="guide" aria-pressed="true">截线</button><button id="export">导出本行</button>
+</div>
+<p class="help" id="description">主视图展示高于 0.4 mm 的上表面。颜色超出色阶时截断，原高度不变。阶跃侧壁为推断示意，未参与体积计算。</p>
+</section>
+</aside>
+</main>
+<script id="surface" type="application/json">__SURFACE_DATA__</script>
+<script type="text/plain" id="license">__LICENSE__</script>
+<script>__BUNDLE__</script>
+</body>
+</html>

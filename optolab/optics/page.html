@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>双光扫描实验台 · 光测实验室</title>
+<style>
+:root{color-scheme:dark;--bg:#07111c;--panel:#101e2d;--border:#263747;--white:#eef5fb;--muted:#a0b4c5;--teal:#43e8e0;--amber:#ffac52;--pink:#ff719d;--mono:"Cascadia Mono","Consolas",monospace}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.55 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--white);font-variant-numeric:tabular-nums}
+button,select,input{font:inherit}
+button,select{border:1px solid #384f64;background:#182a3b;border-radius:7px;color:var(--white);padding:7px 12px;cursor:pointer;font-size:13px;white-space:nowrap;line-height:1.45}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,select:hover{background:#243b50;border-color:#597992}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button svg{height:16px;width:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+input[type=range]{accent-color:var(--teal);cursor:pointer;min-width:40px;flex:1;height:18px;margin:0}
+p,h1,h2,h3{margin:0}
+h1{font-size:19px;letter-spacing:.5px}
+h2{font-size:16px}h3{font-size:14px}
+small,.sub{font-size:12px;color:var(--muted)}
+b{font-weight:600}
+[hidden]{display:none!important}
+.header,.hrow,.filters,.brand,.pill,.chip,.tools{display:flex;align-items:center}
+.hrow{justify-content:space-between;gap:8px}
+.tools,.brand{gap:9px}
+.header{height:66px;border-bottom:1px solid var(--border);background:#0c1826;justify-content:space-between;padding:0 26px}
+.brand{gap:13px}.brand>svg{width:36px;height:36px}.brand small{letter-spacing:1px}
+.brand .divider{width:1px;height:23px;background:#394e63}
+.pill{color:#87e8d6;background:#103432;border:1px solid #205047;font-size:12px;border-radius:20px;padding:4px 12px;gap:7px}
+.pill:before{content:"";width:7px;height:7px;background:#62e0c0;border-radius:50%}
+.icon{padding:8px}
+#app{width:min(2040px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) clamp(354px,27vw,425px);gap:14px;padding:15px 19px 18px;min-height:680px;height:calc(100dvh - 66px)}
+.left{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;min-width:0}
+.field{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 47%,#1c3345 0%,#102334 47%,#0b1826 82%)}
+#view,#labels{inset:0;position:absolute}
+#labels{width:100%;height:100%;pointer-events:none}
+#view canvas{display:block;touch-action:none;cursor:grab}
+#view canvas:active{cursor:grabbing}
+#view{user-select:none}
+.status{position:absolute;top:45%;text-align:center;left:0;right:0;pointer-events:none;color:#b3c6d3}
+.hud{position:absolute;left:17px;top:15px;right:17px;pointer-events:none;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.hud>*{pointer-events:auto}
+.filters{background:#091523c9;border-radius:9px;border:1px solid #314557;padding:3px;gap:2px}
+.filters button{background:transparent;border:1px solid transparent;padding:6px 15px;color:#b1c3d0}
+.filters button:hover{color:white;background:#1e3445}
+.filters button[aria-pressed=true]{color:#b3fff3;background:#193f45;border-color:#286268}
+.glass{background:#0a1825dd;border-color:#344758}
+.viewspec{position:absolute;left:19px;bottom:55px;pointer-events:none;max-width:78%;text-shadow:0 1px 6px #08111c}
+.viewspec h2{font-size:20px}
+.viewspec p{font-size:12px;color:#b3c8d7;line-height:1.8;max-width:620px}
+.bottom{position:absolute;bottom:0;left:0;right:0;background:#0b1724dd;border-top:1px solid #273949;display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:8px 18px;font-size:12px;color:#9eb4c6;gap:8px;flex-wrap:wrap}
+.legend{display:flex;align-items:center;gap:15px;font-size:12px;color:#b2c2cf}
+.chip{gap:6px}
+.chip:before{content:"";width:9px;height:9px;background:var(--c);border-radius:50%;box-shadow:0 0 9px color-mix(in srgb,var(--c) 20%,transparent)}
+.dash{font-family:var(--mono);letter-spacing:-.35px}
+.pitch{background:rgba(13,30,45,.96);padding:15px 20px 14px}
+.stat{display:flex;align-items:center;gap:clamp(22px,3.5vw,68px)}
+.stat .number{line-height:1.22;font:600 23px/1.3 var(--mono)}
+.stat .number.accent{color:var(--teal)}
+.number small{color:#91acbf;font-weight:400}
+.stat small{display:block}
+.aqua{color:var(--teal)}
+.orange{color:var(--amber)}
+.sweep{width:100%;margin:12px 0 0;display:flex;align-items:center;gap:12px}
+.sweep input{width:100%;height:22px}
+.sweep button{width:34px;height:34px;padding:7px}
+.sweep .play{background:#43e8d4;color:#051d23;border:0;width:70px;font-weight:700}
+.sweep .play:hover{background:#85f3e7}
+.ticks{display:flex;justify-content:space-between;color:#91a8ba;font:11px var(--mono)}
+.scrub{flex:1;min-width:30px}
+.clockwise{white-space:nowrap}
+.right{display:grid;grid-template-rows:auto minmax(180px,1fr) auto;gap:14px;min-height:0}
+.settings,.checks{padding:16px 18px}
+.settings .topline{margin:13px 0}
+.settings select{flex:1;min-width:0;max-width:75%;width:69%;background:#17293a}
+.settings label,.settings .subhead{color:#b5c6d4;font-size:13px}
+#mode{padding:2px;margin-top:8px}
+#mode button{flex:1;padding:6px 4px}
+#mode [data-mode='A'][aria-pressed=true]{color:var(--teal)}
+#mode [data-mode='B'][aria-pressed=true]{background:#553522;color:#ffd09a;border-color:#85532b}
+.hrow.axis{margin-top:8px;gap:12px}
+.axis label{color:#bbcfde;width:16px;font:14px var(--mono)}
+.axis output{width:60px;text-align:right;color:#deeffa;font:13px var(--mono)}
+.minor{background:transparent;border:0;color:#75dfd9;padding:2px 1px}
+.position{border-top:1px solid #2b3b4b;padding-top:10px;margin-top:13px}
+.smallchip{font-size:11px;border:1px solid var(--border);border-radius:5px;padding:2px 7px;color:#b6cad9}
+.sensor{display:flex;flex-direction:column}
+.sensor .head{padding:9px 15px}
+#projection{flex:1;min-height:95px;background:#07111b;position:relative;border-top:1px solid #203040;border-bottom:1px solid #203040}
+#projection canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.caption{font-size:12px;color:#aac0d2;padding:7px 14px;line-height:1.6}
+.bar{background:#344253;border-radius:4px;height:7px;position:relative;display:flex;overflow:hidden}
+.bar div{height:100%}
+.counters{display:grid;grid-template-columns:22px minmax(60px,1fr) 85px;gap:10px 8px;align-items:center;margin-top:11px}
+.value{font:13px var(--mono);text-align:right}
+.legend.bottomline{margin:10px 0 0;gap:12px;justify-content:space-between}
+.bottomline .chip{gap:5px;font-size:11px}
+dialog{background:#102334;color:var(--white);border-radius:16px;border:1px solid #426074;padding:26px;width:min(600px,90vw)}
+dialog::backdrop{background:#030a11cd}
+dialog p{margin:14px 0;color:#bfd2df}
+dialog h3{margin-top:18px;color:var(--teal)}
+dialog .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px}
+dialog .grid div{background:#1a3043;padding:10px;border-radius:6px}
+@media(max-height:825px) and (min-width:981px){.header{height:56px}#app{height:calc(100dvh - 56px);min-height:640px;gap:10px;padding:10px 14px}.left,.right{gap:10px}.settings,.checks{padding:11px 14px}.pitch{padding:10px 16px}.settings .topline,.position,.sweep,#mode{margin-top:6px}.settings .topline{margin-bottom:6px}.position{padding-top:7px}.hrow.axis{margin-top:4px}.filters button{padding:5px 12px}.sensor .head{padding:5px 14px}.counters{gap:7px}.caption{padding:5px 14px}.viewspec{bottom:48px}.viewspec h2{font-size:17px}.hud{top:11px;left:13px;right:13px}.stat .number{font-size:20px}}
+@media(max-width:1150px){.stat{gap:16px}.filters button{padding:5px 9px}.stat .number{font-size:18px}.pitch select{max-width:105px}.tools{gap:5px}.bottom .message{display:none}.sweep{gap:7px}}
+@media(max-width:980px){#app{grid-template-columns:1fr;height:auto;padding:11px}.left{grid-template-rows:max(435px,62vh) auto}.right{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.checks{grid-column:1/-1}.header{padding:0 15px}.brand small,.brand .divider{display:none}.pitch{padding:12px}.stat{gap:24px}.right,.left,#app{gap:10px}}
+@media(max-width:660px){.right{grid-template-columns:1fr;grid-template-rows:auto 340px auto}.pill,.hideme,.tools button span{display:none}.left{grid-template-rows:max(390px,55vh) auto}.brand>svg{width:31px}h1{font-size:17px}.header{height:55px;padding:0 12px}.stat{gap:14px;flex-wrap:wrap}.pitch>.hrow{flex-wrap:wrap}.stat .number{font-size:17px}.pitch .tools{width:100%;justify-content:space-between}.pitch select{max-width:45%;padding:4px;font-size:12px}.hud{left:8px;top:8px;right:8px}.filters button{font-size:12px;padding:6px 7px}.viewspec{left:10px;bottom:47px}.viewspec h2{font-size:16px}.viewspec p{display:none}.sweep{gap:5px}.sweep button{width:27px;height:30px}.sweep .play{width:54px}.sweep .play svg{display:none}.ticks span:nth-child(even){display:none}.bottom{padding:9px 10px}.legend{gap:9px}.settings .tools button{display:inline-flex} }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="brand">
+    <svg viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#123b42"/><path d="m5 10 14 16L33 10M19 5v18m0 0 6-7" stroke="#55ebdb" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="19" cy="26" rx="12" ry="5" stroke="#c5f7ee" stroke-width="1.6"/></svg>
+    <h1>双光扫描实验台</h1><span class="divider"></span><small>光测实验室　/　V3.5</small>
+  </div>
+  <div class="tools">
+    <span class="pill">离线仿真</span>
+    <button id="export" title="导出当前截面 CSV"><svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>导出截面</span></button>
+    <button class="icon" id="help" title="原理和参数" aria-label="原理和参数"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M7.4 7.2a2.65 2.65 0 1 1 4 2.1c-.9.5-1.4.9-1.4 2.1M10 14h.01"/></svg></button>
+    <button class="icon" id="full" title="全屏" aria-label="切换全屏"><svg viewBox="0 0 20 20"><path d="M3 7V3h4m6 0h4v4M3 13v4h4m10-4v4h-4"/></svg></button>
+  </div>
+</header>
+<div id="app">
+  <main class="left">
+    <section class="card field">
+      <div id="view"></div><canvas id="labels"></canvas>
+      <div class="status" id="loading">正在加载 V3.5 结构…</div>
+      <div class="hud">
+        <div class="filters" id="views">
+          <button data-view="rig" aria-pressed="true">光路</button><button data-view="detail">工件</button>
+          <button data-view="cloud">点云</button><button data-view="drive">传动</button>
+        </div>
+        <div class="tools">
+          <button id="top" class="glass" title="俯视">俯视</button>
+          <button id="reset" class="icon glass" title="还原视角" aria-label="还原视角"><svg viewBox="0 0 20 20"><path d="M4.4 6.2A7 7 0 1 1 3.3 12M3.4 2.3v5h5"/></svg></button>
+        </div>
+      </div>
+      <div class="viewspec"><h2 id="viewTitle">待加载</h2><p id="headline"></p></div>
+      <div class="bottom"><div class="legend"><span class="chip" style="--c:var(--teal)">左光 A</span><span class="chip" style="--c:var(--amber)">右光 B</span><span class="chip" style="--c:var(--pink)">受挡区域</span></div><span class="message" id="hint">拖动旋转 · 滚轮缩放 · 双击复位</span></div>
+    </section>
+    <section class="pitch card">
+      <div class="hrow">
+        <div class="stat">
+          <div><small>台面角度</small><div class="number accent" id="degrees"></div></div>
+          <div><small>完成工位</small><div class="number" id="sites"></div></div>
+          <div><small>累计指令脉冲</small><div class="number" id="pulses"></div></div>
+        </div>
+        <div class="tools">
+          <select id="step" title="采集步距" aria-label="采集步距"><option value=".25">0.25° 精细</option><option selected value=".5">0.5° 标准</option><option value="1">1° 预览</option></select>
+          <select id="rate" aria-label="播放速度"><option value="10">慢速</option><option selected value="36">标准速度</option><option value="90">快速</option></select>
+        </div>
+      </div>
+      <div class="sweep">
+        <button id="previous" title="前一工位" aria-label="前一工位"><svg viewBox="0 0 20 20"><path d="M5 4v12m10-12-8 6 8 6Z"/></svg></button>
+        <button class="play" id="play">播放</button>
+        <button id="next" title="后一工位" aria-label="后一工位"><svg viewBox="0 0 20 20"><path d="M15 4v12M5 4l8 6-8 6Z"/></svg></button>
+        <div class="scrub"><input type="range" id="angle" aria-label="台面转角" min="0" max="720" value="72" step="1">
+          <div class="ticks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+        </div>
+        <button id="rewind" title="回到首工位" aria-label="回到首工位"><svg viewBox="0 0 20 20"><path d="M17 4 9 10l8 6Zm-8 0-7 6 7 6Z"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <aside class="right">
+    <section class="settings card">
+      <div class="hrow"><h2>扫描设置</h2><span class="smallchip">固定光路</span></div>
+      <div class="hrow topline"><label for="shape">工件</label><select id="shape"></select></div>
+      <div class="filters" id="mode">
+        <button data-mode="both" aria-pressed="true">双光叠显</button><button data-mode="A">左光</button><button data-mode="B">右光</button><button data-mode="cycle">时序</button>
+      </div>
+      <div class="position">
+        <div class="hrow"><span class="subhead">工件中心偏移</span><div class="tools"><button class="minor" id="pose">X02 换位</button><button class="minor" id="center">居中</button></div></div>
+        <div class="hrow axis"><label for="dx">X</label><input type="range" min="-20" max="20" step=".5" value="0" id="dx"><output id="ox"></output></div>
+        <div class="hrow axis"><label for="dy">Y</label><input type="range" min="-20" max="20" step=".5" value="0" id="dy"><output id="oy"></output></div>
+      </div>
+    </section>
+    <section class="sensor card">
+      <div class="head hrow"><h2 id="panelTitle">相机投影</h2><div class="filters" id="panels"><button data-panel="image" aria-pressed="true">像面</button><button data-panel="height">高度</button></div></div>
+      <div id="projection"><canvas id="sensor" aria-label="光条在标定像面上的投影"></canvas></div>
+      <div id="readout" class="caption">1440 × 1080 · 含镜头畸变 · 悬停读取坐标</div>
+    </section>
+    <section class="checks card">
+      <div class="hrow"><h2>当前光路可见性</h2><div class="tools"><small id="phase">分时采集</small><button id="phaseNext" class="minor" hidden>下一阶段</button></div></div>
+      <div class="counters">
+        <b class="aqua">A</b><div class="bar" id="aBar"></div><div class="value" id="aCount"></div>
+        <b class="orange">B</b><div class="bar" id="bBar"></div><div class="value" id="bCount"></div>
+      </div>
+      <div class="legend bottomline"><span class="chip" style="--c:#5dcbb1">可见</span><span class="chip" style="--c:var(--pink)">照明受挡</span><span class="chip" style="--c:#ac8cea">观察受挡</span><span class="chip" style="--c:#697c90">画幅外</span></div>
+    </section>
+  </aside>
+</div>
+<dialog id="manual">
+ <div class="hrow"><h2>实验台使用说明</h2><button id="dismiss">关闭</button></div>
+ <p>这是独立的几何模拟，不连接设备。双光叠显用于比较两条路径。实际采集依次经历暗场、左光、右光和步进，两个激光通道分时工作。</p>
+ <h3>几何参数</h3><div id="constants" class="grid"></div>
+ <h3>如何读数</h3>
+ <p>每条光线在直径 180 mm 内取 900 个等距位置。右下角显示其中满足照明、观察和相机画幅条件的采样数。它与整圈的覆盖面积、图像提取点数和实测精度不同。</p>
+ <p>点云视图按所选步距累积可见的工件表面采样，已消除旋转和摆位平移。显示时按体素抽稀。点到画面边缘或侧壁遮挡时，不自动恢复未知表面。</p>
+ <h3>范围</h3>
+ <p>内部模型基于 V3.5 归档几何，省略外罩、控制板和未使用的霍尔件。颜色为路径标记。使用名义入瞳和激光出口，未模拟材料反射、激光扇角限制、微小侧壁反射、运动误差和装夹稳定性。偏移仅供仿真。</p>
+</dialog>
+<noscript>请使用支持 JavaScript 的浏览器打开。</noscript>
+<script id="rig" type="application/json">__RIG__</script>
+<script id="cad" type="application/octet-stream">__CAD__</script>
+<script type="text/plain" id="license">__LICENSE__</script>
+<script>__BUNDLE__</script>
+</body>
+</html>

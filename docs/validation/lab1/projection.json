@@ -1,0 +1,94 @@
+{
+  "simulation": true,
+  "hardware": false,
+  "comparisons": [
+    {
+      "case": "B_pockets",
+      "angle": 36.0,
+      "dx": 0.0,
+      "dy": 0.0,
+      "n": 1800,
+      "max_xy_mm": 4.99961608824151e-06,
+      "max_height_mm": 0.0,
+      "max_component_px": 4.9965879611590935e-06,
+      "visibility_checked": false
+    },
+    {
+      "case": "X02_HoleSlotGauge",
+      "angle": 36.0,
+      "dx": 12.0,
+      "dy": -14.0,
+      "n": 1800,
+      "max_xy_mm": 4.99961608824151e-06,
+      "max_height_mm": 0.0,
+      "max_component_px": 4.998272061129683e-06,
+      "visibility_checked": true
+    },
+    {
+      "case": "X03_FreeformTest",
+      "angle": 136.0,
+      "dx": 0.0,
+      "dy": 0.0,
+      "n": 1800,
+      "max_xy_mm": 4.99961608824151e-06,
+      "max_height_mm": 0.0,
+      "max_component_px": 4.999651082471246e-06,
+      "visibility_checked": true
+    },
+    {
+      "case": "C_freeform",
+      "angle": 109.5,
+      "dx": 0.0,
+      "dy": 0.0,
+      "n": 1800,
+      "max_xy_mm": 4.99961608824151e-06,
+      "max_height_mm": 4.9825502514977416e-06,
+      "max_component_px": 4.997925998395658e-06,
+      "visibility_checked": false
+    },
+    {
+      "case": "A_cylinder",
+      "angle": 3.5,
+      "dx": 0.0,
+      "dy": 0.0,
+      "n": 1800,
+      "max_xy_mm": 4.99961608824151e-06,
+      "max_height_mm": 0.0,
+      "max_component_px": 4.9965879611590935e-06,
+      "visibility_checked": false
+    },
+    {
+      "case": "A_cube",
+      "angle": 56.5,
+      "dx": 0.0,
+      "dy": 0.0,
+      "n": 1800,
+      "max_xy_mm": 4.99961608824151e-06,
+      "max_height_mm": 0.0,
+      "max_component_px": 4.9973475597653305e-06,
+      "visibility_checked": false
+    },
+    {
+      "case": "B_through",
+      "angle": 83.0,
+      "dx": 0.0,
+      "dy": 0.0,
+      "n": 1800,
+      "max_xy_mm": 4.99961608824151e-06,
+      "max_height_mm": 0.0,
+      "max_component_px": 4.997217956770328e-06,
+      "visibility_checked": false
+    },
+    {
+      "case": "A_cone",
+      "angle": 30.0,
+      "dx": 0.0,
+      "dy": 0.0,
+      "n": 1800,
+      "max_xy_mm": 4.99961608824151e-06,
+      "max_height_mm": 4.829470157119431e-14,
+      "max_component_px": 4.9986331305262865e-06,
+      "visibility_checked": false
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "synthetic": true,
+  "hardware": false,
+  "observations": [
+    {
+      "id": "lab-demo-02",
+      "case": "B_pockets",
+      "true": [
+        5.6,
+        -3.2,
+        13.0
+      ],
+      "mode": "rigid",
+      "diagnostic": "按轮廓和表面细节估计",
+      "estimate": [
+        5.603212403830924,
+        -3.1976447333293976,
+        12.994617495600266
+      ],
+      "error": [
+        0.0032124038309246927,
+        0.002355266670602596,
+        -0.005382504399733534
+      ],
+      "comparison": {
+        "median_mm": 0.0017238431005921484,
+        "p95_abs_mm": 0.02136605908881959,
+        "footprint_iou": 0.9968137575836934,
+        "threshold_mm": 0.2,
+        "changed_mm2": 29.760000000000005,
+        "same_support_mm2": 6415.080000000001,
+        "newly_observed_mm2": 0.0,
+        "newly_missing_mm2": 0.0,
+        "outside_mm2": 0.0
+      }
+    },
+    {
+      "id": "lab-demo-03",
+      "case": "B_pockets",
+      "true": [
+        -4.0,
+        2.4,
+        -7.5
+      ],
+      "mode": "rigid",
+      "diagnostic": "按轮廓和表面细节估计",
+      "estimate": [
+        -4.004863314561544,
+        2.398615348214035,
+        -7.506089711390729
+      ],
+      "error": [
+        -0.0048633145615442075,
+        -0.0013846517859650298,
+        -0.00608971139072878
+      ],
+      "comparison": {
+        "median_mm": -0.0013335545403236893,
+        "p95_abs_mm": 0.02087287690693173,
+        "footprint_iou": 0.9967389542206537,
+        "threshold_mm": 0.2,
+        "changed_mm2": 30.080000000000005,
+        "same_support_mm2": 6415.120000000001,
+        "newly_observed_mm2": 0.0,
+        "newly_missing_mm2": 0.0,
+        "outside_mm2": 0.0
+      }
+    },
+    {
+      "id": "lab-demo-04",
+      "case": "B_pockets",
+      "true": [
+        1.2,
+        6.2,
+        91.5
+      ],
+      "mode": "rigid",
+      "diagnostic": "按轮廓和表面细节估计",
+      "estimate": [
+        1.193589928744333,
+        6.219714106414913,
+        91.50062895287033
+      ],
+      "error": [
+        -0.006410071255666949,
+        0.01971410641491289,
+        0.000628952870329158
+      ],
+      "comparison": {
+        "median_mm": -0.0004225610059194196,
+        "p95_abs_mm": 0.028668359609856253,
+        "footprint_iou": 0.9967083525553907,
+        "threshold_mm": 0.2,
+        "changed_mm2": 30.920000000000005,
+        "same_support_mm2": 6416.240000000002,
+        "newly_observed_mm2": 0.0,
+        "newly_missing_mm2": 0.0,
+        "outside_mm2": 0.0
+      }
+    },
+    {
+      "id": "lab-demo-05",
+      "case": "B_pockets",
+      "true": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "rigid",
+      "diagnostic": "按轮廓和表面细节估计",
+      "estimate": [
+        -0.0033091126811446436,
+        -0.002381366648127853,
+        0.0016701393589073632
+      ],
+      "error": [
+        -0.0033091126811446436,
+        -0.002381366648127853,
+        0.0016701393589073632
+      ],
+      "comparison": {
+        "median_mm": 0.0,
+        "p95_abs_mm": 0.0,
+        "footprint_iou": 1.0,
+        "threshold_mm": 0.2,
+        "changed_mm2": 60.08000000000001,
+        "same_support_mm2": 6286.120000000001,
+        "newly_observed_mm2": 0.0,
+        "newly_missing_mm2": 117.24000000000002,
+        "outside_mm2": 0.0
+      }
+    },
+    {
+      "id": "lab-demo-08",
+      "case": "X02_HoleSlotGauge",
+      "true": [
+        12.0,
+        -14.0,
+        0.0
+      ],
+      "mode": "rigid",
+      "diagnostic": "按轮廓和表面细节估计",
+      "estimate": [
+        12.004123150582117,
+        -13.997305119778986,
+        0.0
+      ],
+      "error": [
+        0.004123150582117319,
+        0.002694880221014273,
+        0.0
+      ],
+      "comparison": {
+        "median_mm": 0.004285249527008261,
+        "p95_abs_mm": 0.021737340623872822,
+        "footprint_iou": 0.9981954624226911,
+        "threshold_mm": 0.2,
+        "changed_mm2": 22.920000000000005,
+        "same_support_mm2": 5031.760000000001,
+        "newly_observed_mm2": 7.240000000000001,
+        "newly_missing_mm2": 3.2000000000000006,
+        "outside_mm2": 0.0
+      }
+    },
+    {
+      "id": "lab-demo-10",
+      "case": "A_cylinder",
+      "true": [
+        4.6,
+        2.2,
+        0.0
+      ],
+      "mode": "translation_only",
+      "diagnostic": "多个角度同样吻合，方向不明确。可确认角度后手动输入，或仅比较平移。",
+      "estimate": [
+        4.597593765161875,
+        2.2050280627378243,
+        0.0
+      ],
+      "error": [
+        -0.0024062348381246323,
+        0.005028062737824079,
+        0.0
+      ],
+      "comparison": {
+        "median_mm": 0.0006387101328186873,
+        "p95_abs_mm": 0.018362985750184177,
+        "footprint_iou": 0.9987760000635844,
+        "threshold_mm": 0.2,
+        "changed_mm2": 6.160000000000001,
+        "same_support_mm2": 5032.680000000001,
+        "newly_observed_mm2": 0.0,
+        "newly_missing_mm2": 0.0,
+        "outside_mm2": 0.0
+      }
+    },
+    {
+      "id": "lab-demo-12",
+      "case": "C_freeform",
+      "true": [
+        -3.0,
+        6.0,
+        -32.0
+      ],
+      "mode": "rigid",
+      "diagnostic": "按轮廓和表面细节估计",
+      "estimate": [
+        -3.01563098558299,
+        6.011987045228386,
+        -31.987732335929934
+      ],
+      "error": [
+        -0.015630985582990142,
+        0.011987045228385895,
+        0.012267664070066076
+      ],
+      "comparison": {
+        "median_mm": -0.0009247225480777388,
+        "p95_abs_mm": 0.24087847603317172,
+        "footprint_iou": 0.9973077292894328,
+        "threshold_mm": 0.2,
+        "changed_mm2": 488.0800000000001,
+        "same_support_mm2": 5824.080000000001,
+        "newly_observed_mm2": 0.0,
+        "newly_missing_mm2": 0.0,
+        "outside_mm2": 0.0
+      }
+    }
+  ]
+}

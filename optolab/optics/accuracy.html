@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P1 精度对照 · 光测实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153342;background:#f2f6f7;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1210px;width:94%;margin:auto;padding:25px 0 45px}
+header,.row,.tabs,.label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{background:#102c3a;color:#fff;padding:15px max(calc((100% - 1138px)/2),3%)}
+.mark{background:#18b9a4;width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 4px #18b9a425}
+h1{font-size:25px;margin:0}h2{font-size:17px;margin:0}
+.sub{color:#58727f;margin:5px 0 0}header span{font-size:13px;color:#dfebe8}header .label{font-size:16px;font-weight:600}
+.tabs{border:1px solid #d0dddf;border-radius:9px;padding:4px;background:#fff;gap:2px}
+button{border:0;background:none;cursor:pointer;color:#2b5261;border-radius:6px;padding:8px 13px;font:inherit}
+button:hover{background:#eef6f5}button[aria-pressed=true]{background:#06776e;color:white}
+.stats{margin:20px 0 15px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card,article{background:#fff;border:1px solid #dce6e9;border-radius:12px;padding:17px 21px}
+.card span{color:#55717d;font-size:13px}
+.card b{display:block;color:#16384a;font-size:25px;font-weight:650}
+.card:nth-child(2) b{color:#04776e}
+article{margin-top:15px}
+#plot{margin:12px 0 0}
+#plot .item{display:grid;grid-template-columns:130px auto;align-items:center;gap:18px;padding:8px 0;border-bottom:1px solid #eef3f5}
+#plot .item:last-child{border:none}
+.item strong small{color:#7c9198;display:block;font-weight:400}
+.track{height:20px;display:flex;align-items:center;gap:9px;font-size:12px}
+.track i{display:block;height:10px;background:#91a7b9;border-radius:2px 5px 5px 2px;min-width:1px}
+.track.alt i{background:#128c7b}.track.alt{color:#00645c;font-weight:650}
+.note{background:#fff7e9;color:#874815;padding:10px 14px;margin-top:14px;border-radius:8px;font-size:13px}
+.key:before{content:"";width:10px;height:10px;background:var(--c);display:inline-block;border-radius:3px;margin-right:6px}
+.key{font-size:13px;color:#496676}
+section{overflow:auto;margin:12px 0 0}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #e3ebef;padding:8px 10px}
+td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}
+th{background:#edf4f6;color:#506d78;font-weight:600}
+.good{color:#00776b}.bad{color:#b53c27;font-weight:650}td:last-child{color:#55707d;white-space:normal;min-width:145px}
+p{margin:12px 0 0}.tiny{font-size:12px;color:#64808c}
+@media(max-width:780px){.stats{grid-template-columns:repeat(2,1fr);gap:8px}.card,article{padding:12px}.card b{font-size:19px}button{padding:6px;font-size:13px}#plot .item{grid-template-columns:100px auto;gap:6px}.track{font-size:11px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="label"><i class="mark"></i>光测实验室　/　P1</div><span>离线模拟 · 不能作为实物成绩</span></header>
+<main>
+<div class="row"><div><h1>体积误差对照</h1><p class="sub">相同输入，先重建，再用独立解析体积核对。</p></div>
+<div class="tabs"><button data-group="independent">独立成像 25 组</button><button data-group="reserved">新增验证 15 组</button><button data-group="reference">原有样例 8 组</button></div></div>
+<section class="stats">
+<div class="card"><span>E6 平均绝对相对误差</span><b id="base"></b></div>
+<div class="card"><span>P1 平均绝对相对误差</span><b id="p1"></b></div>
+<div class="card"><span>P1 最大绝对相对误差</span><b id="peak"></b></div>
+<div class="card"><span>改善 / 不变 / 变差</span><b id="counts"></b></div></section>
+<article><div class="row"><h2>各类工件的平均绝对相对误差</h2>
+<div class="label"><span class="key" style="--c:#91a7b9">E6 高度场</span><span class="key" style="--c:#128c7b">P1 选择结果</span></div></div>
+<div id="plot"></div><p id="tip" class="note"></p>
+</article>
+<article><div class="row"><h2>逐次结果</h2><label><input type="checkbox" id="worse"> 仅看变差或告警</label></div>
+<p class="tiny">下表的误差带方向。正数为高估，负数为低估。单位为百分比，读数使用 cm³。</p>
+<section><table><thead><tr><th>工件</th><th>方位增量 / °</th><th>步距 / °</th><th>亮度倍率</th><th>模拟真值</th><th>E6 误差</th><th>P1 误差</th><th>实验取值</th><th>依据</th></tr></thead><tbody id="list"></tbody></table></section>
+<p class="tiny">统计含回退到 E6 的记录。P1 按光条端点证据、测量覆盖及通道一致性选择结果，未按真值选取。方位增量与亮度倍率是模拟器输入。</p></article>
+</main>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById("raw").textContent);
+const labels={disc:"偏心圆盘",block:"旋转方体",annulus:"偏心通孔",recesses:"旋转孔槽件",ellipse:"椭圆起伏面",
+ A_cylinder:"圆柱",A_cube:"方体",A_cone:"圆锥",B_pockets:"盲孔与方槽",B_through:"通孔",C_freeform:"起伏曲面",X02_HoleSlotGauge:"X02 孔槽试块",X03_FreeformTest:"X03 倒扣试块"};
+const el=id=>document.getElementById(id),text=(id,t)=>el(id).textContent=t;
+let group="independent";
+function render(){
+ const q=data[group],all=q.runs,unit=x=>x.toFixed(4)+"%";
+ text("base",unit(q.mean_abs_pct[0]));text("p1",unit(q.mean_abs_pct[1]));text("peak",unit(q.max_abs_pct[1]));
+ text("counts",[q.improved,q.unchanged,q.worsened].join(" / "));
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",String(group===b.dataset.group)));
+ const output=el("plot");output.replaceChildren();
+ const counts=[...new Set(all.map(r=>r.case))].map(key=>{
+   const rows=all.filter(r=>r.case===key);
+   return {key,count:rows.length,values:["base_pct","selected_pct"].map(k=>rows.reduce((x,r)=>x+Math.abs(r[k]),0)/rows.length)};
+ });
+ const max=Math.max(...counts.flatMap(c=>c.values));
+ for(const c of counts){
+    const box=document.createElement("div");box.className="item";
+    const title=document.createElement("strong"),row=document.createElement("div"),count=document.createElement("small");
+    title.textContent=labels[c.key]||c.key;count.textContent=c.count+" 次";title.append(count);
+    for(const [i,v] of c.values.entries()){
+        const t=document.createElement("div"),bar=document.createElement("i");
+        t.className=i?"track alt":"track";bar.style.width=v/(max||1)*72+"%";t.append(bar,unit(v));row.append(t)
+    }
+    box.append(title,row);output.append(box);
+ }
+ text("tip",({independent:"不同工件使用同一组选取条件。下表可单独查看变差或告警的记录。",reserved:"采用新的摆位、随机背景和亮度倍率，检验已确定的算法。",reference:"原有样例保留回退记录。X03 的局部倒扣无法由单高度场恢复，可能有较大误差。"})[group]);
+ const body=el("list");body.replaceChildren();
+ for(const r of all){
+    const worse=Math.abs(r.selected_pct)>Math.abs(r.base_pct)+1e-9;
+    if(el("worse").checked&&!worse&&!r.warnings.length)continue;
+    const tr=document.createElement("tr");
+    for(const [i,val] of [labels[r.case]||r.case,r.phase,r.step,r.illumination,r.truth_cm3.toFixed(3),r.base_pct.toFixed(6),r.selected_pct.toFixed(6),r.method,r.reason+(r.warnings.length?"。"+r.warnings.join("。"):"")].entries()){
+      const td=document.createElement("td");td.textContent=val;
+      if(i===6)td.className=worse?"bad":"good";tr.append(td);
+    }
+    body.append(tr);
+ }
+ if(!body.children.length){const r=body.insertRow(),c=r.insertCell();c.colSpan=9;c.textContent="本组没有变差或告警记录。"}
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{group=b.dataset.group;el("worse").checked=false;render()});
+el("worse").onchange=render;render();
+</script>
+</body></html>

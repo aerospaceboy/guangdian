@@ -1,0 +1,149 @@
+{
+  "physical_io": false,
+  "source": {
+    "chinese_path": true,
+    "hardware": false,
+    "tests": {
+      "tests": 93,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "prebuilt_synthetic_examples": true,
+    "verified_products": {
+      "双光扫描实验台.html": "9e621cea0e57360b2ca9d56d06e4cc008e30ed1ba64fe6e1be2e227e8de73154",
+      "_internal/surface-template.html": "840624288af113610390fbaa2708c1fade4e95643c4a2c494e39c1769b04c710",
+      "_internal/opto3d_pixels_v6.dll": "89330527ea68f53330ab86d428ac7b0eebedb784a10c4809f307621ac11bb12e",
+      "_internal/opto3d_spatial_v6.ptx": "7540e0768651e0e9c1e10a25649e556692b8bbe095eda68199915aa0f801f922"
+    },
+    "desktop": {
+      "ok": true,
+      "hardware": false,
+      "network": false,
+      "full": true,
+      "pages": [
+        "01_复测统计",
+        "02_高度对照",
+        "03_X02",
+        "04_光条诊断",
+        "05_停机记录",
+        "06_精度复算",
+        "07_端点影响",
+        "08_小窗口"
+      ],
+      "exports": [
+        "复测统计",
+        "高度对照",
+        "光条诊断",
+        "目录检查",
+        "精度复算"
+      ],
+      "repeatability": {
+        "mean": 446.3449442575699,
+        "std": 0.1307197425199815,
+        "n": 4
+      },
+      "registration": [
+        5.603212403830924,
+        -3.1976447333293976,
+        12.994617495600266
+      ],
+      "x02": {
+        "median_mm": 0.004285249527008261,
+        "p95_abs_mm": 0.021737340623872822,
+        "footprint_iou": 0.9981954624226911,
+        "threshold_mm": 0.2,
+        "changed_mm2": 22.920000000000005,
+        "same_support_mm2": 5031.760000000001,
+        "newly_observed_mm2": 7.240000000000001,
+        "newly_missing_mm2": 3.2000000000000006,
+        "outside_mm2": 0.0
+      },
+      "candidate_us": 1000.0,
+      "cancelled": true,
+      "precision": {
+        "baseline_cm3": 272.3940573767464,
+        "p1_cm3": 271.72597635199327,
+        "truth": 271.5567517751881,
+        "method": "P1 · 径向",
+        "compute": {
+          "echo": "cuda",
+          "neighbors": "cuda",
+          "surface": "cuda",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "surface_grid": "implicit",
+          "mesh": "streamed"
+        },
+        "changed": 658
+      },
+      "unchanged": true,
+      "seconds": 31.031
+    }
+  },
+  "e6_excluded": [
+    "test_camera_sdk_probe.py",
+    "test_solidworks_parametric.py"
+  ],
+  "e6": {
+    "tests": 523,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 123.834,
+    "by_file": {
+      "test_capture": 13,
+      "test_config_and_io": 4,
+      "test_controller_capture": 22,
+      "test_desktop_workstation": 3,
+      "test_dual_extraction": 6,
+      "test_e2_bundle": 17,
+      "test_e2_competition": 19,
+      "test_e2_correction": 36,
+      "test_e2_desktop": 8,
+      "test_e2_devices": 20,
+      "test_e2_evidence": 12,
+      "test_e2_firmware": 17,
+      "test_e2_reporting": 2,
+      "test_e2_rotation": 11,
+      "test_e3_calibration": 10,
+      "test_e3_geometry": 27,
+      "test_e3_laser": 43,
+      "test_e3_specimens": 9,
+      "test_e4_acceleration": 29,
+      "test_e4_consistency": 9,
+      "test_e4_multipath": 10,
+      "test_e5_controller": 6,
+      "test_e5_metrics": 20,
+      "test_e5_observations": 4,
+      "test_e6_capture": 15,
+      "test_e6_controller": 29,
+      "test_e6_geometry": 22,
+      "test_e6_manifest": 7,
+      "test_e6_placement": 10,
+      "test_e6_sections": 24,
+      "test_e6_sensitivity": 4,
+      "test_laser_extractor": 3,
+      "test_laser_guards": 3,
+      "test_motion_axis_fusion": 5,
+      "test_rev_f_board": 4,
+      "test_scan_replay": 19,
+      "test_stage2_calibration_and_triangulation": 2,
+      "test_stage4_5_volume_pipeline": 7,
+      "test_station_alignment": 7,
+      "test_v35_release": 5
+    }
+  },
+  "lab": {
+    "tests": 93,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 9.118,
+    "by_file": {
+      "test_alignment": 18,
+      "test_catalog": 34,
+      "test_precision": 32,
+      "test_signals": 9
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "independent": {
+    "fully_repeated": 25,
+    "except_timing_only": true,
+    "compared_fields": [
+      "case",
+      "phase",
+      "seed",
+      "step",
+      "illumination",
+      "truth_cm3",
+      "base_cm3",
+      "selected_cm3",
+      "base_pct",
+      "selected_pct",
+      "base_triad_pct",
+      "optical_triad_pct",
+      "radial_cm3",
+      "radial_status",
+      "gap_pct",
+      "channel_difference_pct",
+      "method",
+      "reason",
+      "warnings",
+      "changed_endpoints",
+      "changed_profiles",
+      "baseline_missing",
+      "optical_missing"
+    ],
+    "workers": [
+      3,
+      4
+    ],
+    "prior_elapsed_s": 395.1596778999374,
+    "release_elapsed_s": 438.019586600014
+  },
+  "reference": {
+    "fully_repeated": 8,
+    "except_timing_only": true,
+    "compared_fields": [
+      "case",
+      "phase",
+      "seed",
+      "step",
+      "illumination",
+      "truth_cm3",
+      "base_cm3",
+      "selected_cm3",
+      "base_pct",
+      "selected_pct",
+      "base_triad_pct",
+      "optical_triad_pct",
+      "radial_cm3",
+      "radial_status",
+      "gap_pct",
+      "channel_difference_pct",
+      "method",
+      "reason",
+      "warnings",
+      "changed_endpoints",
+      "changed_profiles",
+      "baseline_missing",
+      "optical_missing"
+    ],
+    "workers": [
+      3,
+      4
+    ],
+    "prior_elapsed_s": 97.69305540001369,
+    "release_elapsed_s": 101.24220000000787
+  },
+  "reserved": {
+    "fully_repeated": 15,
+    "except_timing_only": true,
+    "compared_fields": [
+      "case",
+      "phase",
+      "seed",
+      "step",
+      "illumination",
+      "truth_cm3",
+      "base_cm3",
+      "selected_cm3",
+      "base_pct",
+      "selected_pct",
+      "base_triad_pct",
+      "optical_triad_pct",
+      "radial_cm3",
+      "radial_status",
+      "gap_pct",
+      "channel_difference_pct",
+      "method",
+      "reason",
+      "warnings",
+      "changed_endpoints",
+      "changed_profiles",
+      "baseline_missing",
+      "optical_missing"
+    ],
+    "workers": [
+      3,
+      4
+    ],
+    "prior_elapsed_s": 347.63074200003757,
+    "release_elapsed_s": 368.3046385999478
+  }
+}

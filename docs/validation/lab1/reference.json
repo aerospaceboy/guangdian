@@ -1,0 +1,293 @@
+{
+  "synthetic": true,
+  "hardware": false,
+  "group": "reference",
+  "runs": [
+    {
+      "case": "A_cylinder",
+      "phase": 0.0,
+      "seed": 61125,
+      "step": 0.5,
+      "illumination": 1.0,
+      "truth_cm3": 326.7256359733385,
+      "base_cm3": 326.772592334445,
+      "selected_cm3": 326.772592334445,
+      "base_pct": 0.01437180188403886,
+      "selected_pct": 0.01437180188403886,
+      "base_triad_pct": [
+        0.01437180188403886,
+        0.019344532056742025,
+        0.01818672291007406
+      ],
+      "optical_triad_pct": [
+        0.01437180188403886,
+        0.019344532056742025,
+        0.01818672291007406
+      ],
+      "radial_cm3": null,
+      "radial_status": "轮廓附近的截面间隙过大",
+      "gap_pct": 0.30767865165790165,
+      "channel_difference_pct": null,
+      "method": "E6",
+      "reason": "轮廓附近的截面间隙过大",
+      "warnings": [],
+      "seconds": 12.570618300000206,
+      "changed_endpoints": 0,
+      "changed_profiles": 0,
+      "baseline_missing": 0.0,
+      "optical_missing": 0.0
+    },
+    {
+      "case": "A_cube",
+      "phase": 0.0,
+      "seed": 61125,
+      "step": 0.5,
+      "illumination": 1.0,
+      "truth_cm3": 512.0,
+      "base_cm3": 512.1798627080377,
+      "selected_cm3": 512.1798627080377,
+      "base_pct": 0.03512943516361666,
+      "selected_pct": 0.03512943516361666,
+      "base_triad_pct": [
+        0.03512943516361666,
+        0.08222887201501106,
+        0.06798235919800444
+      ],
+      "optical_triad_pct": [
+        0.03512943516361666,
+        0.08222887201501106,
+        0.06798235919800444
+      ],
+      "radial_cm3": null,
+      "radial_status": "轮廓附近的截面间隙过大",
+      "gap_pct": 0.28804724823514744,
+      "channel_difference_pct": null,
+      "method": "E6",
+      "reason": "轮廓附近的截面间隙过大",
+      "warnings": [],
+      "seconds": 12.637803299992811,
+      "changed_endpoints": 0,
+      "changed_profiles": 0,
+      "baseline_missing": 0.0,
+      "optical_missing": 0.0
+    },
+    {
+      "case": "A_cone",
+      "phase": 0.0,
+      "seed": 61125,
+      "step": 0.5,
+      "illumination": 1.0,
+      "truth_cm3": 190.8517537055799,
+      "base_cm3": 190.87518556850824,
+      "selected_cm3": 190.87518556850824,
+      "base_pct": 0.012277520365100436,
+      "selected_pct": 0.012277520365100436,
+      "base_triad_pct": [
+        0.012277520365100436,
+        0.011740722280428884,
+        0.01188712798514402
+      ],
+      "optical_triad_pct": [
+        0.012277520365100436,
+        0.011740722280428884,
+        0.01188712798514402
+      ],
+      "radial_cm3": 190.8783886935238,
+      "radial_status": "得到径向对照值",
+      "gap_pct": 0.10610719694763869,
+      "channel_difference_pct": 0.027662891979887975,
+      "method": "E6",
+      "reason": "径向差异未超过三法极差或 0.01%，保留高度场",
+      "warnings": [],
+      "seconds": 10.93111449998105,
+      "changed_endpoints": 0,
+      "changed_profiles": 0,
+      "baseline_missing": 0.0,
+      "optical_missing": 0.0
+    },
+    {
+      "case": "B_pockets",
+      "phase": 0.0,
+      "seed": 61125,
+      "step": 0.5,
+      "illumination": 1.0,
+      "truth_cm3": 445.9914270661779,
+      "base_cm3": 446.16312242059416,
+      "selected_cm3": 446.16312242059416,
+      "base_pct": 0.03849745622819256,
+      "selected_pct": 0.03849745622819256,
+      "base_triad_pct": [
+        0.03849745622819256,
+        0.056995995142328226,
+        0.032740958886212645
+      ],
+      "optical_triad_pct": [
+        0.03849745622819256,
+        0.056995995142328226,
+        0.032740958886212645
+      ],
+      "radial_cm3": null,
+      "radial_status": "轮廓附近的截面间隙过大",
+      "gap_pct": 0.3301284470475554,
+      "channel_difference_pct": null,
+      "method": "E6",
+      "reason": "轮廓附近的截面间隙过大",
+      "warnings": [],
+      "seconds": 13.279716399993049,
+      "changed_endpoints": 0,
+      "changed_profiles": 0,
+      "baseline_missing": 0.0,
+      "optical_missing": 0.0
+    },
+    {
+      "case": "B_through",
+      "phase": 0.0,
+      "seed": 61125,
+      "step": 0.5,
+      "illumination": 1.0,
+      "truth_cm3": 323.4583796136051,
+      "base_cm3": 323.4940921402135,
+      "selected_cm3": 323.4940921402135,
+      "base_pct": 0.011040841375353772,
+      "selected_pct": 0.011040841375353772,
+      "base_triad_pct": [
+        0.011040841375353772,
+        0.005316674216282458,
+        -0.016752909783701586
+      ],
+      "optical_triad_pct": [
+        0.011040841375353772,
+        0.005316674216282458,
+        -0.016752909783701586
+      ],
+      "radial_cm3": null,
+      "radial_status": "轮廓附近的截面间隙过大",
+      "gap_pct": 0.4572610913643198,
+      "channel_difference_pct": null,
+      "method": "E6",
+      "reason": "轮廓附近的截面间隙过大",
+      "warnings": [],
+      "seconds": 12.256228200014448,
+      "changed_endpoints": 0,
+      "changed_profiles": 0,
+      "baseline_missing": 0.0,
+      "optical_missing": 0.0
+    },
+    {
+      "case": "C_freeform",
+      "phase": 0.0,
+      "seed": 61125,
+      "step": 0.5,
+      "illumination": 1.0,
+      "truth_cm3": 319.48426490681396,
+      "base_cm3": 319.72104295648523,
+      "selected_cm3": 319.72104295648523,
+      "base_pct": 0.07411258571383694,
+      "selected_pct": 0.07411258571383694,
+      "base_triad_pct": [
+        0.07411258571383694,
+        0.05590194951503591,
+        0.0644297717593334
+      ],
+      "optical_triad_pct": [
+        0.07411258571383694,
+        0.05590194951503591,
+        0.0644297717593334
+      ],
+      "radial_cm3": null,
+      "radial_status": "轮廓附近的截面间隙过大",
+      "gap_pct": 0.23792017245704358,
+      "channel_difference_pct": null,
+      "method": "E6",
+      "reason": "轮廓附近的截面间隙过大",
+      "warnings": [],
+      "seconds": 12.832835000008345,
+      "changed_endpoints": 0,
+      "changed_profiles": 0,
+      "baseline_missing": 0.0,
+      "optical_missing": 0.0
+    },
+    {
+      "case": "X02_HoleSlotGauge",
+      "phase": 0.0,
+      "seed": 61125,
+      "step": 0.5,
+      "illumination": 1.0,
+      "truth_cm3": 598.7936436215961,
+      "base_cm3": 599.2191073105504,
+      "selected_cm3": 599.2191073105504,
+      "base_pct": 0.0710534745127056,
+      "selected_pct": 0.0710534745127056,
+      "base_triad_pct": [
+        0.0710534745127056,
+        0.056736527944512005,
+        0.06001638573329693
+      ],
+      "optical_triad_pct": [
+        0.0710534745127056,
+        0.056736527944512005,
+        0.06001638573329693
+      ],
+      "radial_cm3": null,
+      "radial_status": "原图或高度场需复核，保留缺测，不计算径向值",
+      "gap_pct": 0.0,
+      "channel_difference_pct": null,
+      "method": "E6",
+      "reason": "原图或高度场需复核，保留缺测，不计算径向值",
+      "warnings": [],
+      "seconds": 13.123153600026853,
+      "changed_endpoints": 0,
+      "changed_profiles": 0,
+      "baseline_missing": 0.0002845196177062374,
+      "optical_missing": 0.0002845196177062374
+    },
+    {
+      "case": "X03_FreeformTest",
+      "phase": 0.0,
+      "seed": 61125,
+      "step": 0.5,
+      "illumination": 1.0,
+      "truth_cm3": 395.2029310436352,
+      "base_cm3": 391.7088562983389,
+      "selected_cm3": 391.7088562983389,
+      "base_pct": -0.8841216678401875,
+      "selected_pct": -0.8841216678401875,
+      "base_triad_pct": [
+        -0.8841216678401875,
+        -0.8985455520512886,
+        -0.8786535731790446
+      ],
+      "optical_triad_pct": [
+        -0.8841216678401875,
+        -0.8985455520512886,
+        -0.8786535731790446
+      ],
+      "radial_cm3": null,
+      "radial_status": "有复核提示，未启用径向估计",
+      "gap_pct": 0.0,
+      "channel_difference_pct": null,
+      "method": "E6",
+      "reason": "存在待复核数据，原始读数仅供排查",
+      "warnings": [
+        "缺测超过测量区域的 0.2%，检查暗部、遮挡及曝光",
+        "工件内部有 1 处连续缺测，最大区域 95.7 mm²，请复核台面 (1.1, -0.0) mm 附近"
+      ],
+      "seconds": 13.610730699991109,
+      "changed_endpoints": 0,
+      "changed_profiles": 0,
+      "baseline_missing": 0.003896818410462777,
+      "optical_missing": 0.003896818410462777
+    }
+  ],
+  "mean_abs_pct": [
+    0.14257559788537905,
+    0.14257559788537905
+  ],
+  "max_abs_pct": [
+    0.8841216678401875,
+    0.8841216678401875
+  ],
+  "improved": 0,
+  "unchanged": 8,
+  "worsened": 0
+}

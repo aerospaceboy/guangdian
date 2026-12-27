@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "network": [],
+  "checked": {
+    "independent": 25,
+    "reserved": 15,
+    "reference": 8,
+    "single": 442,
+    "光条诊断": true,
+    "复测统计": true,
+    "目录检查": true,
+    "精度复算": true,
+    "高度对照": true
+  }
+}

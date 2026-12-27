@@ -1,0 +1,46 @@
+{
+  "errors": [],
+  "external": [],
+  "views": [
+    "rig",
+    "gauge",
+    "cloud",
+    "drive",
+    "small",
+    "mobile",
+    "fallback"
+  ],
+  "modes": [
+    "webgl2",
+    "canvas"
+  ],
+  "pulses": [
+    {
+      "step": 0.25,
+      "pulses": 14400,
+      "stations": 1440
+    },
+    {
+      "step": 0.5,
+      "pulses": 14400,
+      "stations": 720
+    },
+    {
+      "step": 1,
+      "pulses": 14400,
+      "stations": 360
+    }
+  ],
+  "files": [
+    "pockets.csv",
+    "gauge.csv",
+    "disc.csv",
+    "cone.csv",
+    "block.csv",
+    "ring.csv",
+    "wave.csv",
+    "twin.csv"
+  ],
+  "physical_io": false,
+  "browser": "159.0.8154.113"
+}

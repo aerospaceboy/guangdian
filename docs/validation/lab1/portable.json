@@ -1,0 +1,140 @@
+{
+  "app": "OptoLab_1.0_Win64.zip",
+  "sha256": "a660ef56e49532e0764020f90057d0f90fc0e10a858e6d72748f18ea3a9471fe",
+  "hardware": false,
+  "files": 433,
+  "chinese_path": true,
+  "system_path_only": true,
+  "runs": [
+    {
+      "ok": true,
+      "hardware": false,
+      "network": false,
+      "full": true,
+      "pages": [
+        "01_复测统计",
+        "02_高度对照",
+        "03_X02",
+        "04_光条诊断",
+        "05_停机记录",
+        "06_精度复算",
+        "07_端点影响",
+        "08_小窗口"
+      ],
+      "exports": [
+        "复测统计",
+        "高度对照",
+        "光条诊断",
+        "目录检查",
+        "精度复算"
+      ],
+      "repeatability": {
+        "mean": 446.3449442575699,
+        "std": 0.1307197425199815,
+        "n": 4
+      },
+      "registration": [
+        5.603212403830924,
+        -3.1976447333293976,
+        12.994617495600266
+      ],
+      "x02": {
+        "median_mm": 0.004285249527008261,
+        "p95_abs_mm": 0.021737340623872822,
+        "footprint_iou": 0.9981954624226911,
+        "threshold_mm": 0.2,
+        "changed_mm2": 22.920000000000005,
+        "same_support_mm2": 5031.760000000001,
+        "newly_observed_mm2": 7.240000000000001,
+        "newly_missing_mm2": 3.2000000000000006,
+        "outside_mm2": 0.0
+      },
+      "candidate_us": 1000.0,
+      "cancelled": true,
+      "precision": {
+        "baseline_cm3": 272.3940573767464,
+        "p1_cm3": 271.72597635199327,
+        "truth": 271.5567517751881,
+        "method": "P1 · 径向",
+        "compute": {
+          "echo": "cuda",
+          "neighbors": "cuda",
+          "surface": "cuda",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "surface_grid": "implicit",
+          "mesh": "streamed"
+        },
+        "changed": 658
+      },
+      "unchanged": true,
+      "seconds": 32.484,
+      "mode": "auto"
+    },
+    {
+      "ok": true,
+      "hardware": false,
+      "network": false,
+      "full": true,
+      "pages": [
+        "01_复测统计",
+        "02_高度对照",
+        "03_X02",
+        "04_光条诊断",
+        "05_停机记录",
+        "06_精度复算",
+        "07_端点影响",
+        "08_小窗口"
+      ],
+      "exports": [
+        "复测统计",
+        "高度对照",
+        "光条诊断",
+        "目录检查",
+        "精度复算"
+      ],
+      "repeatability": {
+        "mean": 446.3449442575699,
+        "std": 0.1307197425199815,
+        "n": 4
+      },
+      "registration": [
+        5.603212403830924,
+        -3.1976447333293976,
+        12.994617495600266
+      ],
+      "x02": {
+        "median_mm": 0.004285249527008261,
+        "p95_abs_mm": 0.021737340623872822,
+        "footprint_iou": 0.9981954624226911,
+        "threshold_mm": 0.2,
+        "changed_mm2": 22.920000000000005,
+        "same_support_mm2": 5031.760000000001,
+        "newly_observed_mm2": 7.240000000000001,
+        "newly_missing_mm2": 3.2000000000000006,
+        "outside_mm2": 0.0
+      },
+      "candidate_us": 1000.0,
+      "cancelled": true,
+      "precision": {
+        "baseline_cm3": 272.3940573767464,
+        "p1_cm3": 271.72597635199327,
+        "truth": 271.5567517751881,
+        "method": "P1 · 径向",
+        "compute": {
+          "echo": "cpu",
+          "neighbors": "cpu",
+          "surface": "cpu",
+          "cpu_echo_index": "grid",
+          "cpu_neighbors_index": "grid",
+          "cpu_surface_index": "grid",
+          "surface_grid": "implicit",
+          "mesh": "streamed"
+        },
+        "changed": 658
+      },
+      "unchanged": true,
+      "seconds": 32.765,
+      "mode": "cpu"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "checked": [
+    {
+      "sample": 0,
+      "row": 250,
+      "mode": "webgl2",
+      "rows_checked": 442,
+      "exact_numeric_values": 1326,
+      "all_cells_roundtripped": true
+    },
+    {
+      "sample": 6,
+      "row": 300,
+      "mode": "webgl2",
+      "rows_checked": 441,
+      "exact_numeric_values": 1307,
+      "all_cells_roundtripped": true
+    },
+    {
+      "sample": 10,
+      "row": 248,
+      "mode": "webgl2",
+      "rows_checked": 472,
+      "exact_numeric_values": 1416,
+      "all_cells_roundtripped": true
+    }
+  ],
+  "errors": [],
+  "remote": [],
+  "physical_io": false
+}
