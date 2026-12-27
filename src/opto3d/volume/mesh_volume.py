@@ -1,6 +1,7 @@
 """Closed oriented surface on measured cells, including inner walls of through holes."""
 
 import numpy as np
+from opto3d.utils import metric_kernel
 from .heightmap import heightmap
 
 
@@ -75,6 +76,12 @@ def signed_volume(vertices, faces):
     return float(total)
 
 
-def mesh_volume(points, *, pitch=0.18, **options):
+def mesh_volume(points, *, pitch=0.18, compute=None, **options):
     # Reconstruct on its own lattice rather than reusing the primary integral.
-    return signed_volume(*closed_surface(heightmap(points, pitch=pitch, **options)))
+    grid = heightmap(points, pitch=pitch, **options)
+    streamed = metric_kernel.tetrahedra(grid)
+    if compute is not None:
+        compute["mesh"] = "explicit" if streamed is None else "streamed"
+    if streamed is not None:
+        return streamed
+    return signed_volume(*closed_surface(grid))

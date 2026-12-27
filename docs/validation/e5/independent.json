@@ -1,0 +1,285 @@
+{
+  "synthetic": true,
+  "physical_io": false,
+  "checks": [
+    {
+      "phase_deg": 0.0,
+      "seed": 61125,
+      "step_deg": 0.5,
+      "method": "Bilinear arc-length deposition, isotropic variable PSF, textured background",
+      "measurements": [
+        {
+          "case": "block",
+          "truth_mm3": 232209.6085,
+          "errors_pct": [
+            0.07089403677495998,
+            0.06268488136149664,
+            0.057083731665907855
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "disc",
+          "truth_mm3": 259027.75119084152,
+          "errors_pct": [
+            0.14062921863757794,
+            0.1393540756204681,
+            0.13121905062103423
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "recesses",
+          "truth_mm3": 299019.3058144469,
+          "errors_pct": [
+            0.08524459088321557,
+            0.07544759249100697,
+            0.09389694155781392
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "annulus",
+          "truth_mm3": 395003.10729401,
+          "errors_pct": [
+            0.17440619233328736,
+            0.1257386992737919,
+            0.15706385390290567
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "ellipse",
+          "truth_mm3": 271556.7517751881,
+          "errors_pct": [
+            0.30833540174743934,
+            0.31403769958824324,
+            0.3045273338023957
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        }
+      ]
+    },
+    {
+      "phase_deg": 17.75,
+      "seed": 78003,
+      "step_deg": 0.5,
+      "method": "Bilinear arc-length deposition, isotropic variable PSF, textured background",
+      "measurements": [
+        {
+          "case": "block",
+          "truth_mm3": 232209.6085,
+          "errors_pct": [
+            0.06661026956644722,
+            0.063810673154574,
+            0.07366708741003425
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "disc",
+          "truth_mm3": 259027.75119084152,
+          "errors_pct": [
+            0.12883620301162857,
+            0.1444042498483622,
+            0.13910236517427066
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "recesses",
+          "truth_mm3": 299019.3058144469,
+          "errors_pct": [
+            0.07954680368169598,
+            0.08153666673187399,
+            0.08323263660163782
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "annulus",
+          "truth_mm3": 395003.10729401,
+          "errors_pct": [
+            0.15979258684546416,
+            0.12935027956793022,
+            0.14486474019688167
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "ellipse",
+          "truth_mm3": 271556.7517751881,
+          "errors_pct": [
+            0.3231009065771673,
+            0.313882964974721,
+            0.3334793003255676
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        }
+      ]
+    },
+    {
+      "phase_deg": 48.125,
+      "seed": 120527,
+      "step_deg": 0.5,
+      "method": "Bilinear arc-length deposition, isotropic variable PSF, textured background",
+      "measurements": [
+        {
+          "case": "block",
+          "truth_mm3": 232209.6085,
+          "errors_pct": [
+            0.07676184296969701,
+            0.06681941387134405,
+            0.057639319035418524
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "disc",
+          "truth_mm3": 259027.75119084152,
+          "errors_pct": [
+            0.11626040870964527,
+            0.12199080715113997,
+            0.1283102910347944
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "recesses",
+          "truth_mm3": 299019.3058144469,
+          "errors_pct": [
+            0.09835163203402164,
+            0.08759052763600561,
+            0.08832922799308918
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "annulus",
+          "truth_mm3": 395003.10729401,
+          "errors_pct": [
+            0.1738740925276705,
+            0.1549151805743998,
+            0.16723835618766003
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        },
+        {
+          "case": "ellipse",
+          "truth_mm3": 271556.7517751881,
+          "errors_pct": [
+            0.323614432631647,
+            0.3290675498958784,
+            0.31459185571438564
+          ],
+          "warnings": [],
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "mesh": "streamed"
+          }
+        }
+      ]
+    }
+  ]
+}

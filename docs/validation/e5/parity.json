@@ -1,0 +1,540 @@
+{
+  "synthetic": true,
+  "physical_io": false,
+  "checks": [
+    {
+      "name": "A_cylinder",
+      "step": 0.5,
+      "cut": false,
+      "exact": true,
+      "cpu": {
+        "echo": "cpu",
+        "neighbors": "cpu",
+        "surface": "cpu",
+        "cpu_echo_index": "grid",
+        "cpu_neighbors_index": "grid",
+        "cpu_surface_index": "grid",
+        "mesh": "streamed"
+      },
+      "cuda": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "common": {
+        "count": 1252800,
+        "ordered_xyz_float64": "ca937ca71a6067ebf3b8a6fb1f5c72432a51d56e40879a86470094d9a5fb9f1c",
+        "height_float64": "de745a067b92b891e54906a03d8de2572c07cf6c557d1c100532243fd0e2958b",
+        "missing_mask": "9ccdcb7aac149efebe571faa6eaeee45b40f4da9d119cd257cc590cb5d417023",
+        "missing_fraction": 0.0,
+        "volumes_mm3": [
+          326898.8602798631,
+          326975.05314631993,
+          326950.59170360025
+        ],
+        "agreement": {
+          "channels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "common_body_cells": 7704,
+          "paired_tangent_cells": 7476,
+          "observed_body_cells": [
+            7904,
+            7985
+          ],
+          "common_plate_cells": 31919,
+          "supported_body_cells": [
+            7756,
+            7772
+          ],
+          "bias_mm": 0.0011290953859983688,
+          "median_abs_mm": 0.0015191796709785876,
+          "p95_abs_mm": 0.004206154387419758,
+          "over_half_mm_fraction": 0.0,
+          "plate_medians_mm": [
+            0.0031306026265324467,
+            -0.002858368812597619
+          ]
+        },
+        "review": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 7704,
+            "discrepant_cells": 0,
+            "median_mm": 0.0011290953859983688,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 7756,
+              "discrepant_cells": 0,
+              "median_mm": 2.5091915776865867e-07,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 7772,
+              "discrepant_cells": 0,
+              "median_mm": -1.3777558581686414e-06,
+              "regions": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "B_pockets",
+      "step": 0.5,
+      "cut": false,
+      "exact": true,
+      "cpu": {
+        "echo": "cpu",
+        "neighbors": "cpu",
+        "surface": "cpu",
+        "cpu_echo_index": "grid",
+        "cpu_neighbors_index": "grid",
+        "cpu_surface_index": "grid",
+        "mesh": "streamed"
+      },
+      "cuda": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "common": {
+        "count": 1296573,
+        "ordered_xyz_float64": "1bf039f0701d8a26d27d0f5c5dee540de634bc588f5b0d98dcca04caa3366e9d",
+        "height_float64": "1df8fa61b4079bdca6f4cb41e5251253f8b2210a97e3eb2bcdc824731107e71a",
+        "missing_mask": "9ccdcb7aac149efebe571faa6eaeee45b40f4da9d119cd257cc590cb5d417023",
+        "missing_fraction": 0.0,
+        "volumes_mm3": [
+          446171.0862602064,
+          446257.3127950826,
+          446162.9247051317
+        ],
+        "agreement": {
+          "channels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "common_body_cells": 9793,
+          "paired_tangent_cells": 9232,
+          "observed_body_cells": [
+            10000,
+            10000
+          ],
+          "common_plate_cells": 29936,
+          "supported_body_cells": [
+            9853,
+            9848
+          ],
+          "bias_mm": 0.0010092735027313893,
+          "median_abs_mm": 0.0014335422620632698,
+          "p95_abs_mm": 0.0038423329580808737,
+          "over_half_mm_fraction": 0.0,
+          "plate_medians_mm": [
+            0.00317503227808645,
+            -0.002919247290538941
+          ]
+        },
+        "review": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 9793,
+            "discrepant_cells": 0,
+            "median_mm": 0.0010092735027313893,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 9828,
+              "discrepant_cells": 0,
+              "median_mm": -6.640547669960821e-08,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 9814,
+              "discrepant_cells": 0,
+              "median_mm": -1.5464498388277445e-05,
+              "regions": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "C_freeform",
+      "step": 0.5,
+      "cut": false,
+      "exact": true,
+      "cpu": {
+        "echo": "cpu",
+        "neighbors": "cpu",
+        "surface": "cpu",
+        "cpu_echo_index": "grid",
+        "cpu_neighbors_index": "grid",
+        "cpu_surface_index": "grid",
+        "mesh": "streamed"
+      },
+      "cuda": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "common": {
+        "count": 1254720,
+        "ordered_xyz_float64": "62595158683099d48466e05fd22081fab66a323e3988e7626a643ddc2942fa79",
+        "height_float64": "6e864626e1552af88a7a791777e4dbc1dacd8c99eeacb5a8b5dbffdda02f215b",
+        "missing_mask": "9ccdcb7aac149efebe571faa6eaeee45b40f4da9d119cd257cc590cb5d417023",
+        "missing_fraction": 0.0,
+        "volumes_mm3": [
+          319647.1344632874,
+          319618.5057129327,
+          319644.92348934937
+        ],
+        "agreement": {
+          "channels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "common_body_cells": 8660,
+          "paired_tangent_cells": 8575,
+          "observed_body_cells": [
+            9205,
+            9214
+          ],
+          "common_plate_cells": 30615,
+          "supported_body_cells": [
+            8740,
+            8701
+          ],
+          "bias_mm": 0.0045093359926475785,
+          "median_abs_mm": 0.005041649518588542,
+          "p95_abs_mm": 0.019157585118408687,
+          "over_half_mm_fraction": 0.0,
+          "plate_medians_mm": [
+            0.00314619037411917,
+            -0.0029199502583838457
+          ]
+        },
+        "review": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 8660,
+            "discrepant_cells": 0,
+            "median_mm": 0.0045093359926475785,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 8672,
+              "discrepant_cells": 0,
+              "median_mm": 0.0004750740576460978,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 8635,
+              "discrepant_cells": 0,
+              "median_mm": -0.002978975547710775,
+              "regions": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "B_through_unknown",
+      "step": 0.25,
+      "cut": true,
+      "exact": true,
+      "cpu": {
+        "echo": "cpu",
+        "neighbors": "cpu",
+        "surface": "cpu",
+        "cpu_echo_index": "grid",
+        "cpu_neighbors_index": "grid",
+        "cpu_surface_index": "grid",
+        "mesh": "streamed"
+      },
+      "cuda": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "common": {
+        "count": 1710465,
+        "ordered_xyz_float64": "76b4cadabdbd23b3f78077441e7bce0d726fcc4409fd0442b786c0ce9908f542",
+        "height_float64": "55b2dccf99db7da5e07c52508e74244179d915fb74870ebd18735448dca7b2e1",
+        "missing_mask": "af2aa75895385ed0f95549da8829cc92ddcbf9ef823f562b943e22e1560a9f65",
+        "missing_fraction": 0.0044909332654389095,
+        "volumes_mm3": [
+          321701.9455029648,
+          321706.4211712526,
+          321692.5027725489
+        ],
+        "agreement": {
+          "channels": [
+            "A",
+            "B"
+          ],
+          "cell_mm": 0.8,
+          "common_body_cells": 8941,
+          "paired_tangent_cells": 8575,
+          "observed_body_cells": [
+            9387,
+            9390
+          ],
+          "common_plate_cells": 8448,
+          "supported_body_cells": [
+            8954,
+            8954
+          ],
+          "bias_mm": -0.00011913948711850253,
+          "median_abs_mm": 0.0006313891640203906,
+          "p95_abs_mm": 0.0019652032009176423,
+          "over_half_mm_fraction": 0.0,
+          "plate_medians_mm": [
+            0.0005378701210205169,
+            0.00037829551831677444
+          ]
+        },
+        "review": {
+          "labels": [
+            "A",
+            "B"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 8941,
+            "discrepant_cells": 0,
+            "median_mm": -0.00011913948711850253,
+            "regions": []
+          },
+          "half_turns": {
+            "A": {
+              "stable_cells": 8954,
+              "discrepant_cells": 0,
+              "median_mm": 0.00010918165258751264,
+              "regions": []
+            },
+            "B": {
+              "stable_cells": 8954,
+              "discrepant_cells": 0,
+              "median_mm": 3.278405802434057e-05,
+              "regions": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "B_pockets_unknown",
+      "step": 0.5,
+      "cut": true,
+      "exact": true,
+      "cpu": {
+        "echo": "cpu",
+        "neighbors": "cpu",
+        "surface": "cpu",
+        "cpu_echo_index": "grid",
+        "cpu_neighbors_index": "grid",
+        "cpu_surface_index": "grid",
+        "mesh": "streamed"
+      },
+      "cuda": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "common": {
+        "count": 835364,
+        "ordered_xyz_float64": "f11722d2ae3a18932c1df568137afe4b3278e1e81c3312aa10af68f5748a3978",
+        "height_float64": "f3dd6f372d3398f8ce58396146b13c6663620ba976dd8b1a90c4e71b5305a11a",
+        "missing_mask": "f76e2f5205f75b6c9a963112de7295bca1bbaa046e5986ff48d05ff591b0e00d",
+        "missing_fraction": 0.004604090639056268,
+        "volumes_mm3": [
+          442407.34664881206,
+          442391.6245131516,
+          442441.68397490977
+        ],
+        "agreement": {
+          "channels": [
+            "A",
+            "B"
+          ],
+          "cell_mm": 0.8,
+          "common_body_cells": 9789,
+          "paired_tangent_cells": 9192,
+          "observed_body_cells": [
+            10001,
+            10001
+          ],
+          "common_plate_cells": 7758,
+          "supported_body_cells": [
+            9867,
+            9880
+          ],
+          "bias_mm": -0.0001732898591058074,
+          "median_abs_mm": 0.0008311497439308368,
+          "p95_abs_mm": 0.002643508799189931,
+          "over_half_mm_fraction": 0.0,
+          "plate_medians_mm": [
+            0.0005497435850819632,
+            0.00033819623376656874
+          ]
+        },
+        "review": {
+          "labels": [
+            "A",
+            "B"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 9789,
+            "discrepant_cells": 0,
+            "median_mm": -0.0001732898591058074,
+            "regions": []
+          },
+          "half_turns": {
+            "A": {
+              "stable_cells": 9611,
+              "discrepant_cells": 0,
+              "median_mm": -1.3631452214186127e-05,
+              "regions": []
+            },
+            "B": {
+              "stable_cells": 9617,
+              "discrepant_cells": 0,
+              "median_mm": -1.2864993783503034e-05,
+              "regions": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "C_freeform_unknown",
+      "step": 1.0,
+      "cut": true,
+      "exact": true,
+      "cpu": {
+        "echo": "cpu",
+        "neighbors": "cpu",
+        "surface": "cpu",
+        "cpu_echo_index": "grid",
+        "cpu_neighbors_index": "grid",
+        "cpu_surface_index": "grid",
+        "mesh": "streamed"
+      },
+      "cuda": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "common": {
+        "count": 427620,
+        "ordered_xyz_float64": "ec2662d02c59a59330c14a47823dfc9fbd7ab70d7dfe31d3c6427bb7badb41c8",
+        "height_float64": "38a95e2042bdcdaa5086fb2dbfcecc72a0fff6c13ca519ef4e407ea6f5e5dd78",
+        "missing_mask": "a26d14b6c8810df0b1181693cf936bd4cffb49cbda1962b7bc125f37af84c34a",
+        "missing_fraction": 0.004575801295651928,
+        "volumes_mm3": [
+          316827.752989533,
+          316817.2825910839,
+          316797.27985249384
+        ],
+        "agreement": {
+          "channels": [
+            "A",
+            "B"
+          ],
+          "cell_mm": 0.8,
+          "common_body_cells": 8833,
+          "paired_tangent_cells": 8615,
+          "observed_body_cells": [
+            9217,
+            9219
+          ],
+          "common_plate_cells": 8067,
+          "supported_body_cells": [
+            8869,
+            8865
+          ],
+          "bias_mm": -8.533285257783518e-05,
+          "median_abs_mm": 0.0014317077056560379,
+          "p95_abs_mm": 0.005082535183328216,
+          "over_half_mm_fraction": 0.0,
+          "plate_medians_mm": [
+            0.0005038100363758088,
+            0.00035348916491940194
+          ]
+        },
+        "review": {
+          "labels": [
+            "A",
+            "B"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 8833,
+            "discrepant_cells": 0,
+            "median_mm": -8.533285257783518e-05,
+            "regions": []
+          },
+          "half_turns": {
+            "A": {
+              "stable_cells": 8779,
+              "discrepant_cells": 0,
+              "median_mm": -0.0007740424946097478,
+              "regions": []
+            },
+            "B": {
+              "stable_cells": 8774,
+              "discrepant_cells": 0,
+              "median_mm": 0.0012374566172843415,
+              "regions": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

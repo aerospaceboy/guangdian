@@ -1,4 +1,4 @@
-"""Parse and validate a Blue Pill E2 Intel HEX offline. Does not open a probe."""
+"""Check E2 archives and the E5 USB compatibility image without opening a probe."""
 
 from __future__ import annotations
 
@@ -12,10 +12,10 @@ import struct
 BASE = 0x08000000
 LIMIT = BASE + 64 * 1024
 DEFAULT = Path(__file__).with_name("Opto3D_E2.hex")
+CURRENT = Path(__file__).with_name("Opto3D_E5_USB_NoSerial.hex")
 DESCRIPTOR = bytes.fromhex("1201 0002 0202 0040 8304 4057")
 COMMANDS = (
     b"OP3D-E2",
-    b"Opto3D E2 Scan",
     b"BOARD?",
     b"ECHO ",
     b"STAT?",
@@ -67,7 +67,7 @@ def parse_hex(source: bytes):
         or min(memory) != BASE
         or max(memory) + 1 != BASE + len(memory)
     ):
-        raise ValueError("Incomplete or non-contiguous E2 image")
+        raise ValueError("Incomplete or non-contiguous image")
     return bytes(memory[p] for p in range(BASE, BASE + len(memory))), start
 
 
@@ -86,9 +86,19 @@ def verify_bytes(source):
     if len({vector[k] for k in (1, 2, 3, 15, 36)}) != 5:
         raise ValueError("Expected distinct reset, fault, time and USB handlers")
     if binary.count(DESCRIPTOR) != 1 or any(s + b"\0" not in binary for s in COMMANDS):
-        raise ValueError("Missing E2 USB identity or commands")
+        raise ValueError("Missing USB identity or E2-compatible commands")
+    serial = binary[binary.index(DESCRIPTOR) + 16]
+    ids = [v for v in ("E2", "E5") if f"Opto3D {v} Scan\0".encode() in binary]
+    if len(ids) != 1:
+        raise ValueError("Expected a single supported product string")
+    revision = ids[0]
+    if revision == "E5" and (
+        serial or any(code + b"\0" not in binary for code in (b"LSTAT?", b"E5 READY", b"LASER"))
+    ):
+        raise ValueError("Invalid E5 serial descriptor or fault protocol")
     return dict(
-        revision="E2",
+        revision=revision,
+        usb_serial_index=serial,
         flash_address=f"0x{BASE:08X}",
         image_bytes=len(binary),
         free_flash_bytes=LIMIT - BASE - len(binary),
@@ -108,5 +118,5 @@ def verify(path=DEFAULT):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("image", nargs="?", type=Path, default=DEFAULT)
+    cli.add_argument("image", nargs="?", type=Path, default=CURRENT)
     print(json.dumps(verify(cli.parse_args().image), indent=2))

@@ -1,0 +1,138 @@
+{
+  "cycles": 4,
+  "reference_source_sha256": "e6d64cd3f9ea361e871ec6db9d05dce8fbee991b2c02903ebbfac3b80c2da7e5",
+  "camera_io": false,
+  "motor_io": false,
+  "real_3d_scan": false,
+  "seconds_per_three_replays": {
+    "E4_CPU": [
+      5.4983196,
+      5.5307817,
+      5.3100198,
+      5.5567447
+    ],
+    "E5_CPU": [
+      2.8422995,
+      2.8237874,
+      2.7877406000000002,
+      2.7773149000000004
+    ],
+    "E4_CUDA": [
+      2.8769471,
+      2.9716443000000003,
+      2.7880861,
+      2.8141243000000005
+    ],
+    "E5_CUDA": [
+      2.0320613000000005,
+      2.095673,
+      2.0646904,
+      2.0398048
+    ]
+  },
+  "median_seconds": {
+    "E4_CPU": 5.51455065,
+    "E5_CPU": 2.805764,
+    "E4_CUDA": 2.8455357,
+    "E5_CUDA": 2.0522476000000003
+  },
+  "median_stages_s": {
+    "E4_CPU": {
+      "profiles": 1.0882345,
+      "echo": 1.0657565,
+      "outliers": 1.345899,
+      "grid": 0.704504,
+      "slice": 0.3871215,
+      "mesh": 0.7797885,
+      "export": 0.11458399999999999
+    },
+    "E5_CPU": {
+      "profiles": 0.7731115,
+      "echo": 0.27041550000000003,
+      "outliers": 0.719386,
+      "grid": 0.3311905,
+      "slice": 0.3413815,
+      "mesh": 0.241679,
+      "export": 0.1189505
+    },
+    "E4_CUDA": {
+      "profiles": 1.0786205,
+      "echo": 0.0988165,
+      "outliers": 0.30402,
+      "grid": 0.252557,
+      "slice": 0.40121,
+      "mesh": 0.612757,
+      "export": 0.10169500000000001
+    },
+    "E5_CUDA": {
+      "profiles": 0.7256675,
+      "echo": 0.096196,
+      "outliers": 0.28930500000000003,
+      "grid": 0.2447745,
+      "slice": 0.38966049999999997,
+      "mesh": 0.19417600000000002,
+      "export": 0.10204150000000001
+    }
+  },
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "max_mesh_delta_mm3": 5.541369318962097e-08,
+  "height_and_slices_exact": true,
+  "profiles": [
+    "ea0cca68e70305d5fdfa720fbee68ca71bbaf12296af592a51c896d026d22387",
+    "0b1db7fa72f966585564b1b7ba1b30230558f68aafa8cb18d3e97ce1905a696e",
+    "e44d74ff70cf7a8bc3da3b1911ae086fe782c07a56f5a89fe862bb6e532f08dd"
+  ],
+  "image_proofs_exact": true,
+  "real_stripes": [
+    {
+      "us": 1000,
+      "points": 142,
+      "median_ms": {
+        "E4_CPU": 2.79295,
+        "E5_CPU": 2.8181000000000003,
+        "E4_CUDA": 2.81365,
+        "E5_CUDA": 2.8331
+      }
+    },
+    {
+      "us": 2000,
+      "points": 1003,
+      "median_ms": {
+        "E4_CPU": 2.9963499999999996,
+        "E5_CPU": 2.9151499999999997,
+        "E4_CUDA": 2.9105499999999997,
+        "E5_CUDA": 2.98265
+      }
+    },
+    {
+      "us": 5000,
+      "points": 1024,
+      "median_ms": {
+        "E4_CPU": 2.92365,
+        "E5_CPU": 2.9589,
+        "E4_CUDA": 2.91275,
+        "E5_CUDA": 2.8788
+      }
+    },
+    {
+      "us": 10000,
+      "points": 998,
+      "median_ms": {
+        "E4_CPU": 2.96325,
+        "E5_CPU": 2.9286499999999998,
+        "E4_CUDA": 2.9421999999999997,
+        "E5_CUDA": 3.0413499999999996
+      }
+    },
+    {
+      "us": 20000,
+      "points": 1514,
+      "median_ms": {
+        "E4_CPU": 3.5579,
+        "E5_CPU": 3.5248999999999997,
+        "E4_CUDA": 3.6022999999999996,
+        "E5_CUDA": 3.7306999999999997
+      }
+    }
+  ]
+}

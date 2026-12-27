@@ -18,18 +18,15 @@ import zipfile
 from package_e2 import ROOT, sha
 from benchmark_e4 import write
 
-ACCEL = ("opto3d_pixels_v4.dll", "opto3d_spatial.ptx")
-
-
-def inspect(archive, dest):
+def inspect(archive, dest, version="E4"):
     with zipfile.ZipFile(archive) as z:
         if len(z.namelist()) != len(set(z.namelist())) or z.testzip() is not None:
             raise ValueError("Duplicate or damaged member")
         for path in z.namelist():
-            if not path.startswith("Opto3D-E4/") or ".." in Path(path).parts:
+            if not path.startswith(f"Opto3D-{version}/") or ".." in Path(path).parts:
                 raise ValueError("Unexpected release entry")
         z.extractall(dest)
-    base = dest / "Opto3D-E4"
+    base = dest / f"Opto3D-{version}"
     entries = (base / "SHA256SUMS.txt").read_text("utf8").splitlines()
     hashes = {}
     for line in entries:
@@ -51,9 +48,9 @@ def inspect(archive, dest):
     return base, software
 
 
-def run(archive, out, previous):
-    with TemporaryDirectory(prefix="e4_source_test_") as folder:
-        base, software = inspect(archive, Path(folder) / "三维 软件")
+def run(archive, out, previous, version="E4"):
+    with TemporaryDirectory(prefix="opto_source_test_") as folder:
+        base, software = inspect(archive, Path(folder) / "三维 软件", version)
         if previous:
             if software != json.loads(previous.read_text("utf8"))["tested_files"]:
                 raise ValueError("The software inputs changed since the clean build")
@@ -66,7 +63,7 @@ def run(archive, out, previous):
             PYTHONUTF8="1",
             PIP_NO_INDEX="1",
         )
-        for k in ("OPTO3D_COMPUTE", "OPTO3D_DISABLE_CUDA", "OPTO3D_DISABLE_NATIVE"):
+        for k in ("OPTO3D_COMPUTE", "OPTO3D_DISABLE_CUDA", "OPTO3D_DISABLE_NATIVE", "OPTO3D_DISABLE_METRICS"):
             env.pop(k, None)
 
         def invoke(*args):
@@ -80,10 +77,17 @@ def run(archive, out, previous):
 
         invoke("scripts/build_optics.py")
         invoke("scripts/build_cuda.py")
-        hashes = {k: sha(base / "build/optics" / k) for k in ACCEL}
+        kernels = (f"opto3d_pixels_v{version[1:]}.dll", "opto3d_spatial.ptx")
+        hashes = {k: sha(base / "build/optics" / k) for k in kernels}
         for k, digest in hashes.items():
-            if digest != sha(ROOT / "dist/E4/Opto3D/_internal" / k):
+            if digest != sha(ROOT / "dist" / version / "Opto3D/_internal" / k):
                 raise ValueError(f"Not the same release module: {k}")
+        if version == "E5":
+            image = base / "firmware/bluepill/Opto3D_E5_USB_NoSerial.hex"
+            expected = sha(image)
+            invoke("firmware/bluepill/build.py")
+            if sha(image) != expected:
+                raise ValueError("The firmware rebuilt from the source archive differs")
         invoke("scripts/verify_offline.py", "--software-only", "--evidence", out)
         report = ET.parse(out / "pytest.xml").getroot().find("testsuite")
         counts = {k: int(report.attrib[k]) for k in ("tests", "errors", "failures", "skipped")}
@@ -105,9 +109,11 @@ def run(archive, out, previous):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--archive", type=Path, default=ROOT / "dist/Opto3D_E4_source.zip")
+    p.add_argument("--version", choices=("E4", "E5"), default="E4")
+    p.add_argument("--archive", type=Path)
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--out", type=Path)
     group.add_argument("--match", type=Path)
     args = p.parse_args()
-    run(args.archive.resolve(), args.out.resolve() if args.out else None, args.match)
+    archive = args.archive or ROOT / f"dist/Opto3D_{args.version}_source.zip"
+    run(archive.resolve(), args.out.resolve() if args.out else None, args.match, args.version)

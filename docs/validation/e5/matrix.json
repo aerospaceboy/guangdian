@@ -1,0 +1,647 @@
+{
+  "synthetic": true,
+  "hardware": false,
+  "frames": 39960,
+  "pulses": 244800,
+  "runs": [
+    {
+      "run": "offset",
+      "case": "A_cylinder",
+      "stress": "offset",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "truth_mm3": 326725.6359733385,
+      "volumes_mm3": [
+        326303.4854769769,
+        326319.5446539796,
+        326314.2326486061
+      ],
+      "errors_pct": [
+        -0.12920641966278623,
+        -0.12429123235130346,
+        -0.1259170629530737
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1251360,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 18.633904699992854,
+      "replay_s": 1.394294,
+      "missing_fraction": 0.0,
+      "warnings": [
+        "双光共同表面的中位高差 +0.362 mm，复查光平面与装夹",
+        "空盘附近回波偏离基准面，请清理盘面并复核转轴标定"
+      ],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "free",
+      "case": "C_freeform",
+      "stress": "none",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "truth_mm3": 319484.264906814,
+      "volumes_mm3": [
+        319719.5590301294,
+        319661.4327289979,
+        319688.6737603965
+      ],
+      "errors_pct": [
+        0.07364811014529682,
+        0.05545431861428973,
+        0.06398088295276327
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1254751,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 16.64426749999984,
+      "replay_s": 1.205383,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "through",
+      "case": "B_through",
+      "stress": "none",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "truth_mm3": 323458.3796136051,
+      "volumes_mm3": [
+        323490.5292113488,
+        323474.1421175988,
+        323404.5270114356
+      ],
+      "errors_pct": [
+        0.009939330612529496,
+        0.004873116600823124,
+        -0.016649005115842996
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1261564,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 16.10939560001134,
+      "replay_s": 1.249587,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "gauge",
+      "case": "X02_HoleSlotGauge",
+      "stress": "none",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "truth_mm3": 598793.643621596,
+      "volumes_mm3": [
+        599216.6192623066,
+        599127.9028201433,
+        599150.9238960434
+      ],
+      "errors_pct": [
+        0.07063796438324665,
+        0.05582210200589799,
+        0.05966667787027369
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1021473,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 16.609181600011652,
+      "replay_s": 1.093553,
+      "missing_fraction": 0.0002845196177062374,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "overhang",
+      "case": "X03_FreeformTest",
+      "stress": "none",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "npz",
+      "truth_mm3": 395202.9310436352,
+      "volumes_mm3": [
+        391707.17910872743,
+        391648.9517620573,
+        391728.6260463491
+      ],
+      "errors_pct": [
+        -0.8845460547765471,
+        -0.8992795858554614,
+        -0.8791192383394653
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 877065,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 15.437005099985981,
+      "replay_s": 1.003771,
+      "missing_fraction": 0.003896818410462777,
+      "warnings": [
+        "缺测超过测量区域的 0.2%，检查暗部、遮挡及曝光",
+        "工件内部有 1 处连续缺测，最大区域 95.7 mm²，请复核台面 (1.1, -0.0) mm 附近",
+        "X03 存在局部倒扣，单高度场无法测到悬空区，仅供遮挡复核"
+      ],
+      "replay_identical": true,
+      "unobserved_regions": [
+        {
+          "cells": 2392,
+          "area_mm2": 95.68000000000002,
+          "center_xy_mm": [
+            1.126003344481603,
+            -0.009782608695644512
+          ],
+          "bounds_xy_mm": [
+            -4.0,
+            -8.799999999999997,
+            5.599999999999994,
+            8.799999999999997
+          ]
+        }
+      ]
+    },
+    {
+      "run": "cube",
+      "case": "A_cube",
+      "stress": "none",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "npz",
+      "truth_mm3": 512000,
+      "volumes_mm3": [
+        512177.7622079362,
+        512418.91062529694,
+        512343.3632974531
+      ],
+      "errors_pct": [
+        0.03471918123754136,
+        0.08181848150330406,
+        0.06706314403379654
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1276864,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 17.33205120000639,
+      "replay_s": 1.294649,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "disc",
+      "case": "A_cylinder",
+      "stress": "none",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "truth_mm3": 326725.6359733385,
+      "volumes_mm3": [
+        326771.1815094713,
+        326787.4379884844,
+        326783.65577370493
+      ],
+      "errors_pct": [
+        0.013939994637124364,
+        0.018915569622124373,
+        0.017757957741393327
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1252800,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 15.760298700013664,
+      "replay_s": 1.292113,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "cone",
+      "case": "A_cone",
+      "stress": "none",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "truth_mm3": 190851.7537055799,
+      "volumes_mm3": [
+        190874.17674263072,
+        190872.98870969474,
+        190873.36629333382
+      ],
+      "errors_pct": [
+        0.011748929006660802,
+        0.011126439082964623,
+        0.011324280408375742
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1449360,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 16.56943170001614,
+      "replay_s": 1.7349,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "pockets",
+      "case": "B_pockets",
+      "stress": "none",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "npz",
+      "truth_mm3": 445991.4270661779,
+      "volumes_mm3": [
+        446161.41673554113,
+        446243.8081386854,
+        446137.83145339583
+      ],
+      "errors_pct": [
+        0.038115008281991436,
+        0.0565887721581948,
+        0.03282672677835663
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1296577,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 16.236965099989902,
+      "replay_s": 1.318339,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "noise",
+      "case": "C_freeform",
+      "stress": "noise",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "npz",
+      "truth_mm3": 319484.264906814,
+      "volumes_mm3": [
+        319710.9303110684,
+        319663.1675619905,
+        319688.44642861356
+      ],
+      "errors_pct": [
+        0.07094728259013916,
+        0.055997329079326974,
+        0.06390972709067189
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1254937,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 35.71646550000878,
+      "replay_s": 1.302549,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "glare",
+      "case": "B_pockets",
+      "stress": "glare",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "truth_mm3": 445991.4270661779,
+      "volumes_mm3": [
+        446215.60287882516,
+        446239.59875621175,
+        446164.26519249915
+      ],
+      "errors_pct": [
+        0.05026460130006516,
+        0.05564494628660377,
+        0.03875368803796242
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1296642,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 18.27702439998393,
+      "replay_s": 1.525179,
+      "missing_fraction": 0.0,
+      "warnings": [
+        "左光条饱和，检查 60.5° 附近曝光和反射"
+      ],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "shadow",
+      "case": "A_cylinder",
+      "stress": "dark_patch",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "truth_mm3": 326725.6359733385,
+      "volumes_mm3": [
+        316499.52102739515,
+        316514.8918274703,
+        316496.4673748721
+      ],
+      "errors_pct": [
+        -3.1298783505246064,
+        -3.125173852810692,
+        -3.1308129733967682
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1229147,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 16.267543499998283,
+      "replay_s": 1.140631,
+      "missing_fraction": 0.006216989436619719,
+      "warnings": [
+        "缺测超过测量区域的 0.2%，检查暗部、遮挡及曝光",
+        "工件内部有 1 处连续缺测，最大区域 158.2 mm²，请复核台面 (13.9, -5.0) mm 附近"
+      ],
+      "replay_identical": true,
+      "unobserved_regions": [
+        {
+          "cells": 3955,
+          "area_mm2": 158.20000000000002,
+          "center_xy_mm": [
+            13.92128950695323,
+            -4.955979772439946
+          ],
+          "bounds_xy_mm": [
+            6.799999999999997,
+            -12.0,
+            21.200000000000003,
+            2.200000000000003
+          ]
+        }
+      ]
+    },
+    {
+      "run": "csv",
+      "case": "B_pockets",
+      "stress": "none",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "csv",
+      "truth_mm3": 445991.4270661779,
+      "volumes_mm3": [
+        446161.41673554113,
+        446243.8081386854,
+        446137.83145339583
+      ],
+      "errors_pct": [
+        0.038115008281991436,
+        0.0565887721581948,
+        0.03282672677835663
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1296577,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 28.0703940000094,
+      "replay_s": 2.828508,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "preview",
+      "case": "A_cone",
+      "stress": "none",
+      "step_deg": 1.0,
+      "direction": -1,
+      "format": "png",
+      "truth_mm3": 190851.7537055799,
+      "volumes_mm3": [
+        190877.47327807132,
+        190877.7022722174,
+        190877.49436855482
+      ],
+      "errors_pct": [
+        0.01347620443199471,
+        0.013596189782738577,
+        0.013487255147071053
+      ],
+      "frames": 1080,
+      "pulses": 14400,
+      "points": 726120,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 17.84346839998034,
+      "replay_s": 7.4528,
+      "missing_fraction": 0.0,
+      "warnings": [
+        "1° 仅供预览，请改用 0.5° 或 0.25° 复测"
+      ],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "dense",
+      "case": "B_pockets",
+      "stress": "none",
+      "step_deg": 0.25,
+      "direction": 1,
+      "format": "npz",
+      "truth_mm3": 445991.4270661779,
+      "volumes_mm3": [
+        445954.0752001899,
+        446411.1994315969,
+        445875.95015230105
+      ],
+      "errors_pct": [
+        -0.008375018827988523,
+        0.09412117362441741,
+        -0.025892182420739207
+      ],
+      "frames": 4320,
+      "pulses": 14400,
+      "points": 2587917,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 30.74101250001695,
+      "replay_s": 2.390348,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "dense_free",
+      "case": "C_freeform",
+      "stress": "none",
+      "step_deg": 0.25,
+      "direction": -1,
+      "format": "npz",
+      "truth_mm3": 319484.264906814,
+      "volumes_mm3": [
+        319763.52107811416,
+        319761.5225653688,
+        319711.2322864561
+      ],
+      "errors_pct": [
+        0.08740842726062681,
+        0.08678288385679522,
+        0.07104180223345136
+      ],
+      "frames": 4320,
+      "pulses": 14400,
+      "points": 2505913,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 29.33975789998658,
+      "replay_s": 2.201691,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    },
+    {
+      "run": "bmp",
+      "case": "B_through",
+      "stress": "none",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "bmp",
+      "truth_mm3": 323458.3796136051,
+      "volumes_mm3": [
+        323490.5272564079,
+        323474.1364406395,
+        323404.52427261055
+      ],
+      "errors_pct": [
+        0.009938726225366956,
+        0.004871361518987705,
+        -0.016649851847672092
+      ],
+      "frames": 2160,
+      "pulses": 14400,
+      "points": 1261564,
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "mesh": "streamed"
+      },
+      "seconds": 286.22835349998786,
+      "replay_s": 258.274308,
+      "missing_fraction": 0.0,
+      "warnings": [],
+      "replay_identical": true,
+      "unobserved_regions": []
+    }
+  ]
+}

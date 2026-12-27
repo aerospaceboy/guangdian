@@ -71,14 +71,15 @@ class Bench:
             if op == "board":
                 tag = "模拟通信" if simulated else "裸板 USB 通信"
                 return BenchResult(
-                    f"{tag}验证通过 · E2 · 5/5 次应答一致 · 中位 {link['median_ms']:.2f} ms", link
+                    f"{tag}验证通过 · E2 协议 · 5/5 次应答一致 · 中位 {link['median_ms']:.2f} ms", link
                 )
             ctl.identify()
+            link["firmware"] = ctl.check_laser_status()
             link["millivolts"] = ctl.mv
             state = ctl.probe_drive()
             if op == "motor_status":
                 return BenchResult(
-                    prefix + f"电机端约 {ctl.mv/1000:.2f} V · {state} · 仅查询，未转动", link
+                    prefix + f"固件 {ctl.revision} · 电机端约 {ctl.mv/1000:.2f} V · {state} · 仅查询，未转动", link
                 )
             if op == "jog":
                 deg = opts["jog_deg"]

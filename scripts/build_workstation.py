@@ -63,7 +63,7 @@ def build(out, *, cpu_only=False):
     if dest.exists():
         raise SystemExit(f"Choose a new --dist directory to keep existing data in {dest}")
     out.mkdir(exist_ok=True, parents=True)
-    cache = ROOT / "build" / "workstation_E4"
+    cache = ROOT / "build" / ("workstation_" + ALGORITHM_VERSION)
     cache.mkdir(parents=True, exist_ok=True)
     os.environ["PYINSTALLER_CONFIG_DIR"] = str(cache / "pyi")
     kernel = build_pixels(cache / "pixels")
@@ -149,14 +149,16 @@ def build(out, *, cpu_only=False):
     shutil.copyfile(ROOT / rel, dest / rel)
     fw = ROOT / "firmware/bluepill"
     (dest / "firmware").mkdir()
-    image = fw / "Opto3D_E2_USB_NoSerial.hex"
+    image = fw / "Opto3D_E5_USB_NoSerial.hex"
     info = verify(image)
+    if info["revision"] != "E5" or info["usb_serial_index"] != 0:
+        raise RuntimeError("Only the E5 USB NoSerial image may enter this package")
     shutil.copyfile(image, dest / "firmware" / image.name)
     (dest / "firmware" / "image.json").write_text(
         json.dumps(info, indent=2) + "\n", encoding="utf8"
     )
     shutil.copytree(fw / "notices", dest / "firmware/notices")
-    doc = ROOT / "docs/E4_QUICKSTART.md"
+    doc = ROOT / "docs" / f"{ALGORITHM_VERSION}_QUICKSTART.md"
     if doc.is_file():
         shutil.copyfile(doc, dest / "快速开始.md")
         (dest / "使用说明.txt").write_text(
@@ -211,7 +213,7 @@ def build(out, *, cpu_only=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dist", type=Path, default=ROOT / "dist" / "E4")
+    parser.add_argument("--dist", type=Path, default=ROOT / "dist" / ALGORITHM_VERSION)
     parser.add_argument("--cpu-only", action="store_true", help="Build without NVRTC or CUDA")
     options = parser.parse_args()
     print(build(options.dist.resolve(), cpu_only=options.cpu_only))

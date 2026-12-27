@@ -1,0 +1,73 @@
+{
+  "synthetic": true,
+  "physical_io": false,
+  "reference_sha256": "b37e41dfeaec71c43d8276acc50a1710a9bf1c8d41265625a6e7a4182b460b87",
+  "cases": [
+    {
+      "case": "A_cylinder",
+      "ordered_full_cloud_equal": true,
+      "grid_and_missing_mask_equal": true,
+      "quality_equal": true,
+      "volumes_delta_mm3": [
+        0.0,
+        0.0,
+        4.3422915041446686e-08
+      ]
+    },
+    {
+      "case": "B_pockets",
+      "ordered_full_cloud_equal": true,
+      "grid_and_missing_mask_equal": true,
+      "quality_equal": true,
+      "volumes_delta_mm3": [
+        0.0,
+        0.0,
+        5.541369318962097e-08
+      ]
+    },
+    {
+      "case": "C_freeform",
+      "ordered_full_cloud_equal": true,
+      "grid_and_missing_mask_equal": true,
+      "quality_equal": true,
+      "volumes_delta_mm3": [
+        0.0,
+        0.0,
+        -3.3760443329811096e-09
+      ]
+    },
+    {
+      "case": "B_through_unknown",
+      "ordered_full_cloud_equal": true,
+      "grid_and_missing_mask_equal": true,
+      "quality_equal": true,
+      "volumes_delta_mm3": [
+        0.0,
+        0.0,
+        -5.180481821298599e-09
+      ]
+    },
+    {
+      "case": "B_pockets_unknown",
+      "ordered_full_cloud_equal": true,
+      "grid_and_missing_mask_equal": true,
+      "quality_equal": true,
+      "volumes_delta_mm3": [
+        0.0,
+        0.0,
+        3.1082890927791595e-08
+      ]
+    },
+    {
+      "case": "C_freeform_unknown",
+      "ordered_full_cloud_equal": true,
+      "grid_and_missing_mask_equal": true,
+      "quality_equal": true,
+      "volumes_delta_mm3": [
+        0.0,
+        0.0,
+        5.349284037947655e-08
+      ]
+    }
+  ]
+}

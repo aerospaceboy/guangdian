@@ -47,7 +47,7 @@ def measure(
         s = slice_integral(index, bounds=bounds, **opts)
         if checkpoint:
             checkpoint("mesh")
-        m = mesh_volume(index, pitch=pitch * 0.9, bounds=bounds, **opts)
+        m = mesh_volume(index, pitch=pitch * 0.9, bounds=bounds, compute=compute, **opts)
     return Measurement(
         h,
         s,

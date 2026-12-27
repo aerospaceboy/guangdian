@@ -38,9 +38,9 @@ def digest_array(a):
     return sha(np.ascontiguousarray(a).tobytes())
 
 
-def worker(src, mode, out):
+def worker(src, mode, out, *, samples=None):
     sys.path.insert(0, str(src / "src"))
-    os.environ["OPTO3D_COMPUTE"] = "cuda" if mode == "E4_CUDA" else "cpu"
+    os.environ["OPTO3D_COMPUTE"] = "cuda" if mode.endswith("_CUDA") else "cpu"
     import cv2
     import opto3d
     from opto3d.laser import (
@@ -100,7 +100,7 @@ def worker(src, mode, out):
         dark, a, b = sim.triplet(angle, key)
         time_image(key, lambda: extract_dual_centerlines(a, b, dark, settings))
     init = None
-    if mode == "E4_CUDA":
+    if mode.endswith("_CUDA"):
         from opto3d.utils.cuda_driver import get_driver
 
         t = perf_counter_ns()
@@ -108,7 +108,7 @@ def worker(src, mode, out):
         init = dict(name=driver.name, initialization_ms=(perf_counter_ns() - t) * 1e-6)
 
     full = []
-    for path in sorted((ROOT / "dist/E3/三件回放").glob("*/scan.csv")):
+    for path in sorted((samples or ROOT / "dist/E3/三件回放").glob("*/scan.csv")):
         archive_digest = sha((path.parent / "profiles.npz").read_bytes())
         t = perf_counter_ns()
         result = replay(path, path.parent / "calibration", save_cloud=False)
@@ -116,11 +116,11 @@ def worker(src, mode, out):
         r = result.report
         assert r["synthetic"] and r["replayed"] and not r["correction"]["applied"]
         assert r["positions"] == 720 and not r["warnings"]
-        if mode == "E4_CUDA":
+        if mode.endswith("_CUDA"):
             assert all(r["compute"][k] == "cuda" for k in ("echo", "neighbors", "surface")), r[
                 "compute"
             ]
-        if mode == "E4_CPU":
+        if mode.endswith("_CPU"):
             assert all(r["compute"][k] == "cpu" for k in ("echo", "neighbors", "surface"))
         full.append(
             dict(

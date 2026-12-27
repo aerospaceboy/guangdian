@@ -1,4 +1,4 @@
-"""Build the optional PC-only E4 acceleration library. No device calls or downloads."""
+"""Build the optional PC-only E5 image and geometry kernels."""
 
 from pathlib import Path
 import subprocess
@@ -7,7 +7,7 @@ import shutil
 import os
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "opto3d_pixels_v4.dll" if os.name == "nt" else "libopto3d_pixels_v4.so"
+NAME = "opto3d_pixels_v5.dll" if os.name == "nt" else "libopto3d_pixels_v5.so"
 
 
 def build(output=None):
@@ -34,6 +34,8 @@ def build(output=None):
             source.with_name("stripes.c"),
             source.with_name("sensor.c"),
             source.with_name("ridges.c"),
+            source.with_name("metrics.c"),
+            source.with_name("echo.c"),
         ]
         for src in sources:
             shutil.copyfile(src, Path(tmp) / src.name)

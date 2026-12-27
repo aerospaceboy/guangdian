@@ -134,7 +134,7 @@ def test_session(folder, step, case, sign, fmt, return_radius=None, stress="none
             ctl = Controller(port, Cancel())
             assert ctl.identify() == "E1"
             assert ctl.verify_link()["firmware"] == "E2"
-            assert ctl.revision == "E2"
+            assert ctl.check_laser_status() == "E5"
             ctl.probe_drive()
             assert port.total() == 0
             rec = record(camera, ctl, folder / "扫描", step=step, fmt=fmt, calibration=store)
@@ -143,7 +143,7 @@ def test_session(folder, step, case, sign, fmt, return_radius=None, stress="none
             assert port.log[:3] == ["ID?", "STAT?", "BOARD?"] and all(
                 cmd.startswith("ECHO ") for cmd in port.log[3:8]
             )
-            assert port.log[8:] == ["MOTOR?", "PULSES", f"START {int(4*step)}"] + [
+            assert port.log[8:] == ["LSTAT?", "MOTOR?", "PULSES", f"START {int(4*step)}"] + [
                 "A",
                 "OFF",
                 "B",

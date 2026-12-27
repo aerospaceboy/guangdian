@@ -1,4 +1,4 @@
-/* E2. Powered from the switched battery. Block USB VBUS at the host.
+/* E5. Powered from the switched battery. Block USB VBUS at the host.
    Never initiate a home operation or motion on power-up. */
 #include "main.h"
 #include "sequence.h"
@@ -16,8 +16,15 @@ static void motor_stop(void);
 static int exchange(const uint8_t *p,unsigned len);
 static void clear_uart(void);
 static int usb_connected(void){return usb.dev_state==USBD_STATE_CONFIGURED;}
+/* Rev F U2 has two open-drain flags wired together. On E1 this spare
+   input is unconnected, so its internal pull-up reads inactive. */
+static int laser_fault_pin(void){return (GPIOB->IDR&GPIO_PIN_14)==0;}
 static void gpio_off(void){GPIOB->BRR=GPIO_PIN_12|GPIO_PIN_13;}
-static void gpio_on(int left){GPIOB->BSRR=(left?GPIO_PIN_12:GPIO_PIN_13);}
+static void gpio_on(int left){
+    uint32_t on=left?GPIO_PIN_12:GPIO_PIN_13;
+    uint32_t off=left?GPIO_PIN_13:GPIO_PIN_12;
+    GPIOB->BSRR=(off<<16)|on;
+}
 #include "controller.h"
 
 void Error_Handler(void){
@@ -65,6 +72,9 @@ static void io(void) {
     pin.Pin = GPIO_PIN_2;
     HAL_GPIO_Init(GPIOA,&pin);
     pin.Mode = GPIO_MODE_INPUT;
+    pin.Pull = GPIO_PULLUP;
+    pin.Pin = GPIO_PIN_14;
+    HAL_GPIO_Init(GPIOB,&pin);
     pin.Pull = GPIO_NOPULL;
     pin.Pin = GPIO_PIN_3;
     HAL_GPIO_Init(GPIOA,&pin);

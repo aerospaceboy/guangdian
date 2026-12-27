@@ -119,7 +119,7 @@ def summary(r):
                 f"稳定对照格点 {part['stable_cells']}    局部异常 {len(part['regions'])} 处"
             )
     if r.get("review_map"):
-        lines.append("复核定位图中，橙框为双光不一致，白框为前后半圈不一致，红框为疑似多重回波。")
+        lines.append("橙框为双光不一致，白框为前后半圈不一致，红框为疑似多重回波，青框为内部缺测。")
     if r["correction"]["applied"]:
         lines.append(
             f"另列补偿值  {r['display_cm3']:.3f} cm³    系数  {r['correction']['factor']:.7f}"
@@ -159,9 +159,10 @@ def render_review(image, grid, review):
     """Keep the original heatmap intact. Image rows increase downward."""
     if not review:
         return None
-    layers = [(review["channels"], (0, 148, 255))]
-    layers.extend((r, (255, 255, 255)) for r in review["half_turns"].values())
+    layers = [(review.get("channels", {"regions": []}), (0, 148, 255))]
+    layers.extend((r, (255, 255, 255)) for r in review.get("half_turns", {}).values())
     layers.append(({"regions": review.get("secondary_echo", {}).values()}, (25, 35, 235)))
+    layers.append(({"regions": review.get("interior_gaps", [])}, (240, 240, 0)))
     annotated = None
     for check, color in layers:
         for region in check["regions"]:
@@ -279,6 +280,14 @@ def evaluate(
     warnings.extend(signal_notes(quality_stats))
     warnings.extend(agreement_notes(agreement, base_tol))
     warnings.extend(repeatability.notes(review, agreement))
+    gaps = repeatability.interior_gaps(grid)
+    if gaps:
+        review["interior_gaps"] = gaps
+        x, y = gaps[0]["center_xy_mm"]
+        warnings.append(
+            f"工件内部有 {len(gaps)} 处连续缺测，最大区域 {gaps[0]['area_mm2']:.1f} mm²，"
+            f"请复核台面 ({x:.1f}, {y:.1f}) mm 附近"
+        )
     if synthetic and ((extra or {}).get("case", source) == "X03_FreeformTest"):
         warnings.append("X03 存在局部倒扣，单高度场无法测到悬空区，仅供遮挡复核")
     data = dict(

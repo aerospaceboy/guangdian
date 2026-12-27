@@ -10,6 +10,44 @@ import numpy as np
 
 MIN_AREA_MM2 = 12.0
 DELTA_MM = 0.5
+GAP_AREA_MM2 = 4.0
+
+
+def interior_gaps(grid):
+    """Locate unobserved patches surrounded by raised material. Never fill them.
+
+    A measured zero is physical evidence (including a through hole). Exclude
+    missing cells that touch the platen or field edge from this local check.
+    They still contribute to the full missing-area bound.
+    """
+    z = grid.values
+    unknown = grid.domain & np.isnan(z)
+    if np.count_nonzero(unknown) * grid.pitch**2 < GAP_AREA_MM2:
+        return []
+    mask = unknown.astype(np.uint8)
+    kernel = np.ones((3, 3), np.uint8)
+    core = cv2.erode(mask, kernel, borderType=cv2.BORDER_CONSTANT, borderValue=0)
+    if not core.any():
+        return []
+    _, labels, stats, centers = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    outside = (~grid.domain | (z <= 0)).astype(np.uint8)
+    near = cv2.dilate(outside, kernel, borderType=cv2.BORDER_CONSTANT, borderValue=1)
+    candidates = np.setdiff1d(np.unique(labels[core != 0]), labels[unknown & (near != 0)])
+    result = []
+    for i in candidates:
+        x, y, w, h, n = map(int, stats[i])
+        area = n * grid.pitch**2
+        if area < GAP_AREA_MM2:
+            continue
+        start = np.array([grid.x[0], grid.y[0]])
+        bounds = np.array([x, y, x + w, y + h]) - 0.5
+        result.append(dict(
+            cells=n,
+            area_mm2=float(area),
+            center_xy_mm=(start + centers[i] * grid.pitch).tolist(),
+            bounds_xy_mm=(np.tile(start, 2) + bounds * grid.pitch).tolist(),
+        ))
+    return sorted(result, key=lambda r: -r["area_mm2"])
 
 
 def half_turn_cells(cell_ids, residual, mean, second):
@@ -23,10 +61,14 @@ def half_turn_cells(cell_ids, residual, mean, second):
     def sums(weights):
         return np.bincount(idx, weights=weights, minlength=count * 2).reshape(2, count)
 
-    n = sums(None)
+    return half_turn_stats(sums(None), sums(residual), sums(residual * residual), mean)
+
+
+def half_turn_stats(n, total, squares, mean):
+    """Apply the same evidence thresholds to either accumulation backend."""
     den = np.maximum(n, 1)
-    average = sums(residual) / den
-    variance = sums(residual * residual) / den - average * average
+    average = total / den
+    variance = squares / den - average * average
     valid = ((n >= 2) & (variance <= 0.12**2)).all(0) & (mean > 1.0)
     return valid, average[1] - average[0]
 

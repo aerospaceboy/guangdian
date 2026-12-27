@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from scipy.spatial.transform import Rotation
 from opto3d.utils.spatial import index, workers
-from opto3d.utils import cuda_spatial
+from opto3d.utils import cuda_spatial, metric_kernel
 from .agreement import compare_channels, moments, lattice
 from . import multipath
 
@@ -38,6 +38,8 @@ def denoise(points, k=8, sigma=4.0, min_radius=0.6, *, compute=None):
     if len(points) <= k:
         return points
     avg = cuda_spatial.means(points, compute) if k == 8 else None
+    if k == 8 and avg is None:
+        avg = metric_kernel.means(points, compute)
     # Points whose eighth neighbour was not proved inside the search
     # square are resolved by the original tree, not treated as outliers.
     unresolved = None if avg is None else np.flatnonzero(avg < 0)
@@ -130,6 +132,10 @@ def fuse(
         del observations, halves
         kept = []
         masks = cuda_spatial.conflicts(data, xy_radius, echo_gap, compute)
+        if masks is None:
+            masks = metric_kernel.conflicts(data, xy_radius, echo_gap)
+            if masks is not None and compute is not None:
+                compute["cpu_echo_index"] = "grid"
         trees = [index(d) for d in data] if masks is None else None
         for i, a in enumerate(data):
             if masks is not None:

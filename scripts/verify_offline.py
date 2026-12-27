@@ -74,6 +74,8 @@ def main():
         or not (ROOT / "cad/fixed_optics_v3_5_clean/scripts/release_audit.py").is_file()
     ):
         excluded["test_v35_release.py"] = "CAD artifacts outside software bundle"
+    if opts.software_only or not (ROOT / "hardware/RevF_精简版/SHA256SUMS.txt").is_file():
+        excluded["test_rev_f_board.py"] = "PCB manufacturing files outside software bundle"
     files = [p for p in sorted(Path("tests").glob("test_*.py")) if p.name not in excluded]
     if not files:
         parser.error("No tests found")

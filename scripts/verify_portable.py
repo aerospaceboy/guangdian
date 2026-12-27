@@ -1,4 +1,4 @@
-"""Run a locally built E4 Win64 package with virtual instruments only."""
+"""Run a locally built Win64 package with virtual instruments only."""
 
 from __future__ import annotations
 
@@ -11,10 +11,14 @@ import tempfile
 from time import perf_counter
 import zipfile
 
-from package_e4 import ROOT, sha, binary
+from package_e2 import ROOT, sha
 
 
 def inspect_zip(archive, destination, local_build):
+    if (local_build / "firmware/Opto3D_E5_USB_NoSerial.hex").is_file():
+        from package_e5 import binary
+    else:
+        from package_e4 import binary
     expected = binary(local_build)
     with zipfile.ZipFile(archive) as z:
         expected_names = {"Opto3D/" + k for k in expected} | {"Opto3D/SHA256SUMS.txt"}
@@ -44,8 +48,8 @@ def main():
     if os.name != "nt":
         raise SystemExit("Requires Windows")
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--archive", type=Path, default=ROOT / "dist/Opto3D_E4_Win64.zip")
-    cli.add_argument("--app", type=Path, default=ROOT / "dist/E4/Opto3D")
+    cli.add_argument("--archive", type=Path, default=ROOT / "dist/Opto3D_E5_Win64.zip")
+    cli.add_argument("--app", type=Path, default=ROOT / "dist/E5/Opto3D")
     cli.add_argument("--require-cuda", action="store_true")
     cli.add_argument(
         "--output", type=Path, required=True, help="New folder for offline results"
@@ -66,9 +70,10 @@ def main():
             env.pop(key)
     systemroot = os.environ["SystemRoot"]
     env["PATH"] = os.pathsep.join([str(Path(systemroot) / "System32"), systemroot])
-    with tempfile.TemporaryDirectory(prefix="op3_e4_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="op3_win_") as tmp:
         root = Path(tmp) / "三维 验收副本"
         app, checked = inspect_zip(args.archive, root, args.app)
+        version = "E5" if (app / "firmware/Opto3D_E5_USB_NoSerial.hex").exists() else "E4"
         exe = app / "Opto3D.exe"
         results = dict(
             package=args.archive.name,
@@ -112,7 +117,7 @@ def main():
                 not q.get("ok")
                 or q.get("hardware", False)
                 or q.get("pixel_backend") not in ("ssse3", "scalar")
-                or report.get("algorithm") != "E4"
+                or report.get("algorithm") != version
                 or not report["synthetic"]
                 or report["warnings"]
                 or not report["pdf_available"]
@@ -134,7 +139,9 @@ def main():
             trace = report["compute"]
             pixels = q["verified_pixels"]
             if group == "cpu":
-                if trace != dict(echo="cpu", neighbors="cpu", surface="cpu"):
+                if "device" in trace or not all(
+                    trace[k] == "cpu" for k in ("echo", "neighbors", "surface")
+                ):
                     raise RuntimeError("Forced CPU mode used the GPU")
                 reference = json.loads((out / "smoke/self_test.json").read_text("utf8"))[
                     "report"
@@ -153,6 +160,8 @@ def main():
                 trace[k] == "cuda" for k in ("echo", "neighbors", "surface")
             ):
                 raise RuntimeError(f"Packaged run did not use CUDA: {trace}")
+            if version == "E5" and trace.get("mesh") != "streamed":
+                raise RuntimeError("The E5 mesh backend was not loaded")
             row = dict(
                 group=group,
                 compute=trace,

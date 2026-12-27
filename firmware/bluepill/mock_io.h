@@ -13,6 +13,7 @@ static struct {
     int samples, starts, abort_at, unplug_at, drop_at, surge_at;
     int abort_during_adc, disconnect_during_adc, abort_during_status;
     int disconnect_before_gpio;
+    int laser_low, laser_after, low_before_gpio, abort_before_gpio;
     long long signed_pulses;
     uint8_t last_frame[13];
 } hw;
@@ -21,13 +22,18 @@ static void supervisor_tick(void);
 static void trip(void);
 /* A USB state transition just after the last 1 ms supervisor tick, immediately
    before a GPIO write. The command must check the bus again inside the guard. */
-static void __disable_irq(void) {if(hw.disconnect_before_gpio)hw.connected=0;}
+static void __disable_irq(void) {
+    if(hw.disconnect_before_gpio)hw.connected=0;
+    if(hw.low_before_gpio)hw.laser_low=1;
+    if(hw.abort_before_gpio)trip();
+}
 static void __enable_irq(void) {}
 static uint32_t HAL_GetTick(void){return hw.now;}
 static int usb_connected(void){return hw.connected;}
+static int laser_fault_pin(void){return hw.laser_low;}
 static void gpio_off(void){hw.light=0;}
 static void gpio_on(int left){
-    assert(!hw.light && hw.connected);
+    assert(!hw.light && hw.connected && !hw.laser_low);
     hw.light=left?1:2;
     hw.starts++;
 }
@@ -38,6 +44,7 @@ static void HAL_Delay(unsigned count){
         if(hw.unplug_at && hw.now==(uint32_t)hw.unplug_at)hw.connected=0;
         if(hw.drop_at && hw.now==(uint32_t)hw.drop_at)hw.adc=0;
         if(hw.surge_at && hw.now==(uint32_t)hw.surge_at)hw.adc=4095;
+        if(hw.laser_after>0 && --hw.laser_after==0)hw.laser_low=1;
         supervisor_tick();
     }
 }
@@ -76,7 +83,7 @@ static void reset_mock(void){
     hw.connected=1;
     hw.status=3;hw.ack=2;hw.adc=2685;
     cycle=(Cycle){0};reset_rx();
-    fault=0;drive_active=0;lit=0;live=0;busy=0;
+    fault=0;drive_active=0;lit=0;live=0;busy=0;laser_latched=0;
 }
 static void process_fault(void){
     if(fault){cancel_cycle();reset_rx();fault=0;busy=0;}

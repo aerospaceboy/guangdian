@@ -7,6 +7,7 @@ the volume integration lattices. An empty cell is never taken for a zero.
 from __future__ import annotations
 
 import numpy as np
+from opto3d.utils import metric_kernel
 from . import repeatability
 
 CELL_MM = 0.8
@@ -34,11 +35,16 @@ def lattice(first, second):
 
 def _bins(p, width, cell, half=None, checks=None, label=None, observations=None):
     count = width * width
-    ix, n, mean, var = moments(p, width, cell)
+    native = metric_kernel.moments(p, width, cell)
+    if native is None:
+        ix, n, mean, var = moments(p, width, cell)
+        weights = np.maximum(n, 1)
+        x, y = [np.bincount(ix, weights=v, minlength=count) / weights for v in p[:, :2].T]
+    else:
+        ix, n, mean, var, x, y = native
+        weights = np.maximum(n, 1)
     if observations is not None:
         observations.append((ix, n, mean.copy(), var))
-    weights = np.maximum(n, 1)
-    z = p[:, 2]
     # Unequal ray densities shift the two within-cell centroids. On a cone
     # even 0.1 mm lateral separation can mimic a 0.2 mm height difference.
     # Estimate a local tangent separately in each view using opposite cells.
@@ -49,7 +55,6 @@ def _bins(p, width, cell, half=None, checks=None, label=None, observations=None)
     available = (n[nearby] >= 2).all(axis=1)
     center, nearby = center[available], nearby[available]
     on_plane = np.zeros(len(n), bool)
-    x, y = [np.bincount(ix, weights=v, minlength=count) / weights for v in p[:, :2].T]
     if not len(center):
         return mean, flat, on_plane, x, y, raised
     xyz = np.stack([x, y, mean], axis=1)
@@ -68,11 +73,20 @@ def _bins(p, width, cell, half=None, checks=None, label=None, observations=None)
     sx[chosen] = gx[good]
     sy[chosen] = gy[good]
     # Verify each observation against its own plane, even for a steep slope.
-    residual = z - mean[ix] - sx[ix] * (p[:, 0] - x[ix]) - sy[ix] * (p[:, 1] - y[ix])
-    if half is not None and checks is not None:
-        valid, delta = repeatability.half_turn_cells(ix, residual, mean, half)
+    compare_halves = half is not None and checks is not None
+    stats = metric_kernel.scatter(p, ix, x, y, mean, sx, sy, half if compare_halves else None)
+    if stats is None:
+        residual = p[:, 2] - mean[ix] - sx[ix] * (p[:, 0] - x[ix]) - sy[ix] * (p[:, 1] - y[ix])
+        if compare_halves:
+            valid, delta = repeatability.half_turn_cells(ix, residual, mean, half)
+        scatter2 = np.bincount(ix, weights=residual * residual, minlength=count) / weights
+    else:
+        square, num, turns = stats
+        scatter2 = square / weights
+        if compare_halves:
+            valid, delta = repeatability.half_turn_stats(num, *turns, mean)
+    if compare_halves:
         checks[label] = repeatability.regions(valid, delta, width, cell)
-    scatter2 = np.bincount(ix, weights=residual * residual, minlength=count) / weights
     on_plane[chosen] = scatter2[chosen] < 0.12**2
     k = np.flatnonzero(on_plane)
     ref_x = (k % width - width // 2 + 0.5) * cell

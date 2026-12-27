@@ -1,5 +1,4 @@
-/* Desktop-only CDC transport over stdio, with the production parser and handler.
-   PULSES and IO_STATE are test queries only; not part of any target firmware. */
+/* Desktop-only transport. Diagnostics and fault injection are not linked to the MCU. */
 #include "mock_io.h"
 int main(void){
     reset_mock();
@@ -7,6 +6,10 @@ int main(void){
     while(fgets(line,sizeof(line),stdin)){
         if(!strcmp(line,"PULSES\n"))printf("%lld\n",hw.signed_pulses);
         else if(!strcmp(line,"IO_STATE\n"))printf("%d %d %d %d\n",hw.light,hw.starts,hw.steps,hw.stops);
+        else if(!strcmp(line,"MOCK_TRIP\n")){
+            hw.laser_low=1;HAL_Delay(1);process_fault();hw.laser_low=0;
+            puts("INJECTED");
+        }
         else {
             const char *reply=push_bytes(line);
             if(reply)puts(reply);

@@ -1,4 +1,4 @@
-/* Test the exact E2 dispatcher, parser, timeout and alarm handling with simulated I/O. */
+/* Test the production dispatcher, parser, timeout and alarm handling with simulated I/O. */
 #include "mock_io.h"
 #include <stdlib.h>
 #define EXPECT(cmd,res) do {const char *out=push_bytes(cmd "\n");assert(out&&strcmp(out,res)==0);}while(0)
@@ -63,7 +63,8 @@ static void timing(void){
     reset_mock();
     hw.now=UINT32_MAX-60;
     EXPECT("POSE","OK");EXPECT("A","OK");
-    HAL_Delay(179);assert(hw.light==1 && !fault);
+    assert(hw.now-exposure_start==SETTLE_MS);
+    HAL_Delay(LIGHT_MS-SETTLE_MS-1);assert(hw.light==1 && !fault);
     HAL_Delay(1);assert(!hw.light&&fault);process_fault();fully_off();
     assert(!hw.commands && !hw.stops);
     EXPECT("START 1","OK");HAL_Delay(3000);process_fault();fully_off();assert(hw.stops==1);
@@ -149,6 +150,61 @@ static void fault_paths(void){
     EXPECT("START 2","OK");EXPECT("A","OK");EXPECT("JOG +4","ORDER");
     fully_off();assert(hw.steps==0 && hw.stops==1);
 }
+static void laser_faults(void){
+    /* Passive link checks also work when the battery divider is disconnected. */
+    reset_mock();hw.adc=0;
+    EXPECT("LSTAT?","E5 READY");
+    assert(!hw.commands && !hw.samples && !hw.starts);
+    hw.adc=2685;hw.laser_low=1;
+    EXPECT("LSTAT?","LASER");
+    EXPECT("START 2","LASER");EXPECT("JOG +1","LASER");EXPECT("POSE","LASER");
+    assert(!hw.commands && !hw.samples && !hw.starts);fully_off();
+    hw.laser_low=0;
+    EXPECT("BOARD?","OP3D-E2");EXPECT("LSTAT?","LASER");
+    EXPECT("MOTOR?","LASER");EXPECT("START 1","LASER");fully_off();
+    /* One low tick in the dead time, on either channel, during OFF or
+       during a move is sufficient. Neither USB reconnection nor ! clears it. */
+    for(unsigned step=0;step<2;step++){
+        for(int when=1;when<=((int)(DARK_MS+SETTLE_MS)+8);when++){
+            reset_mock();hw.now=UINT32_MAX-13;
+            EXPECT("START 2","OK");
+            if(step){EXPECT("A","OK");EXPECT("OFF","OK");}
+            hw.laser_after=when;
+            const char *resp=push_bytes(step?"B\n":"A\n");
+            if(when<=(int)(DARK_MS+SETTLE_MS)){
+                assert(!resp);
+                if(when<=(int)DARK_MS)assert(hw.starts==(int)step);
+            }else{
+                assert(resp&&!strcmp(resp,"OK"));HAL_Delay(8);
+                assert(fault&&!hw.light);process_fault();
+            }
+            assert(hw.stops==1 && !hw.steps);fully_off();
+            hw.laser_low=0;hw.connected=0;HAL_Delay(1);hw.connected=1;
+            assert(!push_bytes("!\n"));
+            EXPECT("OFF","LASER");EXPECT("LSTAT?","LASER");
+            EXPECT("POSE","LASER");assert(hw.stops==1);fully_off();
+        }
+    }
+    reset_mock();EXPECT("POSE","OK");EXPECT("A","OK");
+    hw.laser_after=1;assert(!push_bytes("OFF\n"));
+    fully_off();assert(!hw.commands && !hw.stops);
+    reset_mock();EXPECT("POSE","OK");EXPECT("A","OK");EXPECT("OFF","OK");
+    EXPECT("B","OK");hw.laser_after=1;assert(!push_bytes("OFF\n"));
+    fully_off();assert(!hw.commands && !hw.stops);
+    reset_mock();hw.laser_after=6;assert(!push_bytes("JOG +60\n"));
+    assert(hw.steps==1 && hw.stops==1);fully_off();EXPECT("LSTAT?","LASER");
+    reset_mock();EXPECT("LSTAT?","E5 READY");EXPECT("POSE","OK");
+    hw.low_before_gpio=1;assert(!push_bytes("A\n"));fully_off();assert(!hw.starts);
+    reset_mock();EXPECT("POSE","OK");hw.abort_before_gpio=1;
+    assert(!push_bytes("A\n"));fully_off();assert(!hw.starts);
+    reset_mock();hw.drop_at=25;
+    EXPECT("JOG +1","VOLT");fully_off();assert(hw.steps==1 && hw.stops==1);
+    reset_mock();EXPECT("POSE","OK");hw.drop_at=DARK_MS;
+    EXPECT("A","VOLT");assert(!hw.starts);fully_off();
+    reset_mock();EXPECT("POSE","OK");hw.surge_at=DARK_MS+1;
+    EXPECT("A","VOLT");fully_off();
+    reset_mock();EXPECT("POSE","OK");EXPECT("LSTAT?","ORDER");fully_off();
+}
 static void randomized(void){
     /* Every iteration starts with fresh virtual power. Interleave arbitrary
        byte streams, line endings, voltage changes, stops and timer rollovers. */
@@ -169,9 +225,10 @@ static void randomized(void){
     }
 }
 int main(void){
-    test_transport();timing();boundary_cases();fault_paths();randomized();
+    test_transport();timing();boundary_cases();fault_paths();laser_faults();randomized();
     for(unsigned j=0;j<40;j++){roundtrip(1);roundtrip(2);roundtrip(4);}
-    puts("E2 production C dispatcher: 10000 loopbacks, 100000 stream fragments, 120 turns / 100800 steps OK");
+    puts("E5 production C dispatcher: 10000 loopbacks, 100000 stream fragments, 120 turns / 100800 steps OK");
+    puts("PB14 sticky fault, optical guard windows and final supply check OK");
     puts("Abort, disconnect, wrap, light timeout, supply, stall, status and order checks OK");
     return 0;
 }

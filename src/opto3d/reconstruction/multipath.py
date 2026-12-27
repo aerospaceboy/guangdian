@@ -12,6 +12,31 @@ import numpy as np
 from opto3d.utils.spatial import index
 
 
+def _supported(rows, cells, frame, dz, width):
+    """Require the evidence in each connected patch and each height direction."""
+    if rows.size < 12:
+        return rows[:0]
+    keep = np.zeros(rows.size, dtype=bool)
+    for positive in (True, False):
+        where = np.flatnonzero((dz[rows] > 0) == positive)
+        if where.size < 12:
+            continue
+        ids = rows[where]
+        occupied = np.zeros(width * width, np.uint8)
+        occupied[cells[ids]] = 1
+        count, labels = cv2.connectedComponents(occupied.reshape(width, width), connectivity=8)
+        group = labels.ravel()[cells[ids]]
+        # Count distinct cells and images. One large patch must never lend
+        # its support to a separate narrow shoulder or isolated return.
+        areas = np.bincount(labels.ravel(), minlength=count)
+        stride = int(frame[ids].max()) + 1
+        pair = group.astype(np.int64) * stride + frame[ids]
+        keys, multiplicity = np.unique(pair, return_counts=True)
+        strong = np.bincount(keys[multiplicity >= 4] // stride, minlength=count)
+        keep[where] = ((areas >= 4) & (strong >= 3))[group]
+    return rows[keep]
+
+
 def _selection(points, ends, late, own, other, width, gap):
     ix, n, _, var = own
     _, count, zref, spread = other
@@ -46,18 +71,8 @@ def _selection(points, ends, late, own, other, width, gap):
         return np.column_stack((points[rows[j], :2], frame[j]))
 
     dist = index(xy_frame(confirmed)).query(xy_frame(candidates), distance_upper_bound=0.16)[0]
-    hit = candidates[np.isfinite(dist)]
-
-    def dense(rows_in_patch):
-        # A boundary can produce a single nearby pair on either end of a
-        # stripe. Demand at least four pairs in each of three images.
-        return (
-            len(rows_in_patch) >= 12
-            and np.count_nonzero(np.bincount(frame[rows_in_patch]) >= 4) >= 3
-            and np.unique(cells[rows_in_patch]).size >= 4
-        )
-
-    if not dense(hit):
+    hit = _supported(candidates[np.isfinite(dist)], cells, frame, dz, width)
+    if not hit.size:
         return None
     # Independently verify that the opposing half observes the same surface.
     # A second surface repeated on both halves remains ambiguous.
@@ -75,9 +90,7 @@ def _selection(points, ends, late, own, other, width, gap):
         ]
     )
     agree = (valid[opposite] >= 2) & (other_surface[opposite] == 0)
-    decided = hit[agree]
-    if not dense(decided):
-        decided = hit[:0]
+    decided = _supported(hit[agree], cells, frame, dz, width)
     q = points[rows[hit]]
     info = dict(
         overlapping_points=len(hit),

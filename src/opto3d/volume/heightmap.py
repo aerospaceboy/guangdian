@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from functools import cached_property
 import numpy as np
 from opto3d.utils.spatial import index, workers
-from opto3d.utils import cuda_spatial
+from opto3d.utils import cuda_spatial, metric_kernel
 
 
 @dataclass
@@ -55,7 +55,7 @@ class SurfaceIndex:
 
     def __init__(self, points, limit_mm, base_tol, step_deg=None):
         self.points = surface_samples(points, limit_mm, base_tol)
-        self._queries = self._trace = None
+        self._queries = self._cpu = self._trace = None
         self.z = np.r_[self.points[:, 2], np.nan]
         self.limit_mm, self.base_tol = limit_mm, base_tol
         self.sin_half_step = 0.0
@@ -80,15 +80,19 @@ class SurfaceIndex:
                     self._trace = trace
             except cuda_spatial.Unavailable as exc:
                 cuda_spatial.failure(trace, "surface", exc)
+            if self._queries is None:
+                self._cpu = stack.enter_context(metric_kernel.sampler(self.points))
+                self._trace = trace
             try:
                 yield
             finally:
-                self._queries = self._trace = None
+                self._queries = self._cpu = self._trace = None
 
     def _nearest(self, xy, bound):
-        if self._queries is not None:
+        engine = self._queries or (self._cpu if 0 < bound <= 1.0 else None)
+        if engine is not None:
             try:
-                d, ids = self._queries.nearest(xy, bound)
+                d, ids = engine.nearest(xy, bound)
                 ties = ids == -2
                 if ties.any():
                     # Equal XY distances can refer to different heights at
@@ -98,7 +102,10 @@ class SurfaceIndex:
                         self._trace["surface_cpu_ties"] = self._trace.get(
                             "surface_cpu_ties", 0
                         ) + int(ties.sum())
-                cuda_spatial.success(self._trace, "surface", self._queries.w)
+                if self._queries is not None:
+                    cuda_spatial.success(self._trace, "surface", self._queries.w)
+                elif self._trace is not None:
+                    self._trace["cpu_surface_index"] = "grid"
                 return d, ids
             except cuda_spatial.Unavailable as exc:
                 cuda_spatial.failure(self._trace, "surface", exc)

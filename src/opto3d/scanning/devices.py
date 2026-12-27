@@ -180,6 +180,7 @@ class Controller:
         self.version = None
         self.mv = None
         self.link_checked = False
+        self._e5 = False
 
     def _ask(self, cmd, expected="OK", timeout=0.6):
         message = (cmd + "\n").encode("ascii")
@@ -197,6 +198,12 @@ class Controller:
             if ch == b"\n":
                 self.cancel.check()
                 reply = response.decode("ascii", errors="replace").removesuffix("\r")
+                if reply == "LASER":
+                    self.version = self.mv = None
+                    self._e5 = self.link_checked = False
+                    raise IOError(
+                        "激光供电故障已锁定，请断电检查两路模组、线序和 U2，排障后重新上电"
+                    )
                 if expected is None or reply == expected:
                     return reply
                 errors = {
@@ -229,13 +236,15 @@ class Controller:
             elapsed.append((monotonic() - start) * 1000)
         self.link_checked = True
         return {
-            "firmware": "E2",
+            "firmware": self.revision,
+            "protocol": "E2",
             "echoes": count,
             "median_ms": float(np.median(elapsed)),
             "max_ms": max(elapsed),
         }
 
     def identify(self):
+        self._e5 = False
         self.version = None
         self.mv = None
         self._ask("ID?", "OP3D-D")
@@ -254,12 +263,15 @@ class Controller:
 
     @property
     def revision(self):
+        if self._e5 and self.link_checked:
+            return "E5"
         return "E2" if self.link_checked else self.version
 
     def check_revision(self):
         # STAT? intentionally retains its E1 response for older host software.
         if self._remaining:
             raise RuntimeError("不能在采集中检查固件版本")
+        self._e5 = False
         self.link_checked = False
         if self.version == "E1":
             reply = self._ask("BOARD?", None)
@@ -267,6 +279,25 @@ class Controller:
                 raise IOError(f"控制板版本确认失败 · {reply}")
             if reply == "OP3D-E2":
                 self._echo(1)
+                # E5 preserves the original passive USB handshake. Check the
+                # additional status only on a powered, positively identified
+                # controller. An idle E2 returns ORDER to this read-only query.
+                self.check_laser_status()
+        return self.revision
+
+    def check_laser_status(self):
+        if not self.link_checked or self.version != "E1" or self._remaining:
+            raise RuntimeError("请先确认供电和空闲状态")
+        self._e5 = False
+        try:
+            reply = self._ask("LSTAT?", None)
+            if reply not in ("ORDER", "E5 READY"):
+                raise IOError(f"激光供电状态应答异常 · {reply!r}")
+        except (OSError, Stopped):
+            self.version = self.mv = None
+            self.link_checked = False
+            raise
+        self._e5 = reply == "E5 READY"
         return self.revision
 
     def _abort(self):
@@ -278,7 +309,7 @@ class Controller:
 
     def probe_drive(self):
         if self.version != "E1" or self._remaining:
-            raise RuntimeError("仅在 E1 或 E2 固件待机时可查询电机")
+            raise RuntimeError("仅在已确认供电的控制板待机时可查询电机")
         reply = self._ask("MOTOR?", None)
         messages = {
             "NO_REPLY": "电机无应答，请核对 TTL 线序、驱动固件、波特率和地址",
@@ -300,7 +331,7 @@ class Controller:
             or self.mv is None
             or not 10800 <= self.mv <= 13000
         ):
-            raise RuntimeError("点动需要 E2 固件、正常供电和空闲状态")
+            raise RuntimeError("点动需要 E2 或 E5 固件、正常供电和空闲状态")
         if isinstance(degrees, bool) or abs(degrees) not in JOG_STEPS:
             raise ValueError("点动仅支持正反向 0.25、0.5、1、5 或 15 度")
         with self.cancel.armed(self._abort):
@@ -329,7 +360,10 @@ class Controller:
     def _lit(self, cam, channel):
         start = monotonic()
         self._ask(channel, timeout=0.13)
-        self.cancel.event.wait(0.004)
+        # E5 acknowledges only after the output settling interval. Keep
+        # the host-side delay on legacy firmware and unnegotiated links.
+        if not self._e5:
+            self.cancel.event.wait(0.004)
         self.cancel.check()
         if monotonic() - start >= 0.15:
             raise TimeoutError("开光确认超时")

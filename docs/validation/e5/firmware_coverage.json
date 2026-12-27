@@ -1,0 +1,53 @@
+{
+  "target": "host",
+  "physical_io": false,
+  "runtime": [
+    "360 angles, 14400 pulses, no duplicate endpoint",
+    "720 angles, 14400 pulses, no duplicate endpoint",
+    "1440 angles, 14400 pulses, no duplicate endpoint",
+    "Passive USB, 10 signed jog frames, voltage and scan exclusion passed.",
+    "Stationary pair, invalid movement and status tests passed.",
+    "Order, stop, voltage, frames, status and timer checks passed.",
+    "E5 production C dispatcher: 10000 loopbacks, 100000 stream fragments, 120 turns / 100800 steps OK",
+    "PB14 sticky fault, optical guard windows and final supply check OK",
+    "Abort, disconnect, wrap, light timeout, supply, stall, status and order checks OK"
+  ],
+  "coverage": {
+    "sequence.h": {
+      "Lines executed": {
+        "percent": 100.0,
+        "total": 75
+      },
+      "Branches executed": {
+        "percent": 100.0,
+        "total": 91
+      },
+      "Taken at least once": {
+        "percent": 100.0,
+        "total": 91
+      },
+      "Calls executed": {
+        "percent": 100.0,
+        "total": 3
+      }
+    },
+    "controller.h": {
+      "Lines executed": {
+        "percent": 100.0,
+        "total": 131
+      },
+      "Branches executed": {
+        "percent": 100.0,
+        "total": 176
+      },
+      "Taken at least once": {
+        "percent": 100.0,
+        "total": 176
+      },
+      "Calls executed": {
+        "percent": 100.0,
+        "total": 80
+      }
+    }
+  }
+}

@@ -166,7 +166,7 @@ class StationControls:
         v = w.tab("联调")
         v.setSpacing(7)
         v.addWidget(
-            label("模拟联调  ·  不访问设备" if self.mock else "分步联调  ·  仅 E2 固件", "h2")
+            label("模拟联调  ·  不访问设备" if self.mock else "分步联调  ·  E2 / E5 固件", "h2")
         )
         self.board = button("裸板通信", lambda: w.submit("board"))
         self.motor = button("电机状态", lambda: w.submit("motor_status"))

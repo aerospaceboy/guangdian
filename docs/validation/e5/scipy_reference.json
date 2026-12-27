@@ -1,0 +1,47 @@
+[
+  {
+    "case": "A_cylinder",
+    "trace": {
+      "echo": "cpu",
+      "neighbors": "cpu",
+      "surface": "cpu",
+      "mesh": "explicit"
+    },
+    "ordered_cloud_grid_quality_exact": true,
+    "accelerated_minus_scipy_mm3": [
+      0.0,
+      0.0,
+      4.3422915041446686e-08
+    ]
+  },
+  {
+    "case": "B_pockets",
+    "trace": {
+      "echo": "cpu",
+      "neighbors": "cpu",
+      "surface": "cpu",
+      "mesh": "explicit"
+    },
+    "ordered_cloud_grid_quality_exact": true,
+    "accelerated_minus_scipy_mm3": [
+      0.0,
+      0.0,
+      5.541369318962097e-08
+    ]
+  },
+  {
+    "case": "C_freeform",
+    "trace": {
+      "echo": "cpu",
+      "neighbors": "cpu",
+      "surface": "cpu",
+      "mesh": "explicit"
+    },
+    "ordered_cloud_grid_quality_exact": true,
+    "accelerated_minus_scipy_mm3": [
+      0.0,
+      0.0,
+      -3.3760443329811096e-09
+    ]
+  }
+]

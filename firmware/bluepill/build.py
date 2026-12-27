@@ -1,16 +1,16 @@
-"""Build E2 single-switch USB CDC acquisition firmware using STM32CubeF1 v1.8.7.
+"""Build the E5 Blue Pill CDC firmware using STM32CubeF1 v1.8.7.
 The vendor package is read-only. No programmer or serial port is opened.
 """
 
 import argparse, hashlib, os, re, shutil, subprocess, tempfile, struct, contextlib
 from pathlib import Path
-from verify_image import DESCRIPTOR, parse_hex, verify
+from verify_image import CURRENT, verify
 
 cli = argparse.ArgumentParser(description=__doc__)
 cli.add_argument(
     "--usb-no-serial",
     action="store_true",
-    help="Build a separate CDC image for boards with a blank UID (no USB serial string).",
+    help="Accepted for older build scripts. E5 always omits the USB serial string.",
 )
 args = cli.parse_args()
 
@@ -67,17 +67,14 @@ with tempfile.TemporaryDirectory(prefix="op3cdc_") as tmp, working_in(tmp):
     shutil.copyfile(demo / "Inc/usbd_desc.h", "usbd_desc.h")
     desc = (
         source(demo / "Src/usbd_desc.c")
-        .replace("STM32 Virtual ComPort in FS Mode", "Opto3D E2 Scan")
+        .replace("STM32 Virtual ComPort in FS Mode", "Opto3D E5 Scan")
         .replace('"STMicroelectronics"', '"Opto3D"')
     )
-    if args.usb_no_serial:
-        # The ST template advertises string #3 but leaves all UTF-16 payload
-        # words zero when UID0 + UID2 == 0. Declare an absent optional string
-        # instead of giving unrelated boards an identical serial number.
-        token = "USBD_IDX_SERIAL_STR,"
-        if desc.count(token) != 1:
-            raise RuntimeError("Unexpected ST device descriptor template")
-        desc = desc.replace(token, "0x00,")
+    # This board's UID reads as zero. Preserve the tested NoSerial descriptor.
+    token = "USBD_IDX_SERIAL_STR,"
+    if desc.count(token) != 1:
+        raise RuntimeError("Unexpected ST device descriptor template")
+    desc = desc.replace(token, "0x00,")
     gen("usbd_desc.c", desc)
     glue = source(demo / "Src/usbd_conf.c")
     # Blue Pill has a fixed D+ pull-up and no EVAL disconnect transistor.
@@ -204,14 +201,9 @@ with tempfile.TemporaryDirectory(prefix="op3cdc_") as tmp, working_in(tmp):
         or info["binary_sha256"] != hashlib.sha256(code).hexdigest()
     ):
         raise RuntimeError("ELF binary and HEX payload differ")
-    dest = D / "Opto3D_E2.hex"
-    if args.usb_no_serial:
-        original, _ = parse_hex(dest.read_bytes())
-        pos = original.index(DESCRIPTOR) + 16
-        if original[pos] != 3 or code != original[:pos] + b"\x00" + original[pos+1:]:
-            raise RuntimeError("Compatibility build must change only iSerialNumber from 3 to 0")
-        dest = D / "Opto3D_E2_USB_NoSerial.hex"
-        print(f"Only iSerialNumber changed at 0x{0x08000000 + pos:08X} (3 to 0)")
+    if info["revision"] != "E5" or info["usb_serial_index"] != 0:
+        raise RuntimeError("Expected the E5 NoSerial release")
+    dest = CURRENT
     with tempfile.NamedTemporaryFile(dir=D, delete=False) as staged:
         staging = Path(staged.name)
         staged.write(Path("check.hex").read_bytes())

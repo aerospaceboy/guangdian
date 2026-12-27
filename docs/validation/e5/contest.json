@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "physical_io": false,
+  "controller": "SIM-E2",
+  "seconds": 112.30072402954102,
+  "samples": [
+    {
+      "case": "A_cylinder",
+      "truth_cm3": 326.7256359733385,
+      "errors_pct": [
+        0.053018278167416,
+        0.0763384153307678,
+        0.0688515700923098
+      ],
+      "replay_identical": true
+    },
+    {
+      "case": "B_pockets",
+      "truth_cm3": 445.9914270661779,
+      "errors_pct": [
+        0.04028310481445363,
+        0.05961678022685657,
+        0.038453124554860274
+      ],
+      "replay_identical": true
+    },
+    {
+      "case": "C_freeform",
+      "truth_cm3": 319.48426490681396,
+      "errors_pct": [
+        0.05097889766838559,
+        0.04201797110661154,
+        0.05028685296355473
+      ],
+      "replay_identical": true
+    }
+  ]
+}
