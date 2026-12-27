@@ -87,6 +87,7 @@ def check(samples, out):
             warnings=r["warnings"],
             points=r["points"],
             review=r["repeatability"],
+            comparison=r.get("echo_sensitivity"),
             compute=r["compute"],
             spread_pct=r["spread_pct"],
         )
@@ -109,6 +110,16 @@ def check(samples, out):
         assert cases[case]["review"]["secondary_echo"]["laser_a"]["removed"] > 1000
     ambiguous = cases["both_halves"]["review"]["secondary_echo"]["laser_a"]
     assert ambiguous["removed"] == 0 and ambiguous["preserved"] > 1000
+    if ALGORITHM_VERSION == "E6":
+        for name, row in cases.items():
+            if name != "both_halves":
+                assert row["comparison"] is None
+        comparison = cases["both_halves"]["comparison"]
+        assert comparison["comparison_only"] and comparison["primary_unchanged"]
+        assert comparison["excluded_candidates"] == ambiguous["preserved"]
+        assert comparison["newly_missing_cells"] == 0 and comparison["changed_cells"] > 0
+        assert (out / "both_halves" / "截面复核.html").is_file()
+        assert cases["both_halves"]["warnings"] and comparison["delta_cm3"] < 0
     write(
         out / "quality.json",
         dict(
@@ -140,6 +151,19 @@ def check_images(out):
         assert max(map(abs, row["errors_pct"])) < 0.3
     uncertain = rows["both_halves"]
     assert uncertain["warnings"] and uncertain["echoes"]["laser_a"]["removed"] == 0
+    if ALGORITHM_VERSION == "E6":
+        from opto3d.simulation import TRUTHS
+
+        comparison = uncertain["comparison"]
+        truth = TRUTHS["A_cylinder"] / 1000
+        uncertain["comparison_errors_pct"] = [
+            100 * (comparison[k] / truth - 1) for k in ("height_cm3", "slices_cm3", "mesh_cm3")
+        ]
+        assert comparison["comparison_only"] and comparison["primary_unchanged"]
+        assert comparison["newly_missing_cells"] == comparison["newly_observed_cells"] == 0
+        assert max(map(abs, uncertain["comparison_errors_pct"])) < 0.1
+        assert abs(uncertain["errors_pct"][0]) > 0.5
+        assert (out / "image_both_halves" / "截面复核.html").is_file()
     write(
         out / "image_echo.json",
         dict(

@@ -1,4 +1,4 @@
-"""Build the E5 Blue Pill CDC firmware using STM32CubeF1 v1.8.7.
+"""Build the E6 Blue Pill CDC firmware using STM32CubeF1 v1.8.7.
 The vendor package is read-only. No programmer or serial port is opened.
 """
 
@@ -10,7 +10,7 @@ cli = argparse.ArgumentParser(description=__doc__)
 cli.add_argument(
     "--usb-no-serial",
     action="store_true",
-    help="Accepted for older build scripts. E5 always omits the USB serial string.",
+    help="Accepted for older build scripts. E6 always omits the USB serial string.",
 )
 args = cli.parse_args()
 
@@ -67,7 +67,7 @@ with tempfile.TemporaryDirectory(prefix="op3cdc_") as tmp, working_in(tmp):
     shutil.copyfile(demo / "Inc/usbd_desc.h", "usbd_desc.h")
     desc = (
         source(demo / "Src/usbd_desc.c")
-        .replace("STM32 Virtual ComPort in FS Mode", "Opto3D E5 Scan")
+        .replace("STM32 Virtual ComPort in FS Mode", "Opto3D E6 Scan")
         .replace('"STMicroelectronics"', '"Opto3D"')
     )
     # This board's UID reads as zero. Preserve the tested NoSerial descriptor.
@@ -201,8 +201,8 @@ with tempfile.TemporaryDirectory(prefix="op3cdc_") as tmp, working_in(tmp):
         or info["binary_sha256"] != hashlib.sha256(code).hexdigest()
     ):
         raise RuntimeError("ELF binary and HEX payload differ")
-    if info["revision"] != "E5" or info["usb_serial_index"] != 0:
-        raise RuntimeError("Expected the E5 NoSerial release")
+    if info["revision"] != "E6" or info["usb_serial_index"] != 0:
+        raise RuntimeError("Expected the E6 NoSerial release")
     dest = CURRENT
     with tempfile.NamedTemporaryFile(dir=D, delete=False) as staged:
         staging = Path(staged.name)

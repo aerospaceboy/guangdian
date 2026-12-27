@@ -137,6 +137,37 @@ class Queries:
         self.out = w.alloc(CHUNK * 4)
         self.dist = w.alloc(CHUNK * 8)
 
+    def samples(self, grid, bound, support, angular):
+        if not 0 < support <= bound <= 1:
+            return None
+        params = grid.packed()
+        if params is None:
+            return None
+        self.w.copy(self.xy, params)
+        rows, cols = grid.shape
+        z = np.empty(rows * cols)
+        for start in range(0, len(z), CHUNK):
+            n = min(CHUNK, len(z) - start)
+            self.w.call(
+                "sample_grid",
+                n,
+                self.grid.xyz,
+                self.grid.bins,
+                self.xy,
+                start,
+                n,
+                cols,
+                rows,
+                int(grid.area is not None),
+                float(grid.radius2),
+                float(bound),
+                float(support),
+                float(angular),
+                self.dist,
+            )
+            z[start : start + n] = self.w.pull(self.dist, n, np.float64)
+        return z.reshape(rows, cols)
+
     def nearest(self, xy, bound):
         points = np.ascontiguousarray(xy, dtype=np.float64)
         if points.shape[-1:] != (2,) or not 0 < bound <= 1.0:

@@ -8,6 +8,10 @@ from .slice_integral import slice_integral
 from .mesh_volume import mesh_volume
 
 
+class NoPositiveVolume(ValueError):
+    """No positive height accumulated on the integration grid."""
+
+
 @dataclass
 class Measurement:
     height_mm3: float
@@ -39,7 +43,7 @@ def measure(
         grid = heightmap(index, pitch=pitch, bounds=bounds, **opts)
         h = grid.volume_mm3
         if h <= 0:
-            raise ValueError("No positive volume")
+            raise NoPositiveVolume("No positive volume")
         if on_grid:
             on_grid(grid)
         if checkpoint:

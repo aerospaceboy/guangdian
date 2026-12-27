@@ -23,6 +23,8 @@ static void roundtrip(int step){
     fully_off();
     assert(hw.signed_pulses==14400 && hw.steps==(int)n);
     assert(hw.starts==2*(int)n && !hw.stops);
+    assert(job.pulses==14400&&job.steps==n&&job.mode=='S'&&job.result=='O');
+    assert(job.light_ms==SETTLE_MS+17);
 }
 static void test_transport(void){
     reset_mock();
@@ -205,6 +207,89 @@ static void laser_faults(void){
     EXPECT("A","VOLT");fully_off();
     reset_mock();EXPECT("POSE","OK");EXPECT("LSTAT?","ORDER");fully_off();
 }
+static void check_record(char mode,char result){
+    fully_off();assert(!job.active);
+    int calls=hw.commands,samples=hw.samples,starts=hw.starts;
+    const char *report=push_bytes("DIAG?\n");
+    assert(report && strlen(report)==39 && !strncmp(report,"E6 ",3));
+    assert(report[3]==mode && report[4]==result);
+    assert((unsigned)atoi(report+6)==job.last_mv);
+    assert((unsigned)atoi(report+12)==job.low_mv);
+    assert((unsigned)atoi(report+18)==job.pulses);
+    assert((unsigned)atoi(report+24)==job.steps);
+    assert((unsigned)atoi(report+29)==job.light_ms);
+    assert((unsigned)atoi(report+33)==job.motion_ms);
+    assert(atoi(report+38)==laser_latched);
+    assert(calls==hw.commands && samples==hw.samples && starts==hw.starts);
+}
+static void diagnostics(void){
+    reset_mock();check_record('B','R');
+    EXPECT("DIAG?","E6 BR 00000 00000 00000 0000 000 0000 0");
+    EXPECT("JOG +1","OK");
+    EXPECT("DIAG?","E6 +O 11999 11999 00010 0001 000 0035 0");
+    reset_mock();hw.status_after=4;hw.late_state=1;
+    EXPECT("JOG +1","MOTOR");check_record('+','M');
+    assert(!job.steps && !job.pulses && hw.stops==1 && hw.steps==1);
+    reset_mock();hw.status_after=4;hw.late_state=-1;
+    EXPECT("JOG +1","MOTOR");check_record('+','N');
+    reset_mock();hw.status_after=4;hw.late_state=7;
+    EXPECT("JOG -1","MOTOR");check_record('-','M');
+    reset_mock();hw.drop_on_status=4;
+    EXPECT("JOG -1","VOLT");check_record('-','V');
+    assert(job.low_mv==0 && job.steps==0);
+    reset_mock();hw.delay_at_status=4;hw.delay_ms=815;
+    EXPECT("JOG +1","MOTOR");check_record('+','T');
+    reset_mock();hw.ack=0;EXPECT("JOG +1","MOTOR");check_record('+','K');
+    reset_mock();hw.status=-1;EXPECT("START 1","MOTOR");check_record('S','N');
+    reset_mock();hw.disconnect_on_status=1;
+    assert(!push_bytes("JOG +1\n") && !hw.steps);
+    hw.connected=1;check_record('+','U');
+    reset_mock();hw.laser_on_status=1;
+    assert(!push_bytes("JOG +1\n") && !hw.steps);
+    check_record('+','P');assert(laser_latched);
+    reset_mock();hw.laser_on_status=4;
+    assert(!push_bytes("JOG +1\n") && hw.steps==1 && !job.steps);
+    check_record('+','P');
+    reset_mock();hw.now=UINT32_MAX-22;EXPECT("START 2","OK");
+    EXPECT("A","OK");HAL_Delay(13);EXPECT("OFF","OK");
+    EXPECT("B","OK");EXPECT("OFF","OK");EXPECT("STEP","OK");
+    assert(job.pulses==20 && job.steps==1);
+    hw.adc=0;EXPECT("A","VOLT");check_record('S','V');
+    assert(job.last_mv==0 && job.low_mv==0 && job.light_ms==17);
+    hw.adc=2685;EXPECT("ID?","OP3D-D");EXPECT("STAT?","E1 11999");
+    assert(!push_bytes("!\n"));check_record('S','V');
+    assert(job.steps==1 && !job.low_mv && !job.last_mv);
+    reset_mock();EXPECT("POSE","OK");EXPECT("A","OK");EXPECT("DIAG?","ORDER");
+    check_record('P','C');assert(hw.starts==1);
+    reset_mock();EXPECT("POSE","OK");EXPECT("A","OK");
+    HAL_Delay(LIGHT_MS);process_fault();check_record('P','L');
+    assert(job.light_ms==180);
+    reset_mock();EXPECT("POSE","OK");EXPECT("A","OK");
+    hw.now=exposure_start+1005;trip();process_fault();
+    check_record('P','A');assert(job.light_ms==999);
+    reset_mock();hw.delay_at_status=4;hw.delay_ms=10500;
+    assert(!push_bytes("JOG +1\n"));check_record('+','I');assert(job.motion_ms==9999);
+    reset_mock();EXPECT("START 1","OK");assert(!push_bytes("A"));
+    HAL_Delay(250);process_fault();check_record('S','F');
+    assert(!hw.steps && !hw.starts);
+}
+static void close_port(void){
+    reset_mock();control_lines(0);assert(!fault);
+    control_lines(3);EXPECT("POSE","OK");EXPECT("A","OK");
+    control_lines(2);assert(fault&&!hw.light);process_fault();
+    assert(!push_bytes("POSE\n"));control_lines(1);check_record('P','U');
+    reset_mock();control_lines(1);hw.dtr_drop_at=15;
+    assert(!push_bytes("JOG +60\n") && hw.stops==1 && hw.steps==1);
+    control_lines(3);check_record('+','U');assert(!job.steps);
+    reset_mock();receive_bytes((const uint8_t *)"JOG +1\n",7);
+    assert(queued);control_lines(0);assert(!queued && fault);process_fault();
+    control_lines(1);check_record('B','R');assert(!hw.steps);
+    reset_mock();busy=1;control_lines(0);assert(fault);process_fault();
+    reset_mock();assert(!push_bytes("JOG +"));control_lines(0);
+    assert(fault && !partial);process_fault();
+    reset_mock();EXPECT("START 2","OK");control_lines(0);process_fault();
+    control_lines(3);check_record('S','U');
+}
 static void randomized(void){
     /* Every iteration starts with fresh virtual power. Interleave arbitrary
        byte streams, line endings, voltage changes, stops and timer rollovers. */
@@ -225,9 +310,10 @@ static void randomized(void){
     }
 }
 int main(void){
-    test_transport();timing();boundary_cases();fault_paths();laser_faults();randomized();
+    test_transport();timing();boundary_cases();fault_paths();laser_faults();diagnostics();close_port();randomized();
     for(unsigned j=0;j<40;j++){roundtrip(1);roundtrip(2);roundtrip(4);}
-    puts("E5 production C dispatcher: 10000 loopbacks, 100000 stream fragments, 120 turns / 100800 steps OK");
+    puts("E6 production C dispatcher: 10000 loopbacks, 100000 stream fragments, 120 turns / 100800 steps OK");
+    puts("DIAG? passive read, confirmed counts, DTR close, delayed stall and late voltage drop OK");
     puts("PB14 sticky fault, optical guard windows and final supply check OK");
     puts("Abort, disconnect, wrap, light timeout, supply, stall, status and order checks OK");
     return 0;

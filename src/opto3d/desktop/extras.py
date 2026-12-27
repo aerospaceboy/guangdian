@@ -166,11 +166,15 @@ class StationControls:
         v = w.tab("联调")
         v.setSpacing(7)
         v.addWidget(
-            label("模拟联调  ·  不访问设备" if self.mock else "分步联调  ·  E2 / E5 固件", "h2")
+            label("模拟联调  ·  不访问设备" if self.mock else "分步联调  ·  E2 / E5 / E6", "h2")
         )
         self.board = button("裸板通信", lambda: w.submit("board"))
         self.motor = button("电机状态", lambda: w.submit("motor_status"))
-        line(v, (self.board, 1), (self.motor, 1))
+        self.history = button("停机记录", lambda: w.submit("diagnostics"))
+        self.history.setToolTip(
+            "读取 E6 在本次上电期间最后一次动作的记录。步数来自驱动应答，实际角度用下方标靶检查。"
+        )
+        line(v, (self.board, 1), (self.motor, 1), (self.history, 1))
         self.step = choice({s: f"{s:g}°" for s in JOG_STEPS})
         self.step.setCurrentIndex(2)
         self.minus = button("反向一次", lambda: self.jog(-1))
@@ -266,11 +270,15 @@ class StationControls:
         n = math.ceil(remain)
         self.clock.setText(f"{n//60:02d}:{n%60:02d}")
         self.clock.setStyleSheet("color:#af3519" if remain < 60 else "")
-        self.round_label.setText(("演练  ·  " if self.mock else "现场  ·  ") + STATES[s["status"]])
+        self.round_label.setText(
+            ("演练  ·  " if self.mock else "现场  ·  ") + STATES[s["status"]]
+        )
         for i, lab in enumerate(self.task_labels):
             if i < len(s["items"]):
                 item = s["items"][i]
-                note = "需复核" if item["warnings"] else ("已补偿" if item["corrected"] else "主值")
+                note = (
+                    "需复核" if item["warnings"] else ("已补偿" if item["corrected"] else "主值")
+                )
                 lab.setText(
                     f"{i+1} 号    {item['value_cm3']:.3f} cm³     {note}     累计 {item['finish_s']:.1f} s"
                 )
@@ -381,9 +389,12 @@ class StationControls:
         if running:
             w.tabs.setCurrentIndex(4)
         for i in range(6):
-            w.tabs.setTabEnabled(i, (not running or i == 4) and (not w.offline or i not in (0, 1)))
+            w.tabs.setTabEnabled(
+                i, (not running or i == 4) and (not w.offline or i not in (0, 1))
+            )
         w.path_button.setEnabled(not running and not w.task)
         self.board.setEnabled(self.mock or port)
+        self.history.setEnabled(self.mock or port)
         self.motor.setEnabled(self.mock or port)
         for b in (self.minus, self.plus):
             b.setEnabled(self.mock or (protected and port))

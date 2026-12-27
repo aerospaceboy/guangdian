@@ -1,4 +1,4 @@
-"""Build the optional PC-only E5 image and geometry kernels."""
+"""Build the optional PC-only E6 image and geometry kernels."""
 
 from pathlib import Path
 import subprocess
@@ -7,7 +7,7 @@ import shutil
 import os
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "opto3d_pixels_v5.dll" if os.name == "nt" else "libopto3d_pixels_v5.so"
+NAME = "opto3d_pixels_v6.dll" if os.name == "nt" else "libopto3d_pixels_v6.so"
 
 
 def build(output=None):

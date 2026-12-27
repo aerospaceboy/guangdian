@@ -1,0 +1,61 @@
+{
+  "reference_sha256": "b4babda43d53481bd47b6e99e8c54527ae290f1b4a6bf030edf07d7c3fda5900",
+  "synthetic": true,
+  "physical_io": false,
+  "cases": [
+    {
+      "name": "A_cylinder",
+      "positions": 720,
+      "cut": false,
+      "all_primary_fields_exact": true,
+      "points": 1252800,
+      "sha256_xyz": "ca937ca71a6067ebf3b8a6fb1f5c72432a51d56e40879a86470094d9a5fb9f1c",
+      "sha256_grid": "de745a067b92b891e54906a03d8de2572c07cf6c557d1c100532243fd0e2958b"
+    },
+    {
+      "name": "B_pockets",
+      "positions": 720,
+      "cut": false,
+      "all_primary_fields_exact": true,
+      "points": 1296573,
+      "sha256_xyz": "1bf039f0701d8a26d27d0f5c5dee540de634bc588f5b0d98dcca04caa3366e9d",
+      "sha256_grid": "1df8fa61b4079bdca6f4cb41e5251253f8b2210a97e3eb2bcdc824731107e71a"
+    },
+    {
+      "name": "C_freeform",
+      "positions": 720,
+      "cut": false,
+      "all_primary_fields_exact": true,
+      "points": 1254720,
+      "sha256_xyz": "62595158683099d48466e05fd22081fab66a323e3988e7626a643ddc2942fa79",
+      "sha256_grid": "6e864626e1552af88a7a791777e4dbc1dacd8c99eeacb5a8b5dbffdda02f215b"
+    },
+    {
+      "name": "B_through_unknown",
+      "positions": 1440,
+      "cut": true,
+      "all_primary_fields_exact": true,
+      "points": 1710465,
+      "sha256_xyz": "76b4cadabdbd23b3f78077441e7bce0d726fcc4409fd0442b786c0ce9908f542",
+      "sha256_grid": "55b2dccf99db7da5e07c52508e74244179d915fb74870ebd18735448dca7b2e1"
+    },
+    {
+      "name": "B_pockets_unknown",
+      "positions": 720,
+      "cut": true,
+      "all_primary_fields_exact": true,
+      "points": 835364,
+      "sha256_xyz": "f11722d2ae3a18932c1df568137afe4b3278e1e81c3312aa10af68f5748a3978",
+      "sha256_grid": "f3dd6f372d3398f8ce58396146b13c6663620ba976dd8b1a90c4e71b5305a11a"
+    },
+    {
+      "name": "C_freeform_unknown",
+      "positions": 360,
+      "cut": true,
+      "all_primary_fields_exact": true,
+      "points": 427620,
+      "sha256_xyz": "ec2662d02c59a59330c14a47823dfc9fbd7ab70d7dfe31d3c6427bb7badb41c8",
+      "sha256_grid": "38a95e2042bdcdaa5086fb2dbfcecc72a0fff6c13ca519ef4e407ea6f5e5dd78"
+    }
+  ]
+}

@@ -10,7 +10,9 @@ from dataclasses import dataclass
 import numpy as np
 
 from opto3d.camera import HikCamera
+from opto3d.camera.frame_counter import follows
 from opto3d.utils.config_loader import load_yaml_config
+from .diagnostics import JobRecord
 
 
 class Stopped(RuntimeError):
@@ -180,7 +182,9 @@ class Controller:
         self.version = None
         self.mv = None
         self.link_checked = False
-        self._e5 = False
+        self._feedback = None
+        self.last_job = None
+        self._last_frame = None
 
     def _ask(self, cmd, expected="OK", timeout=0.6):
         message = (cmd + "\n").encode("ascii")
@@ -200,7 +204,8 @@ class Controller:
                 reply = response.decode("ascii", errors="replace").removesuffix("\r")
                 if reply == "LASER":
                     self.version = self.mv = None
-                    self._e5 = self.link_checked = False
+                    self._feedback = None
+                    self.link_checked = False
                     raise IOError(
                         "激光供电故障已锁定，请断电检查两路模组、线序和 U2，排障后重新上电"
                     )
@@ -244,7 +249,8 @@ class Controller:
         }
 
     def identify(self):
-        self._e5 = False
+        self._feedback = None
+        self.last_job = None
         self.version = None
         self.mv = None
         self._ask("ID?", "OP3D-D")
@@ -263,15 +269,15 @@ class Controller:
 
     @property
     def revision(self):
-        if self._e5 and self.link_checked:
-            return "E5"
+        if self._feedback and self.link_checked:
+            return self._feedback
         return "E2" if self.link_checked else self.version
 
     def check_revision(self):
         # STAT? intentionally retains its E1 response for older host software.
         if self._remaining:
             raise RuntimeError("不能在采集中检查固件版本")
-        self._e5 = False
+        self._feedback = None
         self.link_checked = False
         if self.version == "E1":
             reply = self._ask("BOARD?", None)
@@ -288,17 +294,47 @@ class Controller:
     def check_laser_status(self):
         if not self.link_checked or self.version != "E1" or self._remaining:
             raise RuntimeError("请先确认供电和空闲状态")
-        self._e5 = False
+        self._feedback = None
         try:
             reply = self._ask("LSTAT?", None)
             if reply not in ("ORDER", "E5 READY"):
                 raise IOError(f"激光供电状态应答异常 · {reply!r}")
+            if reply == "E5 READY":
+                # E6 retains the E5 handshake for older clients. E5 rejects
+                # an unrecognised idle command with ORDER and cannot move.
+                record = self.diagnostics()
+                if record and record.laser_latched:
+                    raise IOError("激光供电故障已锁定，请断电排查")
+                self._feedback = "E6" if record else "E5"
         except (OSError, Stopped):
             self.version = self.mv = None
             self.link_checked = False
             raise
-        self._e5 = reply == "E5 READY"
         return self.revision
+
+    def diagnostics(self):
+        """Passive on E6, including after a latched fault. Never retry a motion."""
+        if not self.link_checked or self._remaining:
+            raise RuntimeError("读取停机记录需要空闲控制板和 USB 自检")
+        line = self._ask("DIAG?", None)
+        if self._feedback != "E6" and (
+            line == "ORDER" or (line == "VOLT" and self.version is None)
+        ):
+            return None
+        try:
+            return JobRecord.parse(line)
+        except ValueError as exc:
+            raise IOError(str(exc)) from exc
+
+    def _confirm(self, mode, pulses, steps):
+        if self._feedback != "E6":
+            return
+        self.last_job = None
+        record = self.diagnostics()
+        try:
+            self.last_job = record.require(mode, pulses, steps)
+        except ValueError as exc:
+            raise IOError(str(exc)) from exc
 
     def _abort(self):
         with self._writes:
@@ -331,11 +367,12 @@ class Controller:
             or self.mv is None
             or not 10800 <= self.mv <= 13000
         ):
-            raise RuntimeError("点动需要 E2 或 E5 固件、正常供电和空闲状态")
+            raise RuntimeError("点动需要 E2、E5 或 E6 固件、正常供电和空闲状态")
         if isinstance(degrees, bool) or abs(degrees) not in JOG_STEPS:
             raise ValueError("点动仅支持正反向 0.25、0.5、1、5 或 15 度")
         with self.cancel.armed(self._abort):
             self._ask(f"JOG {int(degrees*4):+d}", timeout=1.35)
+            self._confirm("+" if degrees > 0 else "-", round(abs(degrees) * 40), 1)
             self.cancel.check()
 
     @contextmanager
@@ -345,11 +382,14 @@ class Controller:
         if step not in (0.25, 0.5, 1):
             raise ValueError("无效步距")
         with self.cancel.armed(self._abort):
+            self.last_job = None
+            self._last_frame = None
             self._ask(f"START {int(4*step)}")
             self._remaining = int(360 / step)
             yield
             if self._remaining:
                 raise Stopped("转台采集提前结束")
+            self._confirm("S", 14400, int(360 / step))
 
     def advance(self, last):
         if self._remaining <= 0 or bool(last) != (self._remaining == 1):
@@ -362,7 +402,7 @@ class Controller:
         self._ask(channel, timeout=0.13)
         # E5 acknowledges only after the output settling interval. Keep
         # the host-side delay on legacy firmware and unnegotiated links.
-        if not self._e5:
+        if not self._feedback:
             self.cancel.event.wait(0.004)
         self.cancel.check()
         if monotonic() - start >= 0.15:
@@ -377,11 +417,21 @@ class Controller:
     def triplet(self, cam):
         self.cancel.check()
         dark = cam.frame()
+        if not follows(self._last_frame, dark.frame_num):
+            raise RuntimeError("暗场帧号不连续，已停止本次采集")
+        if (
+            not np.isfinite([dark.exposure_time_us, dark.gain_db]).all()
+            or dark.exposure_time_us <= 0
+        ):
+            raise RuntimeError("暗场曝光或增益异常")
         left = self._lit(cam, "A")
+        if not follows(dark.frame_num, left.frame_num):
+            raise RuntimeError("左光帧号不连续，已停止本次采集")
         right = self._lit(cam, "B")
         numbers = (dark.frame_num, left.frame_num, right.frame_num)
-        if len(set(numbers)) != 3:
-            raise RuntimeError("相机帧号重复")
+        if not follows(left.frame_num, right.frame_num):
+            raise RuntimeError("右光帧号不连续，已停止本次采集")
+        self._last_frame = right.frame_num
         for f in (left, right):
             if (
                 f.image_bgr.shape != dark.image_bgr.shape
@@ -403,9 +453,12 @@ class Controller:
         if self.version is None:
             raise RuntimeError("请先确认下位机身份")
         with self.cancel.armed(self._abort):
+            self._last_frame = None
             self._ask("POSE" if self.version == "E1" else "START 4")
             pair = self.triplet(cam)
             if self.version == "D":
                 self._abort()
+            else:
+                self._confirm("P", 0, 0)
             self.cancel.check()
             return pair

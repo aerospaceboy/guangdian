@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>截面复核 · 光电三维测量</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--sub:#607583;--teal:#006e69;--aqua:#007e78;--line:#d9e4e7;--paper:#fff;--back:#f2f6f7;--red:#bd315a;--warn:#a15317;--shadow:0 3px 8px #173d5005}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--back);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;font-weight:500;color:var(--ink);background:white;border:1px solid #cddcdf;border-radius:7px;line-height:1.4;padding:7px 12px;cursor:pointer;white-space:nowrap}
+button:hover,select:hover{border-color:#7dafa9;color:#055e5a;background:#f0faf8}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #15a69d;outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:22px;letter-spacing:.25px}
+h2{font-size:16px}
+h3{font-size:14px;font-weight:600}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+main,.bar{width:min(1380px,calc(100% - 64px));margin:auto}
+.bar,.row,.tools,.brand,.figtitle,.legend{display:flex;align-items:center;gap:10px}
+.bar{height:62px;justify-content:space-between}
+.brand{gap:12px;font-size:17px;font-weight:650}
+.brand svg{width:32px;height:32px}
+.crumb{border-left:1px solid var(--line);color:var(--sub);padding-left:14px;font-size:14px;font-weight:500}
+.small,small,.caption{font-size:12px;color:var(--sub);font-weight:400}
+.badge{border:1px solid #ead6aa;border-radius:20px;background:#fffaeb;color:#8a581e;font-size:12px;font-weight:600;padding:4px 12px}
+.badge.real{background:#e6f5ee;color:#006451;border-color:#c7e5d9}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0}
+#sub{font-size:13px;color:var(--sub);margin-top:3px}
+.metrics{display:flex;gap:0}
+.metric{padding:0 clamp(16px,2vw,35px);border-left:1px solid #d3dfe2}
+.metric:first-child{border:none}
+.metric:first-child b{color:var(--teal)}
+.metric:last-child{padding-right:0}
+.metric b{display:block;font-size:23px;line-height:1.28;font-weight:620}
+.metric span{color:var(--sub);font-size:12px}
+.notice{padding:9px 15px;background:#fff7ed;color:#88440f;border:1px solid #f4ddc2;border-radius:8px;margin:0 0 14px;font-size:13px}
+.notice summary{cursor:pointer;font-weight:600}
+.notice p{margin-top:5px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+.card{border-radius:13px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);min-width:0;overflow:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:12px 18px;min-height:57px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.head button,.head select,.tools button,.tools select{font-size:13px;padding:6px 10px}
+.tools{gap:6px;flex-wrap:wrap}
+.field,.readout{display:flex;flex-direction:column}
+.maparea{position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-height:310px;background:#fafcfc}
+canvas{display:block}
+#map{width:100%;height:100%;position:absolute;inset:0;cursor:crosshair;touch-action:none;user-select:none}
+#zoomText{margin-left:auto}.zoom{display:flex;gap:5px;align-items:center}
+.zoom button{width:31px;height:31px;padding:0;display:grid;place-items:center;font:600 18px "Segoe UI";border-color:#cbdcde;color:#295467;box-shadow:0 1px 3px #16344b14}
+.zoom svg{width:16px;height:16px}
+.legend{flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);gap:8px;color:var(--sub);font-size:12px}
+.legend .ramp{height:9px;width:clamp(54px,7vw,130px);border-radius:5px}
+.legend .gap{flex:1}
+.key{display:inline-flex;gap:5px;align-items:center}
+.key:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--dot)}
+.mapfoot{padding:0 16px 10px;display:flex;align-items:center;gap:10px;color:var(--sub);min-height:28px;font-size:12px;justify-content:space-between}
+#pick{max-width:232px;text-overflow:ellipsis}
+.readout .head{border:0;padding-bottom:5px}
+.coords{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 18px 0}
+.coords>div{padding:8px 12px;background:#f3f7f8;border-radius:8px}
+.coords>div:last-child{background:#e9f6f3;color:var(--teal)}
+.coords b{font-size:21px;font-weight:620;display:block;line-height:1.3;overflow-wrap:anywhere}
+.coords span{font-size:12px;color:var(--sub)}
+#pointDetails{font-size:13px;min-height:36px;color:#436373;padding:7px 19px}
+#pointDetails.alert{color:var(--warn)}
+.figtitle{justify-content:space-between;padding:0 4px}
+.figtitle i{font-style:normal;padding-right:7px;color:var(--aqua)}
+figcaption small{font-size:12px}
+figure{margin:0 14px;flex:1;display:flex;flex-direction:column;padding-top:8px;border-top:1px solid #e4ecee}
+figure .plot{flex:1;min-height:clamp(113px,16vh,186px);position:relative}
+.plot canvas{position:absolute;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 18px 12px;min-height:30px}
+.foot button{font-size:13px;padding:6px 10px}
+#export{background:#086c67;color:white;border-color:#086c67}
+#export:hover{background:#075a55}
+#pin[aria-pressed="true"]{background:#fff3e8;color:var(--warn);border-color:#e0b787}
+footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--sub);font-size:12px;padding:13px 1px 20px}
+.maparea{min-height:clamp(355px,54vh,690px)}
+@media(max-width:930px){.mapfoot>span:first-child{flex:1}.workspace{isolation:isolate}}
+#readError{margin:40px;color:#ad2d2d;font-size:15px}
+@media(min-height:970px){.hero{padding:26px 0}.workspace{min-height:675px}}
+@media(max-width:1120px){main,.bar{width:calc(100% - 32px)}.workspace{gap:12px}.metric{padding:0 14px}.legend{gap:6px}.head{padding:10px 14px}.tools{gap:5px}.coords{gap:6px;margin:4px 13px 0}.coords>div{padding:9px 10px}.coords b{font-size:18px}}
+@media(max-width:930px){.workspace{grid-template-columns:1fr}.hero{flex-wrap:wrap;gap:12px}.maparea{min-height:min(88vw,580px)}.metric:first-child{padding-left:0}.metric b{font-size:19px}.metrics{width:100%;justify-content:space-between}.readout .plot{min-height:157px}}
+@media(max-width:600px){body{font-size:13px}main,.bar{width:calc(100% - 22px)}.bar{height:54px}.brand{font-size:15px;gap:8px}.crumb{font-size:12px;padding-left:9px}.brand svg{width:27px}.bar small{display:none}.badge{font-size:11px;padding:3px 8px}.metric{padding:0 6px}.metric b{font-size:16px}.metric span{font-size:11px}.metric span span{display:block;font-size:10px}.metric>span{height:36px;display:block}.metric:last-child span{padding-top:1px}.coords b{font-size:17px}.coords>div{padding:7px 6px}.mapfoot{flex-wrap:wrap;gap:5px}.legend{font-size:11px;gap:5px;padding:10px 12px}.legend .gap{display:none}.hero{padding:13px 0}.head{padding:10px 12px;gap:6px}h1{font-size:20px}.tools select{max-width:45vw}.foot{margin:5px 12px 10px}.foot .small{font-size:11px}.caption{display:none}#pick{max-width:44vw}}
+@media print{.tools,button,.zoom{display:none}.workspace{display:grid;grid-template-columns:1fr 1fr;break-inside:avoid}.card{border-radius:6px}.maparea{min-height:360px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand">
+<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#076d68"/><path d="m6 13 12-7 12 7-12 7z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="m6 18 12 7 12-7m-24 5 12 7 12-7" stroke="#9be2d3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+光电三维测量<span class="crumb">截面复核</span></div>
+<div class="row"><small id="version"></small><span class="badge" id="status"></span></div></div></header>
+<p id="readError" hidden>没有读到完整高度图。请从测量程序重新导出。</p>
+<noscript>请在浏览器启用本地 JavaScript 来查看截面。</noscript>
+<main>
+<section class="hero">
+<div><h1 id="title">工件高度图</h1><p id="sub"></p></div>
+<div class="metrics">
+<div class="metric"><span>高度场<span> / cm³</span></span><b id="volume"></b></div>
+<div class="metric"><span>分层积分<span> / cm³</span></span><b id="slices"></b></div>
+<div class="metric"><span>封闭网格<span> / cm³</span></span><b id="mesh"></b></div>
+<div class="metric"><span>缺测率</span><b id="missing"></b></div>
+</div></section>
+<details id="alerts" class="notice" hidden><summary id="alertTitle"></summary><div id="alertText"></div></details>
+<div class="workspace">
+<section class="card field">
+<div class="head"><h2>台面高度图</h2><div class="tools">
+<select aria-label="图层" id="mode"><option value="primary">原始高度</option><option value="other">回波对照</option><option value="diff">对照减原值</option></select>
+<select aria-label="色阶" id="range"><option value="full">完整色阶</option><option value="detail">局部色阶</option></select>
+<select aria-label="定位区域" id="pick"><option value="none" hidden>选择区域</option><option value="">定位到中心</option></select>
+</div></div>
+<div class="maparea"><canvas tabindex="0" id="map" aria-label="台面高度图，点击选点，方向键移动，滚轮缩放"></canvas>
+
+</div>
+<div class="legend"><span id="low"></span><i class="ramp" id="ramp"></i><span id="high"></span><span class="gap"></span>
+<span class="key" style="--dot:#16334a" id="zero">零面回波</span><span class="key" style="--dot:#f26398">缺测</span><span class="key" style="--dot:#e2eaee">域外</span></div>
+<div class="mapfoot"><span>点击选点 · 方向键微移 · 滚轮缩放 · 拖动平移</span><span id="zoomText"></span><div class="zoom"><button id="minus" aria-label="缩小" title="缩小">−</button><button id="plus" aria-label="放大" title="放大">+</button>
+<button id="fit" aria-label="显示全图" title="显示全图"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8V2h6M12 2h6v6m0 4v6h-6M8 18H2v-6"/></svg></button></div></div></section>
+<section class="card readout">
+<div class="head"><h2>正交截面</h2><div class="tools"><button id="pin" aria-pressed="false">设为基准</button>
+<button id="focus">放大高度</button></div></div>
+<div class="coords"><div><span>X / mm</span><b id="x"></b></div><div><span>Y / mm</span><b id="y"></b></div><div><span id="ztitle">高度 / mm</span><b id="z"></b></div></div>
+<p id="pointDetails" role="status"></p>
+<figure><figcaption class="figtitle"><h3><i>—</i>横向截面</h3><small id="hx"></small></figcaption><div class="plot"><canvas id="plotX" aria-label="沿 X 方向的高度截面"></canvas></div></figure>
+<figure><figcaption class="figtitle"><h3><i>│</i>纵向截面</h3><small id="hy"></small></figcaption><div class="plot"><canvas id="plotY" aria-label="沿 Y 方向的高度截面"></canvas></div></figure>
+<div class="foot"><span class="small">粉色区间缺测，曲线在此断开</span><button id="export">导出两条截面 CSV</button></div>
+</section>
+</div>
+<footer><span id="explain">原始体积未应用补偿。自动定位仅用于辅助复核。</span><span>本地文件 · 可离线查看</span></footer>
+</main>
+<script id="payload" type="application/json">__OPTO3D_SECTION_DATA__</script>
+<script>
+"use strict";
+try {
+
+const el=id=>document.getElementById(id), text=(id,v)=>el(id).textContent=v,
+    d=JSON.parse(el("payload").textContent), cols=d.cols, rows=d.rows, total=cols*rows, pitch=d.pitch,
+    X=i=>d.x0+i*pitch, Y=j=>d.y0+j*pitch, clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),
+    ix=x=>clamp(Math.round((x-d.x0)/pitch),0,cols-1), iy=y=>clamp(Math.round((y-d.y0)/pitch),0,rows-1),
+    fmt=(v,p=2)=>Math.abs(v)<.5*Math.pow(10,-p)?(0).toFixed(p):v.toFixed(p),
+    signed=(v,p=3)=>(v>=.5*Math.pow(10,-p)?"+":"")+fmt(v,p),
+    ok=Number.isFinite, visual=v=>ok(v)?fmt(v,3):v===Infinity?"域外":"缺测";
+function bytes(s){
+    const raw=atob(s),buf=new Uint8Array(raw.length);
+    for(let k=0;k<buf.length;k++)buf[k]=raw.charCodeAt(k);
+    return buf;
+}
+function decode(o){
+    const tags=bytes(o.codes),data=new DataView(bytes(o.z).buffer),a=new Float64Array(total);
+    if(tags.length!==Math.ceil(total/4))throw Error("高度图尺寸不匹配");
+    let pos=0;
+    for(let k=0;k<total;k++){
+        const tag=(tags[k>>2]>>((k%4)*2))&3;
+        if(tag===3){a[k]=data.getFloat64(pos,true);pos+=8}
+        else a[k]=tag===2?0:tag===1?NaN:Infinity;
+    }
+    if(pos!==data.byteLength)throw Error("高度图数据长度不匹配");
+    return a;
+}
+const original=decode(d.primary),alternative=d.other?decode(d.other):null;
+const dif=alternative?original.map((h,i)=>!ok(h)?h:alternative[i]-h):null;
+if(!alternative)el("mode").hidden=true;
+if(d.features.some(f=>f.depth>0&&f.floor>0))el("range").value="detail";
+
+let data=original, mode="primary", pinned=null, local=false, target=null, col=ix(0), row=iy(0);
+let zoom=1, centerX=cols*.5,centerY=rows*.5,box={}, mouse=null, areas={};
+const startName=d.replay?"离线复算":d.simulated?"模拟扫描":"采集记录";
+text("version","V3.5  /  "+d.version);
+text("title",d.name);
+document.title=d.name+" · 截面复核";
+text("status",d.simulated?"模拟数据 · 仅供演练":d.warnings.length?"采集数据 · 需复核":"采集数据");
+el("status").classList.toggle("real",!d.simulated&&!d.warnings.length);
+text("sub",startName+"　·　"+d.step+"° 步距　·　"+pitch+" mm 网格");
+["volume","slices","mesh"].forEach((id,i)=>text(id,fmt(d.volume[i],3)));
+text("missing",fmt(100*d.missing,3)+"%");
+if(d.warnings.length){
+    el("alerts").hidden=false;
+    text("alertTitle","需复核 · "+d.warnings.length+" 项　"+d.warnings[0]);
+    for(const msg of d.warnings.slice(1)){
+        const p=document.createElement("p");p.textContent=msg;el("alertText").appendChild(p);
+    }
+    if(d.warnings.length===1){
+        const p=document.createElement("p");
+        p.textContent="请结合原始图像、光平面和装夹状态核对，再决定是否重新采集。";el("alertText").append(p);
+    }
+}
+d.features.forEach((f,i)=>{
+    const detail=f.depth==null||f.kind==="platen"||f.floor===0?"":" · "+fmt(f.depth,2)+" mm";
+    el("pick").add(new Option((i+1)+"　"+f.title+detail,String(i)));
+});
+el("pick").hidden=!d.features.length;
+const heat=document.createElement("canvas");
+heat.width=cols;heat.height=rows;
+const colorStops=["#243e80","#275f99","#218c9a","#2ab190","#84ca65","#f0db52","#fff2a1"];
+const deltaStops=["#175db7","#47a5cc","#eef4f6","#eea060","#b4312b"];
+function ramp(stops){
+    const rgb=stops.map(s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)));
+    return Array.from({length:512},(_,i)=>{
+        const at=i*(rgb.length-1)/511,k=Math.min(rgb.length-2,Math.floor(at)),a=at-k;
+        return rgb[k].map((v,j)=>Math.round(v*(1-a)+rgb[k+1][j]*a));
+    });
+}
+let lo=0,hi=1,detail=[0,1],peak=1,comparisonPeak=1;
+function paint(){
+    const diff=mode==="diff",levels=diff?deltaStops:colorStops,lut=ramp(levels);
+    peak=0;
+    const hist=new Uint32Array(20001);
+    let count=0;
+    for(const v of data)if(ok(v)){
+        peak=Math.max(peak,Math.abs(v));
+        if(v>0){hist[Math.min(20000,Math.round(v*100))]++;count++}
+    }
+    const quantile=f=>{
+        let n=0;
+        for(let k=0;k<hist.length;k++){n+=hist[k];if(n>count*f)return k/100}
+        return 0;
+    };
+    peak=Math.max(peak,.001);
+    comparisonPeak=peak;
+    if(alternative&&!diff){
+        for(const v of data===original?alternative:original)if(ok(v)&&v>comparisonPeak)comparisonPeak=v;
+    }
+    detail=[Math.max(0,quantile(.005)-.18),quantile(.995)+.18];
+    if(diff)detail=[-peak,peak];
+    const zoomed=el("range").value==="detail";
+    [lo,hi]=diff?[-peak,peak]:zoomed?detail:[0,peak];
+    const ctx=heat.getContext("2d"),image=ctx.createImageData(cols,rows);
+    const outside=[226,234,238],missing=[242,99,152],zero=[22,51,74];
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+        const v=data[j*cols+i],o=4*((rows-1-j)*cols+i);
+        const c=v===Infinity?outside:!ok(v)?missing:v===0&&!diff?zero:lut[clamp(Math.round((v-lo)*511/(hi-lo)),0,511)];
+        image.data[o]=c[0];image.data[o+1]=c[1];image.data[o+2]=c[2];image.data[o+3]=255;
+    }
+    ctx.putImageData(image,0,0);
+    text("low",fmt(lo,2));text("high",fmt(hi,2)+" mm");
+    el("ramp").style.background="linear-gradient(90deg,"+levels.join(",")+")";
+    el("zero").hidden=diff;el("range").disabled=diff;el("focus").disabled=diff;
+    text("ztitle",diff?"高差 / mm":alternative&&data===alternative?"对照高度 / mm":"高度 / mm");
+    text("explain",alternative?"顶部三法均为原始体积。回波对照只用于判断疑点影响，不能作为校正结果。":"体积为补偿前的原始值。平底凹区按周边与底部的中位高差估算，仅供复核。");
+}
+function setup(id){
+    const canvas=el(id),w=canvas.clientWidth,h=canvas.clientHeight,dpi=Math.min(3,window.devicePixelRatio||1);
+    if(canvas.width!==Math.round(w*dpi)||canvas.height!==Math.round(h*dpi)){
+        canvas.width=Math.round(w*dpi);canvas.height=Math.round(h*dpi);
+    }
+    const g=canvas.getContext("2d");
+    g.setTransform(dpi,0,0,dpi,0,0);g.clearRect(0,0,w,h);
+    g.lineJoin="round";g.lineCap="round";g.textBaseline="middle";g.font='12px "Segoe UI","Microsoft YaHei",sans-serif';
+    return [g,w,h];
+}
+function line(g,x0,y0,x1,y1,color,width=1,dash=[]){
+    g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.stroke();g.setLineDash([]);
+}
+function tick(span){
+    const v=span/5,m=Math.pow(10,Math.floor(Math.log10(v)));
+    return [1,2,2.5,5,10].find(k=>k*m>=v)*m;
+}
+function drawMap(){
+    const [g,w,h]=setup("map");
+    if(!w||!h)return;
+    const scale=Math.min((w-76)/cols,(h-53)/rows)*zoom;
+    const L=43,T=18,R=w-25,B=h-35, ox=(L+R)/2-centerX*scale,oy=(T+B)/2+centerY*scale;
+    const xx=i=>ox+(i+.5)*scale,yy=j=>oy-(j+.5)*scale;
+    box={L,T,R,B,ox,oy,scale};
+    g.save();g.beginPath();g.rect(L,T,R-L,B-T);g.clip();
+    g.beginPath();g.rect(ox,oy-rows*scale,cols*scale,rows*scale);g.clip();
+    g.imageSmoothingEnabled=false;
+    g.drawImage(heat,ox,oy-rows*scale,cols*scale,rows*scale);
+    for(const f of d.features){
+        const [a,b,c,e]=f.bounds;
+        const x=xx((a-d.x0)/pitch),y=yy((e-d.y0)/pitch);
+        const dx=(c-a)*scale/pitch,dy=(e-b)*scale/pitch;
+        g.setLineDash([5,3]);g.strokeStyle="#132e43b8";g.lineWidth=3;
+        g.strokeRect(x,y,dx,dy);g.lineWidth=1.5;g.strokeStyle=f.alert?"#ff9b7e":"#fff";g.strokeRect(x,y,dx,dy);
+        g.setLineDash([]);
+    }
+    const x=xx(col),y=yy(row);
+    for(const [c,weight] of [["#142932c0",2.5],["#f9ffff",1.1]]){
+        line(g,L,y,R,y,c,weight,[6,4]);line(g,x,T,x,B,c,weight,[6,4]);
+    }
+    if(pinned){
+        const ax=xx(pinned.col),ay=yy(pinned.row);
+        line(g,ax,ay,x,y,"#132e43",3.5);line(g,ax,ay,x,y,"#ffad56",1.8);
+        g.fillStyle="#ff9d40";g.strokeStyle="#fff";g.lineWidth=1.7;
+        g.fillRect(ax-5,ay-5,10,10);g.strokeRect(ax-5,ay-5,10,10);
+    }
+    g.beginPath();g.arc(x,y,5.3,0,2*Math.PI);g.fillStyle="#146a68";g.strokeStyle="#fff";g.lineWidth=2.2;g.fill();g.stroke();
+    g.restore();
+    const stride=tick(Math.min(cols,rows)*pitch/zoom);
+    const xLo=Math.max(X(0),X((L-ox)/scale-.5)),xHi=Math.min(X(cols-1),X((R-ox)/scale-.5));
+    const yLo=Math.max(Y(0),Y((oy-B)/scale-.5)),yHi=Math.min(Y(rows-1),Y((oy-T)/scale-.5));
+    g.fillStyle="#496475";g.textAlign="center";
+    for(let v=Math.ceil(xLo/stride)*stride;v<=xHi;v+=stride){
+        let x=xx((v-d.x0)/pitch);if(x<R-43){g.fillText(String(+v.toFixed(3)),x,B+15)}
+    }
+    g.textAlign="right";
+    for(let v=Math.ceil(yLo/stride)*stride;v<=yHi;v+=stride){
+        let y=yy((v-d.y0)/pitch);if(y>T+14)g.fillText(String(+v.toFixed(3)),L-8,y);
+    }
+    g.fillStyle="#365265";g.fillText("Y",L-9,T);g.fillText("X / mm",R,B+15);
+    text("zoomText",fmt(zoom,1)+"×");
+}
+
+
+function plot(horizontal){
+    const id=horizontal?"plotX":"plotY",[g,w,h]=setup(id);
+    if(!w||!h)return;
+    const n=horizontal?cols:rows,selected=horizontal?col:row;
+    const value=(a,i)=>a[horizontal?row*cols+i:i*cols+col],coord=horizontal?X:Y;
+    const L=47,T=13,B=h-25,R=w-17, x=i=>L+(i+.5)*(R-L)/n;
+    const [bottom,top]=(mode==="diff"||local)?detail:[0,comparisonPeak*1.07];
+    const y=v=>B-(v-bottom)*(B-T)/(top-bottom);
+    const color=horizontal?"#007c76":"#305e9f";
+    areas[id]={L,R,n};
+    g.textAlign="right";g.fillStyle="#536b78";g.font='11px "Segoe UI","Microsoft YaHei"';
+    for(let k=0;k<3;k++){
+        const v=bottom+(top-bottom)*k/2, p=y(v);
+        line(g,L,p,R,p,"#d8e3e8",1,[3,3]);
+        g.fillText(fmt(v,top-bottom<5?2:1),L-6,p);
+    }
+    const step=tick(n*pitch);
+    g.textAlign="center";
+    for(let v=Math.ceil(coord(0)/step)*step;v<=coord(n-1);v+=step){
+        const t=x((v-coord(0))/pitch);
+        line(g,t,T,t,B,"#e6eef1");
+        if(t<=R-22)g.fillText(String(+v.toFixed(3)),t,B+13);
+    }
+    g.textAlign="right";g.fillText(horizontal?"X":"Y",R,B+13);
+    g.save();g.beginPath();g.rect(L,T-2,R-L,B-T+4);g.clip();
+    const dx=(R-L)/n;
+    for(let i=0;i<n;i++)if(!ok(value(data,i))){
+        g.fillStyle=value(data,i)===Infinity?"#e7edef":"#ffc1d4";
+        g.fillRect(x(i)-dx/2,T,dx+.65,B-T);
+    }
+    function series(a,stroke,fill,dash){
+        let prev=-1;
+        for(let i=0;i<=n;i++){
+            const z=i<n?value(a,i):NaN;
+            if(ok(z)){
+                if(prev<0){prev=i;g.beginPath();g.moveTo(x(i)-dx/2,y(z))}
+                else g.lineTo(x(i)-dx/2,y(z));
+                g.lineTo(x(i)+dx/2,y(z));
+            }else if(prev>=0){
+                g.strokeStyle=stroke;g.lineWidth=dash.length?1.3:1.75;g.setLineDash(dash);g.stroke();g.setLineDash([]);
+                if(fill){const base=mode==="diff"?y(0):B;g.lineTo(x(i)-dx/2,base);g.lineTo(x(prev)-dx/2,base);g.closePath();g.fillStyle=fill;g.fill()}
+                prev=-1;
+            }
+        }
+    }
+    series(data,color,color+"16",[]);
+    if(alternative && mode!=="diff")series(data===original?alternative:original,"#b66325",null,[4,3]);
+    const p=x(selected),v=value(data,selected);
+    line(g,p,T,p,B,"#d36b26",1.3,[4,3]);
+    if(ok(v)){
+        g.beginPath();g.arc(p,y(v),4,0,Math.PI*2);g.fillStyle="#d36b26";g.fill();g.strokeStyle="#fff";g.lineWidth=1.4;g.stroke();
+    }
+    if(pinned)line(g,L,y(pinned.z),R,y(pinned.z),"#b95e21",1,[4,3]);
+    g.restore();
+    const fixed=horizontal?"Y = "+fmt(Y(row)):"X = "+fmt(X(col));
+    const dashed=alternative && mode!=="diff"?(mode==="primary"?"橙虚线为对照 · ":"橙虚线为原值 · "):"";
+    text(horizontal?"hx":"hy",dashed+fixed+" mm");
+}
+function render(){
+    const k=row*cols+col,z=data[k];
+    text("x",fmt(X(col)));text("y",fmt(Y(row)));
+    text("z",mode==="diff"&&ok(z)?signed(z):visual(z));
+    let msg="";
+    if(pinned){
+        const dist=Math.hypot(pinned.col-col,pinned.row-row)*pitch;
+        msg="距基准 "+fmt(dist)+" mm　·　高差 "+(ok(z)?signed(z-pinned.z)+" mm":"未知");
+    }else if(alternative){
+        msg="原值 "+visual(original[k])+"　·　对照 "+visual(alternative[k])+"　·　差 "+(ok(dif[k])?signed(dif[k])+" mm":"未知");
+    }else if(!ok(z)){
+        msg=z===Infinity?"超出测量范围":"此处缺测，未补为零高度";
+    }else if(target && target.depth!=null){
+        msg="周边 "+fmt(target.rim,3)+"　·　底部 "+fmt(target.floor,3)+"　·　深度 "+fmt(target.depth,3)+" mm";
+    }else if(z===0)msg="观测到盘面附近的零高度，需结合工件检查是否为通孔";
+    else msg="选取一处作为基准，再选第二点查看高差和水平距离";
+    el("pin").disabled=!pinned&&!ok(z);
+    el("pointDetails").classList.toggle("alert",!ok(z));
+    text("pointDetails",msg);
+    drawMap();plot(true);plot(false);
+}
+function pick(f,initial=false){
+    target=f;
+    const p=f?f.center:[0,0];
+    col=ix(p[0]);row=iy(p[1]);
+    if(f && f.alert && alternative){
+        // Select a changed cell within the flagged area when one is present.
+        let best=Infinity;
+        const [l,b,r,t]=f.bounds;
+        for(let j=iy(b);j<=iy(t);j++)for(let i=ix(l);i<=ix(r);i++){
+            const v=dif[j*cols+i],dist=(X(i)-p[0])**2+(Y(j)-p[1])**2;
+            if(ok(v)&&Math.abs(v)>.01&&dist<best){best=dist;row=j;col=i}
+        }
+    }
+    if(!initial&&zoom>1){centerX=col+.5;centerY=row+.5}
+    render();
+}
+function clearFocus(){
+    target=null;el("pick").value="none";
+}
+function select(i,j){
+    col=clamp(i,0,cols-1);row=clamp(j,0,rows-1);clearFocus();render();
+}
+function resetPin(){
+    pinned=null;text("pin","设为基准");el("pin").setAttribute("aria-pressed","false");
+}
+el("pin").onclick=()=>{
+    if(pinned)resetPin();
+    else if(ok(data[row*cols+col])){
+        pinned={col,row,z:data[row*cols+col]};text("pin","清除基准");el("pin").setAttribute("aria-pressed","true");
+    }
+    render();
+};
+el("pick").onchange=()=>pick(el("pick").value===""?null:d.features[Number(el("pick").value)]);
+el("mode").onchange=()=>{
+    mode=el("mode").value;
+    data=({primary:original,other:alternative,diff:dif})[mode];
+    resetPin();paint();render();
+};
+el("range").onchange=()=>{paint();render()};
+el("focus").onclick=()=>{local=!local;text("focus",local?"完整高度":"放大高度");render()};
+function changeZoom(factor,point=null){
+    const last=zoom;
+    zoom=clamp(zoom*factor,1,16);
+    if(zoom===1){centerX=cols/2;centerY=rows/2}
+    else if(point){
+        const {ox,oy,scale}=box;
+        const ax=(point[0]-ox)/scale,ay=(oy-point[1])/scale;
+        centerX=clamp(ax-(ax-centerX)*last/zoom,0,cols);
+        centerY=clamp(ay-(ay-centerY)*last/zoom,0,rows);
+    }else{centerX=col+.5;centerY=row+.5}
+    render();
+}
+el("fit").onclick=()=>changeZoom(0);
+el("plus").onclick=()=>changeZoom(1.5);
+el("minus").onclick=()=>changeZoom(1/1.5);
+const map=el("map");
+map.onwheel=e=>{e.preventDefault();changeZoom(e.deltaY<0?1.22:1/1.22,[e.offsetX,e.offsetY])};
+map.ondblclick=()=>changeZoom(0);
+map.onpointerdown=e=>{
+    map.focus({preventScroll:true});
+    mouse={id:e.pointerId,x:e.clientX,y:e.clientY,cx:centerX,cy:centerY,moved:false};
+    map.setPointerCapture(e.pointerId);
+};
+map.onpointermove=e=>{
+    if(!mouse||mouse.id!==e.pointerId)return;
+    const dx=e.clientX-mouse.x,dy=e.clientY-mouse.y;
+    if(zoom>1 && Math.hypot(dx,dy)>3){
+        mouse.moved=true;
+        centerX=clamp(mouse.cx-dx/box.scale,0,cols);
+        centerY=clamp(mouse.cy+dy/box.scale,0,rows);
+        drawMap();
+    }
+};
+map.onpointercancel=()=>mouse=null;
+map.onpointerup=e=>{
+    if(!mouse||mouse.id!==e.pointerId)return;
+    if(!mouse.moved){
+        const {ox,oy,scale,L,T,R,B}=box;
+        const i=Math.floor((e.offsetX-ox)/scale),j=Math.floor((oy-e.offsetY)/scale);
+        if(i>=0&&i<cols&&j>=0&&j<rows&&e.offsetX>=L&&e.offsetX<=R&&e.offsetY>=T&&e.offsetY<=B)select(i,j);
+    }
+    mouse=null;
+};
+map.onkeydown=e=>{
+    const move={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+    if(!move)return;
+    e.preventDefault();const n=e.shiftKey?10:1;
+    select(col+move[0]*n,row+move[1]*n);
+    if(zoom>1){centerX=col+.5;centerY=row+.5;drawMap()}
+};
+for(const id of ["plotX","plotY"]){
+    const choose=e=>{
+        const {L,R,n}=areas[id];
+        const i=Math.floor((e.offsetX-L)*n/(R-L));
+        if(i>=0&&i<n){
+            if(id==="plotX")select(i,row);else select(col,i);
+            if(zoom>1){centerX=col+.5;centerY=row+.5;drawMap()}
+        }
+    };
+    el(id).onpointerdown=choose;el(id).onpointermove=e=>{if(e.buttons===1)choose(e)};
+}
+el("export").onclick=()=>{
+    const kind=v=>v===Infinity?"域外":!ok(v)?"缺测":v===0?"实测零面":"实测高度";
+    const num=v=>ok(v)?String(v):"";
+    const csv=["来源,截面,X_mm,Y_mm,原始状态,原始高度_mm"+(alternative?",对照状态,对照高度_mm,对照减原值_mm":"")];
+    function add(axis,i,j){
+        const k=j*cols+i,fields=[d.simulated?"模拟":"采集",axis,fmt(X(i),6),fmt(Y(j),6),kind(original[k]),num(original[k])];
+        if(alternative)fields.push(kind(alternative[k]),num(alternative[k]),num(dif[k]));
+        csv.push(fields.join(","));
+    }
+    for(let i=0;i<cols;i++)add("横向",i,row);
+    for(let j=0;j<rows;j++)add("纵向",col,j);
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob(["\ufeff"+csv.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+    a.download=(d.simulated?"模拟_":"")+"截面_X"+fmt(X(col))+"_Y"+fmt(Y(row))+".csv";a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+paint();
+if(d.features.length){
+    // Show the measured workpiece up close while keeping its whole outline.
+    let l=cols,r=-1,b=rows,t=-1;
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+        const h=original[j*cols+i];
+        if(ok(h)&&h>0){l=Math.min(l,i);r=Math.max(r,i);b=Math.min(b,j);t=Math.max(t,j)}
+    }
+    if(r>=l){
+        zoom=clamp(.82*Math.min(cols/(r-l+1),rows/(t-b+1)),1,4);
+        centerX=(r+l+1)/2;centerY=(t+b+1)/2;
+    }
+    el("pick").value="0";pick(d.features[0],true);
+}else render();
+new ResizeObserver(()=>render()).observe(document.querySelector(".workspace"));
+}catch(e){
+    document.getElementById("readError").hidden=false;
+    document.querySelector("main").hidden=true;throw e;
+}
+</script>
+</body>
+</html>

@@ -39,7 +39,7 @@ def module_path():
         if getattr(sys, "frozen", False)
         else (Path(__file__).resolve().parents[3] / "build/optics")
     )
-    return base / "opto3d_spatial.ptx"
+    return base / "opto3d_spatial_v6.ptx"
 
 
 class Driver:
@@ -87,9 +87,7 @@ class Driver:
         try:
             try:
                 self.module = P()
-                bind("ModuleLoadData", PP, c.c_char_p)(
-                    c.byref(self.module), module.read_bytes()
-                )
+                bind("ModuleLoadData", PP, c.c_char_p)(c.byref(self.module), module.read_bytes())
                 lookup = bind("ModuleGetFunction", PP, P, c.c_char_p)
                 self.kernels = {}
                 for name in (
@@ -101,6 +99,7 @@ class Driver:
                     "conflicts",
                     "mean_eight",
                     "nearest_xy",
+                    "sample_grid",
                 ):
                     addr = P()
                     lookup(c.byref(addr), self.module, name.encode())
@@ -167,9 +166,7 @@ class Workspace:
         return data
 
     def call(self, name, n, *params, block=128):
-        args = [
-            x if isinstance(x, P) else D(x) if isinstance(x, float) else I(x) for x in params
-        ]
+        args = [x if isinstance(x, P) else D(x) if isinstance(x, float) else I(x) for x in params]
         values = (P * len(args))(*(c.addressof(a) for a in args))
         self.api.launch(
             self.api.kernels[name],

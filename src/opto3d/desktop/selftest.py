@@ -68,6 +68,7 @@ class Exercise:
         for name in (
             "测量报告.pdf",
             "height.npz",
+            "截面复核.html",
             "height.png",
             "cloud.ply",
             "cloud.png",
@@ -79,7 +80,14 @@ class Exercise:
         w = self.w
         w.tabs.setCurrentIndex(3)
         yield
-        for b in (w.extra.board, w.extra.motor, w.extra.minus, w.extra.plus, w.extra.target):
+        for b in (
+            w.extra.board,
+            w.extra.motor,
+            w.extra.minus,
+            w.extra.plus,
+            w.extra.history,
+            w.extra.target,
+        ):
             self.run(b)
             yield
         self.save("target")

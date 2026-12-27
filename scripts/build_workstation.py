@@ -78,6 +78,8 @@ def build(out, *, cpu_only=False):
         "--noupx",
         "--add-binary",
         str(kernel) + os.pathsep + ".",
+        "--add-data",
+        str(ROOT / "src/opto3d/station/sections.html") + os.pathsep + "opto3d/station",
         "--collect-data",
         "reportlab",
         "--name",
@@ -149,10 +151,10 @@ def build(out, *, cpu_only=False):
     shutil.copyfile(ROOT / rel, dest / rel)
     fw = ROOT / "firmware/bluepill"
     (dest / "firmware").mkdir()
-    image = fw / "Opto3D_E5_USB_NoSerial.hex"
+    image = fw / "Opto3D_E6_USB_NoSerial.hex"
     info = verify(image)
-    if info["revision"] != "E5" or info["usb_serial_index"] != 0:
-        raise RuntimeError("Only the E5 USB NoSerial image may enter this package")
+    if info["revision"] != "E6" or info["usb_serial_index"] != 0:
+        raise RuntimeError("Only the E6 USB NoSerial image may enter this package")
     shutil.copyfile(image, dest / "firmware" / image.name)
     (dest / "firmware" / "image.json").write_text(
         json.dumps(info, indent=2) + "\n", encoding="utf8"

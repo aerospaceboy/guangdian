@@ -1,0 +1,137 @@
+{
+  "package": "Opto3D_E6_Win64.zip",
+  "sha256": "f87352facc34bc5ebac2fc95b1f1590e32a5a2392776863f9477661a003022bc",
+  "files_checked": 396,
+  "chinese_path": true,
+  "system_path_only": true,
+  "hardware": false,
+  "runs": [
+    {
+      "group": "smoke",
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "verified_pixels": {
+        "base": "ssse3",
+        "strips": true,
+        "sparse_derivatives": true,
+        "components": true
+      },
+      "mode": "--self-test",
+      "process_exit": 0,
+      "pixel_backend": "ssse3",
+      "elapsed_s": 4.165,
+      "pdf_files": 1,
+      "section_pages": 1,
+      "peak_preview_points": null,
+      "virtual_round_s": null
+    },
+    {
+      "group": "cpu",
+      "compute": {
+        "echo": "cpu",
+        "neighbors": "cpu",
+        "surface": "cpu",
+        "cpu_echo_index": "grid",
+        "cpu_neighbors_index": "grid",
+        "cpu_surface_index": "grid",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "verified_pixels": {
+        "base": "ssse3",
+        "strips": true,
+        "sparse_derivatives": true,
+        "components": true
+      },
+      "mode": "--self-test",
+      "process_exit": 0,
+      "pixel_backend": "ssse3",
+      "elapsed_s": 3.583,
+      "pdf_files": 1,
+      "section_pages": 1,
+      "peak_preview_points": null,
+      "virtual_round_s": null
+    },
+    {
+      "group": "offline",
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "verified_pixels": {
+        "base": "ssse3",
+        "strips": true,
+        "sparse_derivatives": true,
+        "components": true
+      },
+      "mode": "--acceptance",
+      "process_exit": 0,
+      "pixel_backend": "ssse3",
+      "elapsed_s": 14.639,
+      "pdf_files": 6,
+      "section_pages": 3,
+      "peak_preview_points": 90000,
+      "virtual_round_s": 6.22131609916687
+    },
+    {
+      "group": "virtual",
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "verified_pixels": {
+        "base": "ssse3",
+        "strips": true,
+        "sparse_derivatives": true,
+        "components": true
+      },
+      "mode": "--virtual-test",
+      "process_exit": 0,
+      "pixel_backend": "ssse3",
+      "elapsed_s": 57.233,
+      "pdf_files": 2,
+      "section_pages": 2,
+      "peak_preview_points": 90000,
+      "virtual_round_s": null
+    },
+    {
+      "group": "contest",
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "verified_pixels": {
+        "base": "ssse3",
+        "strips": true,
+        "sparse_derivatives": true,
+        "components": true
+      },
+      "mode": "--contest-test",
+      "process_exit": 0,
+      "pixel_backend": "ssse3",
+      "elapsed_s": 109.793,
+      "pdf_files": 7,
+      "section_pages": 6,
+      "peak_preview_points": 90000,
+      "virtual_round_s": 67.9535059928894
+    }
+  ]
+}

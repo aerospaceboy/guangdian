@@ -15,16 +15,16 @@ from package_e2 import ROOT, sha
 
 
 def inspect_zip(archive, destination, local_build):
-    if (local_build / "firmware/Opto3D_E5_USB_NoSerial.hex").is_file():
+    if (local_build / "firmware/Opto3D_E6_USB_NoSerial.hex").is_file():
+        from package_e6 import binary
+    elif (local_build / "firmware/Opto3D_E5_USB_NoSerial.hex").is_file():
         from package_e5 import binary
     else:
         from package_e4 import binary
     expected = binary(local_build)
     with zipfile.ZipFile(archive) as z:
         expected_names = {"Opto3D/" + k for k in expected} | {"Opto3D/SHA256SUMS.txt"}
-        if not (
-            set(z.namelist()) == expected_names and len(z.namelist()) == len(expected_names)
-        ):
+        if not (set(z.namelist()) == expected_names and len(z.namelist()) == len(expected_names)):
             raise ValueError("Package file list differs from the intended build")
         if z.testzip() is not None:
             raise ValueError("Invalid archive CRC")
@@ -48,12 +48,10 @@ def main():
     if os.name != "nt":
         raise SystemExit("Requires Windows")
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--archive", type=Path, default=ROOT / "dist/Opto3D_E5_Win64.zip")
-    cli.add_argument("--app", type=Path, default=ROOT / "dist/E5/Opto3D")
+    cli.add_argument("--archive", type=Path, default=ROOT / "dist/Opto3D_E6_Win64.zip")
+    cli.add_argument("--app", type=Path, default=ROOT / "dist/E6/Opto3D")
     cli.add_argument("--require-cuda", action="store_true")
-    cli.add_argument(
-        "--output", type=Path, required=True, help="New folder for offline results"
-    )
+    cli.add_argument("--output", type=Path, required=True, help="New folder for offline results")
     cli.add_argument(
         "--full",
         action="store_true",
@@ -73,7 +71,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix="op3_win_") as tmp:
         root = Path(tmp) / "三维 验收副本"
         app, checked = inspect_zip(args.archive, root, args.app)
-        version = "E5" if (app / "firmware/Opto3D_E5_USB_NoSerial.hex").exists() else "E4"
+        version = next(
+            (v for v in ("E6", "E5") if (app / f"firmware/Opto3D_{v}_USB_NoSerial.hex").exists()),
+            "E4",
+        )
         exe = app / "Opto3D.exe"
         results = dict(
             package=args.archive.name,
@@ -143,9 +144,7 @@ def main():
                     trace[k] == "cpu" for k in ("echo", "neighbors", "surface")
                 ):
                     raise RuntimeError("Forced CPU mode used the GPU")
-                reference = json.loads((out / "smoke/self_test.json").read_text("utf8"))[
-                    "report"
-                ]
+                reference = json.loads((out / "smoke/self_test.json").read_text("utf8"))["report"]
                 for k in (
                     "points",
                     "height_mm3",
@@ -160,8 +159,18 @@ def main():
                 trace[k] == "cuda" for k in ("echo", "neighbors", "surface")
             ):
                 raise RuntimeError(f"Packaged run did not use CUDA: {trace}")
-            if version == "E5" and trace.get("mesh") != "streamed":
-                raise RuntimeError("The E5 mesh backend was not loaded")
+            if version in ("E5", "E6") and trace.get("mesh") != "streamed":
+                raise RuntimeError("The streamed mesh backend was not loaded")
+            if version == "E6":
+                if trace.get("surface_grid") != "implicit" or not list(
+                    work.rglob("截面复核.html")
+                ):
+                    raise RuntimeError("Missing E6 grid or section viewer")
+                if (
+                    group in ("virtual", "contest")
+                    and report["acquisition"]["controller"] != "E6"
+                ):
+                    raise RuntimeError("Missing E6 completion check")
             row = dict(
                 group=group,
                 compute=trace,
@@ -171,6 +180,7 @@ def main():
                 pixel_backend=q["pixel_backend"],
                 elapsed_s=round(perf_counter() - start, 3),
                 pdf_files=len(list(work.rglob("*.pdf"))),
+                section_pages=len(list(work.rglob("截面复核.html"))),
                 peak_preview_points=q.get("peak_preview_points"),
                 virtual_round_s=(q.get("competition") or {}).get("elapsed_s"),
             )

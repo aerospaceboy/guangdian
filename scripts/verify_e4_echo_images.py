@@ -117,8 +117,16 @@ def worker(src, base, calibration, out):
                 for i, v in enumerate(np.split(xyz, np.cumsum(f["counts"][:-1])))
             ]
         assert len(frames) == 1440
+        save = ALGORITHM_VERSION == "E6" and key == "both_halves"
         r = evaluate(
-            frames, axis, source="offline", step=STEP, position_count=720, synthetic=True
+            frames,
+            axis,
+            source="offline",
+            step=STEP,
+            position_count=720,
+            synthetic=True,
+            folder=out / "image_both_halves" if save else None,
+            save_cloud=False,
         )
         v = r.report
         truth = TRUTHS["A_cylinder"]
@@ -132,6 +140,7 @@ def worker(src, base, calibration, out):
             height_digest=digest_array(r.grid.values),
             input_digest=digest_array(xyz),
             echoes=v.get("repeatability", {}).get("secondary_echo", {}),
+            comparison=v.get("echo_sensitivity"),
         )
         print(ALGORITHM_VERSION, key, reports[key]["errors_pct"], v["warnings"], flush=True)
     write(out / (ALGORITHM_VERSION + ".json"), reports)

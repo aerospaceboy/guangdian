@@ -10,7 +10,62 @@
 #define API __attribute__((visibility("default")))
 #endif
 
-API int opt_metric_abi(void) { return 2; }
+API int opt_metric_abi(void) { return 3; }
+
+/* Compact only a freshly rotated, private profile. Never modify source XYZ. */
+API int opt_clip_profile(double *p, int n, double radius2) {
+    int j=0;
+    for (int i=0; i<n; ++i) {
+        const double x=p[3*i], y=p[3*i+1], z=p[3*i+2];
+        if (!isfinite(x) || !isfinite(y) || !isfinite(z) ||
+            !(x*x+y*y<=radius2)) continue;
+        if (i!=j) { p[3*j]=x; p[3*j+1]=y; p[3*j+2]=z; }
+        ++j;
+    }
+    return j;
+}
+
+/* Normalize measured zeros exactly once. The two squared radii describe
+   all accepted observations and the subset able to contribute volume. */
+API int opt_surface_samples(const double *in, int n, double tol, double height,
+                            double *points, double *out_z, double *radii) {
+    int j=0;
+    double full=0, raised=0;
+    for (int i=0; i<n; ++i) {
+        double x=in[3*i], y=in[3*i+1], z=in[3*i+2];
+        if (!isfinite(x) || !isfinite(y) || !isfinite(z) || z>height+tol) return -1;
+        if (z < -tol) continue;
+        if (z <= tol) z=0;
+        const double r2=x*x+y*y;
+        if (r2>full) full=r2;
+        if (z>0 && r2>raised) raised=r2;
+        points[3*j]=x; points[3*j+1]=y; points[3*j+2]=z;
+        out_z[j++]=z;
+    }
+    out_z[j]=NAN;
+    radii[0]=full; radii[1]=raised;
+    return j;
+}
+
+/* Keep separate per-block totals in the same row-major order as bincount.
+   Combining fractional and whole layers in one accumulator changes rounding. */
+API int opt_layers(const double *z, int rows, int cols, const double *area,
+                   double dz, int levels, double *whole, double *fraction) {
+    if (!(dz>0) || rows<=0 || cols<=0 || levels<2) return 0;
+    for (int r=0; r<rows; ++r) {
+        for (int c=0; c<cols; ++c) {
+            double v=z[(size_t)r*cols+c];
+            if (!(v>0) || !isfinite(v)) continue;
+            double layer=v/dz;
+            if (!(layer<levels-1)) return 0;
+            int k=(int)layer;
+            double f=layer-k;
+            whole[k]+=area[c]*(1.-f);
+            fraction[k+1]+=area[c]*f;
+        }
+    }
+    return 1;
+}
 
 /* Same cell numbering and within-bin addition order as four np.bincounts. */
 API int opt_moments(const double *p, size_t n, int width, double step,

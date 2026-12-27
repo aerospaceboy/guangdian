@@ -1,7 +1,7 @@
 """Opto3D dual-stripe scanning and volume measurement."""
 
-__version__ = "0.5.0"
-ALGORITHM_VERSION = "E5"
+__version__ = "0.6.0"
+ALGORITHM_VERSION = "E6"
 
 
 def compute_label(report):

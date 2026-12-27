@@ -78,7 +78,7 @@ def signed_volume(vertices, faces):
 
 def mesh_volume(points, *, pitch=0.18, compute=None, **options):
     # Reconstruct on its own lattice rather than reusing the primary integral.
-    grid = heightmap(points, pitch=pitch, **options)
+    grid = heightmap(points, pitch=pitch, _mesh_only=True, **options)
     streamed = metric_kernel.tetrahedra(grid)
     if compute is not None:
         compute["mesh"] = "explicit" if streamed is None else "streamed"

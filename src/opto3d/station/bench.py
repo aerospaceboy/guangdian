@@ -23,10 +23,12 @@ class BenchResult:
 
 
 class Bench:
-    operations = frozenset(("board", "jog", "angle_target", "rotation", "motor_status"))
+    operations = frozenset(
+        ("board", "jog", "angle_target", "rotation", "motor_status", "diagnostics")
+    )
 
     def __init__(self, offline):
-        self.virtual = VirtualBoard() if offline else None
+        self.virtual = VirtualBoard(diagnostics=True) if offline else None
 
     def run(self, op, opts, station, cancel, progress, preview):
         if op not in self.operations:
@@ -71,15 +73,26 @@ class Bench:
             if op == "board":
                 tag = "模拟通信" if simulated else "裸板 USB 通信"
                 return BenchResult(
-                    f"{tag}验证通过 · E2 协议 · 5/5 次应答一致 · 中位 {link['median_ms']:.2f} ms", link
+                    f"{tag}验证通过 · E2 协议 · 5/5 次应答一致 · 中位 {link['median_ms']:.2f} ms",
+                    link,
                 )
+            if op == "diagnostics":
+                record = ctl.diagnostics()
+                if record is None:
+                    return BenchResult(
+                        prefix + "当前固件没有 E6 停机记录。裸板通信仍可单独检查。", link
+                    )
+                link.update(firmware="E6", controller_record=record.raw)
+                return BenchResult(prefix + record.describe(), link)
             ctl.identify()
             link["firmware"] = ctl.check_laser_status()
             link["millivolts"] = ctl.mv
             state = ctl.probe_drive()
             if op == "motor_status":
                 return BenchResult(
-                    prefix + f"固件 {ctl.revision} · 电机端约 {ctl.mv/1000:.2f} V · {state} · 仅查询，未转动", link
+                    prefix
+                    + f"固件 {ctl.revision} · 电机端约 {ctl.mv/1000:.2f} V · {state} · 仅查询，未转动",
+                    link,
                 )
             if op == "jog":
                 deg = opts["jog_deg"]
@@ -90,7 +103,9 @@ class Bench:
                     + f"驱动已到位 · 指令 {deg:+g}° / {abs(link['pulses'])} 脉冲。台面实际角度需用标靶复核。",
                     link,
                 )
-            folder = next_directory(station.output / ("演示" if simulated else "回转检查"), "转台")
+            folder = next_directory(
+                station.output / ("演示" if simulated else "回转检查"), "转台"
+            )
             last = []
 
             def display(frame):

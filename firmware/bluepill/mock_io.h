@@ -13,6 +13,8 @@ static struct {
     int samples, starts, abort_at, unplug_at, drop_at, surge_at;
     int abort_during_adc, disconnect_during_adc, abort_during_status;
     int disconnect_before_gpio;
+    int status_calls, status_after, late_state, delay_at_status, delay_ms;
+    int dtr_drop_at, disconnect_on_status, laser_on_status, drop_on_status;
     int laser_low, laser_after, low_before_gpio, abort_before_gpio;
     long long signed_pulses;
     uint8_t last_frame[13];
@@ -20,6 +22,7 @@ static struct {
 
 static void supervisor_tick(void);
 static void trip(void);
+static void control_lines(unsigned value);
 /* A USB state transition just after the last 1 ms supervisor tick, immediately
    before a GPIO write. The command must check the bus again inside the guard. */
 static void __disable_irq(void) {
@@ -42,6 +45,7 @@ static void HAL_Delay(unsigned count){
         hw.now++;
         if(hw.abort_at && hw.now==(uint32_t)hw.abort_at)trip();
         if(hw.unplug_at && hw.now==(uint32_t)hw.unplug_at)hw.connected=0;
+        if(hw.dtr_drop_at && hw.now==(uint32_t)hw.dtr_drop_at)control_lines(0);
         if(hw.drop_at && hw.now==(uint32_t)hw.drop_at)hw.adc=0;
         if(hw.surge_at && hw.now==(uint32_t)hw.surge_at)hw.adc=4095;
         if(hw.laser_after>0 && --hw.laser_after==0)hw.laser_low=1;
@@ -62,7 +66,13 @@ static int exchange(const uint8_t *buf,unsigned len){
     hw.commands++;
     if(buf[1]==0x3A){
         assert(len==3);
+        hw.status_calls++;
+        if(hw.status_calls==hw.delay_at_status)HAL_Delay((unsigned)hw.delay_ms);
+        if(hw.status_calls==hw.disconnect_on_status)hw.connected=0;
+        if(hw.status_calls==hw.laser_on_status)hw.laser_low=1;
+        if(hw.status_calls==hw.drop_on_status)hw.adc=0;
         if(hw.abort_during_status)trip();
+        if(hw.status_calls==hw.status_after)return hw.late_state;
         if(hw.stuck && hw.steps)return hw.stuck;
         return hw.status;
     }
@@ -83,6 +93,8 @@ static void reset_mock(void){
     hw.connected=1;
     hw.status=3;hw.ack=2;hw.adc=2685;
     cycle=(Cycle){0};reset_rx();
+    job=(Job){.mode='B',.result='R'};
+    line_open=0;reason=0;fault_reason=0;
     fault=0;drive_active=0;lit=0;live=0;busy=0;laser_latched=0;
 }
 static void process_fault(void){

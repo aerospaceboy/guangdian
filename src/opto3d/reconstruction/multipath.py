@@ -101,24 +101,39 @@ def _selection(points, ends, late, own, other, width, gap):
         center_xy_mm=np.median(q[:, :2], axis=0).tolist(),
         bounds_xy_mm=np.r_[q[:, :2].min(0), q[:, :2].max(0)].tolist(),
     )
-    return rows[decided], info
+    return rows[decided], rows[hit], info
 
 
-def suppress(data, names, ends, halves, observations, gap, review):
-    """Decisions for both channels use the unfiltered references."""
+def suppress(data, names, ends, halves, observations, gap, review, *, on_disputed=None):
+    """Decide from unfiltered references. Keep a separate, optional what-if branch.
+
+    Index the original rows, never an XY rectangle. Removing every observation
+    in the box would erase good returns on both surfaces and invent holes.
+    """
     width = int(np.sqrt(len(observations[0][1])))
     kept = []
+    alternate = []
+    uncertain = False
     for j, p in enumerate(data):
         selection = _selection(
             p, ends[j], halves[j], observations[j], observations[1 - j], width, gap
         )
+        other = None
         if selection is not None:
-            rows, info = selection
+            rows, candidates, info = selection
             if review is not None:
                 review.setdefault("secondary_echo", {})[names[j]] = info
+            if on_disputed is not None and info["preserved"]:
+                mask = np.ones(len(p), bool)
+                mask[candidates] = False
+                other = p[mask]
+                uncertain = True
             if len(rows):
                 mask = np.ones(len(p), bool)
                 mask[rows] = False
                 p = p[mask]
         kept.append(p)
+        alternate.append(p if other is None else other)
+    if uncertain:
+        on_disputed(alternate)
     return kept

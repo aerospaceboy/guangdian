@@ -1,0 +1,27 @@
+{
+  "browser": "159.0.8154.113",
+  "physical_io": false,
+  "offline": true,
+  "synthetic": true,
+  "checks": {
+    "sampled_difference_mm": 5.007000000000005,
+    "echo_difference_mm": -18.002,
+    "exported_rows": [
+      1800,
+      1200,
+      1800,
+      1800
+    ]
+  },
+  "screens": [
+    "pockets",
+    "through",
+    "gap",
+    "echo",
+    "difference",
+    "mobile",
+    "small"
+  ],
+  "errors": [],
+  "external": []
+}

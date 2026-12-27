@@ -10,6 +10,7 @@ from typing import Any
 
 import cv2
 import numpy as np
+from opto3d.camera.frame_counter import follows
 
 from opto3d.camera.mvs_sdk import (
     CameraDeviceInfo,
@@ -286,10 +287,7 @@ class HikCamera:
         if frame is None:
             raise MvsSdkError("相机软件触发未在限时内返回新帧")
         prev = self._last_trigger_frame
-        if prev is not None and not (
-            frame.frame_num == prev + 1 or
-            (prev in (65535, 4294967295) and frame.frame_num in (0, 1))
-        ):
+        if not follows(prev,frame.frame_num):
             raise MvsSdkError(f"相机帧序异常 · {prev} → {frame.frame_num}")
         self._last_trigger_frame = frame.frame_num
         return frame

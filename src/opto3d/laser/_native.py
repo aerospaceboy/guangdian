@@ -15,15 +15,16 @@ import numpy as np
 def library():
     if os.environ.get("OPTO3D_DISABLE_NATIVE") == "1":
         return None
-    name = "opto3d_pixels_v5.dll" if os.name == "nt" else "libopto3d_pixels_v5.so"
+    name = "opto3d_pixels_v6.dll" if os.name == "nt" else "libopto3d_pixels_v6.so"
     if getattr(sys, "frozen", False):
         folder = Path(sys._MEIPASS)
     else:
         folder = Path(__file__).resolve().parents[3] / "build/optics"
     path = folder / name
-    if not path.is_file() and not getattr(sys, "frozen", False):
-        # Developers with the E4 library can still use its unchanged pixel ABI.
-        path = folder / name.replace("_v5", "_v4")
+    if not getattr(sys, "frozen", False):
+        for old in ("_v5", "_v4"):
+            if not path.is_file():
+                path = folder / name.replace("_v6", old)
     if not path.is_file():
         return None
     try:

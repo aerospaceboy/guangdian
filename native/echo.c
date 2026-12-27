@@ -55,15 +55,21 @@ static inline int enough(const Grid *g, Point v, int k, double limit, int paired
     return 0;
 }
 
-static int classify(const Grid *a, const Grid *b, double radius, double gap,
-                    uint8_t *flags, uint8_t *drop) {
-    for (uint32_t i=0; i<a->length; ++i) {
+/* Classification reads the entire opposite channel but writes only
+   flags[first:end]. Join these tiles before reading neighbouring flags. */
+API void opt_grid_flags(const Grid *a, uint32_t first, uint32_t end, const Grid *b,
+                        double radius, uint8_t *flags) {
+    if (end>a->length) return;
+    for (uint32_t i=first; i<end; ++i) {
         Point p = a->points[i];
         int k = bin(p.x,p.y);
         if (enough(b,p,k,sq(radius),1)) flags[i] = 1;
         else flags[i] = enough(a,p,k,sq(.4),0) ? 0 : 2;
-        drop[p.id] = 0;
     }
+}
+
+API int opt_grid_drop(const Grid *a, double radius, double gap,
+                      const uint8_t *flags, uint8_t *drop) {
     for (uint32_t i=0; i<a->length; ++i) {
         if (flags[i] != 2) continue;
         Point p = a->points[i];
@@ -85,6 +91,13 @@ static int classify(const Grid *a, const Grid *b, double radius, double gap,
         }
     }
     return 1;
+}
+
+static int classify(const Grid *a, const Grid *b, double radius, double gap,
+                    uint8_t *flags, uint8_t *drop) {
+    opt_grid_flags(a,0,a->length,b,radius,flags);
+    for (uint32_t i=0; i<a->length; ++i) drop[i]=0;
+    return opt_grid_drop(a,radius,gap,flags,drop);
 }
 
 API int opt_conflicts(const double *a, uint32_t n, const double *b, uint32_t m,
@@ -131,6 +144,10 @@ API void opt_grid_means(const Grid *g, uint32_t first, uint32_t end, double *out
     for (uint32_t i=first; i<end; ++i) {
         Point p=g->points[i];
         int k=bin(p.x,p.y);
+        double dx=p.x-(k%W-W/2)*.5;
+        double dy=p.y-(k/W-W/2)*.5;
+        double px=dx<.25?dx:.5-dx, py=dy<.25?dy:.5-dy;
+        double margin=px<py?px:py;
         double d[8] = {INFINITY, INFINITY, INFINITY, INFINITY,
                        INFINITY, INFINITY, INFINITY, INFINITY};
         out[p.id] = -1.0;
@@ -139,6 +156,9 @@ API void opt_grid_means(const Grid *g, uint32_t first, uint32_t end, double *out
         for (int s=0; s<=8; ++s) {
             if (k%W<s || k%W+s>=W || k/W<s || k/W+s>=W) break;
             for (int row=-s; row<=s; ++row) {
+                /* A whole row can be rejected by its distance along Y.
+                   Compare in mm before reading the candidate point array. */
+                if (row && d[7]<sq(row>0 ? row*.5-dy : (-row-1)*.5+dy)) continue;
                 int x=k+row*W;
                 int whole = row==-s || row==s;
                 uint32_t begin=g->start[x-s], stop=g->start[x+s+1];
@@ -153,7 +173,7 @@ API void opt_grid_means(const Grid *g, uint32_t first, uint32_t end, double *out
                     append8(d, xy2(p,q)+sq(p.z-q.z));
                 }
             }
-            if (d[7] <= sq(s*0.5)) {
+            if (d[7] <= sq(s*0.5+margin)) {
                 double lo=(sqrt(d[0])+sqrt(d[1]))+(sqrt(d[2])+sqrt(d[3]));
                 double hi=(sqrt(d[4])+sqrt(d[5]))+(sqrt(d[6])+sqrt(d[7]));
                 out[p.id]=(lo+hi)*0.125;
@@ -163,29 +183,64 @@ API void opt_grid_means(const Grid *g, uint32_t first, uint32_t end, double *out
     }
 }
 
+
+static inline int nearest(const Grid *g, double x, double y, double radius, double *dist) {
+    const int s=radius<=.5 ? 1 : 2;
+    double best=radius*radius;
+    int win=-1, tie=0;
+    if (fabs(x)<127 && fabs(y)<127) {
+        int k=bin(x,y);
+        for (int r=-s; r<=s; ++r) {
+            int j=k+r*W;
+            uint32_t stop=g->start[j+s+1];
+            for (uint32_t t=g->start[j-s]; t<stop; ++t) {
+                const Point q=g->points[t];
+                double d=sq(q.x-x)+sq(q.y-y);
+                if (d<best) { best=d; win=(int)t; tie=0; }
+                else if (d==best && win>=0 && (q.z!=g->points[win].z ||
+                         q.x!=g->points[win].x || q.y!=g->points[win].y)) tie=1;
+            }
+        }
+    }
+    *dist=win<0 ? INFINITY : sqrt(best);
+    return tie ? -2 : win;
+}
+
 API void opt_grid_nearest(const Grid *g, uint32_t first, uint32_t end, const double *xy,
                           double radius, double *dist, int32_t *index) {
     if (!(radius>0 && radius<=1.)) return;
-    const int s=radius<=.5 ? 1 : 2;
     for (uint32_t i=first; i<end; ++i) {
-        double x=xy[2*i], y=xy[2*i+1];
-        double best=radius*radius;
-        int win=-1, tie=0;
-        if (fabs(x)<127 && fabs(y)<127) {
-            int k=bin(x,y);
-            for (int r=-s; r<=s; ++r) {
-                int j=k+r*W;
-                uint32_t stop=g->start[j+s+1];
-                for (uint32_t t=g->start[j-s]; t<stop; ++t) {
-                    const Point q=g->points[t];
-                    double d=sq(q.x-x)+sq(q.y-y);
-                    if (d<best) { best=d; win=(int)t; tie=0; }
-                    else if (d==best && win>=0 && (q.z!=g->points[win].z ||
-                             q.x!=g->points[win].x || q.y!=g->points[win].y)) tie=1;
-                }
-            }
+        const int t=nearest(g,xy[2*i],xy[2*i+1],radius,dist+i);
+        index[i]=t==-2 ? -2 : (t<0 ? (int)g->length : (int)g->points[t].id);
+    }
+}
+
+/* Implicit queries: no per-cell XY, point IDs or distances cross the ABI.
+   -2 asks Python to resolve the tie, -1 is outside the support. Valid surface
+   heights are nonnegative, including an observed zero inside a through hole. */
+API void opt_grid_samples(const Grid *g, uint32_t first, uint32_t end, const double *axes,
+                          int cols, int rows, int polar, double mask2, double radius,
+                          double support, double angular, double *out) {
+    const double *v=axes+cols, *area=v+rows;
+    for (uint32_t i=first; i<end; ++i) {
+        int row=(int)i/cols, col=(int)i%cols;
+        double x=axes[col], y=v[row];
+        if (polar) {
+            const double *direction=area+cols+2*row;
+            double r=sqrt(x+y*area[col]);
+            x=direction[0]*r; y=direction[1]*r;
         }
-        index[i] = tie ? -2 : (win<0 ? (int)g->length : (int)g->points[win].id);
-        dist[i] = win<0 ? INFINITY : sqrt(best);
+        double r2=sq(x)+sq(y), distance;
+        out[i]=-1;
+        if (!(r2<=mask2)) continue;
+        int t=nearest(g,x,y,radius,&distance);
+        if (t==-2) { out[i]=-2; continue; }
+        if (t<0) continue;
+        Point q=g->points[t];
+        if (angular>0 && radius>support && distance>=support) {
+            double r=sqrt(r2), observed=sqrt(sq(q.x)+sq(q.y));
+            if (fabs(observed-r)>support || sq(distance)>=sq(.16)+sq(r*angular)) continue;
+        }
+        out[i]=q.z;
     }
 }

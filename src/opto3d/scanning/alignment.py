@@ -13,6 +13,7 @@ import numpy as np
 import cv2
 
 from opto3d.calibration.axis_calib import AxisCalibration, calibrate_axis, transverse
+from opto3d.camera.frame_counter import follows
 from opto3d.calibration.camera_calib import load_camera_calibration
 from opto3d.calibration.laser_plane_calib import (
     calibrate_laser_plane_from_observations,
@@ -40,9 +41,21 @@ def triplet_paths(root):
 def load_triplet(folder):
     folder = Path(folder)
     info = json.loads((folder / "triplet.json").read_text("utf8"))
-    if info.get("status") != "complete" or len(set(info.get("frame_numbers", []))) != 3:
+    seq = info.get("frame_numbers", [])
+    names = ("off.bmp", "a.bmp", "b.bmp")
+    hashes = info.get("images_sha256")
+    if info.get("status") != "complete" or len(seq) != 3 or len(set(seq)) != 3:
         raise ValueError("该工位的三帧不完整")
-    return tuple(load_image(folder / (name + ".bmp")) for name in ("off", "a", "b"))
+    if hashes is not None or info.get("acquisition_algorithm") == "E6":
+        if (
+            not isinstance(hashes, dict)
+            or set(hashes) != set(names)
+            or not all(isinstance(v, str) and len(v) == 64 for v in hashes.values())
+            or not all(follows(a, b) for a, b in zip([None, *seq], seq))
+        ):
+            raise ValueError("标定工位的文件校验或帧号不完整")
+        return tuple(load_image(folder / name, expected_sha256=hashes[name]) for name in names)
+    return tuple(load_image(folder / name) for name in names)
 
 
 def _pose_model(configuration):
@@ -297,7 +310,11 @@ class AxisFit:
     def save_observations(self, file, *, origin=None):
         meta = {} if origin is None else {"origin_json": json.dumps(origin, allow_nan=False)}
         np.savez_compressed(
-            file, angles_deg=self.angles, tracks_mm=self.centers, platform_mm=self.platform, **meta
+            file,
+            angles_deg=self.angles,
+            tracks_mm=self.centers,
+            platform_mm=self.platform,
+            **meta,
         )
 
 
@@ -355,5 +372,10 @@ def fit_cylinder(profiles, empty, check=lambda: None):
     axis = calibrate_axis(angles, centers, platform, toward_camera=True)
     check_axis(axis)
     return AxisFit(
-        axis, angles, centers, platform, float(np.median(radii[accepted])), len(pairs) - len(angles)
+        axis,
+        angles,
+        centers,
+        platform,
+        float(np.median(radii[accepted])),
+        len(pairs) - len(angles),
     )

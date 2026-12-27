@@ -1,4 +1,4 @@
-"""Check E2 archives and the E5 USB compatibility image without opening a probe."""
+"""Check E2/E5 archives and the E6 USB compatibility image without opening a probe."""
 
 from __future__ import annotations
 
@@ -12,7 +12,8 @@ import struct
 BASE = 0x08000000
 LIMIT = BASE + 64 * 1024
 DEFAULT = Path(__file__).with_name("Opto3D_E2.hex")
-CURRENT = Path(__file__).with_name("Opto3D_E5_USB_NoSerial.hex")
+ARCHIVE_E5 = Path(__file__).with_name("Opto3D_E5_USB_NoSerial.hex")
+CURRENT = Path(__file__).with_name("Opto3D_E6_USB_NoSerial.hex")
 DESCRIPTOR = bytes.fromhex("1201 0002 0202 0040 8304 4057")
 COMMANDS = (
     b"OP3D-E2",
@@ -88,14 +89,18 @@ def verify_bytes(source):
     if binary.count(DESCRIPTOR) != 1 or any(s + b"\0" not in binary for s in COMMANDS):
         raise ValueError("Missing USB identity or E2-compatible commands")
     serial = binary[binary.index(DESCRIPTOR) + 16]
-    ids = [v for v in ("E2", "E5") if f"Opto3D {v} Scan\0".encode() in binary]
+    ids = [v for v in ("E2", "E5", "E6") if f"Opto3D {v} Scan\0".encode() in binary]
     if len(ids) != 1:
         raise ValueError("Expected a single supported product string")
     revision = ids[0]
-    if revision == "E5" and (
+    if revision in ("E5", "E6") and (
         serial or any(code + b"\0" not in binary for code in (b"LSTAT?", b"E5 READY", b"LASER"))
     ):
-        raise ValueError("Invalid E5 serial descriptor or fault protocol")
+        raise ValueError("Invalid serial descriptor or fault protocol")
+    if revision == "E6" and (
+        b"DIAG?\0" not in binary or b"E6 BR 00000 00000 00000 0000 000 0000 0\0" not in binary
+    ):
+        raise ValueError("Missing E6 diagnostics protocol")
     return dict(
         revision=revision,
         usb_serial_index=serial,

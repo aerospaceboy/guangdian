@@ -1,0 +1,14 @@
+{
+  "revision": "E6",
+  "usb_serial_index": 0,
+  "flash_address": "0x08000000",
+  "image_bytes": 19728,
+  "free_flash_bytes": 45808,
+  "stack": "0x20005000",
+  "entry": "0x08001515",
+  "usb_handler": "0x080007C9",
+  "usb_vid_pid": "0483:5740",
+  "hex_sha256": "f56eb2f47433f6a274f0b3036716b20f72eb8db5dea41e13f25c25e2ddfe2dc2",
+  "binary_sha256": "5034390fb285dcb93ffc39e7225cc0d7c57613eb37f1ada5238949518897b68d",
+  "hardware_io": false
+}

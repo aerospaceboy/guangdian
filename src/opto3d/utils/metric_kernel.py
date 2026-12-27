@@ -1,4 +1,4 @@
-"""Optional E5 CPU kernels. Returning None requests the NumPy/SciPy reference."""
+"""Optional CPU kernels. Returning None requests the NumPy/SciPy reference."""
 
 import ctypes as ct
 from concurrent.futures import ThreadPoolExecutor
@@ -27,7 +27,7 @@ def _library():
     try:
         lib.opt_metric_abi.argtypes = []
         lib.opt_metric_abi.restype = _INT
-        if lib.opt_metric_abi() != 2:
+        if lib.opt_metric_abi() not in (2, 3):
             return None
         lib.opt_moments.argtypes = [_PTR, _SIZE, _INT, _DBL, _PTR, _PTR, _PTR]
         lib.opt_moments.restype = _INT
@@ -72,16 +72,108 @@ def _points(p):
     return _array(p, (len(p), 3)) and 0 < len(p) <= 4_000_000
 
 
+@lru_cache(maxsize=1)
+def _integrals():
+    lib = _library()
+    if lib is None or lib.opt_metric_abi() != 3:
+        return None
+    lib.opt_clip_profile.argtypes = [_PTR, _INT, _DBL]
+    lib.opt_clip_profile.restype = _INT
+    lib.opt_surface_samples.argtypes = [_PTR, _INT, _DBL, _DBL, _PTR, _PTR, _PTR]
+    lib.opt_surface_samples.restype = _INT
+    lib.opt_layers.argtypes = [_PTR, _INT, _INT, _PTR, _DBL, _INT, _PTR, _PTR]
+    lib.opt_layers.restype = _INT
+    lib.opt_grid_samples.argtypes = [
+        _PTR,
+        _U32,
+        _U32,
+        _PTR,
+        _INT,
+        _INT,
+        _INT,
+        _DBL,
+        _DBL,
+        _DBL,
+        _DBL,
+        _PTR,
+    ]
+    lib.opt_grid_samples.restype = None
+    lib.opt_grid_flags.argtypes = [_PTR, _U32, _U32, _PTR, _DBL, _PTR]
+    lib.opt_grid_flags.restype = None
+    lib.opt_grid_drop.argtypes = [_PTR, _DBL, _DBL, _PTR, _PTR]
+    lib.opt_grid_drop.restype = _INT
+    return lib
+
+
+def clip_profile(p, radius):
+    if not (
+        _points(p) and p.flags.owndata and p.flags.writeable and available() and _integrals()
+    ):
+        return None
+    bound = float(radius**2) if radius is not None else float("inf")
+    n = _integrals().opt_clip_profile(p.ctypes.data, len(p), bound)
+    return p[:n]
+
+
+def surface_samples(p, limit, tol):
+    if not (
+        isinstance(p, np.ndarray)
+        and p.ndim == 2
+        and _points(p)
+        and 0 <= tol < limit < np.inf
+        and available()
+        and _integrals()
+    ):
+        return None
+    q = np.empty_like(p)
+    z = np.empty(len(p) + 1)
+    radii = np.empty(2)
+    n = _integrals().opt_surface_samples(
+        p.ctypes.data, len(p), tol, limit, q.ctypes.data, z.ctypes.data, radii.ctypes.data
+    )
+    if n <= 0:
+        return None
+    return q[:n], z[: n + 1], np.sqrt(radii)
+
+
+def layers(z, sector_area, dz, levels):
+    if not (
+        z.ndim == 2
+        and z.size <= 32_000_000
+        and _array(z, z.shape)
+        and _array(sector_area, (z.shape[1],))
+        and 2 <= levels <= 1_000_002
+        and available()
+        and _integrals()
+    ):
+        return None
+    whole = np.zeros(levels)
+    fraction = np.zeros(levels)
+    ok = _integrals().opt_layers(
+        z.ctypes.data,
+        *z.shape,
+        sector_area.ctypes.data,
+        dz,
+        levels,
+        whole.ctypes.data,
+        fraction.ctypes.data,
+    )
+    return (whole, fraction) if ok else None
+
+
 def conflicts(data, radius, gap):
     a, b = data
     if not (
         50_000 <= len(a) + len(b) <= 4_000_000
         and 0 < radius <= 0.5
+        and np.isfinite(gap)
         and _points(a)
         and _points(b)
         and available()
     ):
         return None
+    if len(a) + len(b) >= 300_000 and MAX_WORKERS > 1 and _integrals() is not None:
+        return _parallel_conflicts(data, radius, gap)
     da = np.empty(len(a), bool)
     db = np.empty(len(b), bool)
     if not _library().opt_conflicts(
@@ -89,6 +181,46 @@ def conflicts(data, radius, gap):
     ):
         return None
     return da, db
+
+
+def _parallel_conflicts(data, radius, gap):
+    """Use immutable per-channel grids. Never consume a half-built flag vector."""
+    lib = _integrals()
+    handles = []
+    try:
+        for p in data:
+            h = lib.opt_grid_new(p.ctypes.data, len(p))
+            if not h:
+                return None
+            handles.append(h)
+        size = max(12000, (sum(map(len, data)) + 47) // 48)
+        flags = [np.empty(len(p), np.uint8) for p in data]
+        masks = [np.zeros(len(p), bool) for p in data]
+        with ThreadPoolExecutor(
+            max_workers=min(MAX_WORKERS, 8), thread_name_prefix="echo"
+        ) as pool:
+            tasks = [
+                pool.submit(
+                    lib.opt_grid_flags,
+                    handles[i],
+                    j,
+                    min(j + size, len(p)),
+                    handles[1 - i],
+                    radius,
+                    flags[i].ctypes.data,
+                )
+                for i, p in enumerate(data)
+                for j in range(0, len(p), size)
+            ]
+            for task in tasks:
+                task.result()
+        for h, flag, out in zip(handles, flags, masks):
+            if not lib.opt_grid_drop(h, radius, gap, flag.ctypes.data, out.ctypes.data):
+                return None
+        return tuple(masks)
+    finally:
+        for h in handles:
+            lib.opt_grid_free(h)
 
 
 def moments(p, width, cell):
@@ -199,6 +331,28 @@ class _Queries:
         ids = np.empty(q.shape[:-1], np.int32)
         self.run(_library().opt_grid_nearest, ids.size, q, float(bound), dist, ids)
         return dist, ids
+
+    def samples(self, grid, bound, support, angular):
+        if _integrals() is None or not 0 < support <= bound <= 1:
+            return None
+        params = grid.packed()
+        if params is None:
+            return None
+        values = np.empty(grid.shape)
+        self.run(
+            _integrals().opt_grid_samples,
+            values.size,
+            params,
+            grid.shape[1],
+            grid.shape[0],
+            int(grid.area is not None),
+            grid.radius2,
+            bound,
+            support,
+            angular,
+            values,
+        )
+        return values
 
 
 @contextmanager

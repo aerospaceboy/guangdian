@@ -134,7 +134,7 @@ def test_session(folder, step, case, sign, fmt, return_radius=None, stress="none
             ctl = Controller(port, Cancel())
             assert ctl.identify() == "E1"
             assert ctl.verify_link()["firmware"] == "E2"
-            assert ctl.check_laser_status() == "E5"
+            assert ctl.check_laser_status() == "E6"
             ctl.probe_drive()
             assert port.total() == 0
             rec = record(camera, ctl, folder / "扫描", step=step, fmt=fmt, calibration=store)
@@ -143,13 +143,26 @@ def test_session(folder, step, case, sign, fmt, return_radius=None, stress="none
             assert port.log[:3] == ["ID?", "STAT?", "BOARD?"] and all(
                 cmd.startswith("ECHO ") for cmd in port.log[3:8]
             )
-            assert port.log[8:] == ["LSTAT?", "MOTOR?", "PULSES", f"START {int(4*step)}"] + [
+            assert port.log[8:] == [
+                "LSTAT?",
+                "DIAG?",
+                "MOTOR?",
+                "PULSES",
+                f"START {int(4*step)}",
+            ] + [
                 "A",
                 "OFF",
                 "B",
                 "OFF",
                 "STEP",
-            ] * int(360 / step) + ["PULSES"]
+            ] * int(
+                360 / step
+            ) + [
+                "DIAG?",
+                "PULSES",
+            ]
+            assert rec.info["controller_record"] == ctl.last_job.raw
+            assert ctl.last_job.pulses == pulses and ctl.last_job.steps == int(360 / step)
             assert len(rec.profiles) == 2 * int(360 / step), rec.info
         finally:
             process.stdin.close()
@@ -169,8 +182,19 @@ def test_session(folder, step, case, sign, fmt, return_radius=None, stress="none
     fields = ["height_mm3", "slices_mm3", "mesh_mm3", "points", "missing_fraction"]
     for field in fields:
         assert live.report[field] == replayed.report[field], field
-    for field in ("signal_quality", "warnings", "channel_agreement", "repeatability"):
+    for field in (
+        "signal_quality",
+        "warnings",
+        "channel_agreement",
+        "repeatability",
+        "depressions",
+    ):
         assert live.report[field] == replayed.report[field], field
+    assert live.report.get("echo_sensitivity") == replayed.report.get("echo_sensitivity")
+    for item in (live, replayed):
+        assert (item.folder / item.report["section_file"]).is_file()
+        assert item.report["acquisition"]["controller"] == "E6"
+        assert len(item.report["acquisition"]["manifest_sha256"]) == 64
     assert all(v["frames"] == int(360 / step) for v in live.report["signal_quality"].values())
     assert len(live.report["signal_quality"]) == 2
     if stress == "glare":
@@ -254,6 +278,10 @@ def export_sample(source, destination, report):
     import hashlib
 
     meta.pop("calibration_id", None)
+    if "manifest_sha256" in meta:
+        meta["manifest_sha256"] = hashlib.sha256(
+            (destination / "scan.csv").read_bytes()
+        ).hexdigest()
     meta.update(
         case=report["case"],
         data_origin="synthetic image projection",

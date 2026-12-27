@@ -1,0 +1,192 @@
+{
+  "synthetic": true,
+  "physical_io": false,
+  "volume_fused": false,
+  "step_deg": 0.5,
+  "pitch_mm": 0.2,
+  "coarse_positions": 317,
+  "coarse_pitch_mm": 0.2,
+  "fine_pitch_mm": 0.1,
+  "aperture_order": [
+    "central",
+    "round",
+    "square",
+    "rectangular"
+  ],
+  "records": [
+    {
+      "limit_mm": 0,
+      "shift_mm": [
+        0,
+        0
+      ],
+      "distance_mm": 0.0,
+      "alone_mm2": 14.140000000000002,
+      "common_mm2": 14.140000000000002,
+      "by_opening_mm2": [
+        0.0,
+        1.5200000000000002,
+        6.000000000000001,
+        6.620000000000001
+      ],
+      "first_missing_cells": 181,
+      "second_missing_cells": 181,
+      "common_unknown_cells": 181,
+      "recovered_cells": 0,
+      "floor_confirmations": 0,
+      "rim_returns": 0,
+      "new_missing_cells": 0,
+      "primary_cm3": 599.2191073105504,
+      "errors_pct": [
+        0.0710534745127056,
+        0.056736527944512005,
+        0.06001638573331913
+      ],
+      "warnings": [],
+      "partial": 3,
+      "depth_estimates_mm": [
+        4.999477812591735
+      ],
+      "controller_record": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "replay_identical": true
+    },
+    {
+      "limit_mm": 8,
+      "shift_mm": [
+        0,
+        8
+      ],
+      "distance_mm": 8.0,
+      "alone_mm2": 12.340000000000002,
+      "common_mm2": 6.920000000000002,
+      "by_opening_mm2": [
+        0.0,
+        0.010000000000000002,
+        2.4500000000000006,
+        4.460000000000001
+      ],
+      "first_missing_cells": 181,
+      "second_missing_cells": 137,
+      "common_unknown_cells": 89,
+      "recovered_cells": 92,
+      "floor_confirmations": 91,
+      "rim_returns": 1,
+      "new_missing_cells": 48,
+      "primary_cm3": 599.5856306722233,
+      "errors_pct": [
+        0.13226377050985505,
+        0.11628936630496689,
+        0.13739365758258515
+      ],
+      "warnings": [],
+      "partial": 3,
+      "depth_estimates_mm": [
+        4.999483185695041
+      ],
+      "controller_record": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "replay_identical": true
+    },
+    {
+      "limit_mm": 12,
+      "shift_mm": [
+        12,
+        0
+      ],
+      "distance_mm": 12.0,
+      "alone_mm2": 10.360000000000001,
+      "common_mm2": 3.8500000000000005,
+      "by_opening_mm2": [
+        0.0,
+        0.5400000000000001,
+        0.8200000000000002,
+        2.4900000000000007
+      ],
+      "first_missing_cells": 181,
+      "second_missing_cells": 76,
+      "common_unknown_cells": 36,
+      "recovered_cells": 145,
+      "floor_confirmations": 145,
+      "rim_returns": 0,
+      "new_missing_cells": 40,
+      "primary_cm3": 599.7117874798537,
+      "errors_pct": [
+        0.15333226530338528,
+        0.1436005927738515,
+        0.15814157679843177
+      ],
+      "warnings": [],
+      "partial": 4,
+      "depth_estimates_mm": [],
+      "controller_record": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "replay_identical": true
+    },
+    {
+      "limit_mm": 16,
+      "shift_mm": [
+        10,
+        -12
+      ],
+      "distance_mm": 15.620499351813308,
+      "alone_mm2": 8.060000000000002,
+      "common_mm2": 1.3200000000000003,
+      "by_opening_mm2": [
+        0.0,
+        0.17000000000000004,
+        0.5500000000000002,
+        0.6000000000000001
+      ],
+      "first_missing_cells": 181,
+      "second_missing_cells": 59,
+      "common_unknown_cells": 3,
+      "recovered_cells": 178,
+      "floor_confirmations": 178,
+      "rim_returns": 0,
+      "new_missing_cells": 56,
+      "primary_cm3": 599.9620107047593,
+      "errors_pct": [
+        0.19512015459899335,
+        0.1638307615769774,
+        0.1818019150942929
+      ],
+      "warnings": [],
+      "partial": 4,
+      "depth_estimates_mm": [],
+      "controller_record": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "replay_identical": true
+    },
+    {
+      "limit_mm": 20,
+      "shift_mm": [
+        12,
+        -14
+      ],
+      "distance_mm": 18.439088914585774,
+      "alone_mm2": 8.370000000000001,
+      "common_mm2": 0.39000000000000007,
+      "by_opening_mm2": [
+        0.0,
+        0.16000000000000003,
+        0.11000000000000001,
+        0.12000000000000002
+      ],
+      "first_missing_cells": 181,
+      "second_missing_cells": 80,
+      "common_unknown_cells": 0,
+      "recovered_cells": 181,
+      "floor_confirmations": 181,
+      "rim_returns": 0,
+      "new_missing_cells": 80,
+      "primary_cm3": 599.8279672282341,
+      "errors_pct": [
+        0.17273456685049648,
+        0.14930805062600694,
+        0.16778561436832096
+      ],
+      "warnings": [],
+      "partial": 4,
+      "depth_estimates_mm": [],
+      "controller_record": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "replay_identical": true
+    }
+  ]
+}

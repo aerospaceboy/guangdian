@@ -1,4 +1,4 @@
-/* E5. Powered from the switched battery. Block USB VBUS at the host.
+/* E6. Powered from the switched battery. Block USB VBUS at the host.
    Never initiate a home operation or motion on power-up. */
 #include "main.h"
 #include "sequence.h"
@@ -161,15 +161,20 @@ static void clear_uart(void){
     (void)USART2->SR; (void)USART2->DR;
 }
 static int8_t on_init(void){
-    if(live)trip();
-    reset_rx();
+    if(live)trip_as('U');
+    reset_rx();line_open=0;
     USBD_CDC_SetTxBuffer(&usb,tx,0);
     USBD_CDC_SetRxBuffer(&usb,rx);return USBD_OK;
 }
 static int8_t on_deinit(void){
-    trip();reset_rx();return USBD_OK;
+    trip_as('U');reset_rx();line_open=0;return USBD_OK;
 }
 static int8_t control(uint8_t cmd,uint8_t *p,uint16_t n){
+    /* STM32CubeF1 1.8.7 passes the setup request for zero-length transfers. */
+    if(cmd==CDC_SET_CONTROL_LINE_STATE && n==0 && p){
+        const USBD_SetupReqTypedef *req=(const USBD_SetupReqTypedef *)(const void *)p;
+        control_lines(req->wValue);
+    }
     if(n==7&&cmd==CDC_GET_LINE_CODING)memcpy(p,coding,7);
     if(n==7&&cmd==CDC_SET_LINE_CODING)memcpy(coding,p,7);
     return USBD_OK;
@@ -212,10 +217,14 @@ int main(void){
         __disable_irq();
         h=(USBD_CDC_HandleTypeDef*)usb.pClassData;
         if(!fault&&h&&!h->TxState&&usb.dev_state==USBD_STATE_CONFIGURED){
-            unsigned n=strlen(result);memcpy(tx,result,n);tx[n++]='\n';
-            USBD_CDC_SetTxBuffer(&usb,tx,n);
-            if(USBD_CDC_TransmitPacket(&usb)!=USBD_OK)trip();
-        }else trip();
+            unsigned n=strlen(result);
+            if(n>=sizeof(tx))trip_as('F');
+            else{
+                memcpy(tx,result,n);tx[n++]='\n';
+                USBD_CDC_SetTxBuffer(&usb,tx,n);
+                if(USBD_CDC_TransmitPacket(&usb)!=USBD_OK)trip_as('U');
+            }
+        }else trip_as('U');
         busy=0;__enable_irq();
     }
 }

@@ -59,9 +59,24 @@ def denoise(points, k=8, sigma=4.0, min_radius=0.6, *, compute=None):
                 axis=1
             )
         del tree
-    med = np.median(avg)
-    limit = max(min_radius, med + sigma * 1.4826 * np.median(np.abs(avg - med)))
-    return points[avg <= limit]
+    # Prove the floor dominates before skipping the two order statistics.
+    # A strict majority in [lo,hi] bounds the median by hi and the MAD
+    # by hi-lo, including the even-length case. Otherwise use exact medians.
+    largest = avg.max()
+    if largest <= min_radius:
+        return points
+    lo, hi = min_radius / 6, min_radius * (4 / 15)
+    floor_suffices = (
+        sigma >= 0
+        and min_radius > 0
+        and hi + sigma * 1.4826 * (hi - lo) < min_radius
+        and np.count_nonzero((avg >= lo) & (avg <= hi)) > len(avg) // 2
+    )
+    limit = min_radius
+    if not floor_suffices:
+        med = np.median(avg)
+        limit = max(min_radius, med + sigma * 1.4826 * np.median(np.abs(avg - med)))
+    return points if largest <= limit else points[avg <= limit]
 
 
 def fuse(
@@ -77,6 +92,7 @@ def fuse(
     on_agreement=None,
     compute=None,
     review=None,
+    on_disputed=None,
 ):
     """Return platform coordinates (Z=0 on platen).
 
@@ -87,10 +103,13 @@ def fuse(
     basis = axis.basis()
     for frame in profiles:
         p = rewind(frame.points_mm, frame.angle_deg, axis) @ basis.T
-        valid = np.isfinite(p).all(axis=1)
-        if radius is not None:
-            valid &= np.square(p[:, 0]) + np.square(p[:, 1]) <= radius**2
-        channels.setdefault(frame.laser_id, []).append(p[valid])
+        accepted = metric_kernel.clip_profile(p, radius)
+        if accepted is None:
+            valid = np.isfinite(p).all(axis=1)
+            if radius is not None:
+                valid &= np.square(p[:, 0]) + np.square(p[:, 1]) <= radius**2
+            accepted = p if valid.all() else p[valid]
+        channels.setdefault(frame.laser_id, []).append(accepted)
         groups.setdefault(frame.laser_id, []).append(frame.angle_deg % 360.0)
     names = sorted(key for key, group in channels.items() if any(len(p) for p in group))
     data = [np.vstack(channels[key]) for key in names]
@@ -128,8 +147,18 @@ def fuse(
             if not observations:
                 width, cell = lattice(*data)
                 observations = [moments(p, width, cell) for p in data]
-            data = multipath.suppress(data, names, ends, halves, observations, echo_gap, review)
+            data = multipath.suppress(
+                data, names, ends, halves, observations, echo_gap, review, on_disputed=on_disputed
+            )
         del observations, halves
+    return filter_channels(
+        data, xy_radius=xy_radius, echo_gap=echo_gap, checkpoint=checkpoint, compute=compute
+    )
+
+
+def filter_channels(data, *, xy_radius=0.22, echo_gap=1.0, checkpoint=None, compute=None):
+    """Use the same conflict and outlier checks for the primary and comparison runs."""
+    if len(data) == 2:
         kept = []
         masks = cuda_spatial.conflicts(data, xy_radius, echo_gap, compute)
         if masks is None:
@@ -144,9 +173,7 @@ def fuse(
                 continue
             # Match in 3D first; nearby points on opposite sides of a step survive.
             close = (
-                trees[1 - i].query(a, distance_upper_bound=xy_radius, workers=workers(len(a)))[
-                    0
-                ]
+                trees[1 - i].query(a, distance_upper_bound=xy_radius, workers=workers(len(a)))[0]
                 < np.inf
             )
             if np.all(close) or not close.any():

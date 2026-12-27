@@ -9,7 +9,17 @@ import shutil
 import sys
 import zipfile
 
-from package_e2 import ROOT, BINARY_FILES, CONFIG, PARAMETERS, SCRIPTS, archive, fixed, include, sha
+from package_e2 import (
+    ROOT,
+    BINARY_FILES,
+    CONFIG,
+    PARAMETERS,
+    SCRIPTS,
+    archive,
+    fixed,
+    include,
+    sha,
+)
 
 sys.path.insert(0, str(ROOT / "src"))
 from opto3d.utils.atomic import write_json, write_text
@@ -118,6 +128,8 @@ def samples(check, destination, output, *, version="E3"):
         "每件 720 个工位、1440 份三维截面，来自合成光条成像，不能用于实机标定或现场成绩。",
         "",
     ]
+    if version == "E6":
+        text.append("各目录可直接双击截面复核.html，无需安装工作站。")
     for name, row, observed in zip(names, event["items"], record["scans"]):
         center = Path(row["folder"]).resolve()
         src = center.parent
@@ -140,6 +152,13 @@ def samples(check, destination, output, *, version="E3"):
             shutil.copyfile(src / f, dest / f)
         for f, label in (("cloud", "点云"), ("height", "高度图")):
             shutil.copyfile(center / (f + ".png"), dest / ("参考" + label + ".png"))
+        if version == "E6":
+            from opto3d.scanning.diagnostics import scan_record
+
+            if meta["controller"] != "E6":
+                raise ValueError("E6 examples need controller evidence")
+            scan_record(meta, 720)
+            shutil.copyfile(center / "截面复核.html", dest / "截面复核.html")
         axis = dest / "calibration/calib_axis.yaml"
         write_text(
             axis,
@@ -177,7 +196,7 @@ def samples(check, destination, output, *, version="E3"):
     files = {}
     write_text(destination / "先读我.txt", "\ufeff" + "\n".join(text) + "\n")
     include(files, destination, destination)
-    if len(files) != 22:
+    if len(files) != (25 if version == "E6" else 22):
         raise ValueError("Unexpected number of example files")
     archive(output, "三件回放", files)
     with TemporaryDirectory(prefix="opto_replay_") as d:
@@ -189,7 +208,11 @@ def samples(check, destination, output, *, version="E3"):
             folder = d / "三件回放" / name
             ref = json.loads(read(folder / "reference.json"))
             r = work.execute(
-                "replay", dict(path=folder / "scan.csv"), Cancel(), lambda *_: None, lambda *_: None
+                "replay",
+                dict(path=folder / "scan.csv"),
+                Cancel(),
+                lambda *_: None,
+                lambda *_: None,
             )
             if (
                 not r.report["synthetic"]

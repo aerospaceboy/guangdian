@@ -1,0 +1,881 @@
+{
+  "synthetic": true,
+  "hardware": false,
+  "frames": 39960,
+  "pulses": 244800,
+  "runs": [
+    {
+      "run": "offset",
+      "case": "A_cylinder",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "offset",
+      "pixels": "ssse3",
+      "points": 1251360,
+      "truth_mm3": 326725.6359733385,
+      "volume_cm3": [
+        326.3034854769769,
+        326.3195446539796,
+        326.3142326486061
+      ],
+      "errors_pct": [
+        -0.12920641966278623,
+        -0.12429123235130346,
+        -0.1259170629530737
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.004921546265195508,
+      "warnings": [
+        "双光共同表面的中位高差 +0.362 mm，复查光平面与装夹",
+        "空盘附近回波偏离基准面，请清理盘面并复核转轴标定"
+      ],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 17.147945800010348,
+      "replay_s": 0.744562,
+      "raw_bytes": 32224342,
+      "depressions": [],
+      "unresolved": []
+    },
+    {
+      "run": "free",
+      "case": "C_freeform",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 1254751,
+      "truth_mm3": 319484.264906814,
+      "volume_cm3": [
+        319.7195590301294,
+        319.6614327289979,
+        319.6886737603965
+      ],
+      "errors_pct": [
+        0.07364811014529682,
+        0.05545431861428973,
+        0.06398088295276327
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.018180402008506652,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 19.29350989998784,
+      "replay_s": 0.909169,
+      "raw_bytes": 32290342,
+      "depressions": [],
+      "unresolved": []
+    },
+    {
+      "run": "through",
+      "case": "B_through",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 1261564,
+      "truth_mm3": 323458.3796136051,
+      "volume_cm3": [
+        323.4905292113488,
+        323.4741421175988,
+        323.4045270114356
+      ],
+      "errors_pct": [
+        0.009939330612529496,
+        0.004873116600823124,
+        -0.016649005115842996
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.026585693288415226,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 18.322331000003032,
+      "replay_s": 0.779528,
+      "raw_bytes": 32420398,
+      "depressions": [
+        {
+          "kind": "platen",
+          "center_xy_mm": [
+            13.90000000000147,
+            -4.899999999998798
+          ],
+          "bounds_xy_mm": [
+            6.000000000001359,
+            -12.999999999998911,
+            22.000000000001585,
+            3.000000000001313
+          ],
+          "area_mm2": 200.68000000000004,
+          "rim_mm": 54.99646068818755,
+          "floor_mm": 0.0,
+          "depth_mm": 54.99646068818755,
+          "floor_p95_mm": 0.0,
+          "zero_fraction": 0.9995442114858706,
+          "rim_cells": 1408,
+          "floor_cells": 4388
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "run": "gauge",
+      "case": "X02_HoleSlotGauge",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 1021473,
+      "truth_mm3": 598793.643621596,
+      "volume_cm3": [
+        599.2166192623066,
+        599.1279028201433,
+        599.1509238960434
+      ],
+      "errors_pct": [
+        0.07063796438324665,
+        0.05582210200589799,
+        0.05966667787027369
+      ],
+      "missing_pct": 0.02845196177062374,
+      "spread_pct": 0.014805404141252565,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 18.40245359999244,
+      "replay_s": 0.694109,
+      "raw_bytes": 25957894,
+      "depressions": [
+        {
+          "kind": "recess",
+          "center_xy_mm": [
+            -0.09999999999872955,
+            0.10000000000127329
+          ],
+          "bounds_xy_mm": [
+            -7.599999999998834,
+            -7.3999999999988315,
+            7.400000000001375,
+            7.600000000001378
+          ],
+          "area_mm2": 175.52000000000004,
+          "rim_mm": 119.98830304742137,
+          "floor_mm": 114.98883695844313,
+          "depth_mm": 4.999466088978238,
+          "floor_p95_mm": 0.010587729838412937,
+          "zero_fraction": 0.0,
+          "rim_cells": 1328,
+          "floor_cells": 3807
+        }
+      ],
+      "unresolved": [
+        {
+          "center_xy_mm": [
+            9.100000000001401,
+            16.1000000000015
+          ],
+          "bounds_xy_mm": [
+            -9.999999999998868,
+            14.600000000001481,
+            10.000000000001412,
+            29.600000000001693
+          ],
+          "missing_cells": 100,
+          "missing_area_mm2": 4.000000000000001
+        },
+        {
+          "center_xy_mm": [
+            -14.099999999998929,
+            6.700000000001367
+          ],
+          "bounds_xy_mm": [
+            -27.59999999999912,
+            -7.599999999998834,
+            -12.599999999998909,
+            7.600000000001378
+          ],
+          "missing_cells": 79,
+          "missing_area_mm2": 3.1600000000000006
+        },
+        {
+          "center_xy_mm": [
+            17.900000000001526,
+            -6.899999999998826
+          ],
+          "bounds_xy_mm": [
+            12.600000000001453,
+            -7.3999999999988315,
+            27.40000000000166,
+            7.600000000001378
+          ],
+          "missing_cells": 2,
+          "missing_area_mm2": 0.08000000000000002
+        }
+      ]
+    },
+    {
+      "run": "overhang",
+      "case": "X03_FreeformTest",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 877065,
+      "truth_mm3": 395202.9310436352,
+      "volume_cm3": [
+        391.7071791087274,
+        391.6489517620573,
+        391.7286260463491
+      ],
+      "errors_pct": [
+        -0.8845460547765471,
+        -0.8992795858554614,
+        -0.8791192383394653
+      ],
+      "missing_pct": 0.3896818410462777,
+      "spread_pct": 0.020340266541218396,
+      "warnings": [
+        "缺测超过测量区域的 0.2%，检查暗部、遮挡及曝光",
+        "工件内部有 1 处连续缺测，最大区域 95.7 mm²，请复核台面 (1.1, -0.0) mm 附近",
+        "X03 存在局部倒扣，单高度场无法测到悬空区，仅供遮挡复核"
+      ],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 16.911584700021194,
+      "replay_s": 0.694181,
+      "raw_bytes": 23069014,
+      "depressions": [],
+      "unresolved": []
+    },
+    {
+      "run": "cube",
+      "case": "A_cube",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 1276864,
+      "truth_mm3": 512000,
+      "volume_cm3": [
+        512.1777622079362,
+        512.4189106252969,
+        512.343363297453
+      ],
+      "errors_pct": [
+        0.03471918123754136,
+        0.08181848150330406,
+        0.06706314403379654
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.047082953449827616,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 18.206856400007382,
+      "replay_s": 0.784539,
+      "raw_bytes": 32793526,
+      "depressions": [],
+      "unresolved": []
+    },
+    {
+      "run": "disc",
+      "case": "A_cylinder",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 1252800,
+      "truth_mm3": 326725.6359733385,
+      "volume_cm3": [
+        326.7711815094713,
+        326.7874379884844,
+        326.78365577370494
+      ],
+      "errors_pct": [
+        0.013939994637124364,
+        0.018915569622124373,
+        0.017757957741393327
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.004974881486787336,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 18.837878999998793,
+      "replay_s": 0.737319,
+      "raw_bytes": 32224342,
+      "depressions": [],
+      "unresolved": []
+    },
+    {
+      "run": "cone",
+      "case": "A_cone",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 1449360,
+      "truth_mm3": 190851.7537055799,
+      "volume_cm3": [
+        190.8741767426307,
+        190.87298870969474,
+        190.87336629333382
+      ],
+      "errors_pct": [
+        0.011748929006660802,
+        0.011126439082964623,
+        0.011324280408375742
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.0006224167963729191,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 17.32283489999827,
+      "replay_s": 1.055501,
+      "raw_bytes": 36924502,
+      "depressions": [],
+      "unresolved": []
+    },
+    {
+      "run": "pockets",
+      "case": "B_pockets",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 1296577,
+      "truth_mm3": 445991.4270661779,
+      "volume_cm3": [
+        446.16141673554114,
+        446.24380813868544,
+        446.13783145339585
+      ],
+      "errors_pct": [
+        0.038115008281991436,
+        0.0565887721581948,
+        0.03282672677835663
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.023752991924983386,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 17.308033799985424,
+      "replay_s": 0.805461,
+      "raw_bytes": 33273286,
+      "depressions": [
+        {
+          "kind": "recess",
+          "center_xy_mm": [
+            -16.099999999998957,
+            -5.899999999998812
+          ],
+          "bounds_xy_mm": [
+            -23.599999999999064,
+            -13.59999999999892,
+            -8.39999999999885,
+            1.6000000000012933
+          ],
+          "area_mm2": 225.24000000000004,
+          "rim_mm": 69.98752566882702,
+          "floor_mm": 64.98889717046197,
+          "depth_mm": 4.998628498365051,
+          "floor_p95_mm": 0.014565000537186271,
+          "zero_fraction": 0.0,
+          "rim_cells": 1361,
+          "floor_cells": 4938
+        },
+        {
+          "kind": "recess",
+          "center_xy_mm": [
+            15.900000000001498,
+            6.100000000001359
+          ],
+          "bounds_xy_mm": [
+            8.400000000001393,
+            -1.5999999999987495,
+            23.400000000001604,
+            13.600000000001463
+          ],
+          "area_mm2": 176.60000000000002,
+          "rim_mm": 69.99338643249519,
+          "floor_mm": 64.99471201207768,
+          "depth_mm": 4.998674420417501,
+          "floor_p95_mm": 0.01505290845195333,
+          "zero_fraction": 0.0,
+          "rim_cells": 1336,
+          "floor_cells": 3827
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "run": "noise",
+      "case": "C_freeform",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "noise",
+      "pixels": "ssse3",
+      "points": 1254937,
+      "truth_mm3": 319484.264906814,
+      "volume_cm3": [
+        319.7109303110684,
+        319.6631675619905,
+        319.6884464286136
+      ],
+      "errors_pct": [
+        0.07094728259013916,
+        0.055997329079326974,
+        0.06390972709067189
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.014939354444796504,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 45.102465700008906,
+      "replay_s": 0.887977,
+      "raw_bytes": 32289886,
+      "depressions": [],
+      "unresolved": []
+    },
+    {
+      "run": "glare",
+      "case": "B_pockets",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "glare",
+      "pixels": "ssse3",
+      "points": 1296642,
+      "truth_mm3": 445991.4270661779,
+      "volume_cm3": [
+        446.21560287882517,
+        446.23959875621176,
+        446.16426519249916
+      ],
+      "errors_pct": [
+        0.05026460130006516,
+        0.05564494628660377,
+        0.03875368803796242
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.016882772190522845,
+      "warnings": [
+        "左光条饱和，检查 60.5° 附近曝光和反射"
+      ],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 20.751915999979246,
+      "replay_s": 0.823963,
+      "raw_bytes": 33281302,
+      "depressions": [
+        {
+          "kind": "recess",
+          "center_xy_mm": [
+            -16.099999999998957,
+            -5.899999999998812
+          ],
+          "bounds_xy_mm": [
+            -23.599999999999064,
+            -13.59999999999892,
+            -7.999999999998844,
+            1.6000000000012933
+          ],
+          "area_mm2": 225.76000000000005,
+          "rim_mm": 69.98777670293745,
+          "floor_mm": 64.98891890890013,
+          "depth_mm": 4.9988577940373204,
+          "floor_p95_mm": 0.016367352600059348,
+          "zero_fraction": 0.0,
+          "rim_cells": 1378,
+          "floor_cells": 4942
+        },
+        {
+          "kind": "recess",
+          "center_xy_mm": [
+            16.1000000000015,
+            5.900000000001356
+          ],
+          "bounds_xy_mm": [
+            8.400000000001393,
+            -1.5999999999987495,
+            23.400000000001604,
+            13.600000000001463
+          ],
+          "area_mm2": 177.56000000000003,
+          "rim_mm": 69.9932779863229,
+          "floor_mm": 64.99471209294366,
+          "depth_mm": 4.9985658933792365,
+          "floor_p95_mm": 0.017699271922070634,
+          "zero_fraction": 0.0,
+          "rim_cells": 1339,
+          "floor_cells": 3827
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "run": "shadow",
+      "case": "A_cylinder",
+      "step_deg": 0.5,
+      "direction": 1,
+      "format": "npz",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "dark_patch",
+      "pixels": "ssse3",
+      "points": 1229147,
+      "truth_mm3": 326725.6359733385,
+      "volume_cm3": [
+        316.49952102739513,
+        316.51489182747025,
+        316.4964673748721
+      ],
+      "errors_pct": [
+        -3.1298783505246064,
+        -3.125173852810692,
+        -3.1308129733967682
+      ],
+      "missing_pct": 0.6216989436619719,
+      "spread_pct": 0.005821320846976489,
+      "warnings": [
+        "缺测超过测量区域的 0.2%，检查暗部、遮挡及曝光",
+        "工件内部有 1 处连续缺测，最大区域 158.2 mm²，请复核台面 (13.9, -5.0) mm 附近"
+      ],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 19.330413200019393,
+      "replay_s": 0.811349,
+      "raw_bytes": 31657534,
+      "depressions": [],
+      "unresolved": []
+    },
+    {
+      "run": "csv",
+      "case": "B_pockets",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "csv",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 1296577,
+      "truth_mm3": 445991.4270661779,
+      "volume_cm3": [
+        446.16141673554114,
+        446.24380813868544,
+        446.13783145339585
+      ],
+      "errors_pct": [
+        0.038115008281991436,
+        0.0565887721581948,
+        0.03282672677835663
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.023752991924983386,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 23.588173199997982,
+      "replay_s": 2.897489,
+      "raw_bytes": 79136240,
+      "depressions": [
+        {
+          "kind": "recess",
+          "center_xy_mm": [
+            -16.099999999998957,
+            -5.899999999998812
+          ],
+          "bounds_xy_mm": [
+            -23.599999999999064,
+            -13.59999999999892,
+            -8.39999999999885,
+            1.6000000000012933
+          ],
+          "area_mm2": 225.24000000000004,
+          "rim_mm": 69.98752566882702,
+          "floor_mm": 64.98889717046197,
+          "depth_mm": 4.998628498365051,
+          "floor_p95_mm": 0.014565000537186271,
+          "zero_fraction": 0.0,
+          "rim_cells": 1361,
+          "floor_cells": 4938
+        },
+        {
+          "kind": "recess",
+          "center_xy_mm": [
+            15.900000000001498,
+            6.100000000001359
+          ],
+          "bounds_xy_mm": [
+            8.400000000001393,
+            -1.5999999999987495,
+            23.400000000001604,
+            13.600000000001463
+          ],
+          "area_mm2": 176.60000000000002,
+          "rim_mm": 69.99338643249519,
+          "floor_mm": 64.99471201207768,
+          "depth_mm": 4.998674420417501,
+          "floor_p95_mm": 0.01505290845195333,
+          "zero_fraction": 0.0,
+          "rim_cells": 1336,
+          "floor_cells": 3827
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "run": "preview",
+      "case": "A_cone",
+      "step_deg": 1.0,
+      "direction": -1,
+      "format": "png",
+      "frames": 1080,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0360 004 0045 0",
+      "positions": 360,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 726120,
+      "truth_mm3": 190851.7537055799,
+      "volume_cm3": [
+        190.87747327807134,
+        190.8777022722174,
+        190.8774943685548
+      ],
+      "errors_pct": [
+        0.01347620443199471,
+        0.013596189782738577,
+        0.013487255147071053
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.00011996918344739907,
+      "warnings": [
+        "1° 仅供预览，请改用 0.5° 或 0.25° 复测"
+      ],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 17.510928000003332,
+      "replay_s": 8.799361,
+      "raw_bytes": 40956840,
+      "depressions": [],
+      "unresolved": []
+    },
+    {
+      "run": "dense",
+      "case": "B_pockets",
+      "step_deg": 0.25,
+      "direction": 1,
+      "format": "npz",
+      "frames": 4320,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 1440 004 0035 0",
+      "positions": 1440,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 2587917,
+      "truth_mm3": 445991.4270661779,
+      "volume_cm3": [
+        445.9540752001899,
+        446.4111994315969,
+        445.8759501523011
+      ],
+      "errors_pct": [
+        -0.008375018827988523,
+        0.09412117362441741,
+        -0.025892182420739207
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.12002340802818683,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 38.90644049999537,
+      "replay_s": 1.294145,
+      "raw_bytes": 66547630,
+      "depressions": [
+        {
+          "kind": "recess",
+          "center_xy_mm": [
+            -16.099999999998957,
+            -5.899999999998812
+          ],
+          "bounds_xy_mm": [
+            -23.599999999999064,
+            -13.59999999999892,
+            -8.39999999999885,
+            1.6000000000012933
+          ],
+          "area_mm2": 225.48000000000005,
+          "rim_mm": 69.98777575383617,
+          "floor_mm": 64.98901505785209,
+          "depth_mm": 4.998760695984089,
+          "floor_p95_mm": 0.014271871858406367,
+          "zero_fraction": 0.0,
+          "rim_cells": 1362,
+          "floor_cells": 4939
+        },
+        {
+          "kind": "recess",
+          "center_xy_mm": [
+            15.900000000001498,
+            6.100000000001359
+          ],
+          "bounds_xy_mm": [
+            8.400000000001393,
+            -1.3999999999987467,
+            23.400000000001604,
+            13.600000000001463
+          ],
+          "area_mm2": 176.52000000000004,
+          "rim_mm": 69.99332234036237,
+          "floor_mm": 64.99473225015012,
+          "depth_mm": 4.998590090212247,
+          "floor_p95_mm": 0.01526001052125915,
+          "zero_fraction": 0.0,
+          "rim_cells": 1328,
+          "floor_cells": 3828
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "run": "dense_free",
+      "case": "C_freeform",
+      "step_deg": 0.25,
+      "direction": -1,
+      "format": "npz",
+      "frames": 4320,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 1440 004 0035 0",
+      "positions": 1440,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 2505913,
+      "truth_mm3": 319484.264906814,
+      "volume_cm3": [
+        319.76352107811414,
+        319.7615225653688,
+        319.7112322864561
+      ],
+      "errors_pct": [
+        0.08740842726062681,
+        0.08678288385679522,
+        0.07104180223345136
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.016352331711187364,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 37.72462729999097,
+      "replay_s": 1.371849,
+      "raw_bytes": 64583542,
+      "depressions": [],
+      "unresolved": []
+    },
+    {
+      "run": "bmp",
+      "case": "B_through",
+      "step_deg": 0.5,
+      "direction": -1,
+      "format": "bmp",
+      "frames": 2160,
+      "pulse_commands": 14400,
+      "status": "E6 SO 11999 11999 14400 0720 004 0035 0",
+      "positions": 720,
+      "stress": "none",
+      "pixels": "ssse3",
+      "points": 1261564,
+      "truth_mm3": 323458.3796136051,
+      "volume_cm3": [
+        323.4905272564079,
+        323.4741364406395,
+        323.40452427261056
+      ],
+      "errors_pct": [
+        0.009938726225366956,
+        0.004871361518987705,
+        -0.016649851847672092
+      ],
+      "missing_pct": 0.0,
+      "spread_pct": 0.02658593576966572,
+      "warnings": [],
+      "replay_identical": true,
+      "synthetic_acquisition_and_analysis_s": 26.456527700007427,
+      "replay_s": 21.082411,
+      "raw_bytes": 10077812640,
+      "depressions": [
+        {
+          "kind": "platen",
+          "center_xy_mm": [
+            13.90000000000147,
+            -4.899999999998798
+          ],
+          "bounds_xy_mm": [
+            6.000000000001359,
+            -12.999999999998911,
+            22.000000000001585,
+            3.000000000001313
+          ],
+          "area_mm2": 200.68000000000004,
+          "rim_mm": 54.9964605468735,
+          "floor_mm": 0.0,
+          "depth_mm": 54.9964605468735,
+          "floor_p95_mm": 0.0,
+          "zero_fraction": 0.9995442114858706,
+          "rim_cells": 1408,
+          "floor_cells": 4388
+        }
+      ],
+      "unresolved": []
+    }
+  ]
+}

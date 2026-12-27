@@ -36,3 +36,10 @@
 /hardware/RevF_*/**                  -text -whitespace
 /docs/E5_QUICKSTART.md              text eol=lf
 /docs/validation/e5/*.json          text eol=lf
+
+# E6 software and the offline section viewer use UTF-8 with LF.
+/src/opto3d/station/sections.html    text eol=lf
+/scripts/verify_sections.cjs         text eol=lf
+/docs/E6_QUICKSTART.md               text eol=lf
+/docs/validation/e6/*.json           text eol=lf
+/docs/validation/e6/*.md             text eol=lf

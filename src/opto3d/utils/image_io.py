@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import cv2
 import numpy as np
-
 
 SUPPORTED_LOSSLESS_FORMATS = {"png", "bmp"}
 
@@ -18,6 +18,8 @@ def save_lossless_image(
     image: np.ndarray,
     output_path: str | Path,
     metadata: dict[str, Any] | None = None,
+    *,
+    digest=None,
 ) -> Path:
     """Save an image losslessly as PNG or BMP, safely supporting Unicode file paths.
 
@@ -47,6 +49,8 @@ def save_lossless_image(
 
     if path.write_bytes(memoryview(buffer)) != buffer.nbytes:
         raise OSError(f"Incomplete image write: {path}")
+    if digest is not None:
+        digest.update(memoryview(buffer))
 
     if metadata is not None:
         meta_path = path.with_suffix(".json")
@@ -62,12 +66,16 @@ def save_lossless_image(
     return path
 
 
-def load_image(image_path: str | Path, flags: int = cv2.IMREAD_UNCHANGED) -> np.ndarray:
+def load_image(
+    image_path: str | Path, flags: int = cv2.IMREAD_UNCHANGED, *, expected_sha256=None
+) -> np.ndarray:
     """Load an image from a Unicode-safe path."""
     path = Path(image_path)
     if not path.exists():
         raise FileNotFoundError(f"Image file not found: {path}")
     raw = np.fromfile(str(path), dtype=np.uint8)
+    if expected_sha256 is not None and hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError(f"图像校验不通过，文件可能被替换或损坏 · {path.name}")
     image = cv2.imdecode(raw, flags)
     if image is None:
         raise ValueError(f"Failed to decode image file: {path}")

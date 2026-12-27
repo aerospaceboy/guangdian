@@ -13,14 +13,14 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(FW)]
 
 from opto3d.scanning.devices import Cancel, Controller
 from opto3d.station.training import VirtualBoard
-from verify_image import CURRENT, DESCRIPTOR, parse_hex, verify
+from verify_image import ARCHIVE_E5, DESCRIPTOR, parse_hex, verify
 from verify_station_loop import Stdio
 
 
 def test_e5_image_and_old_usb_compatibility():
-    r = verify(CURRENT)
+    r = verify(ARCHIVE_E5)
     assert r["revision"] == "E5" and r["usb_serial_index"] == 0
-    image, _ = parse_hex(CURRENT.read_bytes())
+    image, _ = parse_hex(ARCHIVE_E5.read_bytes())
     old, _ = parse_hex((FW / "Opto3D_E2_USB_NoSerial.hex").read_bytes())
     assert len(image) < 65536
     assert image[image.index(DESCRIPTOR) :][:18] == old[old.index(DESCRIPTOR) :][:18]
@@ -85,7 +85,7 @@ def test_mock_flag_on_live_scan_is_sticky_after_reopening(tmp_path):
             port = Stdio(p)
             ctl = Controller(port, Cancel())
             ctl.identify()
-            assert ctl.check_revision() == "E5"
+            assert ctl.check_revision() == "E6"
             with pytest.raises(IOError, match="激光供电故障已锁定"):
                 with ctl.turn(0.5):
                     ctl._ask("A")

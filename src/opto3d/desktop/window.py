@@ -39,6 +39,7 @@ from .widgets import label, block, card, button, line, choice
 from .extras import StationControls
 from .cloudview import CloudView
 from opto3d.station.bench import BenchResult
+from opto3d.station.sections import FILENAME as SECTION_FILE
 
 CASES = {
     "B_pockets": "B 类 · 偏心盲孔与方槽",
@@ -59,6 +60,7 @@ STAGES = {
     "grid": "高度场积分",
     "slice": "分层积分",
     "mesh": "封闭网格积分",
+    "sensitivity": "复核多重回波的体积影响",
     "export": "保存结果",
     "capture": "同步采集",
     "profiles": "读取截面",
@@ -69,6 +71,7 @@ TASKS = {
     "exposure": "调整曝光并刷新预览",
     "board": "裸板 USB 检查",
     "motor_status": "查询驱动状态",
+    "diagnostics": "读取最近一次动作",
     "jog": "单次点动",
     "target_pdf": "生成回转标靶",
     "angle_target": "识别回转标靶",
@@ -323,7 +326,9 @@ class Window(QMainWindow):
         self.detail.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         self.detail.setMinimumWidth(182)
         self.files = button("打开结果", self.results)
-        line(layout, self.kind, None, self.detail, self.files)
+        self.sections = button("截面复核", self.open_sections)
+        self.sections.setToolTip("在浏览器离线查看截面，选择基准点测量高差，导出 CSV")
+        line(layout, self.kind, None, self.detail, self.sections, self.files)
         self.metrics = []
         self.metric_names = []
         self.measurement_titles = ("高度场主值", "分层积分", "封闭网格", "缺测率")
@@ -372,9 +377,11 @@ class Window(QMainWindow):
         if self.virtual:
             self.setWindowTitle(f"虚拟整机演练 · 不连接硬件 · {ALGORITHM_VERSION}")
             self.port.clear()
-            self.port.addItem("虚拟 E2", "虚拟 E2")
+            self.port.addItem("虚拟 E6", "虚拟 E2")
             self.protected.setChecked(True)
-            self.format.setCurrentIndex(self.format.findData("npz") if self.status["ready"] else 1)
+            self.format.setCurrentIndex(
+                self.format.findData("npz") if self.status["ready"] else 1
+            )
             self.format.model().item(0).setEnabled(False)
         previous_round = self.status.get("competition")
         if previous_round and previous_round["status"] == "running" and not self.offline:
@@ -633,7 +640,9 @@ class Window(QMainWindow):
         count = f"{2*int(360/step)} 份截面" if compact else f"{3*int(360/step)} 张图"
         if self.format.currentData() == "npz":
             count = "1 份截面包"
-        self.estimate.setText(f"{int(360/step)} 个工位   /   {count}   /   预留 {size/1e9:.1f} GB")
+        self.estimate.setText(
+            f"{int(360/step)} 个工位   /   {count}   /   预留 {size/1e9:.1f} GB"
+        )
         self.scan_tip.setText(
             "尚未完成标定。先采图可留待标定完成后复算。"
             if not ready
@@ -656,6 +665,14 @@ class Window(QMainWindow):
         self.import_axis.setEnabled(s["planes"])
         self.toggle.setEnabled(self.last is not None and self.live is not None)
         self.files.setEnabled(bool(self.last and self.last.folder))
+        self.sections.setEnabled(
+            bool(
+                idle
+                and isinstance(self.last, Result)
+                and self.last.folder
+                and self.last.report.get("section_file") == SECTION_FILE
+            )
+        )
         self.cloud_button.setEnabled(self.cloud_view.points is not None)
         self.extra.refresh(armed, port, connected, self.protected.isChecked(), ready)
         if exposure_pending and not self.task:
@@ -685,7 +702,9 @@ class Window(QMainWindow):
             self.legend.setText("青色为左激光，橙色为右激光。位于灰色暗场上的线是提取结果。")
         elif self.display_result and self.last:
             self.canvas.set_image(self.last.preview, self.last.grid)
-            self.view_name.setText("模拟高度图" if self.last.report["synthetic"] else "测量高度图")
+            self.view_name.setText(
+                "模拟高度图" if self.last.report["synthetic"] else "测量高度图"
+            )
             self.view_info.setText(
                 f"{compute_label(self.last.report)}   ·   最高 {self.last.report['peak_height_mm']:.2f} mm"
             )
@@ -698,7 +717,9 @@ class Window(QMainWindow):
         else:
             self.canvas.set_image(self.live)
             self.view_name.setText(
-                "离线工作区" if self.tabs.currentIndex() == 2 and self.live is None else "相机预览"
+                "离线工作区"
+                if self.tabs.currentIndex() == 2 and self.live is None
+                else "相机预览"
             )
             self.view_info.setText(self.status["camera"] or "1440 × 1080")
             self.toggle.setText(
@@ -778,6 +799,14 @@ class Window(QMainWindow):
         if self.last and self.last.folder and self.last.folder.exists():
             os.startfile(self.last.folder)
 
+    def open_sections(self):
+        if self.task or not isinstance(self.last, Result) or not self.last.folder:
+            return
+        try:
+            os.startfile(self.last.folder / SECTION_FILE)
+        except OSError as exc:
+            self.notice(f"无法打开截面复核文件 · {exc}", True)
+
     def notice(self, text, error=False):
         self.msg.setText(text if len(text) <= 110 else text[:108] + "…")
         self.msg.setToolTip(text)
@@ -828,7 +857,9 @@ class Window(QMainWindow):
             op,
             dict(
                 port=self.port.currentData(),
-                step=self.demo_step.currentData() if op == "simulate" else self.step.currentData(),
+                step=(
+                    self.demo_step.currentData() if op == "simulate" else self.step.currentData()
+                ),
                 case=(
                     self.object_case.currentData()
                     if self.virtual and op != "simulate"
@@ -887,6 +918,7 @@ class Window(QMainWindow):
                     "grid": 900,
                     "slice": 930,
                     "mesh": 955,
+                    "sensitivity": 967,
                     "export": 980,
                 }.get(stage, 30)
             )
@@ -1080,7 +1112,7 @@ class Window(QMainWindow):
             self.refresh()
         if op == "scale_fit":
             self.extra.outcome.setText("验证未通过，当前模型未改变。")
-        if op in ("jog", "rotation", "angle_target", "motor_status", "board"):
+        if op in ("jog", "rotation", "angle_target", "motor_status", "board", "diagnostics"):
             self.extra.debug.setText(error[:65])
             self.protected.setChecked(False)
         self.notice(error, True)

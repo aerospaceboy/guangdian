@@ -1,0 +1,50 @@
+{
+  "synthetic": true,
+  "physical_io": false,
+  "controller": "desktop virtual E6",
+  "seconds": 67.9535059928894,
+  "samples": [
+    {
+      "case": "A_cylinder",
+      "truth_cm3": 326.7256359733385,
+      "volume_cm3": 326.89886027986313,
+      "errors_pct": [
+        0.053018278167416,
+        0.0763384153307678,
+        0.0688515700923098
+      ],
+      "points": 1252800,
+      "controller_record": "E6 SO 12150 12150 14400 0720 008 0045 0",
+      "replay_identical": true,
+      "warnings": []
+    },
+    {
+      "case": "B_pockets",
+      "truth_cm3": 445.9914270661779,
+      "volume_cm3": 446.17108626020644,
+      "errors_pct": [
+        0.04028310481445363,
+        0.05961678022685657,
+        0.038453124554860274
+      ],
+      "points": 1296573,
+      "controller_record": "E6 SO 12150 12150 14400 0720 008 0045 0",
+      "replay_identical": true,
+      "warnings": []
+    },
+    {
+      "case": "C_freeform",
+      "truth_cm3": 319.48426490681396,
+      "volume_cm3": 319.64713446328744,
+      "errors_pct": [
+        0.05097889766838559,
+        0.04201797110661154,
+        0.05028685296355473
+      ],
+      "points": 1254720,
+      "controller_record": "E6 SO 12150 12150 14400 0720 008 0045 0",
+      "replay_identical": true,
+      "warnings": []
+    }
+  ]
+}

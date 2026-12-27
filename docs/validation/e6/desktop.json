@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "hardware": false,
+  "physical_action": false,
+  "history_commands": [
+    "BOARD?",
+    "ECHO <nonce>",
+    "DIAG?"
+  ],
+  "history_message": "模拟 · 反向点动 · 完成 · 已确认 1 步 / 40 脉冲 · 最低 12.150 V · 最长步进 47 ms",
+  "position_unchanged": true,
+  "section_file": "截面复核.html",
+  "file_open_intercepted": true,
+  "missing_file_error_visible": true
+}

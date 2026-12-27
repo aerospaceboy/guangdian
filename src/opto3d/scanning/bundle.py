@@ -8,9 +8,11 @@ No object arrays, custom byte order or per-frame files are needed.
 from __future__ import annotations
 
 import hashlib
+from contextlib import contextmanager
 from io import BytesIO
 from functools import lru_cache
 from pathlib import Path
+from tempfile import TemporaryFile
 import zipfile
 
 import numpy as np
@@ -18,6 +20,7 @@ import numpy as np
 ARCHIVE = "profiles.npz"
 INCOMPLETE = "incomplete.npz"
 MAX_POINTS = 16384  # much more than a full 1440 x 1080 single stripe
+CACHE_BYTES = 96 * 1024**2
 
 
 def sha256_file(path):
@@ -56,7 +59,24 @@ def add_pair(writer, index, pair):
     return names
 
 
+def _check_members(reader, n):
+    names = [key + ".npy" for i in range(n) for key in keys(i)]
+    if reader.namelist() != names or any(
+        not 0 < item.file_size <= MAX_POINTS * 24 + 512
+        or item.compress_type != zipfile.ZIP_STORED
+        or item.compress_size != item.file_size
+        or item.flag_bits & 1
+        for item in reader.infolist()
+    ):
+        raise ValueError("整圈截面的成员数量、格式或顺序有误")
+
+
 def check_bundle(path, manifest, meta, n):
+    """Keep the verified bytes for normal scans, never an open OS file.
+
+    The CSV digest covers the very bytes parsed by Scan.read. The compressed
+    archive size is bounded before allocating anything proportional to it.
+    """
     if (
         not meta.get("run_id")
         or meta.get("status") != "complete"
@@ -70,21 +90,53 @@ def check_bundle(path, manifest, meta, n):
         raise ValueError("整圈截面缺少匹配的完整采集记录")
     if not path.is_file() or not 0 < path.stat().st_size <= 2 * n * (MAX_POINTS * 24 + 2048):
         raise ValueError("整圈截面包缺失或大小异常")
-    if sha256_file(path) != meta.get("profiles_sha256") or sha256_file(manifest) != meta.get(
+    size = path.stat().st_size
+    raw = None
+    if size <= CACHE_BYTES:
+        with path.open("rb") as f:
+            raw = f.read(size + 1)
+        if len(raw) != size:
+            raise ValueError("整圈截面包在读取时发生了变化")
+    digest = hashlib.sha256(raw).hexdigest() if raw is not None else sha256_file(path)
+    if digest != meta.get("profiles_sha256") or hashlib.sha256(manifest).hexdigest() != meta.get(
         "manifest_sha256"
     ):
         raise ValueError("整圈截面或采集清单与原记录不一致，请恢复原文件")
     try:
+        if raw is not None:
+            reader = zipfile.ZipFile(BytesIO(raw))
+            _check_members(reader, n)
+            return reader
         with zipfile.ZipFile(path) as f:
-            names = [key + ".npy" for i in range(n) for key in keys(i)]
-            if f.namelist() != names or any(
-                not 0 < item.file_size <= MAX_POINTS * 24 + 512
-                or item.compress_type != zipfile.ZIP_STORED
-                for item in f.infolist()
-            ):
-                raise ValueError("整圈截面的成员数量、格式或顺序有误")
+            _check_members(f, n)
     except zipfile.BadZipFile as exc:
         raise ValueError("整圈截面包损坏") from exc
+
+
+@contextmanager
+def checked_reader(scan, check=None):
+    """Do not reopen an unchecked path between verification and processing."""
+    if scan.snapshot is not None:
+        yield scan.snapshot
+        return
+    # Large imports use bounded memory. Revalidate a private, temporary copy
+    # before yielding its first point, including if the path was replaced.
+    digest = hashlib.sha256()
+    ceiling = 2 * len(scan.pairs) * (MAX_POINTS * 24 + 2048)
+    with TemporaryFile() as tmp:
+        with (scan.path.parent / ARCHIVE).open("rb") as src:
+            for block in iter(lambda: src.read(1 << 20), b""):
+                if check:
+                    check()
+                if tmp.tell() + len(block) > ceiling:
+                    raise ValueError("整圈截面包过大")
+                digest.update(block)
+                tmp.write(block)
+        if digest.hexdigest() != scan.meta.get("profiles_sha256"):
+            raise ValueError("整圈截面包已改变，请重新选择清单")
+        with zipfile.ZipFile(tmp) as reader:
+            _check_members(reader, len(scan.pairs))
+            yield reader
 
 
 @lru_cache(maxsize=512)

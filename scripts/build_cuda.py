@@ -10,7 +10,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
-PTX = "opto3d_spatial.ptx"
+PTX = "opto3d_spatial_v6.ptx"
 
 
 def nvrtc():
@@ -89,7 +89,9 @@ def build(output=None):
     folder = Path(output) if output else ROOT / "build/optics"
     folder.mkdir(exist_ok=True, parents=True)
     code = compile_ptx((ROOT / "native/spatial.cu").read_bytes(), nvrtc())
-    if b".entry nearest_xy" not in code or b".entry mean_eight" not in code:
+    if any(
+        b".entry " + name not in code for name in (b"nearest_xy", b"mean_eight", b"sample_grid")
+    ):
         raise RuntimeError("Missing spatial kernels")
     with NamedTemporaryFile(dir=folder, delete=False) as f:
         tmp = Path(f.name)

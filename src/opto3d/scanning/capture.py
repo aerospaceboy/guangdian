@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import csv
+import hashlib
+from io import StringIO
 import shutil
 import uuid
 from contextlib import nullcontext
@@ -48,12 +50,14 @@ class Recording:
 
 
 def _save(folder, name, im):
-    save_lossless_image(im, folder / name)
+    digest = hashlib.sha256()
+    save_lossless_image(im, folder / name, digest=digest)
+    return digest.hexdigest()
 
 
 def _save_profile(path, profile):
     """Round-trip binary64 coordinates through the existing profile CSV format."""
-    with path.open("x", encoding="ascii", newline="") as stream:
+    with StringIO(newline="") as stream:
         np.savetxt(
             stream,
             profile.points_mm,
@@ -62,6 +66,11 @@ def _save_profile(path, profile):
             header="x_mm,y_mm,z_mm",
             comments="",
         )
+        raw = stream.getvalue().encode("ascii")
+    with path.open("xb") as f:
+        if f.write(raw) != len(raw):
+            raise OSError(f"截面写入不完整 · {path.name}")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def _write_three(pool, folder, names, triplet, check):
@@ -69,10 +78,12 @@ def _write_three(pool, folder, names, triplet, check):
         pool.submit(_save, folder, name, image)
         for name, image in zip(names, (triplet.dark, triplet.left, triplet.right))
     ]
+    checksums = []
     for f in futures:
         check()
-        f.result()
+        checksums.append(f.result())
     check()
+    return checksums
 
 
 def photograph(camera, controller, folder):
@@ -81,12 +92,15 @@ def photograph(camera, controller, folder):
     folder.mkdir(parents=True, exist_ok=False)
     frames = controller.stationary(camera)
     check = controller.cancel.check
+    names = ("off.bmp", "a.bmp", "b.bmp")
     with ThreadPoolExecutor(3) as pool:
-        _write_three(pool, folder, ("off.bmp", "a.bmp", "b.bmp"), frames, check)
+        checksums = _write_three(pool, folder, names, frames, check)
     write_json(
         folder / "triplet.json",
         dict(
             status="complete",
+            acquisition_algorithm=ALGORITHM_VERSION,
+            images_sha256=dict(zip(names, checksums)),
             serial=camera.serial,
             synthetic=bool(getattr(camera, "synthetic", False)),
             frame_numbers=frames.frame_numbers,
@@ -200,6 +214,9 @@ def record(
         ):
             writer = csv.writer(fh)
             paths = ["npz_key"] if packed else ["csv"] if compact else ["on", "off"]
+            digest_fields = (
+                [] if packed else ["file_sha256"] if compact else ["file_sha256", "off_sha256"]
+            )
             writer.writerow(
                 [
                     "angle_deg",
@@ -210,6 +227,7 @@ def record(
                     "exposure_us",
                     "gain_db",
                     "elapsed_ms",
+                    *digest_fields,
                 ]
             )
             with controller.turn(step):
@@ -229,6 +247,7 @@ def record(
                     if jobs and (len(jobs) >= 2 or jobs[0].done()):
                         collect()
                     angle = i * step
+                    signatures = [[], []]
                     if compact:
                         pair = reconstruct(angle, frames.left, frames.right, frames.dark, rig)
                         accumulate(pair)
@@ -237,9 +256,9 @@ def record(
                             names = bundle.add_pair(pack, i, pair)
                         else:
                             names = [f"{i:04d}_a.csv", f"{i:04d}_b.csv"]
-                            for name, profile in zip(names, pair):
+                            for j, (name, profile) in enumerate(zip(names, pair)):
                                 check()
-                                _save_profile(folder / name, profile)
+                                signatures[j] = [_save_profile(folder / name, profile)]
                     elif rig and extraction_error is None:
                         jobs.append(
                             analyzer.submit(
@@ -255,9 +274,12 @@ def record(
                     if not compact:
                         background = f"{i:04d}_off.{fmt}"
                         names = [f"{i:04d}_a.{fmt}", f"{i:04d}_b.{fmt}"]
-                        _write_three(writer_pool, folder, [background, *names], frames, check)
+                        dark_hash, left_hash, right_hash = _write_three(
+                            writer_pool, folder, [background, *names], frames, check
+                        )
+                        signatures = [[left_hash, dark_hash], [right_hash, dark_hash]]
                     n0, na, nb = frames.frame_numbers
-                    for laser, name, n in zip(LASERS, names, (na, nb)):
+                    for laser, name, n, hashes in zip(LASERS, names, (na, nb), signatures):
                         files = [name] if compact else [name, background]
                         writer.writerow(
                             [
@@ -269,6 +291,7 @@ def record(
                                 frames.exposure_us,
                                 frames.gain_db,
                                 round((after - start) * 1000, 2),
+                                *hashes,
                             ]
                         )
                     fh.flush()
@@ -280,14 +303,16 @@ def record(
                     info["completed"] = i + 1
                     progress("capture", i + 1, total)
                     preview(frames.left)
+            if info["controller"] == "E6":
+                info["controller_record"] = controller.last_job.raw
             while jobs:
                 collect()
             if live:
                 live.flush()
         check()
+        info["manifest_sha256"] = bundle.sha256_file(partial)
         if packed:
             info["profiles_sha256"] = bundle.sha256_file(folder / bundle.INCOMPLETE)
-            info["manifest_sha256"] = bundle.sha256_file(partial)
             check()
             (folder / bundle.INCOMPLETE).replace(folder / bundle.ARCHIVE)
         if not axis_run and points:

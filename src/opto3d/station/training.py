@@ -15,7 +15,7 @@ from .rotation import TAGS, corners, tag_bitmap
 class VirtualBoard:
     """A command-compatible transport with observable direction, slip and voltage."""
 
-    def __init__(self, *, millivolts=12150, sign=1, backlash=0.035, scale=1.0):
+    def __init__(self, *, millivolts=12150, sign=1, backlash=0.035, scale=1.0, diagnostics=False):
         self.mv = millivolts
         self.direction = sign
         self.backlash = backlash
@@ -26,6 +26,8 @@ class VirtualBoard:
         self.log = []
         self.reply = bytearray()
         self.ready = True
+        self.diagnostics = diagnostics
+        self.record = "E6 BR 00000 00000 00000 0000 000 0000 0"
         self.reset()
 
     def reset(self):
@@ -33,10 +35,28 @@ class VirtualBoard:
         self.remaining = 0
         self.step = 0
 
+    def _job(self, mode, result, pulses, steps, light, motion):
+        # Deterministic examples for the desktop only. The firmware tests
+        # independently measure these counters with the C dispatcher.
+        self.record = (
+            f"E6 {mode}{result} {self.mv:05d} {self.mv:05d} {pulses:05d} "
+            f"{steps:04d} {light:03d} {motion:04d} 0"
+        )
+
     def write(self, b):
         s = b.decode("ascii").strip()
         self.log.append(s)
         if s == "!":
+            if self.phase != "idle":
+                done = 1440 // self.step - self.remaining if self.step else 0
+                self._job(
+                    "S" if self.step else "P",
+                    "A",
+                    done * self.step * 10,
+                    done,
+                    8,
+                    35 if done else 0,
+                )
             self.reset()
             self.reply.clear()
             return len(b)
@@ -52,12 +72,16 @@ class VirtualBoard:
             elif (self.phase, s) in stage:
                 self.phase = stage[self.phase, s]
                 msg = "OK"
+                if self.phase == "idle":
+                    self._job("P", "O", 0, 0, 8, 0)
             elif self.phase == "move" and s == "STEP" and self.remaining:
                 self.remaining -= 1
                 self.position += self.step
                 self.rotation += self.step * 0.25 * self.direction * self.scale
                 self.phase = "wait_a" if self.remaining else "idle"
                 msg = "OK" if self.remaining else "DONE"
+                if not self.remaining:
+                    self._job("S", "O", 14400, 1440 // self.step, 8, 45)
             else:
                 msg = "ORDER"
             if msg in ("ORDER", "VOLT"):
@@ -66,6 +90,10 @@ class VirtualBoard:
             msg = "OP3D-E2"
         elif s.startswith("ECHO "):
             msg = s[5:]
+        elif self.diagnostics and s == "LSTAT?":
+            msg = "E5 READY"
+        elif self.diagnostics and s == "DIAG?":
+            msg = self.record
         elif s == "STAT?":
             msg = f"E1 {self.mv:05d}"
         elif not 10800 <= self.mv <= 13000:
@@ -76,6 +104,7 @@ class VirtualBoard:
             msg = "READY" if self.ready else "DISABLED"
         elif s == "POSE":
             self.phase = "wait_a"
+            self.step = 0
             msg = "OK"
         elif s in ("START 1", "START 2", "START 4"):
             if self.ready:
@@ -99,6 +128,14 @@ class VirtualBoard:
                 )
                 self.rotation += (step * 0.25 * self.scale - gap) * self.direction
                 self.last_dir = direction
+                self._job(
+                    "+" if step > 0 else "-",
+                    "O",
+                    abs(step) * 10,
+                    1,
+                    0,
+                    35 + int(abs(step) * 10 / 3.2),
+                )
                 msg = "OK"
         else:
             msg = "ORDER"

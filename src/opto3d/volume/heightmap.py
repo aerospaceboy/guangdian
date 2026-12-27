@@ -4,7 +4,7 @@ from contextlib import contextmanager, ExitStack
 from dataclasses import dataclass
 from functools import cached_property
 import numpy as np
-from opto3d.utils.spatial import index, workers
+from opto3d.utils.spatial import index, workers, SampleGrid
 from opto3d.utils import cuda_spatial, metric_kernel
 
 
@@ -23,12 +23,16 @@ class HeightMap:
 
     @property
     def missing_fraction(self):
-        return float(np.isnan(self.values[self.domain]).mean())
+        return float(self._missing / np.count_nonzero(self.domain))
+
+    @property
+    def _missing(self):
+        return np.count_nonzero(np.isnan(self.values) & self.domain)
 
     @property
     def missing_bound_mm3(self):
         """Worst-case missing volume, excluding other measurement errors."""
-        return float(np.isnan(self.values[self.domain]).sum() * self.pitch**2 * self.limit_mm)
+        return float(self._missing * self.pitch**2 * self.limit_mm)
 
 
 def surface_samples(points, limit_mm=120.0, base_tol=0.05):
@@ -54,9 +58,16 @@ class SurfaceIndex:
     """Build the immutable XY lookup once, without sharing either integration grid."""
 
     def __init__(self, points, limit_mm, base_tol, step_deg=None):
-        self.points = surface_samples(points, limit_mm, base_tol)
+        prepared = metric_kernel.surface_samples(points, limit_mm, base_tol)
+        if prepared is None:
+            self.points = surface_samples(points, limit_mm, base_tol)
+            self.z = np.r_[self.points[:, 2], np.nan]
+            r2 = np.square(self.points[:, :2]).sum(1)
+            self.radius = np.sqrt(r2.max())
+            self.raised_radius = np.sqrt(r2[self.z[:-1] > 0].max(initial=0))
+        else:
+            self.points, self.z, (self.radius, self.raised_radius) = prepared
         self._queries = self._cpu = self._trace = None
-        self.z = np.r_[self.points[:, 2], np.nan]
         self.limit_mm, self.base_tol = limit_mm, base_tol
         self.sin_half_step = 0.0
         if step_deg is not None:
@@ -66,6 +77,10 @@ class SurfaceIndex:
             # It must not grow along a stripe across an unobserved pit.
             self.sin_half_step = np.sin(np.deg2rad(step_deg) / 2)
         self.max_distance = np.hypot(0.16, 90 * self.sin_half_step)
+
+    def positive_reach(self, support):
+        """Conservative limit for positive contributions, never for missing-data tests."""
+        return self.raised_radius + max(support, self.max_distance)
 
     @cached_property
     def tree(self):
@@ -114,6 +129,35 @@ class SurfaceIndex:
                 self._queries = None
         return self.tree.query(xy, distance_upper_bound=bound, workers=workers(xy.size // 2))
 
+    def sample_grid(self, grid, support):
+        """Try implicit lookup. On a tie, replay just those cells by the reference rule."""
+        engine = self._queries or self._cpu
+        if engine is None:
+            return None
+        bound = max(support, self.max_distance) if self.sin_half_step else support
+        try:
+            z = engine.samples(grid, bound, support, self.sin_half_step)
+        except cuda_spatial.Unavailable as exc:
+            cuda_spatial.failure(self._trace, "surface", exc)
+            self._queries = None
+            if self._trace is not None:
+                self._trace["surface"] = "cpu"
+            return None
+        if z is None:
+            return None
+        if self._queries is not None:
+            cuda_spatial.success(self._trace, "surface", self._queries.w)
+        elif self._trace is not None:
+            self._trace["cpu_surface_index"] = "grid"
+        if self._trace is not None:
+            self._trace["surface_grid"] = "implicit"
+        tied = z == -2
+        z[z < 0] = np.nan
+        if tied.any():
+            xy = grid.coordinates(*np.nonzero(tied))
+            z[tied] = self.sample(xy, support)
+        return z
+
     @classmethod
     def prepare(cls, points, limit_mm, base_tol):
         if isinstance(points, cls):
@@ -150,6 +194,7 @@ def heightmap(
     base_tol=0.05,
     radius=None,
     void_mask=None,
+    _mesh_only=False,
 ):
     """bounds=(xmin,xmax,ymin,ymax). Provide explicit bounds to include unobserved perimeter.
     Through holes need table returns or an independent void mask. No morphological filling.
@@ -179,11 +224,28 @@ def heightmap(
         domain = x[None, :] ** 2 + y[:, None] ** 2 <= radius**2
         if not np.isfinite(radius) or radius <= 0 or not domain.any():
             raise ValueError("Empty circular measurement domain")
+    # Zero returns and unknowns both have no faces in the closed mesh.
+    # Outside the furthest raised return plus the full support radius it
+    # is impossible to find a positive neighbour. Always query the complete
+    # primary grid so that measured zeros remain distinct from unknowns.
+    active = domain
+    mask2 = np.inf if radius is None else radius**2
+    if _mesh_only:
+        reach = surface.positive_reach(support) + pitch
+        if radius is None or reach < radius:
+            mask2 = reach**2
+            active = domain & (x[None, :] ** 2 + y[:, None] ** 2 <= mask2)
     z = np.full(domain.shape, np.nan)
     rows = max(1, 400_000 // len(x))
     for first in range(0, len(y), rows):
         block = slice(first, first + rows)
-        iy, ix = np.nonzero(domain[block])
+        tile = surface.sample_grid(SampleGrid(x, y[block], mask2), support)
+        if tile is not None:
+            z[block] = tile
+            continue
+        iy, ix = np.nonzero(active[block])
+        if not len(ix):
+            continue
         z[block][iy, ix] = surface.sample(np.column_stack((x[ix], y[first + iy])), support)
     if void_mask is not None:
         mask = np.asarray(void_mask, bool)

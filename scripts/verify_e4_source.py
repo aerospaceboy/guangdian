@@ -18,6 +18,7 @@ import zipfile
 from package_e2 import ROOT, sha
 from benchmark_e4 import write
 
+
 def inspect(archive, dest, version="E4"):
     with zipfile.ZipFile(archive) as z:
         if len(z.namelist()) != len(set(z.namelist())) or z.testzip() is not None:
@@ -42,9 +43,7 @@ def inspect(archive, dest, version="E4"):
         for k in hashes
     ):
         raise ValueError("Unexpected local binaries or measurement data")
-    software = {
-        k: v for k, v in hashes.items() if k != "README.md" and not k.startswith("docs/")
-    }
+    software = {k: v for k, v in hashes.items() if k != "README.md" and not k.startswith("docs/")}
     return base, software
 
 
@@ -63,7 +62,12 @@ def run(archive, out, previous, version="E4"):
             PYTHONUTF8="1",
             PIP_NO_INDEX="1",
         )
-        for k in ("OPTO3D_COMPUTE", "OPTO3D_DISABLE_CUDA", "OPTO3D_DISABLE_NATIVE", "OPTO3D_DISABLE_METRICS"):
+        for k in (
+            "OPTO3D_COMPUTE",
+            "OPTO3D_DISABLE_CUDA",
+            "OPTO3D_DISABLE_NATIVE",
+            "OPTO3D_DISABLE_METRICS",
+        ):
             env.pop(k, None)
 
         def invoke(*args):
@@ -77,17 +81,19 @@ def run(archive, out, previous, version="E4"):
 
         invoke("scripts/build_optics.py")
         invoke("scripts/build_cuda.py")
-        kernels = (f"opto3d_pixels_v{version[1:]}.dll", "opto3d_spatial.ptx")
+        ptx = "opto3d_spatial_v6.ptx" if version == "E6" else "opto3d_spatial.ptx"
+        kernels = (f"opto3d_pixels_v{version[1:]}.dll", ptx)
         hashes = {k: sha(base / "build/optics" / k) for k in kernels}
         for k, digest in hashes.items():
             if digest != sha(ROOT / "dist" / version / "Opto3D/_internal" / k):
                 raise ValueError(f"Not the same release module: {k}")
-        if version == "E5":
-            image = base / "firmware/bluepill/Opto3D_E5_USB_NoSerial.hex"
+        if version in ("E5", "E6"):
+            image = base / f"firmware/bluepill/Opto3D_{version}_USB_NoSerial.hex"
             expected = sha(image)
             invoke("firmware/bluepill/build.py")
             if sha(image) != expected:
                 raise ValueError("The firmware rebuilt from the source archive differs")
+            hashes[image.name] = expected
         invoke("scripts/verify_offline.py", "--software-only", "--evidence", out)
         report = ET.parse(out / "pytest.xml").getroot().find("testsuite")
         counts = {k: int(report.attrib[k]) for k in ("tests", "errors", "failures", "skipped")}
@@ -109,7 +115,7 @@ def run(archive, out, previous, version="E4"):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--version", choices=("E4", "E5"), default="E4")
+    p.add_argument("--version", choices=("E4", "E5", "E6"), default="E4")
     p.add_argument("--archive", type=Path)
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--out", type=Path)
