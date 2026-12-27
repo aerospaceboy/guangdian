@@ -13,6 +13,7 @@ import numpy as np
 import yaml
 
 from opto3d.utils.config_loader import resolve_project_path
+from opto3d.utils.atomic import write_text
 
 
 @dataclass
@@ -191,8 +192,7 @@ def save_camera_calibration(calib: CameraCalibration, output_path: str | Path) -
         "camera_matrix": [[float(v) for v in row] for row in calib.camera_matrix],
         "dist_coeffs": [float(v) for v in calib.dist_coeffs.reshape(-1)],
     }
-    path.write_text(yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8")
-    return path
+    return write_text(path, yaml.safe_dump(payload, sort_keys=False, allow_unicode=True))
 
 
 def load_camera_calibration(yaml_path: str | Path) -> CameraCalibration:

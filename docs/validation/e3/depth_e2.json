@@ -1,0 +1,120 @@
+{
+  "synthetic": true,
+  "hardware": false,
+  "noise_free_validation_rays": true,
+  "plane_rmse_mm": [
+    0.03206,
+    0.03207
+  ],
+  "holdout_mm": {
+    "laser_a": {},
+    "laser_b": {}
+  },
+  "axis_center_error_mm": 0.025692185880846236,
+  "platform_rmse_mm": 0.058239701907135524,
+  "axis_angular_error_deg": 0.02475919316662869,
+  "axis_radial_rmse_mm": 0.05689337744475456,
+  "overall_z_rms_mm": 0.036921878290831364,
+  "overall_xyz_rms_mm": 0.04879936760678941,
+  "trials": [
+    {
+      "height_mm": 5.8,
+      "points": 1602,
+      "height_rms_mm": 0.05312382320232476,
+      "height_max_abs_mm": 0.06358453201552283,
+      "xyz_rms_mm": 0.06770672652205502,
+      "channel_means_mm": [
+        0.05182236367204037,
+        -0.054062064533485756
+      ]
+    },
+    {
+      "height_mm": 17.3,
+      "points": 1602,
+      "height_rms_mm": 0.04900803816940488,
+      "height_max_abs_mm": 0.06073674442169619,
+      "xyz_rms_mm": 0.06302971583041252,
+      "channel_means_mm": [
+        0.04582374693298014,
+        -0.05166732831269289
+      ]
+    },
+    {
+      "height_mm": 35.5,
+      "points": 1602,
+      "height_rms_mm": 0.042989999806274944,
+      "height_max_abs_mm": 0.056247160619925296,
+      "xyz_rms_mm": 0.056110374072122514,
+      "channel_means_mm": [
+        0.03701983417809745,
+        -0.047894746184100244
+      ]
+    },
+    {
+      "height_mm": 53.7,
+      "points": 1602,
+      "height_rms_mm": 0.03757203201510942,
+      "height_max_abs_mm": 0.051778840277542315,
+      "xyz_rms_mm": 0.04980002735177125,
+      "channel_means_mm": [
+        0.02906107845631574,
+        -0.04414342583896999
+      ]
+    },
+    {
+      "height_mm": 69.1,
+      "points": 1602,
+      "height_rms_mm": 0.03344621843678825,
+      "height_max_abs_mm": 0.04801456195211529,
+      "xyz_rms_mm": 0.04495797357151875,
+      "channel_means_mm": [
+        0.02298691298967273,
+        -0.040985838510586764
+      ]
+    },
+    {
+      "height_mm": 83.7,
+      "points": 1602,
+      "height_rms_mm": 0.029910606855069237,
+      "height_max_abs_mm": 0.04445988888710417,
+      "xyz_rms_mm": 0.04081318946759094,
+      "channel_means_mm": [
+        0.017787137202548667,
+        -0.03800633891974158
+      ]
+    },
+    {
+      "height_mm": 99.1,
+      "points": 1602,
+      "height_rms_mm": 0.026559848289850824,
+      "height_max_abs_mm": 0.040725267848330304,
+      "xyz_rms_mm": 0.036944652080884426,
+      "channel_means_mm": [
+        0.012891946812540814,
+        -0.03487840654169836
+      ]
+    },
+    {
+      "height_mm": 114.6,
+      "points": 1602,
+      "height_rms_mm": 0.023554202742530044,
+      "height_max_abs_mm": 0.0369817686724474,
+      "xyz_rms_mm": 0.033616601768270485,
+      "channel_means_mm": [
+        0.008576137513229443,
+        -0.03174553435114873
+      ]
+    },
+    {
+      "height_mm": 119.8,
+      "points": 1602,
+      "height_rms_mm": 0.022622552035459532,
+      "height_max_abs_mm": 0.035729339949014616,
+      "xyz_rms_mm": 0.03263621851040005,
+      "channel_means_mm": [
+        0.00726561432947065,
+        -0.03069796085912389
+      ]
+    }
+  ]
+}

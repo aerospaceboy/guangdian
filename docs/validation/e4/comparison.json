@@ -1,0 +1,294 @@
+{
+  "cycles": 6,
+  "reference_sha256": "36740a5847fd3f7b4613a4dcba2e8fec95e610362da48a48b713df4d0968eed1",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "verified_pixels": {
+    "base": "ssse3",
+    "strips": true,
+    "sparse_derivatives": true,
+    "components": true
+  },
+  "fresh_driver_ms": [
+    239.6652,
+    179.0917,
+    115.8611,
+    108.11059999999999,
+    105.1049,
+    207.4715
+  ],
+  "image_warmups_per_cycle": 2,
+  "timed_calls_per_cycle": 11,
+  "all_images_exact": true,
+  "max_absolute_coordinate_delta_px": {
+    "1000": 0.0,
+    "2000": 0.0,
+    "5000": 0.0,
+    "10000": 0.0,
+    "20000": 0.0
+  },
+  "images": {
+    "1000": {
+      "points": [
+        142
+      ],
+      "median_ms": {
+        "E3": 7.2484,
+        "E4_CPU": 2.9288999999999996,
+        "E4_CUDA": 2.9029999999999996
+      }
+    },
+    "2000": {
+      "points": [
+        1003
+      ],
+      "median_ms": {
+        "E3": 8.181899999999999,
+        "E4_CPU": 3.0725,
+        "E4_CUDA": 3.08045
+      }
+    },
+    "5000": {
+      "points": [
+        1024
+      ],
+      "median_ms": {
+        "E3": 7.90905,
+        "E4_CPU": 3.1252999999999997,
+        "E4_CUDA": 3.2864999999999998
+      }
+    },
+    "10000": {
+      "points": [
+        998
+      ],
+      "median_ms": {
+        "E3": 9.011849999999999,
+        "E4_CPU": 3.2103,
+        "E4_CUDA": 3.13605
+      }
+    },
+    "20000": {
+      "points": [
+        1514
+      ],
+      "median_ms": {
+        "E3": 9.1749,
+        "E4_CPU": 3.8239,
+        "E4_CUDA": 4.0709
+      }
+    },
+    "A_cylinder": {
+      "points": [
+        926,
+        920
+      ],
+      "median_ms": {
+        "E3": 14.628899999999998,
+        "E4_CPU": 5.67835,
+        "E4_CUDA": 5.74765
+      }
+    },
+    "B_pockets": {
+      "points": [
+        940,
+        1002
+      ],
+      "median_ms": {
+        "E3": 15.37095,
+        "E4_CPU": 5.4836,
+        "E4_CUDA": 5.498749999999999
+      }
+    },
+    "C_freeform": {
+      "points": [
+        953,
+        918
+      ],
+      "median_ms": {
+        "E3": 14.440249999999999,
+        "E4_CPU": 5.47395,
+        "E4_CUDA": 5.55575
+      }
+    }
+  },
+  "replay_total_seconds": {
+    "E3": [
+      5.6066925,
+      5.8290408000000005,
+      6.035100400000001,
+      5.452861800000001,
+      5.540281,
+      5.8003108999999995
+    ],
+    "E4_CPU": [
+      5.803657900000001,
+      5.5273521,
+      6.340634700000001,
+      5.5796378,
+      5.6117097000000005,
+      5.5215727999999995
+    ],
+    "E4_CUDA": [
+      2.7928015000000004,
+      2.8747607000000004,
+      3.2235683,
+      2.9680267,
+      2.9951587,
+      2.7715084
+    ]
+  },
+  "median_total_seconds": {
+    "E3": 5.7035017,
+    "E4_CPU": 5.5956737500000004,
+    "E4_CUDA": 2.9213937000000003
+  },
+  "median_stage_seconds": {
+    "E3": {
+      "profiles": 1.1882985000000001,
+      "echo": 1.06406,
+      "outliers": 1.3747525,
+      "grid": 0.7173755,
+      "slice": 0.43363549999999995,
+      "mesh": 0.8121134999999999,
+      "export": 0.105531
+    },
+    "E4_CPU": {
+      "profiles": 1.1149615000000002,
+      "echo": 1.0631344999999999,
+      "outliers": 1.3764305000000001,
+      "grid": 0.7161230000000001,
+      "slice": 0.42039950000000004,
+      "mesh": 0.8224595,
+      "export": 0.11577700000000002
+    },
+    "E4_CUDA": {
+      "profiles": 1.084143,
+      "echo": 0.0962295,
+      "outliers": 0.3164685,
+      "grid": 0.29259100000000005,
+      "slice": 0.419093,
+      "mesh": 0.6127725,
+      "export": 0.11061000000000001
+    }
+  },
+  "all_replay_outputs_exact": true,
+  "common_outputs": [
+    {
+      "source": "eb6fb23b60c6d70c8a640a44dba03fe01c7a32fd43ebad1305dde8443c8576fc",
+      "points": 1252800,
+      "triad_mm3": [
+        326898.8602798631,
+        326975.05314631993,
+        326950.5917035568
+      ],
+      "missing": 0.0,
+      "warnings": [],
+      "quality": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 7704,
+        "paired_tangent_cells": 7476,
+        "observed_body_cells": [
+          7904,
+          7985
+        ],
+        "common_plate_cells": 31919,
+        "supported_body_cells": [
+          7756,
+          7772
+        ],
+        "bias_mm": 0.0011290953859983688,
+        "median_abs_mm": 0.0015191796709785876,
+        "p95_abs_mm": 0.004206154387419758,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0031306026265324467,
+          -0.002858368812597619
+        ]
+      },
+      "xyz_preview_sha256": "06908199258bd245a69d3a09af1f298bd5eda37aa764bf89a3565e8edde67e23",
+      "height_sha256": "de745a067b92b891e54906a03d8de2572c07cf6c557d1c100532243fd0e2958b"
+    },
+    {
+      "source": "f68c5c81be75e6fb220f6866cc237cd1fcacdedb4a428a74103a951d5a976202",
+      "points": 1296573,
+      "triad_mm3": [
+        446171.0862602064,
+        446257.3127950826,
+        446162.92470507626
+      ],
+      "missing": 0.0,
+      "warnings": [],
+      "quality": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 9793,
+        "paired_tangent_cells": 9232,
+        "observed_body_cells": [
+          10000,
+          10000
+        ],
+        "common_plate_cells": 29936,
+        "supported_body_cells": [
+          9853,
+          9848
+        ],
+        "bias_mm": 0.0010092735027313893,
+        "median_abs_mm": 0.0014335422620632698,
+        "p95_abs_mm": 0.0038423329580808737,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.00317503227808645,
+          -0.002919247290538941
+        ]
+      },
+      "xyz_preview_sha256": "a52776ed0dca704f325fbb463d05d200687ccddc742247a7f4eaec8e03cb0622",
+      "height_sha256": "1df8fa61b4079bdca6f4cb41e5251253f8b2210a97e3eb2bcdc824731107e71a"
+    },
+    {
+      "source": "d20896184888f163d8427ec7cc6ba7da061df6ac77e8ed6147f28c4605369cae",
+      "points": 1254720,
+      "triad_mm3": [
+        319647.1344632874,
+        319618.5057129327,
+        319644.92348935275
+      ],
+      "missing": 0.0,
+      "warnings": [],
+      "quality": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 8660,
+        "paired_tangent_cells": 8575,
+        "observed_body_cells": [
+          9205,
+          9214
+        ],
+        "common_plate_cells": 30615,
+        "supported_body_cells": [
+          8740,
+          8701
+        ],
+        "bias_mm": 0.0045093359926475785,
+        "median_abs_mm": 0.005041649518588542,
+        "p95_abs_mm": 0.019157585118408687,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.00314619037411917,
+          -0.0029199502583838457
+        ]
+      },
+      "xyz_preview_sha256": "463c44503083a9a0510fe36e93a69793d3b05c88d9bd949953c2ae837746c187",
+      "height_sha256": "6e864626e1552af88a7a791777e4dbc1dacd8c99eeacb5a8b5dbffdda02f215b"
+    }
+  ]
+}

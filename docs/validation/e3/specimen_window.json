@@ -1,0 +1,40 @@
+[
+  {
+    "object": "X02_HoleSlotGauge",
+    "virtual": true,
+    "primary_cm3": 598.5276046607914,
+    "warnings": [],
+    "missing": 0.0005693230360123341
+  },
+  {
+    "object": "X03_FreeformTest",
+    "virtual": true,
+    "primary_cm3": 391.93681391506345,
+    "warnings": [
+      "缺测超过测量区域的 0.2%，检查暗部、遮挡及曝光",
+      "X03 存在局部倒扣，单高度场无法测到悬空区，仅供遮挡复核"
+    ],
+    "missing": 0.008242807434439448
+  },
+  {
+    "object": "A_cylinder",
+    "virtual": true,
+    "primary_cm3": 326.89886027986313,
+    "replay": true,
+    "all_equal": true
+  },
+  {
+    "object": "B_pockets",
+    "virtual": true,
+    "primary_cm3": 446.17108626020644,
+    "replay": true,
+    "all_equal": true
+  },
+  {
+    "object": "C_freeform",
+    "virtual": true,
+    "primary_cm3": 319.64713446328744,
+    "replay": true,
+    "all_equal": true
+  }
+]

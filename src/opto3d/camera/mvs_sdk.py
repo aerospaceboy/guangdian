@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
 from typing import Iterator
+from functools import lru_cache
 
 
 class MvsSdkError(RuntimeError):
@@ -64,6 +65,32 @@ def resolve_mv_import_dir(configured_dir: str | Path | None = None) -> Path:
     )
 
 
+@lru_cache(maxsize=1)
+def _windows_runtime():
+    """Register just the installed MVS runtime for this process, not the whole PATH.
+
+    The bundled ctypes wrapper can make vendor code miss its winmode branch.
+    Keep the AddDllDirectory handle alive for SDK libraries loaded on demand.
+    """
+    if sys.platform != "win32" or not hasattr(os, "add_dll_directory"):
+        return None
+    arch = "Win64_x64" if sys.maxsize > 2**32 else "Win32_i86"
+    candidates = []
+    if os.getenv("OPTO3D_MVS_RUNTIME"):
+        candidates.append(Path(os.environ["OPTO3D_MVS_RUNTIME"]))
+    for key in ("CommonProgramFiles(x86)", "CommonProgramFiles"):
+        if os.getenv(key):
+            candidates.append(Path(os.environ[key]) / "MVS" / "Runtime" / arch)
+    candidates.extend(
+        Path(p) for p in os.getenv("PATH","").split(os.pathsep)
+        if Path(p).name.lower() == arch.lower() and "mvs" in p.lower()
+    )
+    for path in candidates:
+        if path.is_absolute() and (path/"MvCameraControl.dll").is_file():
+            return os.add_dll_directory(str(path))
+    return None
+
+
 def load_mvs_sdk(mv_import_dir: str | Path | None = None) -> ModuleType:
     """Import and return Hikrobot's MvCameraControl_class module."""
     import_dir = resolve_mv_import_dir(mv_import_dir)
@@ -72,6 +99,7 @@ def load_mvs_sdk(mv_import_dir: str | Path | None = None) -> ModuleType:
         sys.path.insert(0, import_dir_str)
 
     try:
+        _windows_runtime()
         return importlib.import_module("MvCameraControl_class")
     except Exception as exc:
         raise MvsSdkError(f"Failed to import MvCameraControl_class from {import_dir}: {exc}") from exc

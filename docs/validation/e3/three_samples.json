@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "samples": [
+    {
+      "case": "A_cylinder",
+      "height_cm3": 326.89886027986313,
+      "positions": 720,
+      "format": "npz",
+      "truth": 326.7256359733385,
+      "errors_pct": [
+        0.053018278167416,
+        0.0763384153307678,
+        0.06885157007903153
+      ],
+      "profiles_bytes": 32224342
+    },
+    {
+      "case": "B_pockets",
+      "height_cm3": 446.17108626020644,
+      "positions": 720,
+      "format": "npz",
+      "truth": 445.9914270661779,
+      "errors_pct": [
+        0.04028310481445363,
+        0.05961678022685657,
+        0.03845312454244798
+      ],
+      "profiles_bytes": 33273286
+    },
+    {
+      "case": "C_freeform",
+      "height_cm3": 319.64713446328744,
+      "positions": 720,
+      "format": "npz",
+      "truth": 319.48426490681396,
+      "errors_pct": [
+        0.05097889766838559,
+        0.04201797110661154,
+        0.05028685296462054
+      ],
+      "profiles_bytes": 32290342
+    }
+  ],
+  "zip_sha256": "47eb4ab870eae60bd6e0faa37b0476fa9a7059cdeb14ce781b9fbdc6cc4da131"
+}

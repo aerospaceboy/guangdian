@@ -1,0 +1,3551 @@
+{
+  "source_zip": "4c097fc50c9fb89e8ae9813d7bc5d596dd8d40c214350ad2442ae493b62f55f7",
+  "repetitions": 5,
+  "image_trials": 55,
+  "hardware": false,
+  "sensors": {
+    "1000": {
+      "E2_median_ms": 15.126999999999999,
+      "E3_median_ms": 7.9143,
+      "speedup": 1.911350340522851,
+      "points": [
+        142
+      ],
+      "pixel_exact": true
+    },
+    "2000": {
+      "E2_median_ms": 15.0804,
+      "E3_median_ms": 8.119399999999999,
+      "speedup": 1.8573293593122646,
+      "points": [
+        1003
+      ],
+      "pixel_exact": true
+    },
+    "5000": {
+      "E2_median_ms": 14.972,
+      "E3_median_ms": 8.1527,
+      "speedup": 1.8364468212984657,
+      "points": [
+        1024
+      ],
+      "pixel_exact": true
+    },
+    "10000": {
+      "E2_median_ms": 15.524199999999999,
+      "E3_median_ms": 8.8548,
+      "speedup": 1.7531960066856394,
+      "points": [
+        998
+      ],
+      "pixel_exact": true
+    },
+    "20000": {
+      "E2_median_ms": 15.4331,
+      "E3_median_ms": 8.9122,
+      "speedup": 1.7316824128722423,
+      "points": [
+        1514
+      ],
+      "pixel_exact": true
+    },
+    "A_cylinder": {
+      "E2_median_ms": 24.796599999999998,
+      "E3_median_ms": 14.1938,
+      "speedup": 1.7470022122335103,
+      "points": [
+        926,
+        920
+      ],
+      "pixel_exact": true
+    },
+    "B_pockets": {
+      "E2_median_ms": 26.4943,
+      "E3_median_ms": 15.947,
+      "speedup": 1.6613971279864552,
+      "points": [
+        940,
+        1002
+      ],
+      "pixel_exact": true
+    },
+    "C_freeform": {
+      "E2_median_ms": 26.0373,
+      "E3_median_ms": 14.8921,
+      "speedup": 1.7483968009884434,
+      "points": [
+        953,
+        918
+      ],
+      "pixel_exact": true
+    }
+  },
+  "replays": [
+    {
+      "E2_s": 3.4764325,
+      "E2_cm3": 326.87875193643606,
+      "E2_points": 1252800,
+      "E3_s": 1.8929942,
+      "E3_cm3": 326.87875193643606,
+      "E3_points": 1252800,
+      "sample": "01_圆柱",
+      "speedup": 1.836472874560313
+    },
+    {
+      "E2_s": 3.3670471,
+      "E2_cm3": 446.267726979546,
+      "E2_points": 1298821,
+      "E3_s": 2.0912896,
+      "E3_cm3": 446.267726979546,
+      "E3_points": 1298821,
+      "sample": "02_偏心盲孔与方槽",
+      "speedup": 1.6100338757482464
+    },
+    {
+      "E2_s": 3.3290518,
+      "E2_cm3": 320.43126760287544,
+      "E2_points": 1256446,
+      "E3_s": 2.0737686,
+      "E3_cm3": 320.43126760287544,
+      "E3_points": 1256446,
+      "sample": "03_自由曲面",
+      "speedup": 1.6053149806588833
+    }
+  ],
+  "measurements": {
+    "E2": [
+      {
+        "backend": "E2",
+        "threads": 28,
+        "sensor": {
+          "1000": {
+            "median_ms": 14.1465,
+            "times_ms": [
+              14.1465,
+              15.995,
+              14.409899999999999,
+              12.659699999999999,
+              13.821,
+              14.7448,
+              13.1626,
+              12.9729,
+              16.3266,
+              16.1996,
+              13.4645
+            ],
+            "checks": [
+              {
+                "points": 142,
+                "threshold": 20.0,
+                "digests": {
+                  "diff_map": "b14268a68d681ed52e652ca6d20245a726f11f0f82a9083cbabbebd5fa8d5373",
+                  "mask": "4ba654d570d4dd1b307fdf7973caeb7ded139e5989f34efbaacc807e27547f69",
+                  "points_xy": "27f3359a81a7ed0617129abcacddee7fea08f881dcb09ba9f8e69d620a83a523",
+                  "intensities": "4c353d1f1c535b64caa2b422ed968278216256f13c9abf3eb8a09e2c87cedf58"
+                }
+              }
+            ]
+          },
+          "2000": {
+            "median_ms": 14.832699999999999,
+            "times_ms": [
+              14.8636,
+              15.415799999999999,
+              15.0221,
+              14.832699999999999,
+              14.782499999999999,
+              12.579699999999999,
+              12.7652,
+              18.1984,
+              14.8019,
+              12.5505,
+              19.9043
+            ],
+            "checks": [
+              {
+                "points": 1003,
+                "threshold": 24.0,
+                "digests": {
+                  "diff_map": "154ff07e407c57f92c56298cdbf76209d5ac7d324b2d75ef969334c735e7e929",
+                  "mask": "94217c0903202c7904a82948e6dde5e93805c1f61122291014bf1ad34f83b974",
+                  "points_xy": "4cadce887892847fa76a6996ee9206f95794b110dfaea8069ad1a96d2d48330d",
+                  "intensities": "c8260c6b4066c3be5378b9edf7462635be7a846e7d6b5d8894da89ae4a5d1eee"
+                }
+              }
+            ]
+          },
+          "5000": {
+            "median_ms": 12.487599999999999,
+            "times_ms": [
+              12.216199999999999,
+              13.246799999999999,
+              17.9636,
+              15.7153,
+              12.432599999999999,
+              12.5235,
+              12.3098,
+              13.5527,
+              12.487599999999999,
+              12.145299999999999,
+              12.0975
+            ],
+            "checks": [
+              {
+                "points": 1024,
+                "threshold": 54.400000000000006,
+                "digests": {
+                  "diff_map": "1eac5df982e38692776e360ed442c64957a70e2224f61b8e0da7cbc466a9ce8f",
+                  "mask": "b2b9048aa09b3c03ae7693ead9b5ae98413e04f789a764ac5ee503f1823dae22",
+                  "points_xy": "624de32068efb31f40c79e594c1025887606ea2eb4faa08ed80983be8bdd47b2",
+                  "intensities": "1f7a841a80a2ffdf9b268fbd7b43fdb054831f21453ad7d876d739298255446e"
+                }
+              }
+            ]
+          },
+          "10000": {
+            "median_ms": 15.751999999999999,
+            "times_ms": [
+              14.0152,
+              13.802299999999999,
+              13.3309,
+              15.759699999999999,
+              16.8173,
+              15.751999999999999,
+              16.0841,
+              16.8224,
+              14.453199999999999,
+              16.5582,
+              14.9208
+            ],
+            "checks": [
+              {
+                "points": 998,
+                "threshold": 60.800000000000004,
+                "digests": {
+                  "diff_map": "6223a3aeccbc70d835a8b657ef2d12fc4c4f6127326caa170a6a7b983c4a96e6",
+                  "mask": "f7821c22b8dba0168795b7a202315113d089247d004ba2fdc0f28976cfbd9651",
+                  "points_xy": "b217404984e4beb8818d9a38d3a8cd2f85ecf3a837bd229fface53257d5292ca",
+                  "intensities": "c6ca8f3f4a93facff3989641c351f3eb6dd170478509b5fdb082064af76f8a08"
+                }
+              }
+            ]
+          },
+          "20000": {
+            "median_ms": 15.8562,
+            "times_ms": [
+              15.8689,
+              13.8905,
+              15.6196,
+              13.6366,
+              14.2507,
+              16.4453,
+              15.8562,
+              16.058,
+              16.663999999999998,
+              16.2073,
+              14.923399999999999
+            ],
+            "checks": [
+              {
+                "points": 1514,
+                "threshold": 48.0,
+                "digests": {
+                  "diff_map": "d864344f18fa0120a99b8349617525aa9404bb38a9ca3270e5ca4e85afaab482",
+                  "mask": "5a4be6efa573d9bcf9ea416235f19488016f2da3e0ab548abf3aa40a956715f3",
+                  "points_xy": "dacbcd44587b0254fa07d18fdc221ac3a2ba4db48f8865519a401c8d458bb6bf",
+                  "intensities": "2e7612556944cde2e3feae588201d2618027c6565a5296d255c3f1c7bcc43875"
+                }
+              }
+            ]
+          },
+          "A_cylinder": {
+            "median_ms": 26.0674,
+            "times_ms": [
+              26.4602,
+              24.607,
+              26.406,
+              26.6787,
+              26.9406,
+              26.0674,
+              25.2551,
+              26.407799999999998,
+              25.627299999999998,
+              25.1556,
+              25.7429
+            ],
+            "checks": [
+              {
+                "points": 926,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b7faa6e0fe061f29b08e4a83223245d7d3225548a43fc631ef54ae4ff91b0286",
+                  "mask": "c8dac150265c3095d6ad1e15661bec64147df52d0d444fd59ea9948499f2a060",
+                  "points_xy": "4c82552f176c0f5d82fc0ea6c42fa1a11ad7afa57f919418b92f209e1dffbb09",
+                  "intensities": "f49253ba328b8594eac952bda4690f52b3c20638091b94c4ca9b2ae60fe757e1"
+                }
+              },
+              {
+                "points": 920,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b4bc5168ca298676225b01618fe1fb903605f21cbf1ffeb1c008fc7370e12f0c",
+                  "mask": "9c0737e0323e51bce1fc1f5413bf863de2d5dea89d59e83593eea0d0c8304bfd",
+                  "points_xy": "0aa31e98c072d7a191beff4487f62d9473b5d414986addb351713ba80fa52438",
+                  "intensities": "8d2440ccf3c59523cdfcd769940b53fe88383e5b5d3c0b4b913121c2ffe0ce08"
+                }
+              }
+            ]
+          },
+          "B_pockets": {
+            "median_ms": 27.11,
+            "times_ms": [
+              30.242199999999997,
+              28.4182,
+              25.6831,
+              29.316599999999998,
+              27.8678,
+              25.2696,
+              27.11,
+              23.5047,
+              29.4181,
+              26.5815,
+              26.4943
+            ],
+            "checks": [
+              {
+                "points": 940,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b6dda4daafe09dd1bf76ef4a63286a50f7964635256852fa7397e4487852d447",
+                  "mask": "6e96f6772b1856d416e803cb62aaa4ce51b904cee8d8a928bd95aa8a59d4aec7",
+                  "points_xy": "fdbac291cc0c3e839a1315481bee60de176ddede4b63741a2ba0fc2c27f909b2",
+                  "intensities": "04506ea954ca6ed974330b19eb16db742d4af612124b60eb232742e84afd2158"
+                }
+              },
+              {
+                "points": 1002,
+                "threshold": 48.800000000000004,
+                "digests": {
+                  "diff_map": "051b6b2bb0ab16b5ad37442e0f831f955108533280665c45f7574a4feb609de4",
+                  "mask": "6e50d70415f02d18afce089e9ccf16c2e2d531228523e86132fb373ba1b13204",
+                  "points_xy": "d2c9940f705954aa72467b5a6b89e1292636dd354b54170fb2a437d32fcb7575",
+                  "intensities": "91a5c21103d5cf20010e756d902d7ce1f0ac1c1f6a393acf6cb14ef2f748d7e1"
+                }
+              }
+            ]
+          },
+          "C_freeform": {
+            "median_ms": 26.0373,
+            "times_ms": [
+              24.038,
+              26.8344,
+              23.1495,
+              22.3146,
+              28.7338,
+              24.743599999999997,
+              32.2889,
+              25.723699999999997,
+              26.4637,
+              26.336199999999998,
+              26.0373
+            ],
+            "checks": [
+              {
+                "points": 953,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "46238f3f32c00d97f786b93ef1bdea2e9709fa01a6bd633539dda6614f8cef03",
+                  "mask": "7dd42e25b02c801cc2067b4d7614203924f3af6b98659a262273c2840eacfe08",
+                  "points_xy": "996603e927d33ba47e9d6dcbb725a6907e705e0d4e44f15d63a7fa228ccc053c",
+                  "intensities": "4bafd1316d14ce2086a10d045bb330f173a8ed844e444ccbeb94f9daee4c835a"
+                }
+              },
+              {
+                "points": 918,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "2379fd86b994a655399d688e8c48e890309412a702ad2b90a1c48bdb2c031f95",
+                  "mask": "81c367b37353de5045c2cefeb7d240cb9a0e37c428525cf8434c0345b73d44a7",
+                  "points_xy": "598c42f41b22d73145289370986a830f18e26532c918ffd8b55c45e405b3649b",
+                  "intensities": "2ecfac46345128d9fedfcba164b51cffa5c1122d0425b115c9aafa7044418656"
+                }
+              }
+            ]
+          }
+        },
+        "replay": [
+          {
+            "sample": "01_圆柱",
+            "sha256": "8b4f19d08e03c3ce29330d21e2ce784cb1eeab316cbe6cf911ed0b3988b7f350",
+            "median_s": 3.4839077,
+            "timing": [
+              {
+                "seconds": 3.4839077,
+                "stages": {
+                  "profiles": 0.238444,
+                  "echo": 1.069498,
+                  "outliers": 1.119678,
+                  "grid": 0.495917,
+                  "slice": 0.187902,
+                  "mesh": 0.320979,
+                  "export": 0.048684
+                }
+              }
+            ],
+            "volume_cm3": 326.87875193643606,
+            "points": 1252800,
+            "warnings": [],
+            "triad_mm3": [
+              326878.75193643605,
+              326899.89700569236,
+              326818.6159868582
+            ]
+          },
+          {
+            "sample": "02_偏心盲孔与方槽",
+            "sha256": "f2480b77d507da1df6580670393a74e3c00e988e4dc435dae26f0a8acc1aae9f",
+            "median_s": 3.4449159,
+            "timing": [
+              {
+                "seconds": 3.4449159,
+                "stages": {
+                  "profiles": 0.311143,
+                  "echo": 1.104626,
+                  "outliers": 1.011476,
+                  "grid": 0.448265,
+                  "slice": 0.197817,
+                  "mesh": 0.33282,
+                  "export": 0.035776
+                }
+              }
+            ],
+            "volume_cm3": 446.267726979546,
+            "points": 1298821,
+            "warnings": [],
+            "triad_mm3": [
+              446267.726979546,
+              446338.07429189415,
+              446297.10732011206
+            ]
+          },
+          {
+            "sample": "03_自由曲面",
+            "sha256": "f28d91b6adfabbbf6398227430121ff95dc74d650a6eb45375c6813fad016da1",
+            "median_s": 3.2238645,
+            "timing": [
+              {
+                "seconds": 3.2238645,
+                "stages": {
+                  "profiles": 0.254347,
+                  "echo": 1.050957,
+                  "outliers": 0.951943,
+                  "grid": 0.427929,
+                  "slice": 0.19643,
+                  "mesh": 0.304424,
+                  "export": 0.034798
+                }
+              }
+            ],
+            "volume_cm3": 320.43126760287544,
+            "points": 1256446,
+            "warnings": [],
+            "triad_mm3": [
+              320431.2676028754,
+              319806.74409372173,
+              320409.92544553615
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "E2",
+        "threads": 28,
+        "sensor": {
+          "1000": {
+            "median_ms": 15.2525,
+            "times_ms": [
+              12.668099999999999,
+              11.7781,
+              13.7774,
+              17.5792,
+              16.7687,
+              16.1894,
+              13.2037,
+              16.8265,
+              14.101199999999999,
+              15.2525,
+              15.8073
+            ],
+            "checks": [
+              {
+                "points": 142,
+                "threshold": 20.0,
+                "digests": {
+                  "diff_map": "b14268a68d681ed52e652ca6d20245a726f11f0f82a9083cbabbebd5fa8d5373",
+                  "mask": "4ba654d570d4dd1b307fdf7973caeb7ded139e5989f34efbaacc807e27547f69",
+                  "points_xy": "27f3359a81a7ed0617129abcacddee7fea08f881dcb09ba9f8e69d620a83a523",
+                  "intensities": "4c353d1f1c535b64caa2b422ed968278216256f13c9abf3eb8a09e2c87cedf58"
+                }
+              }
+            ]
+          },
+          "2000": {
+            "median_ms": 17.0428,
+            "times_ms": [
+              13.495,
+              15.9087,
+              14.7416,
+              13.377899999999999,
+              20.3033,
+              19.9303,
+              18.9296,
+              17.3705,
+              17.4038,
+              17.0428,
+              15.579899999999999
+            ],
+            "checks": [
+              {
+                "points": 1003,
+                "threshold": 24.0,
+                "digests": {
+                  "diff_map": "154ff07e407c57f92c56298cdbf76209d5ac7d324b2d75ef969334c735e7e929",
+                  "mask": "94217c0903202c7904a82948e6dde5e93805c1f61122291014bf1ad34f83b974",
+                  "points_xy": "4cadce887892847fa76a6996ee9206f95794b110dfaea8069ad1a96d2d48330d",
+                  "intensities": "c8260c6b4066c3be5378b9edf7462635be7a846e7d6b5d8894da89ae4a5d1eee"
+                }
+              }
+            ]
+          },
+          "5000": {
+            "median_ms": 15.466,
+            "times_ms": [
+              15.466,
+              15.294799999999999,
+              15.5986,
+              15.1526,
+              15.1198,
+              14.972,
+              15.3278,
+              18.323,
+              20.592399999999998,
+              21.5107,
+              28.746699999999997
+            ],
+            "checks": [
+              {
+                "points": 1024,
+                "threshold": 54.400000000000006,
+                "digests": {
+                  "diff_map": "1eac5df982e38692776e360ed442c64957a70e2224f61b8e0da7cbc466a9ce8f",
+                  "mask": "b2b9048aa09b3c03ae7693ead9b5ae98413e04f789a764ac5ee503f1823dae22",
+                  "points_xy": "624de32068efb31f40c79e594c1025887606ea2eb4faa08ed80983be8bdd47b2",
+                  "intensities": "1f7a841a80a2ffdf9b268fbd7b43fdb054831f21453ad7d876d739298255446e"
+                }
+              }
+            ]
+          },
+          "10000": {
+            "median_ms": 17.0642,
+            "times_ms": [
+              19.240399999999998,
+              18.0858,
+              17.4777,
+              15.967899999999998,
+              15.9057,
+              14.832199999999998,
+              15.0773,
+              17.0642,
+              17.9032,
+              19.240399999999998,
+              16.182299999999998
+            ],
+            "checks": [
+              {
+                "points": 998,
+                "threshold": 60.800000000000004,
+                "digests": {
+                  "diff_map": "6223a3aeccbc70d835a8b657ef2d12fc4c4f6127326caa170a6a7b983c4a96e6",
+                  "mask": "f7821c22b8dba0168795b7a202315113d089247d004ba2fdc0f28976cfbd9651",
+                  "points_xy": "b217404984e4beb8818d9a38d3a8cd2f85ecf3a837bd229fface53257d5292ca",
+                  "intensities": "c6ca8f3f4a93facff3989641c351f3eb6dd170478509b5fdb082064af76f8a08"
+                }
+              }
+            ]
+          },
+          "20000": {
+            "median_ms": 15.3205,
+            "times_ms": [
+              14.770999999999999,
+              16.1316,
+              15.7515,
+              15.6518,
+              15.3205,
+              15.285499999999999,
+              15.4331,
+              14.6405,
+              15.055,
+              15.4835,
+              14.1321
+            ],
+            "checks": [
+              {
+                "points": 1514,
+                "threshold": 48.0,
+                "digests": {
+                  "diff_map": "d864344f18fa0120a99b8349617525aa9404bb38a9ca3270e5ca4e85afaab482",
+                  "mask": "5a4be6efa573d9bcf9ea416235f19488016f2da3e0ab548abf3aa40a956715f3",
+                  "points_xy": "dacbcd44587b0254fa07d18fdc221ac3a2ba4db48f8865519a401c8d458bb6bf",
+                  "intensities": "2e7612556944cde2e3feae588201d2618027c6565a5296d255c3f1c7bcc43875"
+                }
+              }
+            ]
+          },
+          "A_cylinder": {
+            "median_ms": 24.121599999999997,
+            "times_ms": [
+              22.5593,
+              25.5431,
+              22.278299999999998,
+              25.2885,
+              21.6881,
+              26.067999999999998,
+              24.121599999999997,
+              27.7868,
+              23.8159,
+              23.910999999999998,
+              27.7593
+            ],
+            "checks": [
+              {
+                "points": 926,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b7faa6e0fe061f29b08e4a83223245d7d3225548a43fc631ef54ae4ff91b0286",
+                  "mask": "c8dac150265c3095d6ad1e15661bec64147df52d0d444fd59ea9948499f2a060",
+                  "points_xy": "4c82552f176c0f5d82fc0ea6c42fa1a11ad7afa57f919418b92f209e1dffbb09",
+                  "intensities": "f49253ba328b8594eac952bda4690f52b3c20638091b94c4ca9b2ae60fe757e1"
+                }
+              },
+              {
+                "points": 920,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b4bc5168ca298676225b01618fe1fb903605f21cbf1ffeb1c008fc7370e12f0c",
+                  "mask": "9c0737e0323e51bce1fc1f5413bf863de2d5dea89d59e83593eea0d0c8304bfd",
+                  "points_xy": "0aa31e98c072d7a191beff4487f62d9473b5d414986addb351713ba80fa52438",
+                  "intensities": "8d2440ccf3c59523cdfcd769940b53fe88383e5b5d3c0b4b913121c2ffe0ce08"
+                }
+              }
+            ]
+          },
+          "B_pockets": {
+            "median_ms": 27.1349,
+            "times_ms": [
+              29.6798,
+              27.0097,
+              29.229,
+              27.1758,
+              25.9975,
+              25.185499999999998,
+              28.1059,
+              27.450599999999998,
+              22.2575,
+              27.1349,
+              26.1455
+            ],
+            "checks": [
+              {
+                "points": 940,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b6dda4daafe09dd1bf76ef4a63286a50f7964635256852fa7397e4487852d447",
+                  "mask": "6e96f6772b1856d416e803cb62aaa4ce51b904cee8d8a928bd95aa8a59d4aec7",
+                  "points_xy": "fdbac291cc0c3e839a1315481bee60de176ddede4b63741a2ba0fc2c27f909b2",
+                  "intensities": "04506ea954ca6ed974330b19eb16db742d4af612124b60eb232742e84afd2158"
+                }
+              },
+              {
+                "points": 1002,
+                "threshold": 48.800000000000004,
+                "digests": {
+                  "diff_map": "051b6b2bb0ab16b5ad37442e0f831f955108533280665c45f7574a4feb609de4",
+                  "mask": "6e50d70415f02d18afce089e9ccf16c2e2d531228523e86132fb373ba1b13204",
+                  "points_xy": "d2c9940f705954aa72467b5a6b89e1292636dd354b54170fb2a437d32fcb7575",
+                  "intensities": "91a5c21103d5cf20010e756d902d7ce1f0ac1c1f6a393acf6cb14ef2f748d7e1"
+                }
+              }
+            ]
+          },
+          "C_freeform": {
+            "median_ms": 26.415,
+            "times_ms": [
+              26.6494,
+              26.279999999999998,
+              23.6941,
+              27.238699999999998,
+              26.415,
+              26.2522,
+              22.637,
+              26.22,
+              28.014999999999997,
+              27.540899999999997,
+              26.808699999999998
+            ],
+            "checks": [
+              {
+                "points": 953,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "46238f3f32c00d97f786b93ef1bdea2e9709fa01a6bd633539dda6614f8cef03",
+                  "mask": "7dd42e25b02c801cc2067b4d7614203924f3af6b98659a262273c2840eacfe08",
+                  "points_xy": "996603e927d33ba47e9d6dcbb725a6907e705e0d4e44f15d63a7fa228ccc053c",
+                  "intensities": "4bafd1316d14ce2086a10d045bb330f173a8ed844e444ccbeb94f9daee4c835a"
+                }
+              },
+              {
+                "points": 918,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "2379fd86b994a655399d688e8c48e890309412a702ad2b90a1c48bdb2c031f95",
+                  "mask": "81c367b37353de5045c2cefeb7d240cb9a0e37c428525cf8434c0345b73d44a7",
+                  "points_xy": "598c42f41b22d73145289370986a830f18e26532c918ffd8b55c45e405b3649b",
+                  "intensities": "2ecfac46345128d9fedfcba164b51cffa5c1122d0425b115c9aafa7044418656"
+                }
+              }
+            ]
+          }
+        },
+        "replay": [
+          {
+            "sample": "01_圆柱",
+            "sha256": "8b4f19d08e03c3ce29330d21e2ce784cb1eeab316cbe6cf911ed0b3988b7f350",
+            "median_s": 3.4764325,
+            "timing": [
+              {
+                "seconds": 3.4764325,
+                "stages": {
+                  "profiles": 0.240081,
+                  "echo": 1.065389,
+                  "outliers": 1.107957,
+                  "grid": 0.467745,
+                  "slice": 0.227899,
+                  "mesh": 0.327845,
+                  "export": 0.03733
+                }
+              }
+            ],
+            "volume_cm3": 326.87875193643606,
+            "points": 1252800,
+            "warnings": [],
+            "triad_mm3": [
+              326878.75193643605,
+              326899.89700569236,
+              326818.6159868582
+            ]
+          },
+          {
+            "sample": "02_偏心盲孔与方槽",
+            "sha256": "f2480b77d507da1df6580670393a74e3c00e988e4dc435dae26f0a8acc1aae9f",
+            "median_s": 3.7577811,
+            "timing": [
+              {
+                "seconds": 3.7577811,
+                "stages": {
+                  "profiles": 0.269769,
+                  "echo": 1.340395,
+                  "outliers": 1.089628,
+                  "grid": 0.500017,
+                  "slice": 0.2076,
+                  "mesh": 0.311378,
+                  "export": 0.036004
+                }
+              }
+            ],
+            "volume_cm3": 446.267726979546,
+            "points": 1298821,
+            "warnings": [],
+            "triad_mm3": [
+              446267.726979546,
+              446338.07429189415,
+              446297.10732011206
+            ]
+          },
+          {
+            "sample": "03_自由曲面",
+            "sha256": "f28d91b6adfabbbf6398227430121ff95dc74d650a6eb45375c6813fad016da1",
+            "median_s": 3.6227877,
+            "timing": [
+              {
+                "seconds": 3.6227877,
+                "stages": {
+                  "profiles": 0.270879,
+                  "echo": 1.021475,
+                  "outliers": 1.024043,
+                  "grid": 0.551476,
+                  "slice": 0.315613,
+                  "mesh": 0.399254,
+                  "export": 0.036388
+                }
+              }
+            ],
+            "volume_cm3": 320.43126760287544,
+            "points": 1256446,
+            "warnings": [],
+            "triad_mm3": [
+              320431.2676028754,
+              319806.74409372173,
+              320409.92544553615
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "E2",
+        "threads": 28,
+        "sensor": {
+          "1000": {
+            "median_ms": 18.7558,
+            "times_ms": [
+              21.0915,
+              20.9546,
+              18.7558,
+              18.3627,
+              20.3095,
+              17.4159,
+              16.0293,
+              18.1004,
+              18.266099999999998,
+              20.0256,
+              21.895699999999998
+            ],
+            "checks": [
+              {
+                "points": 142,
+                "threshold": 20.0,
+                "digests": {
+                  "diff_map": "b14268a68d681ed52e652ca6d20245a726f11f0f82a9083cbabbebd5fa8d5373",
+                  "mask": "4ba654d570d4dd1b307fdf7973caeb7ded139e5989f34efbaacc807e27547f69",
+                  "points_xy": "27f3359a81a7ed0617129abcacddee7fea08f881dcb09ba9f8e69d620a83a523",
+                  "intensities": "4c353d1f1c535b64caa2b422ed968278216256f13c9abf3eb8a09e2c87cedf58"
+                }
+              }
+            ]
+          },
+          "2000": {
+            "median_ms": 17.275299999999998,
+            "times_ms": [
+              16.096,
+              15.001399999999999,
+              15.644,
+              16.1953,
+              18.145699999999998,
+              20.0996,
+              21.5942,
+              17.275299999999998,
+              17.1227,
+              18.5184,
+              20.418799999999997
+            ],
+            "checks": [
+              {
+                "points": 1003,
+                "threshold": 24.0,
+                "digests": {
+                  "diff_map": "154ff07e407c57f92c56298cdbf76209d5ac7d324b2d75ef969334c735e7e929",
+                  "mask": "94217c0903202c7904a82948e6dde5e93805c1f61122291014bf1ad34f83b974",
+                  "points_xy": "4cadce887892847fa76a6996ee9206f95794b110dfaea8069ad1a96d2d48330d",
+                  "intensities": "c8260c6b4066c3be5378b9edf7462635be7a846e7d6b5d8894da89ae4a5d1eee"
+                }
+              }
+            ]
+          },
+          "5000": {
+            "median_ms": 17.8033,
+            "times_ms": [
+              18.2964,
+              16.5705,
+              15.8315,
+              17.6623,
+              18.1429,
+              18.2812,
+              17.8033,
+              16.479699999999998,
+              17.2445,
+              26.911199999999997,
+              29.1463
+            ],
+            "checks": [
+              {
+                "points": 1024,
+                "threshold": 54.400000000000006,
+                "digests": {
+                  "diff_map": "1eac5df982e38692776e360ed442c64957a70e2224f61b8e0da7cbc466a9ce8f",
+                  "mask": "b2b9048aa09b3c03ae7693ead9b5ae98413e04f789a764ac5ee503f1823dae22",
+                  "points_xy": "624de32068efb31f40c79e594c1025887606ea2eb4faa08ed80983be8bdd47b2",
+                  "intensities": "1f7a841a80a2ffdf9b268fbd7b43fdb054831f21453ad7d876d739298255446e"
+                }
+              }
+            ]
+          },
+          "10000": {
+            "median_ms": 16.5266,
+            "times_ms": [
+              14.4812,
+              17.720399999999998,
+              16.4364,
+              15.011099999999999,
+              17.338,
+              17.174,
+              17.182199999999998,
+              15.0389,
+              13.954799999999999,
+              16.5266,
+              17.508599999999998
+            ],
+            "checks": [
+              {
+                "points": 998,
+                "threshold": 60.800000000000004,
+                "digests": {
+                  "diff_map": "6223a3aeccbc70d835a8b657ef2d12fc4c4f6127326caa170a6a7b983c4a96e6",
+                  "mask": "f7821c22b8dba0168795b7a202315113d089247d004ba2fdc0f28976cfbd9651",
+                  "points_xy": "b217404984e4beb8818d9a38d3a8cd2f85ecf3a837bd229fface53257d5292ca",
+                  "intensities": "c6ca8f3f4a93facff3989641c351f3eb6dd170478509b5fdb082064af76f8a08"
+                }
+              }
+            ]
+          },
+          "20000": {
+            "median_ms": 17.9269,
+            "times_ms": [
+              13.1466,
+              17.5366,
+              17.9693,
+              18.1491,
+              17.7734,
+              18.9105,
+              20.023799999999998,
+              18.529999999999998,
+              17.9269,
+              14.7296,
+              14.1061
+            ],
+            "checks": [
+              {
+                "points": 1514,
+                "threshold": 48.0,
+                "digests": {
+                  "diff_map": "d864344f18fa0120a99b8349617525aa9404bb38a9ca3270e5ca4e85afaab482",
+                  "mask": "5a4be6efa573d9bcf9ea416235f19488016f2da3e0ab548abf3aa40a956715f3",
+                  "points_xy": "dacbcd44587b0254fa07d18fdc221ac3a2ba4db48f8865519a401c8d458bb6bf",
+                  "intensities": "2e7612556944cde2e3feae588201d2618027c6565a5296d255c3f1c7bcc43875"
+                }
+              }
+            ]
+          },
+          "A_cylinder": {
+            "median_ms": 24.685,
+            "times_ms": [
+              22.2925,
+              25.549799999999998,
+              25.688699999999997,
+              26.0901,
+              21.3416,
+              24.685,
+              25.1296,
+              22.1923,
+              21.5884,
+              27.8053,
+              24.2477
+            ],
+            "checks": [
+              {
+                "points": 926,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b7faa6e0fe061f29b08e4a83223245d7d3225548a43fc631ef54ae4ff91b0286",
+                  "mask": "c8dac150265c3095d6ad1e15661bec64147df52d0d444fd59ea9948499f2a060",
+                  "points_xy": "4c82552f176c0f5d82fc0ea6c42fa1a11ad7afa57f919418b92f209e1dffbb09",
+                  "intensities": "f49253ba328b8594eac952bda4690f52b3c20638091b94c4ca9b2ae60fe757e1"
+                }
+              },
+              {
+                "points": 920,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b4bc5168ca298676225b01618fe1fb903605f21cbf1ffeb1c008fc7370e12f0c",
+                  "mask": "9c0737e0323e51bce1fc1f5413bf863de2d5dea89d59e83593eea0d0c8304bfd",
+                  "points_xy": "0aa31e98c072d7a191beff4487f62d9473b5d414986addb351713ba80fa52438",
+                  "intensities": "8d2440ccf3c59523cdfcd769940b53fe88383e5b5d3c0b4b913121c2ffe0ce08"
+                }
+              }
+            ]
+          },
+          "B_pockets": {
+            "median_ms": 28.1538,
+            "times_ms": [
+              24.7287,
+              21.7839,
+              25.3826,
+              30.3616,
+              27.767899999999997,
+              28.1538,
+              28.705,
+              28.373199999999997,
+              28.3829,
+              28.2884,
+              26.2857
+            ],
+            "checks": [
+              {
+                "points": 940,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b6dda4daafe09dd1bf76ef4a63286a50f7964635256852fa7397e4487852d447",
+                  "mask": "6e96f6772b1856d416e803cb62aaa4ce51b904cee8d8a928bd95aa8a59d4aec7",
+                  "points_xy": "fdbac291cc0c3e839a1315481bee60de176ddede4b63741a2ba0fc2c27f909b2",
+                  "intensities": "04506ea954ca6ed974330b19eb16db742d4af612124b60eb232742e84afd2158"
+                }
+              },
+              {
+                "points": 1002,
+                "threshold": 48.800000000000004,
+                "digests": {
+                  "diff_map": "051b6b2bb0ab16b5ad37442e0f831f955108533280665c45f7574a4feb609de4",
+                  "mask": "6e50d70415f02d18afce089e9ccf16c2e2d531228523e86132fb373ba1b13204",
+                  "points_xy": "d2c9940f705954aa72467b5a6b89e1292636dd354b54170fb2a437d32fcb7575",
+                  "intensities": "91a5c21103d5cf20010e756d902d7ce1f0ac1c1f6a393acf6cb14ef2f748d7e1"
+                }
+              }
+            ]
+          },
+          "C_freeform": {
+            "median_ms": 27.503999999999998,
+            "times_ms": [
+              21.5227,
+              27.4862,
+              29.130399999999998,
+              28.7287,
+              28.714299999999998,
+              27.955299999999998,
+              23.732,
+              29.022299999999998,
+              27.1394,
+              26.9008,
+              27.503999999999998
+            ],
+            "checks": [
+              {
+                "points": 953,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "46238f3f32c00d97f786b93ef1bdea2e9709fa01a6bd633539dda6614f8cef03",
+                  "mask": "7dd42e25b02c801cc2067b4d7614203924f3af6b98659a262273c2840eacfe08",
+                  "points_xy": "996603e927d33ba47e9d6dcbb725a6907e705e0d4e44f15d63a7fa228ccc053c",
+                  "intensities": "4bafd1316d14ce2086a10d045bb330f173a8ed844e444ccbeb94f9daee4c835a"
+                }
+              },
+              {
+                "points": 918,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "2379fd86b994a655399d688e8c48e890309412a702ad2b90a1c48bdb2c031f95",
+                  "mask": "81c367b37353de5045c2cefeb7d240cb9a0e37c428525cf8434c0345b73d44a7",
+                  "points_xy": "598c42f41b22d73145289370986a830f18e26532c918ffd8b55c45e405b3649b",
+                  "intensities": "2ecfac46345128d9fedfcba164b51cffa5c1122d0425b115c9aafa7044418656"
+                }
+              }
+            ]
+          }
+        },
+        "replay": [
+          {
+            "sample": "01_圆柱",
+            "sha256": "8b4f19d08e03c3ce29330d21e2ce784cb1eeab316cbe6cf911ed0b3988b7f350",
+            "median_s": 3.9334035,
+            "timing": [
+              {
+                "seconds": 3.9334035,
+                "stages": {
+                  "profiles": 0.237538,
+                  "echo": 1.297712,
+                  "outliers": 1.156505,
+                  "grid": 0.565148,
+                  "slice": 0.287364,
+                  "mesh": 0.347978,
+                  "export": 0.038876
+                }
+              }
+            ],
+            "volume_cm3": 326.87875193643606,
+            "points": 1252800,
+            "warnings": [],
+            "triad_mm3": [
+              326878.75193643605,
+              326899.89700569236,
+              326818.6159868582
+            ]
+          },
+          {
+            "sample": "02_偏心盲孔与方槽",
+            "sha256": "f2480b77d507da1df6580670393a74e3c00e988e4dc435dae26f0a8acc1aae9f",
+            "median_s": 3.3572847,
+            "timing": [
+              {
+                "seconds": 3.3572847,
+                "stages": {
+                  "profiles": 0.226095,
+                  "echo": 1.074452,
+                  "outliers": 0.996917,
+                  "grid": 0.430082,
+                  "slice": 0.199385,
+                  "mesh": 0.391563,
+                  "export": 0.035705
+                }
+              }
+            ],
+            "volume_cm3": 446.267726979546,
+            "points": 1298821,
+            "warnings": [],
+            "triad_mm3": [
+              446267.726979546,
+              446338.07429189415,
+              446297.10732011206
+            ]
+          },
+          {
+            "sample": "03_自由曲面",
+            "sha256": "f28d91b6adfabbbf6398227430121ff95dc74d650a6eb45375c6813fad016da1",
+            "median_s": 3.2125735,
+            "timing": [
+              {
+                "seconds": 3.2125735,
+                "stages": {
+                  "profiles": 0.207172,
+                  "echo": 1.001131,
+                  "outliers": 0.951037,
+                  "grid": 0.407069,
+                  "slice": 0.325657,
+                  "mesh": 0.284385,
+                  "export": 0.032683
+                }
+              }
+            ],
+            "volume_cm3": 320.43126760287544,
+            "points": 1256446,
+            "warnings": [],
+            "triad_mm3": [
+              320431.2676028754,
+              319806.74409372173,
+              320409.92544553615
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "E2",
+        "threads": 28,
+        "sensor": {
+          "1000": {
+            "median_ms": 14.250499999999999,
+            "times_ms": [
+              15.126999999999999,
+              13.213799999999999,
+              15.3239,
+              13.361099999999999,
+              14.250499999999999,
+              14.131699999999999,
+              14.126199999999999,
+              14.4344,
+              15.4207,
+              14.0345,
+              14.5701
+            ],
+            "checks": [
+              {
+                "points": 142,
+                "threshold": 20.0,
+                "digests": {
+                  "diff_map": "b14268a68d681ed52e652ca6d20245a726f11f0f82a9083cbabbebd5fa8d5373",
+                  "mask": "4ba654d570d4dd1b307fdf7973caeb7ded139e5989f34efbaacc807e27547f69",
+                  "points_xy": "27f3359a81a7ed0617129abcacddee7fea08f881dcb09ba9f8e69d620a83a523",
+                  "intensities": "4c353d1f1c535b64caa2b422ed968278216256f13c9abf3eb8a09e2c87cedf58"
+                }
+              }
+            ]
+          },
+          "2000": {
+            "median_ms": 13.995099999999999,
+            "times_ms": [
+              15.5049,
+              14.333,
+              13.995099999999999,
+              13.9973,
+              12.7263,
+              14.849499999999999,
+              14.2092,
+              12.5778,
+              11.7434,
+              12.133899999999999,
+              12.0019
+            ],
+            "checks": [
+              {
+                "points": 1003,
+                "threshold": 24.0,
+                "digests": {
+                  "diff_map": "154ff07e407c57f92c56298cdbf76209d5ac7d324b2d75ef969334c735e7e929",
+                  "mask": "94217c0903202c7904a82948e6dde5e93805c1f61122291014bf1ad34f83b974",
+                  "points_xy": "4cadce887892847fa76a6996ee9206f95794b110dfaea8069ad1a96d2d48330d",
+                  "intensities": "c8260c6b4066c3be5378b9edf7462635be7a846e7d6b5d8894da89ae4a5d1eee"
+                }
+              }
+            ]
+          },
+          "5000": {
+            "median_ms": 12.526399999999999,
+            "times_ms": [
+              12.126999999999999,
+              12.1135,
+              12.1985,
+              14.2716,
+              16.6111,
+              12.526399999999999,
+              11.7476,
+              13.468399999999999,
+              13.2663,
+              14.174299999999999,
+              11.9919
+            ],
+            "checks": [
+              {
+                "points": 1024,
+                "threshold": 54.400000000000006,
+                "digests": {
+                  "diff_map": "1eac5df982e38692776e360ed442c64957a70e2224f61b8e0da7cbc466a9ce8f",
+                  "mask": "b2b9048aa09b3c03ae7693ead9b5ae98413e04f789a764ac5ee503f1823dae22",
+                  "points_xy": "624de32068efb31f40c79e594c1025887606ea2eb4faa08ed80983be8bdd47b2",
+                  "intensities": "1f7a841a80a2ffdf9b268fbd7b43fdb054831f21453ad7d876d739298255446e"
+                }
+              }
+            ]
+          },
+          "10000": {
+            "median_ms": 14.4423,
+            "times_ms": [
+              13.4523,
+              12.732,
+              12.6996,
+              14.8883,
+              15.0932,
+              13.3224,
+              16.239,
+              13.0418,
+              14.4423,
+              16.166,
+              16.2648
+            ],
+            "checks": [
+              {
+                "points": 998,
+                "threshold": 60.800000000000004,
+                "digests": {
+                  "diff_map": "6223a3aeccbc70d835a8b657ef2d12fc4c4f6127326caa170a6a7b983c4a96e6",
+                  "mask": "f7821c22b8dba0168795b7a202315113d089247d004ba2fdc0f28976cfbd9651",
+                  "points_xy": "b217404984e4beb8818d9a38d3a8cd2f85ecf3a837bd229fface53257d5292ca",
+                  "intensities": "c6ca8f3f4a93facff3989641c351f3eb6dd170478509b5fdb082064af76f8a08"
+                }
+              }
+            ]
+          },
+          "20000": {
+            "median_ms": 14.0849,
+            "times_ms": [
+              12.9376,
+              12.4606,
+              12.867799999999999,
+              13.0107,
+              15.253699999999998,
+              16.2522,
+              15.524899999999999,
+              15.398,
+              14.0849,
+              12.981399999999999,
+              14.779399999999999
+            ],
+            "checks": [
+              {
+                "points": 1514,
+                "threshold": 48.0,
+                "digests": {
+                  "diff_map": "d864344f18fa0120a99b8349617525aa9404bb38a9ca3270e5ca4e85afaab482",
+                  "mask": "5a4be6efa573d9bcf9ea416235f19488016f2da3e0ab548abf3aa40a956715f3",
+                  "points_xy": "dacbcd44587b0254fa07d18fdc221ac3a2ba4db48f8865519a401c8d458bb6bf",
+                  "intensities": "2e7612556944cde2e3feae588201d2618027c6565a5296d255c3f1c7bcc43875"
+                }
+              }
+            ]
+          },
+          "A_cylinder": {
+            "median_ms": 25.138199999999998,
+            "times_ms": [
+              25.909499999999998,
+              21.508399999999998,
+              23.720299999999998,
+              32.6843,
+              26.1385,
+              25.638299999999997,
+              24.2486,
+              25.138199999999998,
+              21.5563,
+              21.3232,
+              25.465999999999998
+            ],
+            "checks": [
+              {
+                "points": 926,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b7faa6e0fe061f29b08e4a83223245d7d3225548a43fc631ef54ae4ff91b0286",
+                  "mask": "c8dac150265c3095d6ad1e15661bec64147df52d0d444fd59ea9948499f2a060",
+                  "points_xy": "4c82552f176c0f5d82fc0ea6c42fa1a11ad7afa57f919418b92f209e1dffbb09",
+                  "intensities": "f49253ba328b8594eac952bda4690f52b3c20638091b94c4ca9b2ae60fe757e1"
+                }
+              },
+              {
+                "points": 920,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b4bc5168ca298676225b01618fe1fb903605f21cbf1ffeb1c008fc7370e12f0c",
+                  "mask": "9c0737e0323e51bce1fc1f5413bf863de2d5dea89d59e83593eea0d0c8304bfd",
+                  "points_xy": "0aa31e98c072d7a191beff4487f62d9473b5d414986addb351713ba80fa52438",
+                  "intensities": "8d2440ccf3c59523cdfcd769940b53fe88383e5b5d3c0b4b913121c2ffe0ce08"
+                }
+              }
+            ]
+          },
+          "B_pockets": {
+            "median_ms": 25.1707,
+            "times_ms": [
+              22.4988,
+              25.727899999999998,
+              24.929399999999998,
+              21.8841,
+              25.1707,
+              22.393,
+              26.685,
+              25.4865,
+              23.206999999999997,
+              26.529,
+              25.2443
+            ],
+            "checks": [
+              {
+                "points": 940,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b6dda4daafe09dd1bf76ef4a63286a50f7964635256852fa7397e4487852d447",
+                  "mask": "6e96f6772b1856d416e803cb62aaa4ce51b904cee8d8a928bd95aa8a59d4aec7",
+                  "points_xy": "fdbac291cc0c3e839a1315481bee60de176ddede4b63741a2ba0fc2c27f909b2",
+                  "intensities": "04506ea954ca6ed974330b19eb16db742d4af612124b60eb232742e84afd2158"
+                }
+              },
+              {
+                "points": 1002,
+                "threshold": 48.800000000000004,
+                "digests": {
+                  "diff_map": "051b6b2bb0ab16b5ad37442e0f831f955108533280665c45f7574a4feb609de4",
+                  "mask": "6e50d70415f02d18afce089e9ccf16c2e2d531228523e86132fb373ba1b13204",
+                  "points_xy": "d2c9940f705954aa72467b5a6b89e1292636dd354b54170fb2a437d32fcb7575",
+                  "intensities": "91a5c21103d5cf20010e756d902d7ce1f0ac1c1f6a393acf6cb14ef2f748d7e1"
+                }
+              }
+            ]
+          },
+          "C_freeform": {
+            "median_ms": 24.8597,
+            "times_ms": [
+              25.3467,
+              23.7102,
+              25.041,
+              22.9697,
+              24.8597,
+              25.5608,
+              25.516,
+              25.0409,
+              24.025499999999997,
+              21.1404,
+              23.997999999999998
+            ],
+            "checks": [
+              {
+                "points": 953,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "46238f3f32c00d97f786b93ef1bdea2e9709fa01a6bd633539dda6614f8cef03",
+                  "mask": "7dd42e25b02c801cc2067b4d7614203924f3af6b98659a262273c2840eacfe08",
+                  "points_xy": "996603e927d33ba47e9d6dcbb725a6907e705e0d4e44f15d63a7fa228ccc053c",
+                  "intensities": "4bafd1316d14ce2086a10d045bb330f173a8ed844e444ccbeb94f9daee4c835a"
+                }
+              },
+              {
+                "points": 918,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "2379fd86b994a655399d688e8c48e890309412a702ad2b90a1c48bdb2c031f95",
+                  "mask": "81c367b37353de5045c2cefeb7d240cb9a0e37c428525cf8434c0345b73d44a7",
+                  "points_xy": "598c42f41b22d73145289370986a830f18e26532c918ffd8b55c45e405b3649b",
+                  "intensities": "2ecfac46345128d9fedfcba164b51cffa5c1122d0425b115c9aafa7044418656"
+                }
+              }
+            ]
+          }
+        },
+        "replay": [
+          {
+            "sample": "01_圆柱",
+            "sha256": "8b4f19d08e03c3ce29330d21e2ce784cb1eeab316cbe6cf911ed0b3988b7f350",
+            "median_s": 3.2132733,
+            "timing": [
+              {
+                "seconds": 3.2132733,
+                "stages": {
+                  "profiles": 0.204415,
+                  "echo": 1.041603,
+                  "outliers": 1.050211,
+                  "grid": 0.40229,
+                  "slice": 0.194842,
+                  "mesh": 0.285891,
+                  "export": 0.031999
+                }
+              }
+            ],
+            "volume_cm3": 326.87875193643606,
+            "points": 1252800,
+            "warnings": [],
+            "triad_mm3": [
+              326878.75193643605,
+              326899.89700569236,
+              326818.6159868582
+            ]
+          },
+          {
+            "sample": "02_偏心盲孔与方槽",
+            "sha256": "f2480b77d507da1df6580670393a74e3c00e988e4dc435dae26f0a8acc1aae9f",
+            "median_s": 3.3098062,
+            "timing": [
+              {
+                "seconds": 3.3098062,
+                "stages": {
+                  "profiles": 0.23012,
+                  "echo": 1.089596,
+                  "outliers": 1.008414,
+                  "grid": 0.450443,
+                  "slice": 0.186521,
+                  "mesh": 0.297527,
+                  "export": 0.043997
+                }
+              }
+            ],
+            "volume_cm3": 446.267726979546,
+            "points": 1298821,
+            "warnings": [],
+            "triad_mm3": [
+              446267.726979546,
+              446338.07429189415,
+              446297.10732011206
+            ]
+          },
+          {
+            "sample": "03_自由曲面",
+            "sha256": "f28d91b6adfabbbf6398227430121ff95dc74d650a6eb45375c6813fad016da1",
+            "median_s": 3.3453254,
+            "timing": [
+              {
+                "seconds": 3.3453254,
+                "stages": {
+                  "profiles": 0.245544,
+                  "echo": 1.078048,
+                  "outliers": 0.999369,
+                  "grid": 0.427122,
+                  "slice": 0.221519,
+                  "mesh": 0.335139,
+                  "export": 0.035429
+                }
+              }
+            ],
+            "volume_cm3": 320.43126760287544,
+            "points": 1256446,
+            "warnings": [],
+            "triad_mm3": [
+              320431.2676028754,
+              319806.74409372173,
+              320409.92544553615
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "E2",
+        "threads": 28,
+        "sensor": {
+          "1000": {
+            "median_ms": 14.7381,
+            "times_ms": [
+              12.806899999999999,
+              15.175799999999999,
+              15.8266,
+              14.7381,
+              17.3413,
+              15.9592,
+              14.340399999999999,
+              16.2519,
+              14.5367,
+              13.706,
+              14.0756
+            ],
+            "checks": [
+              {
+                "points": 142,
+                "threshold": 20.0,
+                "digests": {
+                  "diff_map": "b14268a68d681ed52e652ca6d20245a726f11f0f82a9083cbabbebd5fa8d5373",
+                  "mask": "4ba654d570d4dd1b307fdf7973caeb7ded139e5989f34efbaacc807e27547f69",
+                  "points_xy": "27f3359a81a7ed0617129abcacddee7fea08f881dcb09ba9f8e69d620a83a523",
+                  "intensities": "4c353d1f1c535b64caa2b422ed968278216256f13c9abf3eb8a09e2c87cedf58"
+                }
+              }
+            ]
+          },
+          "2000": {
+            "median_ms": 15.0804,
+            "times_ms": [
+              14.595099999999999,
+              15.4812,
+              14.9439,
+              14.899799999999999,
+              15.0804,
+              15.5533,
+              14.5176,
+              15.1115,
+              15.3426,
+              15.1511,
+              14.901
+            ],
+            "checks": [
+              {
+                "points": 1003,
+                "threshold": 24.0,
+                "digests": {
+                  "diff_map": "154ff07e407c57f92c56298cdbf76209d5ac7d324b2d75ef969334c735e7e929",
+                  "mask": "94217c0903202c7904a82948e6dde5e93805c1f61122291014bf1ad34f83b974",
+                  "points_xy": "4cadce887892847fa76a6996ee9206f95794b110dfaea8069ad1a96d2d48330d",
+                  "intensities": "c8260c6b4066c3be5378b9edf7462635be7a846e7d6b5d8894da89ae4a5d1eee"
+                }
+              }
+            ]
+          },
+          "5000": {
+            "median_ms": 14.6711,
+            "times_ms": [
+              14.7083,
+              14.921299999999999,
+              16.138099999999998,
+              14.6711,
+              14.5275,
+              16.0196,
+              14.101999999999999,
+              13.3164,
+              12.694199999999999,
+              12.5876,
+              16.1852
+            ],
+            "checks": [
+              {
+                "points": 1024,
+                "threshold": 54.400000000000006,
+                "digests": {
+                  "diff_map": "1eac5df982e38692776e360ed442c64957a70e2224f61b8e0da7cbc466a9ce8f",
+                  "mask": "b2b9048aa09b3c03ae7693ead9b5ae98413e04f789a764ac5ee503f1823dae22",
+                  "points_xy": "624de32068efb31f40c79e594c1025887606ea2eb4faa08ed80983be8bdd47b2",
+                  "intensities": "1f7a841a80a2ffdf9b268fbd7b43fdb054831f21453ad7d876d739298255446e"
+                }
+              }
+            ]
+          },
+          "10000": {
+            "median_ms": 15.186,
+            "times_ms": [
+              16.6994,
+              15.8285,
+              15.492999999999999,
+              14.2815,
+              12.497399999999999,
+              12.8111,
+              15.524199999999999,
+              15.4642,
+              15.186,
+              13.3943,
+              14.651499999999999
+            ],
+            "checks": [
+              {
+                "points": 998,
+                "threshold": 60.800000000000004,
+                "digests": {
+                  "diff_map": "6223a3aeccbc70d835a8b657ef2d12fc4c4f6127326caa170a6a7b983c4a96e6",
+                  "mask": "f7821c22b8dba0168795b7a202315113d089247d004ba2fdc0f28976cfbd9651",
+                  "points_xy": "b217404984e4beb8818d9a38d3a8cd2f85ecf3a837bd229fface53257d5292ca",
+                  "intensities": "c6ca8f3f4a93facff3989641c351f3eb6dd170478509b5fdb082064af76f8a08"
+                }
+              }
+            ]
+          },
+          "20000": {
+            "median_ms": 16.0415,
+            "times_ms": [
+              15.3622,
+              16.0415,
+              14.401,
+              13.2189,
+              13.2313,
+              16.427899999999998,
+              17.4457,
+              16.9698,
+              15.0864,
+              16.5717,
+              28.095599999999997
+            ],
+            "checks": [
+              {
+                "points": 1514,
+                "threshold": 48.0,
+                "digests": {
+                  "diff_map": "d864344f18fa0120a99b8349617525aa9404bb38a9ca3270e5ca4e85afaab482",
+                  "mask": "5a4be6efa573d9bcf9ea416235f19488016f2da3e0ab548abf3aa40a956715f3",
+                  "points_xy": "dacbcd44587b0254fa07d18fdc221ac3a2ba4db48f8865519a401c8d458bb6bf",
+                  "intensities": "2e7612556944cde2e3feae588201d2618027c6565a5296d255c3f1c7bcc43875"
+                }
+              }
+            ]
+          },
+          "A_cylinder": {
+            "median_ms": 22.767699999999998,
+            "times_ms": [
+              22.767699999999998,
+              20.9174,
+              24.796599999999998,
+              21.555699999999998,
+              22.5658,
+              24.647399999999998,
+              24.177,
+              21.4944,
+              23.912699999999997,
+              22.083399999999997,
+              25.9565
+            ],
+            "checks": [
+              {
+                "points": 926,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b7faa6e0fe061f29b08e4a83223245d7d3225548a43fc631ef54ae4ff91b0286",
+                  "mask": "c8dac150265c3095d6ad1e15661bec64147df52d0d444fd59ea9948499f2a060",
+                  "points_xy": "4c82552f176c0f5d82fc0ea6c42fa1a11ad7afa57f919418b92f209e1dffbb09",
+                  "intensities": "f49253ba328b8594eac952bda4690f52b3c20638091b94c4ca9b2ae60fe757e1"
+                }
+              },
+              {
+                "points": 920,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b4bc5168ca298676225b01618fe1fb903605f21cbf1ffeb1c008fc7370e12f0c",
+                  "mask": "9c0737e0323e51bce1fc1f5413bf863de2d5dea89d59e83593eea0d0c8304bfd",
+                  "points_xy": "0aa31e98c072d7a191beff4487f62d9473b5d414986addb351713ba80fa52438",
+                  "intensities": "8d2440ccf3c59523cdfcd769940b53fe88383e5b5d3c0b4b913121c2ffe0ce08"
+                }
+              }
+            ]
+          },
+          "B_pockets": {
+            "median_ms": 26.310399999999998,
+            "times_ms": [
+              22.6584,
+              27.1511,
+              25.2824,
+              25.8535,
+              26.3192,
+              23.692,
+              26.310399999999998,
+              28.1711,
+              26.9863,
+              23.438499999999998,
+              31.8558
+            ],
+            "checks": [
+              {
+                "points": 940,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b6dda4daafe09dd1bf76ef4a63286a50f7964635256852fa7397e4487852d447",
+                  "mask": "6e96f6772b1856d416e803cb62aaa4ce51b904cee8d8a928bd95aa8a59d4aec7",
+                  "points_xy": "fdbac291cc0c3e839a1315481bee60de176ddede4b63741a2ba0fc2c27f909b2",
+                  "intensities": "04506ea954ca6ed974330b19eb16db742d4af612124b60eb232742e84afd2158"
+                }
+              },
+              {
+                "points": 1002,
+                "threshold": 48.800000000000004,
+                "digests": {
+                  "diff_map": "051b6b2bb0ab16b5ad37442e0f831f955108533280665c45f7574a4feb609de4",
+                  "mask": "6e50d70415f02d18afce089e9ccf16c2e2d531228523e86132fb373ba1b13204",
+                  "points_xy": "d2c9940f705954aa72467b5a6b89e1292636dd354b54170fb2a437d32fcb7575",
+                  "intensities": "91a5c21103d5cf20010e756d902d7ce1f0ac1c1f6a393acf6cb14ef2f748d7e1"
+                }
+              }
+            ]
+          },
+          "C_freeform": {
+            "median_ms": 25.531699999999997,
+            "times_ms": [
+              21.071199999999997,
+              20.6943,
+              21.6542,
+              25.531699999999997,
+              24.3239,
+              22.926,
+              26.752499999999998,
+              25.9653,
+              31.444799999999997,
+              26.892899999999997,
+              26.928099999999997
+            ],
+            "checks": [
+              {
+                "points": 953,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "46238f3f32c00d97f786b93ef1bdea2e9709fa01a6bd633539dda6614f8cef03",
+                  "mask": "7dd42e25b02c801cc2067b4d7614203924f3af6b98659a262273c2840eacfe08",
+                  "points_xy": "996603e927d33ba47e9d6dcbb725a6907e705e0d4e44f15d63a7fa228ccc053c",
+                  "intensities": "4bafd1316d14ce2086a10d045bb330f173a8ed844e444ccbeb94f9daee4c835a"
+                }
+              },
+              {
+                "points": 918,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "2379fd86b994a655399d688e8c48e890309412a702ad2b90a1c48bdb2c031f95",
+                  "mask": "81c367b37353de5045c2cefeb7d240cb9a0e37c428525cf8434c0345b73d44a7",
+                  "points_xy": "598c42f41b22d73145289370986a830f18e26532c918ffd8b55c45e405b3649b",
+                  "intensities": "2ecfac46345128d9fedfcba164b51cffa5c1122d0425b115c9aafa7044418656"
+                }
+              }
+            ]
+          }
+        },
+        "replay": [
+          {
+            "sample": "01_圆柱",
+            "sha256": "8b4f19d08e03c3ce29330d21e2ce784cb1eeab316cbe6cf911ed0b3988b7f350",
+            "median_s": 3.4629892,
+            "timing": [
+              {
+                "seconds": 3.4629892,
+                "stages": {
+                  "profiles": 0.243283,
+                  "echo": 1.207938,
+                  "outliers": 1.083965,
+                  "grid": 0.446232,
+                  "slice": 0.184851,
+                  "mesh": 0.259478,
+                  "export": 0.035103
+                }
+              }
+            ],
+            "volume_cm3": 326.87875193643606,
+            "points": 1252800,
+            "warnings": [],
+            "triad_mm3": [
+              326878.75193643605,
+              326899.89700569236,
+              326818.6159868582
+            ]
+          },
+          {
+            "sample": "02_偏心盲孔与方槽",
+            "sha256": "f2480b77d507da1df6580670393a74e3c00e988e4dc435dae26f0a8acc1aae9f",
+            "median_s": 3.3670471,
+            "timing": [
+              {
+                "seconds": 3.3670471,
+                "stages": {
+                  "profiles": 0.217962,
+                  "echo": 1.082858,
+                  "outliers": 1.014999,
+                  "grid": 0.455729,
+                  "slice": 0.176611,
+                  "mesh": 0.371506,
+                  "export": 0.042816
+                }
+              }
+            ],
+            "volume_cm3": 446.267726979546,
+            "points": 1298821,
+            "warnings": [],
+            "triad_mm3": [
+              446267.726979546,
+              446338.07429189415,
+              446297.10732011206
+            ]
+          },
+          {
+            "sample": "03_自由曲面",
+            "sha256": "f28d91b6adfabbbf6398227430121ff95dc74d650a6eb45375c6813fad016da1",
+            "median_s": 3.3290518,
+            "timing": [
+              {
+                "seconds": 3.3290518,
+                "stages": {
+                  "profiles": 0.219567,
+                  "echo": 1.138778,
+                  "outliers": 0.945883,
+                  "grid": 0.40193,
+                  "slice": 0.288522,
+                  "mesh": 0.297705,
+                  "export": 0.033817
+                }
+              }
+            ],
+            "volume_cm3": 320.43126760287544,
+            "points": 1256446,
+            "warnings": [],
+            "triad_mm3": [
+              320431.2676028754,
+              319806.74409372173,
+              320409.92544553615
+            ]
+          }
+        ]
+      }
+    ],
+    "E3": [
+      {
+        "backend": "ssse3",
+        "threads": 28,
+        "sensor": {
+          "1000": {
+            "median_ms": 7.9143,
+            "times_ms": [
+              8.9093,
+              8.5072,
+              7.9143,
+              8.6473,
+              7.6503,
+              8.141,
+              7.9044,
+              7.7017,
+              7.6114,
+              8.3041,
+              7.8946
+            ],
+            "checks": [
+              {
+                "points": 142,
+                "threshold": 20.0,
+                "digests": {
+                  "diff_map": "b14268a68d681ed52e652ca6d20245a726f11f0f82a9083cbabbebd5fa8d5373",
+                  "mask": "4ba654d570d4dd1b307fdf7973caeb7ded139e5989f34efbaacc807e27547f69",
+                  "points_xy": "27f3359a81a7ed0617129abcacddee7fea08f881dcb09ba9f8e69d620a83a523",
+                  "intensities": "4c353d1f1c535b64caa2b422ed968278216256f13c9abf3eb8a09e2c87cedf58"
+                }
+              }
+            ]
+          },
+          "2000": {
+            "median_ms": 7.758299999999999,
+            "times_ms": [
+              8.231399999999999,
+              8.3985,
+              8.5727,
+              8.706,
+              9.7713,
+              7.758299999999999,
+              7.606,
+              7.1861999999999995,
+              6.9616999999999996,
+              6.9902,
+              7.2036
+            ],
+            "checks": [
+              {
+                "points": 1003,
+                "threshold": 24.0,
+                "digests": {
+                  "diff_map": "154ff07e407c57f92c56298cdbf76209d5ac7d324b2d75ef969334c735e7e929",
+                  "mask": "94217c0903202c7904a82948e6dde5e93805c1f61122291014bf1ad34f83b974",
+                  "points_xy": "4cadce887892847fa76a6996ee9206f95794b110dfaea8069ad1a96d2d48330d",
+                  "intensities": "c8260c6b4066c3be5378b9edf7462635be7a846e7d6b5d8894da89ae4a5d1eee"
+                }
+              }
+            ]
+          },
+          "5000": {
+            "median_ms": 8.1412,
+            "times_ms": [
+              9.6321,
+              8.402099999999999,
+              8.028,
+              7.8866,
+              7.9391,
+              8.8748,
+              8.1412,
+              8.1527,
+              8.3025,
+              7.6388,
+              7.8804
+            ],
+            "checks": [
+              {
+                "points": 1024,
+                "threshold": 54.400000000000006,
+                "digests": {
+                  "diff_map": "1eac5df982e38692776e360ed442c64957a70e2224f61b8e0da7cbc466a9ce8f",
+                  "mask": "b2b9048aa09b3c03ae7693ead9b5ae98413e04f789a764ac5ee503f1823dae22",
+                  "points_xy": "624de32068efb31f40c79e594c1025887606ea2eb4faa08ed80983be8bdd47b2",
+                  "intensities": "1f7a841a80a2ffdf9b268fbd7b43fdb054831f21453ad7d876d739298255446e"
+                }
+              }
+            ]
+          },
+          "10000": {
+            "median_ms": 9.212299999999999,
+            "times_ms": [
+              9.6726,
+              8.6791,
+              9.212299999999999,
+              8.9947,
+              8.35,
+              8.6332,
+              8.5137,
+              11.042499999999999,
+              9.302999999999999,
+              10.045399999999999,
+              9.4847
+            ],
+            "checks": [
+              {
+                "points": 998,
+                "threshold": 60.800000000000004,
+                "digests": {
+                  "diff_map": "6223a3aeccbc70d835a8b657ef2d12fc4c4f6127326caa170a6a7b983c4a96e6",
+                  "mask": "f7821c22b8dba0168795b7a202315113d089247d004ba2fdc0f28976cfbd9651",
+                  "points_xy": "b217404984e4beb8818d9a38d3a8cd2f85ecf3a837bd229fface53257d5292ca",
+                  "intensities": "c6ca8f3f4a93facff3989641c351f3eb6dd170478509b5fdb082064af76f8a08"
+                }
+              }
+            ]
+          },
+          "20000": {
+            "median_ms": 9.2242,
+            "times_ms": [
+              10.3022,
+              9.6264,
+              8.6784,
+              9.2242,
+              8.9056,
+              11.7988,
+              10.065299999999999,
+              8.4968,
+              8.7662,
+              8.921,
+              9.9718
+            ],
+            "checks": [
+              {
+                "points": 1514,
+                "threshold": 48.0,
+                "digests": {
+                  "diff_map": "d864344f18fa0120a99b8349617525aa9404bb38a9ca3270e5ca4e85afaab482",
+                  "mask": "5a4be6efa573d9bcf9ea416235f19488016f2da3e0ab548abf3aa40a956715f3",
+                  "points_xy": "dacbcd44587b0254fa07d18fdc221ac3a2ba4db48f8865519a401c8d458bb6bf",
+                  "intensities": "2e7612556944cde2e3feae588201d2618027c6565a5296d255c3f1c7bcc43875"
+                }
+              }
+            ]
+          },
+          "A_cylinder": {
+            "median_ms": 15.1275,
+            "times_ms": [
+              15.1275,
+              14.6771,
+              14.1863,
+              13.7766,
+              15.085199999999999,
+              16.2182,
+              14.0397,
+              15.599499999999999,
+              18.471,
+              20.2549,
+              19.915499999999998
+            ],
+            "checks": [
+              {
+                "points": 926,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b7faa6e0fe061f29b08e4a83223245d7d3225548a43fc631ef54ae4ff91b0286",
+                  "mask": "c8dac150265c3095d6ad1e15661bec64147df52d0d444fd59ea9948499f2a060",
+                  "points_xy": "4c82552f176c0f5d82fc0ea6c42fa1a11ad7afa57f919418b92f209e1dffbb09",
+                  "intensities": "f49253ba328b8594eac952bda4690f52b3c20638091b94c4ca9b2ae60fe757e1"
+                }
+              },
+              {
+                "points": 920,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b4bc5168ca298676225b01618fe1fb903605f21cbf1ffeb1c008fc7370e12f0c",
+                  "mask": "9c0737e0323e51bce1fc1f5413bf863de2d5dea89d59e83593eea0d0c8304bfd",
+                  "points_xy": "0aa31e98c072d7a191beff4487f62d9473b5d414986addb351713ba80fa52438",
+                  "intensities": "8d2440ccf3c59523cdfcd769940b53fe88383e5b5d3c0b4b913121c2ffe0ce08"
+                }
+              }
+            ]
+          },
+          "B_pockets": {
+            "median_ms": 15.744299999999999,
+            "times_ms": [
+              16.2216,
+              16.0936,
+              16.0636,
+              15.989199999999999,
+              15.828,
+              15.744299999999999,
+              15.549999999999999,
+              14.691899999999999,
+              15.1304,
+              14.933499999999999,
+              15.634799999999998
+            ],
+            "checks": [
+              {
+                "points": 940,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b6dda4daafe09dd1bf76ef4a63286a50f7964635256852fa7397e4487852d447",
+                  "mask": "6e96f6772b1856d416e803cb62aaa4ce51b904cee8d8a928bd95aa8a59d4aec7",
+                  "points_xy": "fdbac291cc0c3e839a1315481bee60de176ddede4b63741a2ba0fc2c27f909b2",
+                  "intensities": "04506ea954ca6ed974330b19eb16db742d4af612124b60eb232742e84afd2158"
+                }
+              },
+              {
+                "points": 1002,
+                "threshold": 48.800000000000004,
+                "digests": {
+                  "diff_map": "051b6b2bb0ab16b5ad37442e0f831f955108533280665c45f7574a4feb609de4",
+                  "mask": "6e50d70415f02d18afce089e9ccf16c2e2d531228523e86132fb373ba1b13204",
+                  "points_xy": "d2c9940f705954aa72467b5a6b89e1292636dd354b54170fb2a437d32fcb7575",
+                  "intensities": "91a5c21103d5cf20010e756d902d7ce1f0ac1c1f6a393acf6cb14ef2f748d7e1"
+                }
+              }
+            ]
+          },
+          "C_freeform": {
+            "median_ms": 15.0566,
+            "times_ms": [
+              15.2324,
+              14.580599999999999,
+              15.5955,
+              15.504299999999999,
+              15.0566,
+              13.7618,
+              14.124699999999999,
+              17.5247,
+              15.1756,
+              14.6632,
+              15.0488
+            ],
+            "checks": [
+              {
+                "points": 953,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "46238f3f32c00d97f786b93ef1bdea2e9709fa01a6bd633539dda6614f8cef03",
+                  "mask": "7dd42e25b02c801cc2067b4d7614203924f3af6b98659a262273c2840eacfe08",
+                  "points_xy": "996603e927d33ba47e9d6dcbb725a6907e705e0d4e44f15d63a7fa228ccc053c",
+                  "intensities": "4bafd1316d14ce2086a10d045bb330f173a8ed844e444ccbeb94f9daee4c835a"
+                }
+              },
+              {
+                "points": 918,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "2379fd86b994a655399d688e8c48e890309412a702ad2b90a1c48bdb2c031f95",
+                  "mask": "81c367b37353de5045c2cefeb7d240cb9a0e37c428525cf8434c0345b73d44a7",
+                  "points_xy": "598c42f41b22d73145289370986a830f18e26532c918ffd8b55c45e405b3649b",
+                  "intensities": "2ecfac46345128d9fedfcba164b51cffa5c1122d0425b115c9aafa7044418656"
+                }
+              }
+            ]
+          }
+        },
+        "replay": [
+          {
+            "sample": "01_圆柱",
+            "sha256": "8b4f19d08e03c3ce29330d21e2ce784cb1eeab316cbe6cf911ed0b3988b7f350",
+            "median_s": 2.0187104,
+            "timing": [
+              {
+                "seconds": 2.0187104,
+                "stages": {
+                  "profiles": 0.429436,
+                  "echo": 0.33514,
+                  "outliers": 0.45653,
+                  "grid": 0.262228,
+                  "slice": 0.155592,
+                  "mesh": 0.340803,
+                  "export": 0.036619
+                }
+              }
+            ],
+            "volume_cm3": 326.87875193643606,
+            "points": 1252800,
+            "warnings": [],
+            "triad_mm3": [
+              326878.75193643605,
+              326901.53367222263,
+              326818.615826475
+            ]
+          },
+          {
+            "sample": "02_偏心盲孔与方槽",
+            "sha256": "f2480b77d507da1df6580670393a74e3c00e988e4dc435dae26f0a8acc1aae9f",
+            "median_s": 2.3354071,
+            "timing": [
+              {
+                "seconds": 2.3354071,
+                "stages": {
+                  "profiles": 0.484651,
+                  "echo": 0.506765,
+                  "outliers": 0.496539,
+                  "grid": 0.271953,
+                  "slice": 0.174717,
+                  "mesh": 0.36331,
+                  "export": 0.034391
+                }
+              }
+            ],
+            "volume_cm3": 446.267726979546,
+            "points": 1298821,
+            "warnings": [],
+            "triad_mm3": [
+              446267.726979546,
+              446330.6514508952,
+              446297.10811771196
+            ]
+          },
+          {
+            "sample": "03_自由曲面",
+            "sha256": "f28d91b6adfabbbf6398227430121ff95dc74d650a6eb45375c6813fad016da1",
+            "median_s": 2.2499632,
+            "timing": [
+              {
+                "seconds": 2.2499632,
+                "stages": {
+                  "profiles": 0.453363,
+                  "echo": 0.448442,
+                  "outliers": 0.502825,
+                  "grid": 0.287504,
+                  "slice": 0.187697,
+                  "mesh": 0.32804,
+                  "export": 0.038771
+                }
+              }
+            ],
+            "volume_cm3": 320.43126760287544,
+            "points": 1256446,
+            "warnings": [],
+            "triad_mm3": [
+              320431.2676028754,
+              320457.0730551405,
+              320409.9253553645
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "ssse3",
+        "threads": 28,
+        "sensor": {
+          "1000": {
+            "median_ms": 9.1683,
+            "times_ms": [
+              10.4497,
+              10.793199999999999,
+              9.9003,
+              9.1683,
+              10.3232,
+              9.5184,
+              7.874099999999999,
+              7.3035,
+              7.0802,
+              7.8568999999999996,
+              7.400399999999999
+            ],
+            "checks": [
+              {
+                "points": 142,
+                "threshold": 20.0,
+                "digests": {
+                  "diff_map": "b14268a68d681ed52e652ca6d20245a726f11f0f82a9083cbabbebd5fa8d5373",
+                  "mask": "4ba654d570d4dd1b307fdf7973caeb7ded139e5989f34efbaacc807e27547f69",
+                  "points_xy": "27f3359a81a7ed0617129abcacddee7fea08f881dcb09ba9f8e69d620a83a523",
+                  "intensities": "4c353d1f1c535b64caa2b422ed968278216256f13c9abf3eb8a09e2c87cedf58"
+                }
+              }
+            ]
+          },
+          "2000": {
+            "median_ms": 8.5627,
+            "times_ms": [
+              7.652299999999999,
+              7.7135,
+              8.0346,
+              9.802999999999999,
+              8.5627,
+              8.495199999999999,
+              8.097299999999999,
+              8.9328,
+              9.1952,
+              8.9394,
+              9.7768
+            ],
+            "checks": [
+              {
+                "points": 1003,
+                "threshold": 24.0,
+                "digests": {
+                  "diff_map": "154ff07e407c57f92c56298cdbf76209d5ac7d324b2d75ef969334c735e7e929",
+                  "mask": "94217c0903202c7904a82948e6dde5e93805c1f61122291014bf1ad34f83b974",
+                  "points_xy": "4cadce887892847fa76a6996ee9206f95794b110dfaea8069ad1a96d2d48330d",
+                  "intensities": "c8260c6b4066c3be5378b9edf7462635be7a846e7d6b5d8894da89ae4a5d1eee"
+                }
+              }
+            ]
+          },
+          "5000": {
+            "median_ms": 8.5905,
+            "times_ms": [
+              9.212,
+              9.094199999999999,
+              9.1416,
+              8.5905,
+              8.4255,
+              8.332699999999999,
+              7.6608,
+              8.162099999999999,
+              8.0985,
+              11.0489,
+              9.216999999999999
+            ],
+            "checks": [
+              {
+                "points": 1024,
+                "threshold": 54.400000000000006,
+                "digests": {
+                  "diff_map": "1eac5df982e38692776e360ed442c64957a70e2224f61b8e0da7cbc466a9ce8f",
+                  "mask": "b2b9048aa09b3c03ae7693ead9b5ae98413e04f789a764ac5ee503f1823dae22",
+                  "points_xy": "624de32068efb31f40c79e594c1025887606ea2eb4faa08ed80983be8bdd47b2",
+                  "intensities": "1f7a841a80a2ffdf9b268fbd7b43fdb054831f21453ad7d876d739298255446e"
+                }
+              }
+            ]
+          },
+          "10000": {
+            "median_ms": 9.613,
+            "times_ms": [
+              10.6534,
+              8.3574,
+              10.0415,
+              10.0343,
+              9.613,
+              8.8548,
+              9.472,
+              9.7371,
+              10.645299999999999,
+              9.3751,
+              8.2546
+            ],
+            "checks": [
+              {
+                "points": 998,
+                "threshold": 60.800000000000004,
+                "digests": {
+                  "diff_map": "6223a3aeccbc70d835a8b657ef2d12fc4c4f6127326caa170a6a7b983c4a96e6",
+                  "mask": "f7821c22b8dba0168795b7a202315113d089247d004ba2fdc0f28976cfbd9651",
+                  "points_xy": "b217404984e4beb8818d9a38d3a8cd2f85ecf3a837bd229fface53257d5292ca",
+                  "intensities": "c6ca8f3f4a93facff3989641c351f3eb6dd170478509b5fdb082064af76f8a08"
+                }
+              }
+            ]
+          },
+          "20000": {
+            "median_ms": 9.4683,
+            "times_ms": [
+              9.140799999999999,
+              9.411,
+              9.726899999999999,
+              9.4683,
+              10.5391,
+              9.172699999999999,
+              8.647,
+              8.9455,
+              10.142299999999999,
+              9.786,
+              12.1837
+            ],
+            "checks": [
+              {
+                "points": 1514,
+                "threshold": 48.0,
+                "digests": {
+                  "diff_map": "d864344f18fa0120a99b8349617525aa9404bb38a9ca3270e5ca4e85afaab482",
+                  "mask": "5a4be6efa573d9bcf9ea416235f19488016f2da3e0ab548abf3aa40a956715f3",
+                  "points_xy": "dacbcd44587b0254fa07d18fdc221ac3a2ba4db48f8865519a401c8d458bb6bf",
+                  "intensities": "2e7612556944cde2e3feae588201d2618027c6565a5296d255c3f1c7bcc43875"
+                }
+              }
+            ]
+          },
+          "A_cylinder": {
+            "median_ms": 14.769,
+            "times_ms": [
+              14.419699999999999,
+              14.5,
+              14.7875,
+              14.7479,
+              13.883,
+              14.769,
+              15.361899999999999,
+              15.1288,
+              14.077499999999999,
+              15.1307,
+              14.9177
+            ],
+            "checks": [
+              {
+                "points": 926,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b7faa6e0fe061f29b08e4a83223245d7d3225548a43fc631ef54ae4ff91b0286",
+                  "mask": "c8dac150265c3095d6ad1e15661bec64147df52d0d444fd59ea9948499f2a060",
+                  "points_xy": "4c82552f176c0f5d82fc0ea6c42fa1a11ad7afa57f919418b92f209e1dffbb09",
+                  "intensities": "f49253ba328b8594eac952bda4690f52b3c20638091b94c4ca9b2ae60fe757e1"
+                }
+              },
+              {
+                "points": 920,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b4bc5168ca298676225b01618fe1fb903605f21cbf1ffeb1c008fc7370e12f0c",
+                  "mask": "9c0737e0323e51bce1fc1f5413bf863de2d5dea89d59e83593eea0d0c8304bfd",
+                  "points_xy": "0aa31e98c072d7a191beff4487f62d9473b5d414986addb351713ba80fa52438",
+                  "intensities": "8d2440ccf3c59523cdfcd769940b53fe88383e5b5d3c0b4b913121c2ffe0ce08"
+                }
+              }
+            ]
+          },
+          "B_pockets": {
+            "median_ms": 17.2199,
+            "times_ms": [
+              20.4773,
+              19.7475,
+              19.3231,
+              17.7932,
+              15.947,
+              17.1827,
+              16.2909,
+              17.2199,
+              16.8397,
+              16.106199999999998,
+              17.6353
+            ],
+            "checks": [
+              {
+                "points": 940,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b6dda4daafe09dd1bf76ef4a63286a50f7964635256852fa7397e4487852d447",
+                  "mask": "6e96f6772b1856d416e803cb62aaa4ce51b904cee8d8a928bd95aa8a59d4aec7",
+                  "points_xy": "fdbac291cc0c3e839a1315481bee60de176ddede4b63741a2ba0fc2c27f909b2",
+                  "intensities": "04506ea954ca6ed974330b19eb16db742d4af612124b60eb232742e84afd2158"
+                }
+              },
+              {
+                "points": 1002,
+                "threshold": 48.800000000000004,
+                "digests": {
+                  "diff_map": "051b6b2bb0ab16b5ad37442e0f831f955108533280665c45f7574a4feb609de4",
+                  "mask": "6e50d70415f02d18afce089e9ccf16c2e2d531228523e86132fb373ba1b13204",
+                  "points_xy": "d2c9940f705954aa72467b5a6b89e1292636dd354b54170fb2a437d32fcb7575",
+                  "intensities": "91a5c21103d5cf20010e756d902d7ce1f0ac1c1f6a393acf6cb14ef2f748d7e1"
+                }
+              }
+            ]
+          },
+          "C_freeform": {
+            "median_ms": 15.405299999999999,
+            "times_ms": [
+              15.868599999999999,
+              15.5069,
+              15.2242,
+              14.9697,
+              15.1176,
+              15.8881,
+              15.405299999999999,
+              14.444999999999999,
+              16.037599999999998,
+              15.3722,
+              18.0425
+            ],
+            "checks": [
+              {
+                "points": 953,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "46238f3f32c00d97f786b93ef1bdea2e9709fa01a6bd633539dda6614f8cef03",
+                  "mask": "7dd42e25b02c801cc2067b4d7614203924f3af6b98659a262273c2840eacfe08",
+                  "points_xy": "996603e927d33ba47e9d6dcbb725a6907e705e0d4e44f15d63a7fa228ccc053c",
+                  "intensities": "4bafd1316d14ce2086a10d045bb330f173a8ed844e444ccbeb94f9daee4c835a"
+                }
+              },
+              {
+                "points": 918,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "2379fd86b994a655399d688e8c48e890309412a702ad2b90a1c48bdb2c031f95",
+                  "mask": "81c367b37353de5045c2cefeb7d240cb9a0e37c428525cf8434c0345b73d44a7",
+                  "points_xy": "598c42f41b22d73145289370986a830f18e26532c918ffd8b55c45e405b3649b",
+                  "intensities": "2ecfac46345128d9fedfcba164b51cffa5c1122d0425b115c9aafa7044418656"
+                }
+              }
+            ]
+          }
+        },
+        "replay": [
+          {
+            "sample": "01_圆柱",
+            "sha256": "8b4f19d08e03c3ce29330d21e2ce784cb1eeab316cbe6cf911ed0b3988b7f350",
+            "median_s": 1.8929942,
+            "timing": [
+              {
+                "seconds": 1.8929942,
+                "stages": {
+                  "profiles": 0.367209,
+                  "echo": 0.33533,
+                  "outliers": 0.458359,
+                  "grid": 0.257396,
+                  "slice": 0.151085,
+                  "mesh": 0.285992,
+                  "export": 0.03543
+                }
+              }
+            ],
+            "volume_cm3": 326.87875193643606,
+            "points": 1252800,
+            "warnings": [],
+            "triad_mm3": [
+              326878.75193643605,
+              326901.53367222263,
+              326818.615826475
+            ]
+          },
+          {
+            "sample": "02_偏心盲孔与方槽",
+            "sha256": "f2480b77d507da1df6580670393a74e3c00e988e4dc435dae26f0a8acc1aae9f",
+            "median_s": 2.0912896,
+            "timing": [
+              {
+                "seconds": 2.0912896,
+                "stages": {
+                  "profiles": 0.353495,
+                  "echo": 0.51169,
+                  "outliers": 0.493335,
+                  "grid": 0.235756,
+                  "slice": 0.162652,
+                  "mesh": 0.299497,
+                  "export": 0.032211
+                }
+              }
+            ],
+            "volume_cm3": 446.267726979546,
+            "points": 1298821,
+            "warnings": [],
+            "triad_mm3": [
+              446267.726979546,
+              446330.6514508952,
+              446297.10811771196
+            ]
+          },
+          {
+            "sample": "03_自由曲面",
+            "sha256": "f28d91b6adfabbbf6398227430121ff95dc74d650a6eb45375c6813fad016da1",
+            "median_s": 2.0018942,
+            "timing": [
+              {
+                "seconds": 2.0018942,
+                "stages": {
+                  "profiles": 0.380011,
+                  "echo": 0.449665,
+                  "outliers": 0.481308,
+                  "grid": 0.252996,
+                  "slice": 0.138674,
+                  "mesh": 0.262104,
+                  "export": 0.033633
+                }
+              }
+            ],
+            "volume_cm3": 320.43126760287544,
+            "points": 1256446,
+            "warnings": [],
+            "triad_mm3": [
+              320431.2676028754,
+              320457.0730551405,
+              320409.9253553645
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "ssse3",
+        "threads": 28,
+        "sensor": {
+          "1000": {
+            "median_ms": 8.0212,
+            "times_ms": [
+              7.3953999999999995,
+              7.4655,
+              8.6063,
+              7.7614,
+              8.3955,
+              7.9452,
+              8.392199999999999,
+              7.531199999999999,
+              8.6515,
+              8.408199999999999,
+              8.0212
+            ],
+            "checks": [
+              {
+                "points": 142,
+                "threshold": 20.0,
+                "digests": {
+                  "diff_map": "b14268a68d681ed52e652ca6d20245a726f11f0f82a9083cbabbebd5fa8d5373",
+                  "mask": "4ba654d570d4dd1b307fdf7973caeb7ded139e5989f34efbaacc807e27547f69",
+                  "points_xy": "27f3359a81a7ed0617129abcacddee7fea08f881dcb09ba9f8e69d620a83a523",
+                  "intensities": "4c353d1f1c535b64caa2b422ed968278216256f13c9abf3eb8a09e2c87cedf58"
+                }
+              }
+            ]
+          },
+          "2000": {
+            "median_ms": 8.0167,
+            "times_ms": [
+              9.899899999999999,
+              11.9786,
+              8.6012,
+              8.119399999999999,
+              7.7440999999999995,
+              7.5419,
+              7.1894,
+              8.6481,
+              8.0167,
+              7.457999999999999,
+              7.8915
+            ],
+            "checks": [
+              {
+                "points": 1003,
+                "threshold": 24.0,
+                "digests": {
+                  "diff_map": "154ff07e407c57f92c56298cdbf76209d5ac7d324b2d75ef969334c735e7e929",
+                  "mask": "94217c0903202c7904a82948e6dde5e93805c1f61122291014bf1ad34f83b974",
+                  "points_xy": "4cadce887892847fa76a6996ee9206f95794b110dfaea8069ad1a96d2d48330d",
+                  "intensities": "c8260c6b4066c3be5378b9edf7462635be7a846e7d6b5d8894da89ae4a5d1eee"
+                }
+              }
+            ]
+          },
+          "5000": {
+            "median_ms": 7.8759999999999994,
+            "times_ms": [
+              8.0117,
+              9.9511,
+              7.8759999999999994,
+              7.709099999999999,
+              7.444599999999999,
+              7.2859,
+              8.3139,
+              7.315099999999999,
+              7.3957999999999995,
+              9.2707,
+              11.784699999999999
+            ],
+            "checks": [
+              {
+                "points": 1024,
+                "threshold": 54.400000000000006,
+                "digests": {
+                  "diff_map": "1eac5df982e38692776e360ed442c64957a70e2224f61b8e0da7cbc466a9ce8f",
+                  "mask": "b2b9048aa09b3c03ae7693ead9b5ae98413e04f789a764ac5ee503f1823dae22",
+                  "points_xy": "624de32068efb31f40c79e594c1025887606ea2eb4faa08ed80983be8bdd47b2",
+                  "intensities": "1f7a841a80a2ffdf9b268fbd7b43fdb054831f21453ad7d876d739298255446e"
+                }
+              }
+            ]
+          },
+          "10000": {
+            "median_ms": 8.3563,
+            "times_ms": [
+              7.8629999999999995,
+              8.6977,
+              7.5687,
+              8.3337,
+              8.3563,
+              9.1791,
+              8.6993,
+              8.7706,
+              9.1144,
+              7.996099999999999,
+              8.261099999999999
+            ],
+            "checks": [
+              {
+                "points": 998,
+                "threshold": 60.800000000000004,
+                "digests": {
+                  "diff_map": "6223a3aeccbc70d835a8b657ef2d12fc4c4f6127326caa170a6a7b983c4a96e6",
+                  "mask": "f7821c22b8dba0168795b7a202315113d089247d004ba2fdc0f28976cfbd9651",
+                  "points_xy": "b217404984e4beb8818d9a38d3a8cd2f85ecf3a837bd229fface53257d5292ca",
+                  "intensities": "c6ca8f3f4a93facff3989641c351f3eb6dd170478509b5fdb082064af76f8a08"
+                }
+              }
+            ]
+          },
+          "20000": {
+            "median_ms": 8.891,
+            "times_ms": [
+              8.597199999999999,
+              9.295,
+              8.022499999999999,
+              8.721499999999999,
+              8.9122,
+              9.1665,
+              8.9073,
+              8.8806,
+              8.891,
+              8.6154,
+              10.4001
+            ],
+            "checks": [
+              {
+                "points": 1514,
+                "threshold": 48.0,
+                "digests": {
+                  "diff_map": "d864344f18fa0120a99b8349617525aa9404bb38a9ca3270e5ca4e85afaab482",
+                  "mask": "5a4be6efa573d9bcf9ea416235f19488016f2da3e0ab548abf3aa40a956715f3",
+                  "points_xy": "dacbcd44587b0254fa07d18fdc221ac3a2ba4db48f8865519a401c8d458bb6bf",
+                  "intensities": "2e7612556944cde2e3feae588201d2618027c6565a5296d255c3f1c7bcc43875"
+                }
+              }
+            ]
+          },
+          "A_cylinder": {
+            "median_ms": 14.0148,
+            "times_ms": [
+              14.026299999999999,
+              14.2096,
+              13.930399999999999,
+              14.0148,
+              13.426699999999999,
+              14.4003,
+              14.6897,
+              13.7861,
+              13.5328,
+              13.3967,
+              14.141499999999999
+            ],
+            "checks": [
+              {
+                "points": 926,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b7faa6e0fe061f29b08e4a83223245d7d3225548a43fc631ef54ae4ff91b0286",
+                  "mask": "c8dac150265c3095d6ad1e15661bec64147df52d0d444fd59ea9948499f2a060",
+                  "points_xy": "4c82552f176c0f5d82fc0ea6c42fa1a11ad7afa57f919418b92f209e1dffbb09",
+                  "intensities": "f49253ba328b8594eac952bda4690f52b3c20638091b94c4ca9b2ae60fe757e1"
+                }
+              },
+              {
+                "points": 920,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b4bc5168ca298676225b01618fe1fb903605f21cbf1ffeb1c008fc7370e12f0c",
+                  "mask": "9c0737e0323e51bce1fc1f5413bf863de2d5dea89d59e83593eea0d0c8304bfd",
+                  "points_xy": "0aa31e98c072d7a191beff4487f62d9473b5d414986addb351713ba80fa52438",
+                  "intensities": "8d2440ccf3c59523cdfcd769940b53fe88383e5b5d3c0b4b913121c2ffe0ce08"
+                }
+              }
+            ]
+          },
+          "B_pockets": {
+            "median_ms": 15.103399999999999,
+            "times_ms": [
+              14.4668,
+              14.815199999999999,
+              13.3121,
+              17.119699999999998,
+              15.4493,
+              15.103399999999999,
+              14.7461,
+              13.9772,
+              15.1562,
+              15.216999999999999,
+              15.537899999999999
+            ],
+            "checks": [
+              {
+                "points": 940,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b6dda4daafe09dd1bf76ef4a63286a50f7964635256852fa7397e4487852d447",
+                  "mask": "6e96f6772b1856d416e803cb62aaa4ce51b904cee8d8a928bd95aa8a59d4aec7",
+                  "points_xy": "fdbac291cc0c3e839a1315481bee60de176ddede4b63741a2ba0fc2c27f909b2",
+                  "intensities": "04506ea954ca6ed974330b19eb16db742d4af612124b60eb232742e84afd2158"
+                }
+              },
+              {
+                "points": 1002,
+                "threshold": 48.800000000000004,
+                "digests": {
+                  "diff_map": "051b6b2bb0ab16b5ad37442e0f831f955108533280665c45f7574a4feb609de4",
+                  "mask": "6e50d70415f02d18afce089e9ccf16c2e2d531228523e86132fb373ba1b13204",
+                  "points_xy": "d2c9940f705954aa72467b5a6b89e1292636dd354b54170fb2a437d32fcb7575",
+                  "intensities": "91a5c21103d5cf20010e756d902d7ce1f0ac1c1f6a393acf6cb14ef2f748d7e1"
+                }
+              }
+            ]
+          },
+          "C_freeform": {
+            "median_ms": 13.9429,
+            "times_ms": [
+              13.7431,
+              14.4355,
+              13.463199999999999,
+              13.4674,
+              14.8921,
+              13.267199999999999,
+              13.9429,
+              14.600399999999999,
+              23.2564,
+              13.7563,
+              16.252299999999998
+            ],
+            "checks": [
+              {
+                "points": 953,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "46238f3f32c00d97f786b93ef1bdea2e9709fa01a6bd633539dda6614f8cef03",
+                  "mask": "7dd42e25b02c801cc2067b4d7614203924f3af6b98659a262273c2840eacfe08",
+                  "points_xy": "996603e927d33ba47e9d6dcbb725a6907e705e0d4e44f15d63a7fa228ccc053c",
+                  "intensities": "4bafd1316d14ce2086a10d045bb330f173a8ed844e444ccbeb94f9daee4c835a"
+                }
+              },
+              {
+                "points": 918,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "2379fd86b994a655399d688e8c48e890309412a702ad2b90a1c48bdb2c031f95",
+                  "mask": "81c367b37353de5045c2cefeb7d240cb9a0e37c428525cf8434c0345b73d44a7",
+                  "points_xy": "598c42f41b22d73145289370986a830f18e26532c918ffd8b55c45e405b3649b",
+                  "intensities": "2ecfac46345128d9fedfcba164b51cffa5c1122d0425b115c9aafa7044418656"
+                }
+              }
+            ]
+          }
+        },
+        "replay": [
+          {
+            "sample": "01_圆柱",
+            "sha256": "8b4f19d08e03c3ce29330d21e2ce784cb1eeab316cbe6cf911ed0b3988b7f350",
+            "median_s": 1.862074,
+            "timing": [
+              {
+                "seconds": 1.862074,
+                "stages": {
+                  "profiles": 0.391131,
+                  "echo": 0.338685,
+                  "outliers": 0.467577,
+                  "grid": 0.208551,
+                  "slice": 0.178059,
+                  "mesh": 0.24528,
+                  "export": 0.03074
+                }
+              }
+            ],
+            "volume_cm3": 326.87875193643606,
+            "points": 1252800,
+            "warnings": [],
+            "triad_mm3": [
+              326878.75193643605,
+              326901.53367222263,
+              326818.615826475
+            ]
+          },
+          {
+            "sample": "02_偏心盲孔与方槽",
+            "sha256": "f2480b77d507da1df6580670393a74e3c00e988e4dc435dae26f0a8acc1aae9f",
+            "median_s": 2.0970442,
+            "timing": [
+              {
+                "seconds": 2.0970442,
+                "stages": {
+                  "profiles": 0.439406,
+                  "echo": 0.416274,
+                  "outliers": 0.495517,
+                  "grid": 0.213472,
+                  "slice": 0.154029,
+                  "mesh": 0.329655,
+                  "export": 0.044002
+                }
+              }
+            ],
+            "volume_cm3": 446.267726979546,
+            "points": 1298821,
+            "warnings": [],
+            "triad_mm3": [
+              446267.726979546,
+              446330.6514508952,
+              446297.10811771196
+            ]
+          },
+          {
+            "sample": "03_自由曲面",
+            "sha256": "f28d91b6adfabbbf6398227430121ff95dc74d650a6eb45375c6813fad016da1",
+            "median_s": 2.0976984,
+            "timing": [
+              {
+                "seconds": 2.0976984,
+                "stages": {
+                  "profiles": 0.408372,
+                  "echo": 0.465007,
+                  "outliers": 0.484155,
+                  "grid": 0.261485,
+                  "slice": 0.138957,
+                  "mesh": 0.305269,
+                  "export": 0.031223
+                }
+              }
+            ],
+            "volume_cm3": 320.43126760287544,
+            "points": 1256446,
+            "warnings": [],
+            "triad_mm3": [
+              320431.2676028754,
+              320457.0730551405,
+              320409.9253553645
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "ssse3",
+        "threads": 28,
+        "sensor": {
+          "1000": {
+            "median_ms": 8.883,
+            "times_ms": [
+              7.771,
+              7.8784,
+              7.523499999999999,
+              8.883,
+              8.3233,
+              8.155999999999999,
+              12.0015,
+              9.7212,
+              10.178099999999999,
+              10.4925,
+              10.2887
+            ],
+            "checks": [
+              {
+                "points": 142,
+                "threshold": 20.0,
+                "digests": {
+                  "diff_map": "b14268a68d681ed52e652ca6d20245a726f11f0f82a9083cbabbebd5fa8d5373",
+                  "mask": "4ba654d570d4dd1b307fdf7973caeb7ded139e5989f34efbaacc807e27547f69",
+                  "points_xy": "27f3359a81a7ed0617129abcacddee7fea08f881dcb09ba9f8e69d620a83a523",
+                  "intensities": "4c353d1f1c535b64caa2b422ed968278216256f13c9abf3eb8a09e2c87cedf58"
+                }
+              }
+            ]
+          },
+          "2000": {
+            "median_ms": 9.239799999999999,
+            "times_ms": [
+              9.203299999999999,
+              8.6616,
+              9.3248,
+              10.9714,
+              9.704699999999999,
+              9.094199999999999,
+              8.175799999999999,
+              9.239799999999999,
+              9.210899999999999,
+              9.519499999999999,
+              10.3101
+            ],
+            "checks": [
+              {
+                "points": 1003,
+                "threshold": 24.0,
+                "digests": {
+                  "diff_map": "154ff07e407c57f92c56298cdbf76209d5ac7d324b2d75ef969334c735e7e929",
+                  "mask": "94217c0903202c7904a82948e6dde5e93805c1f61122291014bf1ad34f83b974",
+                  "points_xy": "4cadce887892847fa76a6996ee9206f95794b110dfaea8069ad1a96d2d48330d",
+                  "intensities": "c8260c6b4066c3be5378b9edf7462635be7a846e7d6b5d8894da89ae4a5d1eee"
+                }
+              }
+            ]
+          },
+          "5000": {
+            "median_ms": 10.6967,
+            "times_ms": [
+              9.264899999999999,
+              11.3544,
+              11.4435,
+              9.9477,
+              7.965999999999999,
+              13.7127,
+              11.483699999999999,
+              9.104199999999999,
+              10.6967,
+              9.2265,
+              15.226899999999999
+            ],
+            "checks": [
+              {
+                "points": 1024,
+                "threshold": 54.400000000000006,
+                "digests": {
+                  "diff_map": "1eac5df982e38692776e360ed442c64957a70e2224f61b8e0da7cbc466a9ce8f",
+                  "mask": "b2b9048aa09b3c03ae7693ead9b5ae98413e04f789a764ac5ee503f1823dae22",
+                  "points_xy": "624de32068efb31f40c79e594c1025887606ea2eb4faa08ed80983be8bdd47b2",
+                  "intensities": "1f7a841a80a2ffdf9b268fbd7b43fdb054831f21453ad7d876d739298255446e"
+                }
+              }
+            ]
+          },
+          "10000": {
+            "median_ms": 8.9718,
+            "times_ms": [
+              10.9949,
+              10.0268,
+              9.483699999999999,
+              8.696399999999999,
+              8.9087,
+              9.548499999999999,
+              9.557,
+              8.9718,
+              8.3081,
+              8.2978,
+              8.1878
+            ],
+            "checks": [
+              {
+                "points": 998,
+                "threshold": 60.800000000000004,
+                "digests": {
+                  "diff_map": "6223a3aeccbc70d835a8b657ef2d12fc4c4f6127326caa170a6a7b983c4a96e6",
+                  "mask": "f7821c22b8dba0168795b7a202315113d089247d004ba2fdc0f28976cfbd9651",
+                  "points_xy": "b217404984e4beb8818d9a38d3a8cd2f85ecf3a837bd229fface53257d5292ca",
+                  "intensities": "c6ca8f3f4a93facff3989641c351f3eb6dd170478509b5fdb082064af76f8a08"
+                }
+              }
+            ]
+          },
+          "20000": {
+            "median_ms": 9.405899999999999,
+            "times_ms": [
+              8.2026,
+              8.1732,
+              8.3193,
+              8.3283,
+              9.463899999999999,
+              9.2435,
+              9.4636,
+              9.647599999999999,
+              9.405899999999999,
+              9.708499999999999,
+              9.4109
+            ],
+            "checks": [
+              {
+                "points": 1514,
+                "threshold": 48.0,
+                "digests": {
+                  "diff_map": "d864344f18fa0120a99b8349617525aa9404bb38a9ca3270e5ca4e85afaab482",
+                  "mask": "5a4be6efa573d9bcf9ea416235f19488016f2da3e0ab548abf3aa40a956715f3",
+                  "points_xy": "dacbcd44587b0254fa07d18fdc221ac3a2ba4db48f8865519a401c8d458bb6bf",
+                  "intensities": "2e7612556944cde2e3feae588201d2618027c6565a5296d255c3f1c7bcc43875"
+                }
+              }
+            ]
+          },
+          "A_cylinder": {
+            "median_ms": 14.428799999999999,
+            "times_ms": [
+              17.276699999999998,
+              14.1938,
+              14.7716,
+              15.9369,
+              14.428799999999999,
+              15.406099999999999,
+              14.8155,
+              13.457799999999999,
+              12.739099999999999,
+              13.1524,
+              12.0461
+            ],
+            "checks": [
+              {
+                "points": 926,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b7faa6e0fe061f29b08e4a83223245d7d3225548a43fc631ef54ae4ff91b0286",
+                  "mask": "c8dac150265c3095d6ad1e15661bec64147df52d0d444fd59ea9948499f2a060",
+                  "points_xy": "4c82552f176c0f5d82fc0ea6c42fa1a11ad7afa57f919418b92f209e1dffbb09",
+                  "intensities": "f49253ba328b8594eac952bda4690f52b3c20638091b94c4ca9b2ae60fe757e1"
+                }
+              },
+              {
+                "points": 920,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b4bc5168ca298676225b01618fe1fb903605f21cbf1ffeb1c008fc7370e12f0c",
+                  "mask": "9c0737e0323e51bce1fc1f5413bf863de2d5dea89d59e83593eea0d0c8304bfd",
+                  "points_xy": "0aa31e98c072d7a191beff4487f62d9473b5d414986addb351713ba80fa52438",
+                  "intensities": "8d2440ccf3c59523cdfcd769940b53fe88383e5b5d3c0b4b913121c2ffe0ce08"
+                }
+              }
+            ]
+          },
+          "B_pockets": {
+            "median_ms": 18.3054,
+            "times_ms": [
+              15.011999999999999,
+              16.453,
+              18.5706,
+              18.679199999999998,
+              18.3054,
+              18.9755,
+              18.8371,
+              18.3569,
+              17.4753,
+              15.659699999999999,
+              15.007
+            ],
+            "checks": [
+              {
+                "points": 940,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b6dda4daafe09dd1bf76ef4a63286a50f7964635256852fa7397e4487852d447",
+                  "mask": "6e96f6772b1856d416e803cb62aaa4ce51b904cee8d8a928bd95aa8a59d4aec7",
+                  "points_xy": "fdbac291cc0c3e839a1315481bee60de176ddede4b63741a2ba0fc2c27f909b2",
+                  "intensities": "04506ea954ca6ed974330b19eb16db742d4af612124b60eb232742e84afd2158"
+                }
+              },
+              {
+                "points": 1002,
+                "threshold": 48.800000000000004,
+                "digests": {
+                  "diff_map": "051b6b2bb0ab16b5ad37442e0f831f955108533280665c45f7574a4feb609de4",
+                  "mask": "6e50d70415f02d18afce089e9ccf16c2e2d531228523e86132fb373ba1b13204",
+                  "points_xy": "d2c9940f705954aa72467b5a6b89e1292636dd354b54170fb2a437d32fcb7575",
+                  "intensities": "91a5c21103d5cf20010e756d902d7ce1f0ac1c1f6a393acf6cb14ef2f748d7e1"
+                }
+              }
+            ]
+          },
+          "C_freeform": {
+            "median_ms": 14.7724,
+            "times_ms": [
+              15.0688,
+              14.226999999999999,
+              15.3339,
+              15.600499999999998,
+              15.012699999999999,
+              15.053099999999999,
+              14.4912,
+              14.0404,
+              14.5679,
+              14.286,
+              14.7724
+            ],
+            "checks": [
+              {
+                "points": 953,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "46238f3f32c00d97f786b93ef1bdea2e9709fa01a6bd633539dda6614f8cef03",
+                  "mask": "7dd42e25b02c801cc2067b4d7614203924f3af6b98659a262273c2840eacfe08",
+                  "points_xy": "996603e927d33ba47e9d6dcbb725a6907e705e0d4e44f15d63a7fa228ccc053c",
+                  "intensities": "4bafd1316d14ce2086a10d045bb330f173a8ed844e444ccbeb94f9daee4c835a"
+                }
+              },
+              {
+                "points": 918,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "2379fd86b994a655399d688e8c48e890309412a702ad2b90a1c48bdb2c031f95",
+                  "mask": "81c367b37353de5045c2cefeb7d240cb9a0e37c428525cf8434c0345b73d44a7",
+                  "points_xy": "598c42f41b22d73145289370986a830f18e26532c918ffd8b55c45e405b3649b",
+                  "intensities": "2ecfac46345128d9fedfcba164b51cffa5c1122d0425b115c9aafa7044418656"
+                }
+              }
+            ]
+          }
+        },
+        "replay": [
+          {
+            "sample": "01_圆柱",
+            "sha256": "8b4f19d08e03c3ce29330d21e2ce784cb1eeab316cbe6cf911ed0b3988b7f350",
+            "median_s": 1.9111232,
+            "timing": [
+              {
+                "seconds": 1.9111232,
+                "stages": {
+                  "profiles": 0.3558,
+                  "echo": 0.340348,
+                  "outliers": 0.496375,
+                  "grid": 0.234378,
+                  "slice": 0.163053,
+                  "mesh": 0.28248,
+                  "export": 0.036275
+                }
+              }
+            ],
+            "volume_cm3": 326.87875193643606,
+            "points": 1252800,
+            "warnings": [],
+            "triad_mm3": [
+              326878.75193643605,
+              326901.53367222263,
+              326818.615826475
+            ]
+          },
+          {
+            "sample": "02_偏心盲孔与方槽",
+            "sha256": "f2480b77d507da1df6580670393a74e3c00e988e4dc435dae26f0a8acc1aae9f",
+            "median_s": 2.0288199,
+            "timing": [
+              {
+                "seconds": 2.0288199,
+                "stages": {
+                  "profiles": 0.402936,
+                  "echo": 0.448562,
+                  "outliers": 0.485663,
+                  "grid": 0.21006,
+                  "slice": 0.13583,
+                  "mesh": 0.305841,
+                  "export": 0.036912
+                }
+              }
+            ],
+            "volume_cm3": 446.267726979546,
+            "points": 1298821,
+            "warnings": [],
+            "triad_mm3": [
+              446267.726979546,
+              446330.6514508952,
+              446297.10811771196
+            ]
+          },
+          {
+            "sample": "03_自由曲面",
+            "sha256": "f28d91b6adfabbbf6398227430121ff95dc74d650a6eb45375c6813fad016da1",
+            "median_s": 2.0737686,
+            "timing": [
+              {
+                "seconds": 2.0737686,
+                "stages": {
+                  "profiles": 0.46017,
+                  "echo": 0.47757,
+                  "outliers": 0.490433,
+                  "grid": 0.215809,
+                  "slice": 0.128941,
+                  "mesh": 0.265231,
+                  "export": 0.033039
+                }
+              }
+            ],
+            "volume_cm3": 320.43126760287544,
+            "points": 1256446,
+            "warnings": [],
+            "triad_mm3": [
+              320431.2676028754,
+              320457.0730551405,
+              320409.9253553645
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "ssse3",
+        "threads": 28,
+        "sensor": {
+          "1000": {
+            "median_ms": 6.9104,
+            "times_ms": [
+              6.8104,
+              6.964799999999999,
+              20.0242,
+              7.1616,
+              7.2725,
+              6.9104,
+              6.909,
+              6.6269,
+              6.5579,
+              6.9856,
+              6.5107
+            ],
+            "checks": [
+              {
+                "points": 142,
+                "threshold": 20.0,
+                "digests": {
+                  "diff_map": "b14268a68d681ed52e652ca6d20245a726f11f0f82a9083cbabbebd5fa8d5373",
+                  "mask": "4ba654d570d4dd1b307fdf7973caeb7ded139e5989f34efbaacc807e27547f69",
+                  "points_xy": "27f3359a81a7ed0617129abcacddee7fea08f881dcb09ba9f8e69d620a83a523",
+                  "intensities": "4c353d1f1c535b64caa2b422ed968278216256f13c9abf3eb8a09e2c87cedf58"
+                }
+              }
+            ]
+          },
+          "2000": {
+            "median_ms": 6.9784,
+            "times_ms": [
+              6.6102,
+              6.9784,
+              6.603,
+              6.9502,
+              7.5499,
+              7.517399999999999,
+              6.9653,
+              6.856199999999999,
+              7.932099999999999,
+              7.3175,
+              7.0015
+            ],
+            "checks": [
+              {
+                "points": 1003,
+                "threshold": 24.0,
+                "digests": {
+                  "diff_map": "154ff07e407c57f92c56298cdbf76209d5ac7d324b2d75ef969334c735e7e929",
+                  "mask": "94217c0903202c7904a82948e6dde5e93805c1f61122291014bf1ad34f83b974",
+                  "points_xy": "4cadce887892847fa76a6996ee9206f95794b110dfaea8069ad1a96d2d48330d",
+                  "intensities": "c8260c6b4066c3be5378b9edf7462635be7a846e7d6b5d8894da89ae4a5d1eee"
+                }
+              }
+            ]
+          },
+          "5000": {
+            "median_ms": 6.962899999999999,
+            "times_ms": [
+              7.1826,
+              7.2444,
+              8.0513,
+              7.583399999999999,
+              6.600099999999999,
+              6.5831,
+              6.850899999999999,
+              6.9635,
+              6.6555,
+              6.7981,
+              6.962899999999999
+            ],
+            "checks": [
+              {
+                "points": 1024,
+                "threshold": 54.400000000000006,
+                "digests": {
+                  "diff_map": "1eac5df982e38692776e360ed442c64957a70e2224f61b8e0da7cbc466a9ce8f",
+                  "mask": "b2b9048aa09b3c03ae7693ead9b5ae98413e04f789a764ac5ee503f1823dae22",
+                  "points_xy": "624de32068efb31f40c79e594c1025887606ea2eb4faa08ed80983be8bdd47b2",
+                  "intensities": "1f7a841a80a2ffdf9b268fbd7b43fdb054831f21453ad7d876d739298255446e"
+                }
+              }
+            ]
+          },
+          "10000": {
+            "median_ms": 8.1642,
+            "times_ms": [
+              7.4947,
+              7.4697,
+              7.377599999999999,
+              9.1303,
+              9.7257,
+              8.9831,
+              8.8111,
+              7.9032,
+              8.1642,
+              7.7935,
+              8.3365
+            ],
+            "checks": [
+              {
+                "points": 998,
+                "threshold": 60.800000000000004,
+                "digests": {
+                  "diff_map": "6223a3aeccbc70d835a8b657ef2d12fc4c4f6127326caa170a6a7b983c4a96e6",
+                  "mask": "f7821c22b8dba0168795b7a202315113d089247d004ba2fdc0f28976cfbd9651",
+                  "points_xy": "b217404984e4beb8818d9a38d3a8cd2f85ecf3a837bd229fface53257d5292ca",
+                  "intensities": "c6ca8f3f4a93facff3989641c351f3eb6dd170478509b5fdb082064af76f8a08"
+                }
+              }
+            ]
+          },
+          "20000": {
+            "median_ms": 7.9059,
+            "times_ms": [
+              7.502199999999999,
+              7.443899999999999,
+              7.9556,
+              8.0442,
+              8.3547,
+              7.6944,
+              8.0845,
+              7.608,
+              7.9059,
+              7.3556,
+              7.9234
+            ],
+            "checks": [
+              {
+                "points": 1514,
+                "threshold": 48.0,
+                "digests": {
+                  "diff_map": "d864344f18fa0120a99b8349617525aa9404bb38a9ca3270e5ca4e85afaab482",
+                  "mask": "5a4be6efa573d9bcf9ea416235f19488016f2da3e0ab548abf3aa40a956715f3",
+                  "points_xy": "dacbcd44587b0254fa07d18fdc221ac3a2ba4db48f8865519a401c8d458bb6bf",
+                  "intensities": "2e7612556944cde2e3feae588201d2618027c6565a5296d255c3f1c7bcc43875"
+                }
+              }
+            ]
+          },
+          "A_cylinder": {
+            "median_ms": 13.2265,
+            "times_ms": [
+              14.548,
+              13.958,
+              13.758,
+              12.261,
+              12.4595,
+              14.1885,
+              14.150799999999998,
+              12.837499999999999,
+              12.2716,
+              12.545499999999999,
+              13.2265
+            ],
+            "checks": [
+              {
+                "points": 926,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b7faa6e0fe061f29b08e4a83223245d7d3225548a43fc631ef54ae4ff91b0286",
+                  "mask": "c8dac150265c3095d6ad1e15661bec64147df52d0d444fd59ea9948499f2a060",
+                  "points_xy": "4c82552f176c0f5d82fc0ea6c42fa1a11ad7afa57f919418b92f209e1dffbb09",
+                  "intensities": "f49253ba328b8594eac952bda4690f52b3c20638091b94c4ca9b2ae60fe757e1"
+                }
+              },
+              {
+                "points": 920,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b4bc5168ca298676225b01618fe1fb903605f21cbf1ffeb1c008fc7370e12f0c",
+                  "mask": "9c0737e0323e51bce1fc1f5413bf863de2d5dea89d59e83593eea0d0c8304bfd",
+                  "points_xy": "0aa31e98c072d7a191beff4487f62d9473b5d414986addb351713ba80fa52438",
+                  "intensities": "8d2440ccf3c59523cdfcd769940b53fe88383e5b5d3c0b4b913121c2ffe0ce08"
+                }
+              }
+            ]
+          },
+          "B_pockets": {
+            "median_ms": 13.8797,
+            "times_ms": [
+              16.6666,
+              17.8992,
+              17.4594,
+              16.232499999999998,
+              14.8369,
+              13.500599999999999,
+              13.0207,
+              12.6647,
+              12.5334,
+              12.6546,
+              13.8797
+            ],
+            "checks": [
+              {
+                "points": 940,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "b6dda4daafe09dd1bf76ef4a63286a50f7964635256852fa7397e4487852d447",
+                  "mask": "6e96f6772b1856d416e803cb62aaa4ce51b904cee8d8a928bd95aa8a59d4aec7",
+                  "points_xy": "fdbac291cc0c3e839a1315481bee60de176ddede4b63741a2ba0fc2c27f909b2",
+                  "intensities": "04506ea954ca6ed974330b19eb16db742d4af612124b60eb232742e84afd2158"
+                }
+              },
+              {
+                "points": 1002,
+                "threshold": 48.800000000000004,
+                "digests": {
+                  "diff_map": "051b6b2bb0ab16b5ad37442e0f831f955108533280665c45f7574a4feb609de4",
+                  "mask": "6e50d70415f02d18afce089e9ccf16c2e2d531228523e86132fb373ba1b13204",
+                  "points_xy": "d2c9940f705954aa72467b5a6b89e1292636dd354b54170fb2a437d32fcb7575",
+                  "intensities": "91a5c21103d5cf20010e756d902d7ce1f0ac1c1f6a393acf6cb14ef2f748d7e1"
+                }
+              }
+            ]
+          },
+          "C_freeform": {
+            "median_ms": 12.5323,
+            "times_ms": [
+              25.3565,
+              16.914199999999997,
+              13.5734,
+              12.2257,
+              12.5674,
+              12.4544,
+              23.799,
+              12.5323,
+              12.1861,
+              12.462,
+              12.448599999999999
+            ],
+            "checks": [
+              {
+                "points": 953,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "46238f3f32c00d97f786b93ef1bdea2e9709fa01a6bd633539dda6614f8cef03",
+                  "mask": "7dd42e25b02c801cc2067b4d7614203924f3af6b98659a262273c2840eacfe08",
+                  "points_xy": "996603e927d33ba47e9d6dcbb725a6907e705e0d4e44f15d63a7fa228ccc053c",
+                  "intensities": "4bafd1316d14ce2086a10d045bb330f173a8ed844e444ccbeb94f9daee4c835a"
+                }
+              },
+              {
+                "points": 918,
+                "threshold": 49.6,
+                "digests": {
+                  "diff_map": "2379fd86b994a655399d688e8c48e890309412a702ad2b90a1c48bdb2c031f95",
+                  "mask": "81c367b37353de5045c2cefeb7d240cb9a0e37c428525cf8434c0345b73d44a7",
+                  "points_xy": "598c42f41b22d73145289370986a830f18e26532c918ffd8b55c45e405b3649b",
+                  "intensities": "2ecfac46345128d9fedfcba164b51cffa5c1122d0425b115c9aafa7044418656"
+                }
+              }
+            ]
+          }
+        },
+        "replay": [
+          {
+            "sample": "01_圆柱",
+            "sha256": "8b4f19d08e03c3ce29330d21e2ce784cb1eeab316cbe6cf911ed0b3988b7f350",
+            "median_s": 1.8581219,
+            "timing": [
+              {
+                "seconds": 1.8581219,
+                "stages": {
+                  "profiles": 0.342593,
+                  "echo": 0.346488,
+                  "outliers": 0.468988,
+                  "grid": 0.222255,
+                  "slice": 0.143615,
+                  "mesh": 0.295322,
+                  "export": 0.036675
+                }
+              }
+            ],
+            "volume_cm3": 326.87875193643606,
+            "points": 1252800,
+            "warnings": [],
+            "triad_mm3": [
+              326878.75193643605,
+              326901.53367222263,
+              326818.615826475
+            ]
+          },
+          {
+            "sample": "02_偏心盲孔与方槽",
+            "sha256": "f2480b77d507da1df6580670393a74e3c00e988e4dc435dae26f0a8acc1aae9f",
+            "median_s": 2.0179555,
+            "timing": [
+              {
+                "seconds": 2.0179555,
+                "stages": {
+                  "profiles": 0.38255,
+                  "echo": 0.442265,
+                  "outliers": 0.487468,
+                  "grid": 0.236891,
+                  "slice": 0.140988,
+                  "mesh": 0.291718,
+                  "export": 0.033195
+                }
+              }
+            ],
+            "volume_cm3": 446.267726979546,
+            "points": 1298821,
+            "warnings": [],
+            "triad_mm3": [
+              446267.726979546,
+              446330.6514508952,
+              446297.10811771196
+            ]
+          },
+          {
+            "sample": "03_自由曲面",
+            "sha256": "f28d91b6adfabbbf6398227430121ff95dc74d650a6eb45375c6813fad016da1",
+            "median_s": 1.9473232,
+            "timing": [
+              {
+                "seconds": 1.9473232,
+                "stages": {
+                  "profiles": 0.369781,
+                  "echo": 0.436469,
+                  "outliers": 0.465962,
+                  "grid": 0.229675,
+                  "slice": 0.129601,
+                  "mesh": 0.280071,
+                  "export": 0.03281
+                }
+              }
+            ],
+            "volume_cm3": 320.43126760287544,
+            "points": 1256446,
+            "warnings": [],
+            "triad_mm3": [
+              320431.2676028754,
+              320457.0730551405,
+              320409.9253553645
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

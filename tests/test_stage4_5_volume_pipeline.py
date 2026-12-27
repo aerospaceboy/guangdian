@@ -33,6 +33,11 @@ def benchmark(case):
     end = time.perf_counter()
     volumes = np.array([h, s, m])
     errors = np.abs(volumes / TRUTHS[case] - 1) * 100
+    if case == "B_through":
+        # Base returns inside the eccentric hole are observed, not inferred.
+        for x, y, expected in [(14, -5, 0), (12, -3, 0), (0, 0, 55), (25, -5, 55)]:
+            measured = grid.values[np.abs(grid.y - y).argmin(), np.abs(grid.x - x).argmin()]
+            assert abs(measured - expected) < 0.05
     if case == "B_pockets":
         for x, y in [(16, 6), (-16, -6), (0, 0)]:
             v = grid.values[np.abs(grid.y - y).argmin(), np.abs(grid.x - x).argmin()]

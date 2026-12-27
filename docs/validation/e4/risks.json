@@ -1,0 +1,641 @@
+{
+  "versions": {
+    "E3": {
+      "clean": {
+        "volume_cm3": 326.89886027986313,
+        "points": 1252800,
+        "spread_pct": 0.023307779779832036,
+        "absolute_error_pct": 0.053018278167416,
+        "missing_fraction": 0.0,
+        "warnings": [],
+        "bias_mm": 0.0011290953859983688,
+        "height_sha256": "de745a067b92b891e54906a03d8de2572c07cf6c557d1c100532243fd0e2958b",
+        "preview_sha256": "06908199258bd245a69d3a09af1f298bd5eda37aa764bf89a3565e8edde67e23",
+        "repeatability": null,
+        "review_map": null
+      },
+      "one_beam": {
+        "volume_cm3": 327.01845244304036,
+        "points": 1252800,
+        "spread_pct": 0.025281032007099986,
+        "absolute_error_pct": 0.08962151648417294,
+        "missing_fraction": 0.0,
+        "warnings": [],
+        "bias_mm": 0.0012022043279813488,
+        "height_sha256": "61d7b991b038b6339d28e67d7fb3ef08a1aa1c1c2e41f434d7562d206cdbe4cf",
+        "preview_sha256": "51c6b0f969d7f97866dafe5089b5fa56906563b567921903a670a4fcd59a2b7d",
+        "repeatability": null,
+        "review_map": null
+      },
+      "both_late": {
+        "volume_cm3": 326.945836064321,
+        "points": 1252800,
+        "spread_pct": 0.023321677200876332,
+        "absolute_error_pct": 0.06739602490219987,
+        "missing_fraction": 0.0,
+        "warnings": [],
+        "bias_mm": 0.001124989231286122,
+        "height_sha256": "c1d2c9222443dd166192efc5fdb7e189403cfeaa994ce7ddcfdce4b3dbd8e1bf",
+        "preview_sha256": "ffa3d2c006766dde22e007e23a92c152382c9ac59e957b42f3e36b8219f5c580",
+        "repeatability": null,
+        "review_map": null
+      },
+      "whole_late": {
+        "volume_cm3": 327.502153783399,
+        "points": 1252800,
+        "spread_pct": 0.023136861186266445,
+        "absolute_error_pct": 0.23766663051927317,
+        "missing_fraction": 0.0,
+        "warnings": [],
+        "bias_mm": 0.0010502437688728605,
+        "height_sha256": "edbc0c760232ae0b3447f70fe485e30476c375dc6d77a85d18485c11350902d3",
+        "preview_sha256": "9255cba1f8fcaf99a5452274636f43e8bd8b0ce6e0f675a38e2e924f1ad300ba",
+        "repeatability": null,
+        "review_map": null
+      },
+      "view_dropout": {
+        "volume_cm3": 326.89881863639175,
+        "points": 1243156,
+        "spread_pct": 0.023306327687666734,
+        "absolute_error_pct": 0.053005532466809946,
+        "missing_fraction": 0.0,
+        "warnings": [],
+        "bias_mm": 0.001130827106834431,
+        "height_sha256": "0b5aad5a522e0fb61946440c05702592aa251116dd33ee761ab32e69ec650239",
+        "preview_sha256": "4a3dbe736fc0cb705f5cf12ff8fe0286406291fad8d8bf0f2a47a7d107587b5d",
+        "repeatability": null,
+        "review_map": null
+      },
+      "dark_both": {
+        "volume_cm3": 320.1059402269476,
+        "points": 1233475,
+        "spread_pct": 0.025329820032400988,
+        "absolute_error_pct": 2.026071730389434,
+        "missing_fraction": 0.004107457243460765,
+        "warnings": [
+          "缺测超过测量区域的 0.2%，检查暗部、遮挡及曝光"
+        ],
+        "bias_mm": 0.001131555841830334,
+        "height_sha256": "ec7edf760a1db58835344bfae5314bf666acd3ab3dc354779005481dcc959e92",
+        "preview_sha256": "509beb438b1fac3783d5ae9cfcc9e5a09dff5de515f8ea8edd1b8182fc8103b5",
+        "repeatability": null,
+        "review_map": null
+      },
+      "dense_high": {
+        "volume_cm3": 328.24108449368174,
+        "points": 1268202,
+        "spread_pct": 0.02991134164812917,
+        "absolute_error_pct": 0.4638290827190916,
+        "missing_fraction": 0.0,
+        "warnings": [],
+        "bias_mm": 0.001124989231286122,
+        "height_sha256": "74c870190badce3468e7ba5b264d954b262692e2acc758ba93d86074a34fc00f",
+        "preview_sha256": "1df27a53f6027d893531ca80eb55eed096d1f37d786b7a6549e04c725c9de05d",
+        "repeatability": null,
+        "review_map": null
+      },
+      "dense_low": {
+        "volume_cm3": 325.8495212274691,
+        "points": 1268202,
+        "spread_pct": 0.06337936498157408,
+        "absolute_error_pct": 0.26814998561696113,
+        "missing_fraction": 0.0,
+        "warnings": [],
+        "bias_mm": 0.001124989231286122,
+        "height_sha256": "470fb76c2ff8bc348051d56b2027091df97753663b350fdf3d870ecde5995000",
+        "preview_sha256": "cd7e128f0fc10300b07d5ba556fcf601c4023b91a1012d5c59477f373a7452ec",
+        "repeatability": null,
+        "review_map": null
+      },
+      "repeated_layer": {
+        "volume_cm3": 329.46618920474003,
+        "points": 1284717,
+        "spread_pct": 0.02186721232619966,
+        "absolute_error_pct": 0.8387934492000371,
+        "missing_fraction": 0.0,
+        "warnings": [],
+        "bias_mm": 0.0011249225893408266,
+        "height_sha256": "2a8e7f3ea93bc0dd7607e6c9393931052be24947d961772639bc5cf727399b83",
+        "preview_sha256": "d49e710bf50c8526d43702d3565ac87b9e8f7b933fbc735e31a22dfa8b624b9e",
+        "repeatability": null,
+        "review_map": null
+      }
+    },
+    "E4": {
+      "clean": {
+        "volume_cm3": 326.89886027986313,
+        "points": 1252800,
+        "spread_pct": 0.023307779779832036,
+        "absolute_error_pct": 0.053018278167416,
+        "missing_fraction": 0.0,
+        "warnings": [],
+        "bias_mm": 0.0011290953859983688,
+        "height_sha256": "de745a067b92b891e54906a03d8de2572c07cf6c557d1c100532243fd0e2958b",
+        "preview_sha256": "06908199258bd245a69d3a09af1f298bd5eda37aa764bf89a3565e8edde67e23",
+        "repeatability": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 7704,
+            "discrepant_cells": 0,
+            "median_mm": 0.0011290953859983688,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 7756,
+              "discrepant_cells": 0,
+              "median_mm": 2.5091915776865867e-07,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 7772,
+              "discrepant_cells": 0,
+              "median_mm": -1.3777558581686414e-06,
+              "regions": []
+            }
+          }
+        },
+        "review_map": null
+      },
+      "one_beam": {
+        "volume_cm3": 327.01845244304036,
+        "points": 1252800,
+        "spread_pct": 0.025281032007099986,
+        "absolute_error_pct": 0.08962151648417294,
+        "missing_fraction": 0.0,
+        "warnings": [
+          "双光局部高差 +2.20 mm，复核台面 (12.0, 6.0) mm 附近反光"
+        ],
+        "bias_mm": 0.0012022043279813488,
+        "height_sha256": "61d7b991b038b6339d28e67d7fb3ef08a1aa1c1c2e41f434d7562d206cdbe4cf",
+        "preview_sha256": "51c6b0f969d7f97866dafe5089b5fa56906563b567921903a670a4fcd59a2b7d",
+        "repeatability": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 7659,
+            "discrepant_cells": 153,
+            "median_mm": 0.0012022043279813488,
+            "regions": [
+              {
+                "cells": 153,
+                "area_mm2": 97.92000000000002,
+                "center_xy_mm": [
+                  12.03921568627452,
+                  6.03660130718954
+                ],
+                "median_mm": 2.2009544293374574,
+                "abs_difference_cm3": 0.21552176037922507,
+                "bounds_xy_mm": [
+                  6.4,
+                  0.8,
+                  17.6,
+                  12.0
+                ]
+              }
+            ]
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 7710,
+              "discrepant_cells": 0,
+              "median_mm": 1.4638020740788282e-06,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 7772,
+              "discrepant_cells": 0,
+              "median_mm": -1.3777558581686414e-06,
+              "regions": []
+            }
+          }
+        },
+        "review_map": "复核定位.png"
+      },
+      "both_late": {
+        "volume_cm3": 326.945836064321,
+        "points": 1252800,
+        "spread_pct": 0.023321677200876332,
+        "absolute_error_pct": 0.06739602490219987,
+        "missing_fraction": 0.0,
+        "warnings": [
+          "左光前后半圈局部高差 +0.80 mm，复核 (12.0, 6.0) mm 附近",
+          "右光前后半圈局部高差 +0.80 mm，复核 (12.0, 5.9) mm 附近"
+        ],
+        "bias_mm": 0.001124989231286122,
+        "height_sha256": "c1d2c9222443dd166192efc5fdb7e189403cfeaa994ce7ddcfdce4b3dbd8e1bf",
+        "preview_sha256": "ffa3d2c006766dde22e007e23a92c152382c9ac59e957b42f3e36b8219f5c580",
+        "repeatability": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 7513,
+            "discrepant_cells": 0,
+            "median_mm": 0.001124989231286122,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 7714,
+              "discrepant_cells": 156,
+              "median_mm": 7.284686456806598e-05,
+              "regions": [
+                {
+                  "cells": 156,
+                  "area_mm2": 99.84000000000002,
+                  "center_xy_mm": [
+                    12.035897435897438,
+                    6.0
+                  ],
+                  "median_mm": 0.7985684378691433,
+                  "abs_difference_cm3": 0.07975675539536278,
+                  "bounds_xy_mm": [
+                    6.4,
+                    0.0,
+                    17.6,
+                    12.0
+                  ]
+                }
+              ]
+            },
+            "laser_b": {
+              "stable_cells": 7730,
+              "discrepant_cells": 155,
+              "median_mm": 6.205703962334107e-05,
+              "regions": [
+                {
+                  "cells": 155,
+                  "area_mm2": 99.20000000000002,
+                  "center_xy_mm": [
+                    11.981935483870963,
+                    5.89677419354839
+                  ],
+                  "median_mm": 0.7992314625629563,
+                  "abs_difference_cm3": 0.07928777960658517,
+                  "bounds_xy_mm": [
+                    6.4,
+                    0.0,
+                    17.6,
+                    11.200000000000001
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "review_map": "复核定位.png"
+      },
+      "whole_late": {
+        "volume_cm3": 327.502153783399,
+        "points": 1252800,
+        "spread_pct": 0.023136861186266445,
+        "absolute_error_pct": 0.23766663051927317,
+        "missing_fraction": 0.0,
+        "warnings": [
+          "左光前后半圈中位高差 +0.240 mm，复核转台与装夹",
+          "右光前后半圈中位高差 +0.240 mm，复核转台与装夹"
+        ],
+        "bias_mm": 0.0010502437688728605,
+        "height_sha256": "edbc0c760232ae0b3447f70fe485e30476c375dc6d77a85d18485c11350902d3",
+        "preview_sha256": "9255cba1f8fcaf99a5452274636f43e8bd8b0ce6e0f675a38e2e924f1ad300ba",
+        "repeatability": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 7599,
+            "discrepant_cells": 0,
+            "median_mm": 0.0010502437688728605,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 7756,
+              "discrepant_cells": 0,
+              "median_mm": 0.24001281548388248,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 7772,
+              "discrepant_cells": 0,
+              "median_mm": 0.2400480684100267,
+              "regions": []
+            }
+          }
+        },
+        "review_map": null
+      },
+      "view_dropout": {
+        "volume_cm3": 326.89881863639175,
+        "points": 1243156,
+        "spread_pct": 0.023306327687666734,
+        "absolute_error_pct": 0.053005532466809946,
+        "missing_fraction": 0.0,
+        "warnings": [],
+        "bias_mm": 0.001130827106834431,
+        "height_sha256": "0b5aad5a522e0fb61946440c05702592aa251116dd33ee761ab32e69ec650239",
+        "preview_sha256": "4a3dbe736fc0cb705f5cf12ff8fe0286406291fad8d8bf0f2a47a7d107587b5d",
+        "repeatability": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 7515,
+            "discrepant_cells": 0,
+            "median_mm": 0.001130827106834431,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 7598,
+              "discrepant_cells": 0,
+              "median_mm": 2.7022982626888213e-05,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 7772,
+              "discrepant_cells": 0,
+              "median_mm": -1.3777558581686414e-06,
+              "regions": []
+            }
+          }
+        },
+        "review_map": null
+      },
+      "dark_both": {
+        "volume_cm3": 320.1059402269476,
+        "points": 1233475,
+        "spread_pct": 0.025329820032400988,
+        "absolute_error_pct": 2.026071730389434,
+        "missing_fraction": 0.004107457243460765,
+        "warnings": [
+          "缺测超过测量区域的 0.2%，检查暗部、遮挡及曝光"
+        ],
+        "bias_mm": 0.001131555841830334,
+        "height_sha256": "ec7edf760a1db58835344bfae5314bf666acd3ab3dc354779005481dcc959e92",
+        "preview_sha256": "509beb438b1fac3783d5ae9cfcc9e5a09dff5de515f8ea8edd1b8182fc8103b5",
+        "repeatability": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 7546,
+            "discrepant_cells": 0,
+            "median_mm": 0.001131555841830334,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 7598,
+              "discrepant_cells": 0,
+              "median_mm": 2.7022982626888213e-05,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 7613,
+              "discrepant_cells": 0,
+              "median_mm": 1.0885886690963366e-05,
+              "regions": []
+            }
+          }
+        },
+        "review_map": null
+      },
+      "dense_high": {
+        "volume_cm3": 326.89886027986313,
+        "points": 1252800,
+        "spread_pct": 0.023307779779832036,
+        "absolute_error_pct": 0.053018278167416,
+        "missing_fraction": 0.0,
+        "warnings": [
+          "左光疑似多重回波，排除 15406 点，保留待确认 0 点，请复核原图"
+        ],
+        "bias_mm": 0.001124989231286122,
+        "height_sha256": "de745a067b92b891e54906a03d8de2572c07cf6c557d1c100532243fd0e2958b",
+        "preview_sha256": "06908199258bd245a69d3a09af1f298bd5eda37aa764bf89a3565e8edde67e23",
+        "repeatability": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 7067,
+            "discrepant_cells": 0,
+            "median_mm": 0.001124989231286122,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 7119,
+              "discrepant_cells": 0,
+              "median_mm": 7.17110629615313e-05,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 7772,
+              "discrepant_cells": 0,
+              "median_mm": -1.3777558581686414e-06,
+              "regions": []
+            }
+          },
+          "secondary_echo": {
+            "laser_a": {
+              "overlapping_points": 15406,
+              "removed": 15406,
+              "preserved": 0,
+              "affected_profiles": 197,
+              "median_abs_gap_mm": 19.001670838330256,
+              "center_xy_mm": [
+                10.928200140946526,
+                3.1234030273224156
+              ],
+              "bounds_xy_mm": [
+                2.980934459507676,
+                -7.031656095277857,
+                24.990177721315845,
+                14.950100998255527
+              ]
+            }
+          }
+        },
+        "review_map": "复核定位.png"
+      },
+      "dense_low": {
+        "volume_cm3": 326.89886027986313,
+        "points": 1252800,
+        "spread_pct": 0.023307779779832036,
+        "absolute_error_pct": 0.053018278167416,
+        "missing_fraction": 0.0,
+        "warnings": [
+          "左光疑似多重回波，排除 15406 点，保留待确认 0 点，请复核原图"
+        ],
+        "bias_mm": 0.001124989231286122,
+        "height_sha256": "de745a067b92b891e54906a03d8de2572c07cf6c557d1c100532243fd0e2958b",
+        "preview_sha256": "06908199258bd245a69d3a09af1f298bd5eda37aa764bf89a3565e8edde67e23",
+        "repeatability": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 7067,
+            "discrepant_cells": 0,
+            "median_mm": 0.001124989231286122,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 7119,
+              "discrepant_cells": 0,
+              "median_mm": 7.106100461320888e-05,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 7772,
+              "discrepant_cells": 0,
+              "median_mm": -1.3777558581686414e-06,
+              "regions": []
+            }
+          },
+          "secondary_echo": {
+            "laser_a": {
+              "overlapping_points": 15406,
+              "removed": 15406,
+              "preserved": 0,
+              "affected_profiles": 197,
+              "median_abs_gap_mm": 14.998329119575665,
+              "center_xy_mm": [
+                10.929725726036038,
+                3.1241344549102985
+              ],
+              "bounds_xy_mm": [
+                2.98246004459719,
+                -7.030924667689962,
+                24.991703306405363,
+                14.950832425843416
+              ]
+            }
+          }
+        },
+        "review_map": null
+      },
+      "repeated_layer": {
+        "volume_cm3": 329.46618920474003,
+        "points": 1284717,
+        "spread_pct": 0.02186721232619966,
+        "absolute_error_pct": 0.8387934492000371,
+        "missing_fraction": 0.0,
+        "warnings": [
+          "左光疑似多重回波，排除 0 点，保留待确认 31917 点，请复核原图"
+        ],
+        "bias_mm": 0.0011249225893408266,
+        "height_sha256": "2a8e7f3ea93bc0dd7607e6c9393931052be24947d961772639bc5cf727399b83",
+        "preview_sha256": "d49e710bf50c8526d43702d3565ac87b9e8f7b933fbc735e31a22dfa8b624b9e",
+        "repeatability": {
+          "labels": [
+            "laser_a",
+            "laser_b"
+          ],
+          "cell_mm": 0.8,
+          "threshold_mm": 0.5,
+          "min_area_mm2": 12.0,
+          "channels": {
+            "stable_cells": 7064,
+            "discrepant_cells": 0,
+            "median_mm": 0.0011249225893408266,
+            "regions": []
+          },
+          "half_turns": {
+            "laser_a": {
+              "stable_cells": 7116,
+              "discrepant_cells": 0,
+              "median_mm": 7.18810204150534e-05,
+              "regions": []
+            },
+            "laser_b": {
+              "stable_cells": 7772,
+              "discrepant_cells": 0,
+              "median_mm": -1.3777558581686414e-06,
+              "regions": []
+            }
+          },
+          "secondary_echo": {
+            "laser_a": {
+              "overlapping_points": 31917,
+              "removed": 0,
+              "preserved": 31917,
+              "affected_profiles": 393,
+              "median_abs_gap_mm": 19.00114811908456,
+              "center_xy_mm": [
+                11.084144013967187,
+                3.0801877396326796
+              ],
+              "bounds_xy_mm": [
+                2.980934459507676,
+                -7.031656095277857,
+                24.990177721315845,
+                14.960299117589116
+              ]
+            }
+          }
+        },
+        "review_map": "复核定位.png"
+      }
+    }
+  },
+  "synthetic": true,
+  "original_six_outputs_unchanged": true,
+  "settings": {
+    "center": [
+      12,
+      6
+    ],
+    "radius_mm": 6,
+    "one_beam_mm": 2.2,
+    "both_late_mm": 0.8,
+    "whole_late_mm": 0.24,
+    "duplicate_patch_center_mm": [
+      14.0,
+      4.0
+    ],
+    "duplicate_patch_radius_mm": 11.0,
+    "duplicate_high_mm": 19.0,
+    "duplicate_low_mm": -15.0,
+    "duplicate_offset_camera_mm": 0.04,
+    "notes": "Input disturbances applied after triangulation. No hardware."
+  }
+}

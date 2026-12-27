@@ -1,0 +1,506 @@
+{
+  "ok": true,
+  "mode": "contest",
+  "hardware": false,
+  "pixel_backend": "ssse3",
+  "elapsed_s": 290.766,
+  "steps": [
+    {
+      "button": "打开相机",
+      "at_s": 0.063
+    },
+    {
+      "button": "整机自检",
+      "at_s": 0.125
+    },
+    {
+      "button": "静止试拍双光",
+      "at_s": 0.188
+    },
+    {
+      "button": "新建一组",
+      "at_s": 1.391
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 1.563
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 3.063
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 4.625
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 5.813
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 7.0
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 8.141
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 9.328
+    },
+    {
+      "button": "拟合双平面",
+      "at_s": 10.516
+    },
+    {
+      "button": "拍空盘",
+      "at_s": 14.703
+    },
+    {
+      "button": "转一圈标定轴",
+      "at_s": 15.531
+    },
+    {
+      "button": "开始 600 秒计时",
+      "at_s": 58.719
+    },
+    {
+      "button": "测量下一件",
+      "at_s": 59.094
+    },
+    {
+      "button": "测量下一件",
+      "at_s": 130.266
+    },
+    {
+      "button": "测量下一件",
+      "at_s": 203.891
+    }
+  ],
+  "error": null,
+  "cloud_updates": 1103,
+  "peak_preview_points": 90000,
+  "scans": [
+    {
+      "case": "A_cylinder",
+      "truth_cm3": 326.7256359733385,
+      "errors_pct": [
+        0.053018278167416,
+        0.0763384153307678,
+        0.06885157007903153
+      ],
+      "acquisition": {
+        "run_id": "5497f8497ac54677877400cf1ab6f006",
+        "acquisition_algorithm": "E3",
+        "started_at": "2026-12-27T11:14:25",
+        "status": "complete",
+        "serial": "SIM-E2",
+        "controller": "E2",
+        "motor_mv": 12150,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "A_cylinder",
+        "calibration_id": "83e34f4785392b5bdc2e216e5c17efe62df9c690136c7c8615d0be1d6a291787",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "eb6fb23b60c6d70c8a640a44dba03fe01c7a32fd43ebad1305dde8443c8576fc",
+        "manifest_sha256": "ac512ed6b07d66bbe554639704e7891fd08ca6ca0fd6698f9f5df3bc43d17242",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 666720,
+            "median_points": 926.0,
+            "minimum_points": 926,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 662400,
+            "median_points": 920.0,
+            "minimum_points": 920,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 66.5434,
+        "frame_time_s": 41.8564,
+        "write_and_queue_s": 24.1146,
+        "motion_time_s": 0.0347,
+        "analysis_error": null
+      },
+      "points": 1252800,
+      "replay_identical": true,
+      "replay_s": 4.800178
+    },
+    {
+      "case": "B_pockets",
+      "truth_cm3": 445.9914270661779,
+      "errors_pct": [
+        0.04028310481445363,
+        0.05961678022685657,
+        0.03845312454244798
+      ],
+      "acquisition": {
+        "run_id": "f203047259c14c6aa424a42b34eb50dc",
+        "acquisition_algorithm": "E3",
+        "started_at": "2026-12-27T11:15:36",
+        "status": "complete",
+        "serial": "SIM-E2",
+        "controller": "E2",
+        "motor_mv": 12150,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "B_pockets",
+        "calibration_id": "83e34f4785392b5bdc2e216e5c17efe62df9c690136c7c8615d0be1d6a291787",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "f68c5c81be75e6fb220f6866cc237cd1fcacdedb4a428a74103a951d5a976202",
+        "manifest_sha256": "30faef76927cbd1061c6bd09d48e283ba07993a01cd9fe25aa66866f0c6a52b1",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 691637,
+            "median_points": 940.0,
+            "minimum_points": 928,
+            "weakest_angle_deg": 56.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 684755,
+            "median_points": 930.0,
+            "minimum_points": 919,
+            "weakest_angle_deg": 27.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 68.7478,
+        "frame_time_s": 42.8287,
+        "write_and_queue_s": 25.4282,
+        "motion_time_s": 0.0357,
+        "analysis_error": null
+      },
+      "points": 1296573,
+      "replay_identical": true,
+      "replay_s": 5.132829
+    },
+    {
+      "case": "C_freeform",
+      "truth_cm3": 319.48426490681396,
+      "errors_pct": [
+        0.05097889766838559,
+        0.04201797110661154,
+        0.05028685296462054
+      ],
+      "acquisition": {
+        "run_id": "2af74f653dd14f1ebc05eda6299e2ad7",
+        "acquisition_algorithm": "E3",
+        "started_at": "2026-12-27T11:16:50",
+        "status": "complete",
+        "serial": "SIM-E2",
+        "controller": "E2",
+        "motor_mv": 12150,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "C_freeform",
+        "calibration_id": "83e34f4785392b5bdc2e216e5c17efe62df9c690136c7c8615d0be1d6a291787",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "d20896184888f163d8427ec7cc6ba7da061df6ac77e8ed6147f28c4605369cae",
+        "manifest_sha256": "3a62061fc3768134399487f2a8869428ac666657cfa461d7a33c64ec12a43124",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 668947,
+            "median_points": 926.0,
+            "minimum_points": 863,
+            "weakest_angle_deg": 61.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 664587,
+            "median_points": 920.0,
+            "minimum_points": 859,
+            "weakest_angle_deg": 149.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 66.4071,
+        "frame_time_s": 41.9556,
+        "write_and_queue_s": 23.729,
+        "motion_time_s": 0.0366,
+        "analysis_error": null
+      },
+      "points": 1254720,
+      "replay_identical": true,
+      "replay_s": 4.090737
+    }
+  ],
+  "report": {
+    "algorithm": "E3",
+    "replayed": true,
+    "source": "scan.csv",
+    "synthetic": true,
+    "height_mm3": 319647.1344632874,
+    "slices_mm3": 319618.5057129327,
+    "mesh_mm3": 319644.92348935275,
+    "missing_fraction": 0.0,
+    "missing_bound_mm3": 0.0,
+    "spread_pct": 0.008956360707822391,
+    "points": 1254720,
+    "positions": 720,
+    "step_deg": 0.5,
+    "pitch_mm": 0.2,
+    "radius_mm": 90.0,
+    "support_mm": 0.26,
+    "angular_support": true,
+    "base_tolerance_mm": 0.05,
+    "volume_cm3": 319.64713446328744,
+    "peak_height_mm": 74.9892000009236,
+    "missing_bound_cm3": 0.0,
+    "observed_cells": 636160,
+    "warnings": [],
+    "signal_quality": {
+      "laser_a": {
+        "frames": 720,
+        "points": 668947,
+        "median_points": 926.0,
+        "minimum_points": 863,
+        "weakest_angle_deg": 61.0,
+        "saturated_fraction": 0.0,
+        "worst_saturated_fraction": 0.0,
+        "worst_saturated_angle_deg": 0.0,
+        "clipped_frames": 0,
+        "weak_frames": 0
+      },
+      "laser_b": {
+        "frames": 720,
+        "points": 664587,
+        "median_points": 920.0,
+        "minimum_points": 859,
+        "weakest_angle_deg": 149.5,
+        "saturated_fraction": 0.0,
+        "worst_saturated_fraction": 0.0,
+        "worst_saturated_angle_deg": 0.0,
+        "clipped_frames": 0,
+        "weak_frames": 0
+      }
+    },
+    "channel_agreement": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 8660,
+      "paired_tangent_cells": 8575,
+      "observed_body_cells": [
+        9205,
+        9214
+      ],
+      "common_plate_cells": 30615,
+      "supported_body_cells": [
+        8740,
+        8701
+      ],
+      "bias_mm": 0.0045093359926475785,
+      "median_abs_mm": 0.005041649518588542,
+      "p95_abs_mm": 0.019157585118408687,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.00314619037411917,
+        -0.0029199502583838457
+      ]
+    },
+    "assessment": "simulation",
+    "timing_s": {
+      "profiles": 0.851203,
+      "echo": 0.694275,
+      "outliers": 0.683563,
+      "grid": 0.361736,
+      "slice": 0.218214,
+      "mesh": 0.432204,
+      "export": 0.849543
+    },
+    "acquisition": {
+      "run_id": "2af74f653dd14f1ebc05eda6299e2ad7",
+      "acquisition_algorithm": "E3",
+      "started_at": "2026-12-27T11:16:50",
+      "status": "complete",
+      "serial": "SIM-E2",
+      "controller": "E2",
+      "motor_mv": 12150,
+      "step_deg": 0.5,
+      "positions": 720,
+      "completed": 720,
+      "format": "npz",
+      "mode": "measure",
+      "angle_source": "relative_commands",
+      "synthetic": true,
+      "case": "C_freeform",
+      "calibration_id": "83e34f4785392b5bdc2e216e5c17efe62df9c690136c7c8615d0be1d6a291787",
+      "exposure_us": 2000.0,
+      "gain_db": 0.0,
+      "profiles_sha256": "d20896184888f163d8427ec7cc6ba7da061df6ac77e8ed6147f28c4605369cae",
+      "manifest_sha256": "3a62061fc3768134399487f2a8869428ac666657cfa461d7a33c64ec12a43124",
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 668947,
+          "median_points": 926.0,
+          "minimum_points": 863,
+          "weakest_angle_deg": 61.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 664587,
+          "median_points": 920.0,
+          "minimum_points": 859,
+          "weakest_angle_deg": 149.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "elapsed_s": 66.4071,
+      "frame_time_s": 41.9556,
+      "write_and_queue_s": 23.729,
+      "motion_time_s": 0.0366,
+      "analysis_error": null
+    },
+    "display_cm3": 319.64713446328744,
+    "correction": {
+      "applied": false,
+      "reason": "未启用"
+    },
+    "elapsed_s": 4.090737,
+    "pdf_available": true
+  },
+  "competition": {
+    "id": "3f302bc13ae245d18d522c6d0b90c812",
+    "synthetic": true,
+    "elapsed_s": 215.8911430835724,
+    "status": "complete",
+    "limit_s": 600,
+    "remaining_s": 384.1088569164276,
+    "items": [
+      {
+        "number": 1,
+        "start_s": 0.3777647018432617,
+        "retry": false,
+        "finish_s": 71.1458842754364,
+        "duration_s": 70.76811957359314,
+        "raw_cm3": 326.89886027986313,
+        "value_cm3": 326.89886027986313,
+        "slices_cm3": 326.9750531463199,
+        "mesh_cm3": 326.9505917035568,
+        "corrected": false,
+        "spread_pct": 0.023307779779832036,
+        "missing_pct": 0.0,
+        "warnings": [],
+        "run_id": "5497f8497ac54677877400cf1ab6f006",
+        "folder": "20261227_111425_445422_measure/result",
+        "source": "scan.csv"
+      },
+      {
+        "number": 2,
+        "start_s": 71.54735279083252,
+        "retry": false,
+        "finish_s": 144.5731680393219,
+        "duration_s": 73.02581524848938,
+        "raw_cm3": 446.17108626020644,
+        "value_cm3": 446.17108626020644,
+        "slices_cm3": 446.25731279508256,
+        "mesh_cm3": 446.16292470507625,
+        "corrected": false,
+        "spread_pct": 0.021155133739720108,
+        "missing_pct": 0.0,
+        "warnings": [],
+        "run_id": "f203047259c14c6aa424a42b34eb50dc",
+        "folder": "20261227_111536_609514_measure/result",
+        "source": "scan.csv"
+      },
+      {
+        "number": 3,
+        "start_s": 145.17199999999139,
+        "retry": false,
+        "finish_s": 215.8911430835724,
+        "duration_s": 70.719143083581,
+        "raw_cm3": 319.64713446328744,
+        "value_cm3": 319.64713446328744,
+        "slices_cm3": 319.6185057129327,
+        "mesh_cm3": 319.6449234893527,
+        "corrected": false,
+        "spread_pct": 0.008956360707822391,
+        "missing_pct": 0.0,
+        "warnings": [],
+        "run_id": "2af74f653dd14f1ebc05eda6299e2ad7",
+        "folder": "20261227_111650_242180_measure/result",
+        "source": "scan.csv"
+      }
+    ],
+    "pending": null,
+    "attempts": 3,
+    "folder": "20261227_111424_3f302b_演练",
+    "settings": {
+      "algorithm": "E3",
+      "step": 0.5,
+      "serial": "SIM-E2",
+      "port": "虚拟 E2",
+      "exposure": 2000,
+      "format": "npz",
+      "calibration": "83e34f4785392b5bdc2e216e5c17efe62df9c690136c7c8615d0be1d6a291787",
+      "correction": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "export_note": ""
+  }
+}

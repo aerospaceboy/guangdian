@@ -11,6 +11,10 @@ build/
 .venv/
 venv/
 
+# Retired V3.4 base prototype. Keep these local even with git add -A.
+/cad/fixed_optics_v3_4_base_opt/
+/README_V34_BASE.md
+
 # IDE & OS
 .vscode/
 .idea/

@@ -1,0 +1,21 @@
+{
+  "passed": 378,
+  "failed": 0,
+  "skipped": 0,
+  "elapsed_s": 163.75,
+  "e4": 48,
+  "e2_legacy": 13,
+  "serialized_cad": 5,
+  "command": "python -B scripts/verify_offline.py --legacy --evidence build/e4/offline",
+  "not_collected": {
+    "test_camera_sdk_probe.py": "Camera SDK and enumeration",
+    "test_solidworks_parametric.py": "SolidWorks COM"
+  },
+  "libraries": {
+    "Python": "3.10.19",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "OpenCV": "4.13.0"
+  },
+  "physical_measurement_devices": false
+}

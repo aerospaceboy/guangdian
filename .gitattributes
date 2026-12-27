@@ -1,0 +1,34 @@
+# Reproduce the E4 source check on both Windows and Unix checkouts.
+/scripts/*.py                         text eol=lf
+/src/opto3d/**/*.py                   text eol=lf
+/tests/*.py                           text eol=lf
+/native/*.c                           text eol=lf
+/native/*.cu                          text eol=lf
+/requirements*.txt                    text eol=lf
+/config/*.yaml                        text eol=lf
+/config/calib_camera.yaml             text eol=crlf
+/cad/fixed_optics_v3_5_clean/parameters.json text eol=lf
+/*.cmd                                text eol=crlf
+/hardware/opto_switch/pc/*.py          text eol=lf
+/docs/validation/e3/*.pdf             binary
+/docs/validation/e4/*.pdf             binary
+
+# These files in the verified Windows build use CRLF.
+/scripts/run_laser_plane_calib.py     text eol=crlf
+/src/opto3d/desktop/widgets.py        text eol=crlf
+/src/opto3d/desktop/window.py         text eol=crlf
+/src/opto3d/station/scene.py          text eol=crlf
+/docs/E4_QUICKSTART.md                text eol=crlf
+/firmware/bluepill/*.py               text eol=lf
+/firmware/bluepill/README.md          text eol=lf
+/firmware/bluepill/*.c                text eol=lf
+/firmware/bluepill/*.h                text eol=lf
+/firmware/bluepill/controller.h       text eol=crlf
+/firmware/bluepill/main.c             text eol=crlf
+
+# Preserve signed-off controller inputs and upstream notices byte for byte.
+/firmware/bluepill/*.hex              binary
+/firmware/bluepill/sequence.h         -text whitespace=cr-at-eol
+/firmware/bluepill/test_sequence.c    -text whitespace=cr-at-eol
+# Keep vendor license spacing intact. The source manifest checks the raw bytes.
+/firmware/bluepill/notices/*          -text -whitespace

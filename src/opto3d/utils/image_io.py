@@ -45,7 +45,8 @@ def save_lossless_image(
     if not ok:
         raise RuntimeError(f"Failed to encode image as .{ext}")
 
-    path.write_bytes(buffer.tobytes())
+    if path.write_bytes(memoryview(buffer)) != buffer.nbytes:
+        raise OSError(f"Incomplete image write: {path}")
 
     if metadata is not None:
         meta_path = path.with_suffix(".json")

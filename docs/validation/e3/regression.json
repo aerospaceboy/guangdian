@@ -1,0 +1,49 @@
+{
+  "tests": 329,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_s": 132.597,
+  "modules": {
+    "test_config_and_io": 4,
+    "test_controller_capture": 22,
+    "test_desktop_workstation": 3,
+    "test_dual_extraction": 6,
+    "test_e2_bundle": 17,
+    "test_e2_competition": 19,
+    "test_e2_correction": 36,
+    "test_e2_desktop": 8,
+    "test_e2_devices": 20,
+    "test_e2_evidence": 12,
+    "test_e2_firmware": 16,
+    "test_e2_reporting": 2,
+    "test_e2_rotation": 11,
+    "test_e3_calibration": 10,
+    "test_e3_geometry": 27,
+    "test_e3_laser": 43,
+    "test_e3_specimens": 9,
+    "test_laser_extractor": 3,
+    "test_laser_guards": 3,
+    "test_motion_axis_fusion": 5,
+    "test_scan_replay": 19,
+    "test_stage2_calibration_and_triangulation": 2,
+    "test_stage4_5_volume_pipeline": 7,
+    "test_station_alignment": 7,
+    "test_v35_release": 5,
+    "test_capture": 13
+  },
+  "excluded": [
+    "test_camera_sdk_probe.py",
+    "test_solidworks_parametric.py"
+  ],
+  "env": {
+    "python": "3.10.19",
+    "opencv": "4.13.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "platform": "Windows",
+    "arch": "AMD64",
+    "pyqt": "5.15.11",
+    "qt": "5.15.2"
+  }
+}

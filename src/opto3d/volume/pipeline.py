@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 import numpy as np
 from opto3d.reconstruction.fusion import fuse
-from .heightmap import heightmap
+from .heightmap import heightmap, SurfaceIndex
 from .slice_integral import slice_integral
 from .mesh_volume import mesh_volume
 
@@ -27,15 +27,27 @@ def measure(
     limit_mm=120.0,
     bounds=None,
     radius=None,
-    base_tol=0.05
+    base_tol=0.05,
+    step_deg=None,
+    on_grid=None,
+    checkpoint=None,
+    compute=None,
 ):
     opts = dict(radius=radius, support=support, limit_mm=limit_mm, base_tol=base_tol)
-    grid = heightmap(points, pitch=pitch, bounds=bounds, **opts)
-    h = grid.volume_mm3
-    if h <= 0:
-        raise ValueError("No positive volume")
-    s = slice_integral(points, bounds=bounds, **opts)
-    m = mesh_volume(points, pitch=pitch * 0.9, bounds=bounds, **opts)
+    index = SurfaceIndex(points, limit_mm, base_tol, step_deg)
+    with index.acceleration(compute):
+        grid = heightmap(index, pitch=pitch, bounds=bounds, **opts)
+        h = grid.volume_mm3
+        if h <= 0:
+            raise ValueError("No positive volume")
+        if on_grid:
+            on_grid(grid)
+        if checkpoint:
+            checkpoint("slice")
+        s = slice_integral(index, bounds=bounds, **opts)
+        if checkpoint:
+            checkpoint("mesh")
+        m = mesh_volume(index, pitch=pitch * 0.9, bounds=bounds, **opts)
     return Measurement(
         h,
         s,

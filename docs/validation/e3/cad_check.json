@@ -1,0 +1,28 @@
+{
+  "live_CAD": false,
+  "source": "V3.5 saved body metrics and binary STL",
+  "specimens": {
+    "X02_HoleSlotGauge": {
+      "solidworks_mm3": 598793.6436215958,
+      "reference_mm3": 598793.643621596,
+      "triangles": 2082,
+      "stl_mm3": 598714.6703622815,
+      "stl_error_pct": -0.013188727060742256,
+      "downward_area_above_plate_mm2": 0.0
+    },
+    "X03_FreeformTest": {
+      "solidworks_mm3": 395202.93104363524,
+      "reference_mm3": 395202.9310436352,
+      "triangles": 3486,
+      "stl_mm3": 395144.4110258327,
+      "stl_error_pct": -0.014807586990306376,
+      "downward_area_above_plate_mm2": 154.071563449643,
+      "skirt_area_mm2": 28.326431514249634,
+      "covered_recess_mm2": 125.86704945595999,
+      "hidden_mm3": 1573.4650259326727,
+      "mesh_hidden_mm3": 1572.5112657118934,
+      "envelope_mm3": 396776.3960695679,
+      "envelope_bias_pct": 0.398141031438591
+    }
+  }
+}

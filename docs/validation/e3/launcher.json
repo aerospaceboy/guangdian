@@ -1,0 +1,9 @@
+{
+  "check": "user-facing cmd",
+  "launcher": "一键离线验收.cmd",
+  "commands_inspected": 5,
+  "exit_code": 0,
+  "offline": "offline",
+  "elapsed_s": 17.937,
+  "hardware": false
+}

@@ -1,0 +1,242 @@
+{
+  "previous": "../e3/scan_matrix.json",
+  "current": "scan_matrix.json",
+  "fields": [
+    "height_mm3",
+    "slices_mm3",
+    "mesh_mm3",
+    "points",
+    "channel_agreement",
+    "signal_quality",
+    "missing_fraction",
+    "warnings"
+  ],
+  "comparisons": {
+    "offset": {
+      "unequal_fields": [],
+      "original_volume_cm3": 326.3034854769769,
+      "new_volume_cm3": 326.3034854769769,
+      "previous_plane_rms": {
+        "laser_a": 0.03795724771720571,
+        "laser_b": 0.03789933165934164
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03795724771720571,
+        "laser_b": 0.03789933165934164
+      }
+    },
+    "free": {
+      "unequal_fields": [],
+      "original_volume_cm3": 319.7195590301294,
+      "new_volume_cm3": 319.7195590301294,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "through": {
+      "unequal_fields": [],
+      "original_volume_cm3": 323.4905292113488,
+      "new_volume_cm3": 323.4905292113488,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "gauge": {
+      "unequal_fields": [],
+      "original_volume_cm3": 599.2166192623066,
+      "new_volume_cm3": 599.2166192623066,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "overhang": {
+      "unequal_fields": [],
+      "original_volume_cm3": 391.7071791087274,
+      "new_volume_cm3": 391.7071791087274,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "cube": {
+      "unequal_fields": [],
+      "original_volume_cm3": 512.1777622079362,
+      "new_volume_cm3": 512.1777622079362,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "disc": {
+      "unequal_fields": [],
+      "original_volume_cm3": 326.7711815094713,
+      "new_volume_cm3": 326.7711815094713,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "cone": {
+      "unequal_fields": [],
+      "original_volume_cm3": 190.8741767426307,
+      "new_volume_cm3": 190.8741767426307,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "pockets": {
+      "unequal_fields": [],
+      "original_volume_cm3": 446.16141673554114,
+      "new_volume_cm3": 446.16141673554114,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "noise": {
+      "unequal_fields": [],
+      "original_volume_cm3": 319.7109303110684,
+      "new_volume_cm3": 319.7109303110684,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "glare": {
+      "unequal_fields": [
+        "height_mm3",
+        "slices_mm3",
+        "mesh_mm3",
+        "channel_agreement"
+      ],
+      "original_volume_cm3": 446.2201322262706,
+      "new_volume_cm3": 446.21560287882517,
+      "previous_plane_rms": {
+        "laser_a": 0.03795724771720571,
+        "laser_b": 0.03789933165934164
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "shadow": {
+      "unequal_fields": [],
+      "original_volume_cm3": 316.49952102739513,
+      "new_volume_cm3": 316.49952102739513,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "csv": {
+      "unequal_fields": [],
+      "original_volume_cm3": 446.16141673554114,
+      "new_volume_cm3": 446.16141673554114,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "preview": {
+      "unequal_fields": [],
+      "original_volume_cm3": 190.87747327807134,
+      "new_volume_cm3": 190.87747327807134,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "dense": {
+      "unequal_fields": [],
+      "original_volume_cm3": 445.9540752001899,
+      "new_volume_cm3": 445.9540752001899,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "dense_free": {
+      "unequal_fields": [],
+      "original_volume_cm3": 319.76352107811414,
+      "new_volume_cm3": 319.76352107811414,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    },
+    "bmp": {
+      "unequal_fields": [],
+      "original_volume_cm3": 323.4905272564079,
+      "new_volume_cm3": 323.4905272564079,
+      "previous_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "new_plane_rms": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      }
+    }
+  }
+}

@@ -59,6 +59,9 @@ class HikCamera:
         self._device_info: CameraDeviceInfo | None = None
         self._convert_buffer: ctypes.Array | None = None
         self._convert_buffer_size = 0
+        self._triggered = False
+        self._trigger_settings: tuple[float, float] | None = None
+        self._last_trigger_frame: int | None = None
 
     @property
     def device_info(self) -> CameraDeviceInfo | None:
@@ -110,6 +113,7 @@ class HikCamera:
                     "MV_CC_OpenDevice failed (ensure camera is not already opened in MVS client)",
                     ret,
                 )
+            self._is_open = True
 
             # Set optimal packet size for GigE cameras; ignored for USB3.
             if raw_dev_info.nTLayerType == self._sdk.MV_GIGE_DEVICE:
@@ -126,7 +130,6 @@ class HikCamera:
             self._cam.MV_CC_SetBayerCvtQuality(self._bayer_cvt_quality)
 
             self._device_info = self._extract_device_info(selected_idx, raw_dev_info)
-            self._is_open = True
             return self._device_info
         except Exception:
             self.close()
@@ -250,7 +253,50 @@ class HikCamera:
             raise MvsSdkError("MV_CC_StartGrabbing failed", ret)
         self._is_grabbing = True
 
+    def start_software_trigger(self) -> None:
+        """Select one FrameStart per software trigger, with fixed gain/exposure."""
+        self._require_open()
+        if self._is_grabbing:
+            raise MvsSdkError("Stop grabbing before changing trigger mode")
+        for node, key in (
+            ("AcquisitionMode","Continuous"),
+            ("TriggerSelector","FrameStart"),
+            ("TriggerSource","Software"),
+            ("TriggerMode","On"),
+        ):
+            ret = self._cam.MV_CC_SetEnumValueByString(node, key)
+            if ret != 0:
+                raise MvsSdkError(f"Setting {node}={key} failed", ret)
+        self._trigger_settings = (self.get_exposure_time().current, self.get_gain().current)
+        self.start_grabbing()
+        ret = self._cam.MV_CC_ClearImageBuffer()
+        if ret != 0:
+            self.stop_grabbing()
+            raise MvsSdkError("Camera buffer clear failed", ret)
+        self._last_trigger_frame = None
+        self._triggered = True
+
+    def trigger_frame(self, timeout_ms: int = 125) -> CapturedFrame:
+        if not self._triggered or not self._is_grabbing:
+            raise MvsSdkError("Software trigger has not been armed")
+        ret = self._cam.MV_CC_SetCommandValue("TriggerSoftware")
+        if ret != 0:
+            raise MvsSdkError("Camera software trigger failed", ret)
+        frame = self.grab_frame(timeout_ms)
+        if frame is None:
+            raise MvsSdkError("相机软件触发未在限时内返回新帧")
+        prev = self._last_trigger_frame
+        if prev is not None and not (
+            frame.frame_num == prev + 1 or
+            (prev in (65535, 4294967295) and frame.frame_num in (0, 1))
+        ):
+            raise MvsSdkError(f"相机帧序异常 · {prev} → {frame.frame_num}")
+        self._last_trigger_frame = frame.frame_num
+        return frame
+
     def stop_grabbing(self) -> None:
+        self._triggered = False
+        self._trigger_settings = None
         if self._cam is not None and self._is_grabbing:
             self._cam.MV_CC_StopGrabbing()
             self._is_grabbing = False
@@ -275,11 +321,19 @@ class HikCamera:
             pixel_type = int(info.enPixelType)
             frame_num = int(info.nFrameNum)
             frame_len = int(info.nFrameLen)
+            if self._triggered and (int(getattr(info,"nLostPacket",0)) or
+                                    width<=0 or height<=0 or frame_len<width*height):
+                raise MvsSdkError(f"相机返回不完整的帧 · {frame_num}")
             bgr = self._decode_to_bgr(st_out.pBufAddr, frame_len, width, height, pixel_type)
             host_ts = time.time()
         finally:
             self._cam.MV_CC_FreeImageBuffer(st_out)
 
+        # Software-triggered acquisitions fix both nodes before the first frame.
+        # Do not make two USB control round trips while a laser is on.
+        exposure, gain = self._trigger_settings or (
+            self.get_exposure_time().current, self.get_gain().current
+        )
         return CapturedFrame(
             image_bgr=bgr,
             width=width,
@@ -287,8 +341,8 @@ class HikCamera:
             frame_num=frame_num,
             pixel_type=pixel_type,
             host_timestamp=host_ts,
-            exposure_time_us=self.get_exposure_time().current,
-            gain_db=self.get_gain().current,
+            exposure_time_us=exposure,
+            gain_db=gain,
         )
 
     def close(self) -> None:

@@ -1,0 +1,67 @@
+{
+  "identical": true,
+  "calibration": {
+    "synthetic": true,
+    "description": "Synthetic images, not physical measurements",
+    "case": "B_pockets",
+    "step": 0.5,
+    "return_radius_mm": 95.0,
+    "axis_center_error_mm": 0.008505666511009771,
+    "radial_rmse_mm": 0.058238018482752826,
+    "plane_rmse_mm": {
+      "laser_a": 0.03795724771720571,
+      "laser_b": 0.03789933165934164
+    },
+    "calibration_s": 4.282979300012812,
+    "detected_positions": 36
+  },
+  "runs": [
+    {
+      "version": "E3",
+      "calibration": "509539d5a3e8d89c4c476119f7dc137b6fdf2afb1fb91da9ee83d450ce89047d",
+      "synthetic": true,
+      "hardware": false,
+      "full_cloud_sha256": "e53f31314fa7fa209fdaafa347832382dac1b46377e84b6f52fc1fe30f475295",
+      "source_sha256": "5976e5b4c656f2d1637207c6d98b8e1275e26edd9d689f42332855bd8fe35f29",
+      "profiles_sha256": "313d4d912b83b096ae310560a04493be3cd8d96aa080aa039e25febcdf8c2d26",
+      "grid_sha256": "a79695c5292fb6319b2d61d54a141f6a098de6d668dd1cd4d09f863abd15404e",
+      "frames": 2160,
+      "volumes_mm3": [
+        446220.1322262706,
+        446239.66836403677,
+        446164.0180297856
+      ],
+      "points": 1296642,
+      "warnings": [
+        "左光条饱和，检查 60.5° 附近曝光和反射"
+      ],
+      "compute": {}
+    },
+    {
+      "version": "E4",
+      "calibration": "509539d5a3e8d89c4c476119f7dc137b6fdf2afb1fb91da9ee83d450ce89047d",
+      "synthetic": true,
+      "hardware": false,
+      "full_cloud_sha256": "e53f31314fa7fa209fdaafa347832382dac1b46377e84b6f52fc1fe30f475295",
+      "source_sha256": "5976e5b4c656f2d1637207c6d98b8e1275e26edd9d689f42332855bd8fe35f29",
+      "profiles_sha256": "313d4d912b83b096ae310560a04493be3cd8d96aa080aa039e25febcdf8c2d26",
+      "grid_sha256": "a79695c5292fb6319b2d61d54a141f6a098de6d668dd1cd4d09f863abd15404e",
+      "frames": 2160,
+      "volumes_mm3": [
+        446220.1322262706,
+        446239.66836403677,
+        446164.0180297856
+      ],
+      "points": 1296642,
+      "warnings": [
+        "左光条饱和，检查 60.5° 附近曝光和反射"
+      ],
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      }
+    }
+  ]
+}

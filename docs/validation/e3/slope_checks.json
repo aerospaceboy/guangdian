@@ -1,0 +1,326 @@
+[
+  {
+    "case": "A_cylinder",
+    "step_deg": 1.0,
+    "shift": 0,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 7675,
+      "paired_tangent_cells": 7492,
+      "common_plate_cells": 21729,
+      "supported_body_cells": [
+        7780,
+        7784
+      ],
+      "bias_mm": 0.0018147168228637156,
+      "median_abs_mm": 0.0020520241855024324,
+      "p95_abs_mm": 0.00537465069480163,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.003076636714624592,
+        -0.0055855909856469925
+      ]
+    }
+  },
+  {
+    "case": "A_cylinder",
+    "step_deg": 1.0,
+    "shift": 1,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 7629,
+      "paired_tangent_cells": 7492,
+      "common_plate_cells": 21416,
+      "supported_body_cells": [
+        7780,
+        7812
+      ],
+      "bias_mm": 0.3624368477132123,
+      "median_abs_mm": 0.3624368477132123,
+      "p95_abs_mm": 0.365607607399636,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.0031219373282960535,
+        -0.511198643815573
+      ]
+    }
+  },
+  {
+    "case": "A_cylinder",
+    "step_deg": 0.5,
+    "shift": 0,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 7698,
+      "paired_tangent_cells": 7476,
+      "common_plate_cells": 31930,
+      "supported_body_cells": [
+        7756,
+        7768
+      ],
+      "bias_mm": 0.001876408275478525,
+      "median_abs_mm": 0.0020448784138693554,
+      "p95_abs_mm": 0.005234834161293375,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.003272512246110767,
+        -0.005902922770178798
+      ]
+    }
+  },
+  {
+    "case": "A_cylinder",
+    "step_deg": 0.5,
+    "shift": 1,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 7651,
+      "paired_tangent_cells": 7476,
+      "common_plate_cells": 31825,
+      "supported_body_cells": [
+        7756,
+        7780
+      ],
+      "bias_mm": 0.3624468205166096,
+      "median_abs_mm": 0.3624468205166096,
+      "p95_abs_mm": 0.36552600001250113,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.0033006166103990487,
+        -0.5108615789727579
+      ]
+    }
+  },
+  {
+    "case": "A_cylinder",
+    "step_deg": 0.25,
+    "shift": 0,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 7705,
+      "paired_tangent_cells": 7468,
+      "common_plate_cells": 32015,
+      "supported_body_cells": [
+        7748,
+        7756
+      ],
+      "bias_mm": 0.0018935161507727116,
+      "median_abs_mm": 0.0020469266866598446,
+      "p95_abs_mm": 0.0051480801328295835,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.0031996106890955314,
+        -0.005910384496802354
+      ]
+    }
+  },
+  {
+    "case": "A_cylinder",
+    "step_deg": 0.25,
+    "shift": 1,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 7648,
+      "paired_tangent_cells": 7468,
+      "common_plate_cells": 31918,
+      "supported_body_cells": [
+        7748,
+        7776
+      ],
+      "bias_mm": 0.36244519917350004,
+      "median_abs_mm": 0.36244519917350004,
+      "p95_abs_mm": 0.3654401810530977,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.0032021806720522643,
+        -0.5107910101680129
+      ]
+    }
+  },
+  {
+    "case": "A_cone",
+    "step_deg": 1.0,
+    "shift": 0,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 9401,
+      "paired_tangent_cells": 9379,
+      "common_plate_cells": 19919,
+      "supported_body_cells": [
+        9425,
+        9520
+      ],
+      "bias_mm": 0.0071731635998801835,
+      "median_abs_mm": 0.0076009358720838804,
+      "p95_abs_mm": 0.019148012579075058,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.0033532402673294042,
+        -0.0060024614158681365
+      ]
+    }
+  },
+  {
+    "case": "A_cone",
+    "step_deg": 1.0,
+    "shift": 1,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 9423,
+      "paired_tangent_cells": 9401,
+      "common_plate_cells": 19597,
+      "supported_body_cells": [
+        9425,
+        9532
+      ],
+      "bias_mm": 0.3751356413137401,
+      "median_abs_mm": 0.3751356413137401,
+      "p95_abs_mm": 0.40241825130328135,
+      "over_half_mm_fraction": 0.0014857264140931763,
+      "plate_medians_mm": [
+        0.003353012308506374,
+        -0.5110064722845186
+      ]
+    }
+  },
+  {
+    "case": "A_cone",
+    "step_deg": 0.5,
+    "shift": 0,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 9431,
+      "paired_tangent_cells": 9431,
+      "common_plate_cells": 30176,
+      "supported_body_cells": [
+        9443,
+        9500
+      ],
+      "bias_mm": 0.007287743363587396,
+      "median_abs_mm": 0.00767750530961564,
+      "p95_abs_mm": 0.01900090667327703,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.0034252122535795137,
+        -0.006269997755573409
+      ]
+    }
+  },
+  {
+    "case": "A_cone",
+    "step_deg": 0.5,
+    "shift": 1,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 9443,
+      "paired_tangent_cells": 9443,
+      "common_plate_cells": 30083,
+      "supported_body_cells": [
+        9443,
+        9540
+      ],
+      "bias_mm": 0.3747810769219555,
+      "median_abs_mm": 0.3747810769219555,
+      "p95_abs_mm": 0.4026057385352463,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.003436304069015372,
+        -0.5107135110440895
+      ]
+    }
+  },
+  {
+    "case": "A_cone",
+    "step_deg": 0.25,
+    "shift": 0,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 9436,
+      "paired_tangent_cells": 9436,
+      "common_plate_cells": 30324,
+      "supported_body_cells": [
+        9436,
+        9484
+      ],
+      "bias_mm": 0.007343196917993566,
+      "median_abs_mm": 0.007691338732624509,
+      "p95_abs_mm": 0.018929453707710042,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.0034720793835636274,
+        -0.006270436666984512
+      ]
+    }
+  },
+  {
+    "case": "A_cone",
+    "step_deg": 0.25,
+    "shift": 1,
+    "stats": {
+      "channels": [
+        "laser_a",
+        "laser_b"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 9436,
+      "paired_tangent_cells": 9436,
+      "common_plate_cells": 30234,
+      "supported_body_cells": [
+        9436,
+        9508
+      ],
+      "bias_mm": 0.37474799248181867,
+      "median_abs_mm": 0.37474799248181867,
+      "p95_abs_mm": 0.4022980900742321,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.0034693349287094367,
+        -0.5106560178602928
+      ]
+    }
+  }
+]

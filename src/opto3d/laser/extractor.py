@@ -11,6 +11,7 @@ from typing import Any
 import cv2
 import numpy as np
 from scipy.ndimage import gaussian_filter
+from . import _native
 
 
 @dataclass
@@ -115,63 +116,146 @@ def compute_laser_differential(
     config: LaserExtractionConfig,
 ) -> np.ndarray:
     """Compute background-suppressed laser response via ON-OFF differential and Gaussian smoothing."""
-    if laser_off_bgr is not None and laser_on_bgr.shape != laser_off_bgr.shape:
-        raise ValueError(
-            f"Image shape mismatch between laser_on {laser_on_bgr.shape} and laser_off {laser_off_bgr.shape}."
-        )
+    return _differences((laser_on_bgr,), laser_off_bgr, config)[0]
 
-    sig_on = _extract_red_signal(
-        laser_on_bgr, config.channel_mode, config.red_dominance_alpha
+
+def _differences(images, dark, config):
+    """Compute independent ON−OFF responses, sharing only the dark signal.
+
+    Short row blocks keep the BGR split and temporary float channels in cache.
+    Smoothing and threshold selection still see the entire sensor frame.
+    """
+    shape = images[0].shape
+    if any(im.shape != shape for im in images) or (
+        dark is not None and dark.shape != shape
+    ):
+        raise ValueError("Image shape mismatch between laser frames and background.")
+    if (
+        len(shape) not in (2, 3)
+        or (len(shape) == 3 and shape[2] != 3)
+        or min(shape) == 0
+    ):
+        raise ValueError("Expected nonempty grayscale or BGR images")
+    maps = [np.empty(shape[:2], np.float32) for _ in images]
+    mode, alpha = config.channel_mode, config.red_dominance_alpha
+    fast = (
+        len(shape) == 3
+        and mode == "red_dominance"
+        and 0 <= alpha <= 1
+        and all(im.dtype == np.uint8 for im in (*images, dark) if im is not None)
     )
-    if laser_off_bgr is not None:
-        sig_off = _extract_red_signal(
-            laser_off_bgr, config.channel_mode, config.red_dominance_alpha
-        )
-        diff = np.subtract(sig_on, sig_off, out=sig_on)
-        np.clip(diff, 0, 255, out=diff)
-    else:
-        diff = sig_on
+    accelerated = fast and _native.differences(images, dark, alpha, maps)
+    if fast and not accelerated:
+        # For 8-bit samples and alpha >= 0 the signal never exceeds 255.
+        def signal(im, dst):
+            b, g, r = cv2.split(im)
+            np.multiply(cv2.max(b, g), np.float32(alpha), out=dst)
+            np.subtract(r, dst, out=dst)
+            np.maximum(dst, 0, out=dst)
 
+        rows = max(1, 65536 // shape[1])
+        bg = np.empty((min(rows, shape[0]), shape[1]), np.float32)
+        for y in range(0, shape[0], rows):
+            sl = slice(y, y + rows)
+            if dark is not None:
+                signal(dark[sl], bg[: len(dark[sl])])
+            for im, out in zip(images, maps):
+                dst = out[sl]
+                signal(im[sl], dst)
+                if dark is not None:
+                    dst -= bg[: len(dst)]
+                    np.maximum(dst, 0, out=dst)
+    elif not accelerated:
+        bg = None if dark is None else _extract_red_signal(dark, mode, alpha)
+        for im, dst in zip(images, maps):
+            dst[:] = _extract_red_signal(im, mode, alpha)
+            if bg is not None:
+                dst -= bg
+                np.clip(dst, 0, 255, out=dst)
     ksize = config.gaussian_ksize
     if ksize >= 3:
         if ksize % 2 == 0:
             ksize += 1
-        diff = cv2.GaussianBlur(diff, (ksize, ksize), config.gaussian_sigma)
+        for dst in maps:
+            cv2.GaussianBlur(dst, (ksize, ksize), config.gaussian_sigma, dst=dst)
+    return maps
 
-    return diff.astype(np.float32, copy=False)
+
+def _otsu_level(diff_map, hist=None):
+    """Use the whole sensor histogram, with the original OpenCV tie break.
+
+    In [0,256) bins of unit width match truncation to uint8. Sums and first
+    moments are exact here. A near tie is intentionally decided by OpenCV.
+    """
+    total = diff_map.size
+    if diff_map.dtype == np.float32 and 65536 <= total <= 2**24:
+        if hist is None:
+            hist = cv2.calcHist([diff_map], [0], None, [256], [0, 256]).ravel().astype(np.float64)
+        if hist.sum() == total:
+            levels = np.flatnonzero(hist)
+            if 1 < len(levels):
+                mass = np.cumsum(hist[levels])
+                first = np.cumsum(levels * hist[levels])
+                lo = mass[:-1]
+                hi = total - lo
+                # OpenCV ignores vanishing probabilities. Do not substitute
+                # our own convention for sparse degeneracies or equal maxima.
+                if min(lo[0], hi[-1]) > total * np.finfo(np.float32).eps:
+                    score = (first[-1] * lo - total * first[:-1]) ** 2 / (lo * hi)
+                    best = int(np.argmax(score))
+                    top = score[best]
+                    score[best] = -1
+                    if score.max() < top * (1 - 1e-9):
+                        return float(levels[best])
+    flags = cv2.THRESH_BINARY | cv2.THRESH_OTSU | getattr(cv2, "THRESH_DRYRUN", 0)
+    return float(cv2.threshold(diff_map.astype(np.uint8), 0, 255, flags)[0])
 
 
 def _build_adaptive_mask(
-    diff_map: np.ndarray, config: LaserExtractionConfig
+    diff_map: np.ndarray, config: LaserExtractionConfig, hist=None
 ) -> tuple[np.ndarray, float]:
     """Build a denoised binary ROI mask of the laser stripe."""
-    max_val = float(np.max(diff_map)) if diff_map.size > 0 else 0.0
+    if hist is None or not np.any(hist[int(np.clip(np.ceil(config.min_abs_threshold),0,256)):]):
+        max_val = float(np.max(diff_map)) if diff_map.size > 0 else 0.0
+    else:
+        max_val = config.min_abs_threshold
     if max_val < config.min_abs_threshold:
         return np.zeros(diff_map.shape, dtype=np.uint8), config.min_abs_threshold
 
     threshold = config.min_abs_threshold
     if config.use_otsu:
-        diff_u8 = diff_map.astype(np.uint8)
-        otsu_val, _ = cv2.threshold(
-            diff_u8, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU
-        )
+        otsu_val = _otsu_level(diff_map, hist)
         threshold = max(config.min_abs_threshold, float(otsu_val) * config.otsu_scale)
 
-    raw_mask = cv2.compare(diff_map, threshold, cv2.CMP_GE)
+    sparse = _native.components(diff_map, threshold, config.min_component_area)
+    if sparse is not None:
+        return sparse, float(threshold)
+    raw_mask = np.greater_equal(diff_map, threshold).view(np.uint8)
+    raw_mask *= 255
 
     # Remove tiny isolated salt-and-pepper blobs
     if config.min_component_area > 1:
+        x0, y0, width, height = cv2.boundingRect(raw_mask)
+        if not width:
+            return raw_mask, float(threshold)
+        roi = raw_mask[y0 : y0 + height, x0 : x0 + width]
         num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(
-            raw_mask, connectivity=8
+            roi, connectivity=8
         )
         if num_labels > 1:
             invalid = (
                 np.flatnonzero(stats[1:, cv2.CC_STAT_AREA] < config.min_component_area)
                 + 1
             )
-            for idx in invalid:
-                x, y, w, h = stats[idx, :4]
-                raw_mask[y : y + h, x : x + w][labels[y : y + h, x : x + w] == idx] = 0
+            if len(invalid) > 128:
+                keep = np.full(num_labels, 255, dtype=np.uint8)
+                keep[0] = 0
+                keep[invalid] = 0
+                roi[:] = keep[labels]
+            else:
+                for idx in invalid:
+                    x, y, w, h = stats[idx, :4]
+                    roi[y : y + h, x : x + w][labels[y : y + h, x : x + w] == idx] = 0
 
     return raw_mask, float(threshold)
 
@@ -269,10 +353,13 @@ def _extract_steger(
     sigma = float(config.steger_sigma)
     if config.scan_axis == "all_ridge":
         img = np.asarray(diff_map, dtype=np.float32)
-        bands = list(_ridge_bands(img, mask, sigma))
-        if not bands:
-            return np.empty((0, 2)), np.empty(0)
-        ys, xs, gx, gy, hxx, hxy, hyy = (np.concatenate(a) for a in zip(*bands))
+        sampled = _native.ridges(img, mask, sigma)
+        if sampled is None:
+            bands = list(_ridge_bands(img, mask, sigma))
+            if not bands:
+                return np.empty((0, 2)), np.empty(0)
+            sampled = tuple(np.concatenate(a) for a in zip(*bands))
+        ys, xs, gx, gy, hxx, hxy, hyy = sampled
     else:
         img = diff_map.astype(np.float64)
         ys, xs = np.nonzero(mask)
@@ -375,8 +462,32 @@ def extract_laser_centerline(
 ) -> LaserExtractionResult:
     """Run Stage 1 laser differential, adaptive masking, and subpixel centerline extraction."""
     cfg = config or LaserExtractionConfig()
+    prepared = _native.prepare((laser_on_bgr,), laser_off_bgr, cfg)
+    if prepared is not None:
+        maps, hist = prepared
+        return _extract_from_difference(maps[0], cfg, hist[0])
     diff_map = compute_laser_differential(laser_on_bgr, laser_off_bgr, cfg)
-    mask, threshold_used = _build_adaptive_mask(diff_map, cfg)
+    return _extract_from_difference(diff_map, cfg)
+
+
+def extract_dual_centerlines(
+    left: np.ndarray,
+    right: np.ndarray,
+    dark: np.ndarray,
+    config: LaserExtractionConfig | None = None,
+) -> tuple[LaserExtractionResult, LaserExtractionResult]:
+    """Process a stationary triplet. Each laser gets its own full-frame Otsu level."""
+    cfg = config or LaserExtractionConfig()
+    prepared = _native.prepare((left,right), dark, cfg)
+    if prepared is not None:
+        (a,b), hist = prepared
+        return _extract_from_difference(a,cfg,hist[0]), _extract_from_difference(b,cfg,hist[1])
+    a, b = _differences((left, right), dark, cfg)
+    return _extract_from_difference(a, cfg), _extract_from_difference(b, cfg)
+
+
+def _extract_from_difference(diff_map, cfg, hist=None):
+    mask, threshold_used = _build_adaptive_mask(diff_map, cfg, hist)
 
     if cfg.method == "steger":
         points, intensities = _extract_steger(diff_map, mask, cfg)

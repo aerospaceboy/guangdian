@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from opto3d.calibration.camera_calib import calibrate_camera_from_detections, save_camera_calibration
+from opto3d.scanning.calibrations import validate_camera
 from opto3d.calibration.target_detector import TargetSpec, detect_calibration_target, draw_target_detection
 from opto3d.utils.config_loader import load_yaml_config, resolve_project_path
 from opto3d.utils.image_io import load_image, save_lossless_image
@@ -67,11 +68,9 @@ def main() -> int:
             save_lossless_image(draw_target_detection(bgr, det, spec), overlay_dir / f"{path.stem}_corners.png")
 
     min_imgs = int(cam_cal_cfg.get("min_images", 12))
-    if len(names) < 3 or img_size is None:
-        logger.error("Insufficient valid target detections (%d). Need at least 3 (recommended >= %d).", len(names), min_imgs)
+    if len(names) < max(3,min_imgs) or img_size is None:
+        logger.error("Insufficient valid target detections (%d < %d). Existing calibration unchanged.", len(names),max(3,min_imgs))
         return 2
-    if len(names) < min_imgs:
-        logger.warning("Only %d valid images found (recommended >= %d for robust distortion estimation).", len(names), min_imgs)
 
     report = calibrate_camera_from_detections(
         image_names=names,
@@ -83,6 +82,11 @@ def main() -> int:
         outlier_threshold_px=float(cam_cal_cfg.get("max_reproj_error_px", 0.25)),
     )
     cal = report.calibration
+    try:
+        validate_camera(cal,float(cam_cal_cfg.get("target_rms_error_px",.20)))
+    except ValueError as e:
+        logger.error("Calibration rejected. Existing calibration unchanged. %s",e)
+        return 2
     saved = save_camera_calibration(cal, output_yaml)
     hfov, vfov = cal.fov_hv_deg
     wd_200 = cal.recommended_working_distance_mm(200.0)

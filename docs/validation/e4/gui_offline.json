@@ -1,0 +1,246 @@
+{
+  "ok": true,
+  "mode": "offline",
+  "hardware": false,
+  "pixel_backend": "ssse3",
+  "verified_pixels": {
+    "base": "ssse3",
+    "strips": true,
+    "sparse_derivatives": true,
+    "components": true
+  },
+  "elapsed_s": 15.359,
+  "steps": [
+    {
+      "button": "裸板通信",
+      "at_s": 0.125
+    },
+    {
+      "button": "电机状态",
+      "at_s": 0.187
+    },
+    {
+      "button": "反向一次",
+      "at_s": 0.25
+    },
+    {
+      "button": "正向一次",
+      "at_s": 0.312
+    },
+    {
+      "button": "检查标靶",
+      "at_s": 0.375
+    },
+    {
+      "button": "模拟测角 · 正反各 2 圈",
+      "at_s": 0.547
+    },
+    {
+      "button": "模拟测角 · 8 步往返 × 2",
+      "at_s": 4.718
+    },
+    {
+      "button": "演练补偿验证",
+      "at_s": 6.75
+    },
+    {
+      "button": "开始 600 秒计时",
+      "at_s": 7.0
+    },
+    {
+      "button": "演练剩余工件",
+      "at_s": 7.25
+    },
+    {
+      "button": "三维点云",
+      "at_s": 15.187
+    }
+  ],
+  "error": null,
+  "cloud_updates": 9,
+  "peak_preview_points": 90000,
+  "report": {
+    "algorithm": "E4",
+    "replayed": false,
+    "source": "C_freeform",
+    "synthetic": true,
+    "height_mm3": 319507.16298593854,
+    "slices_mm3": 319491.96248192,
+    "mesh_mm3": 319489.0121141615,
+    "missing_fraction": 0.0,
+    "missing_bound_mm3": 0.0,
+    "spread_pct": 0.005680896668295576,
+    "points": 864000,
+    "positions": 720,
+    "step_deg": 0.5,
+    "pitch_mm": 0.2,
+    "radius_mm": 60.0,
+    "support_mm": 0.26,
+    "angular_support": true,
+    "base_tolerance_mm": 0.05,
+    "volume_cm3": 319.5071629859385,
+    "peak_height_mm": 75.00374800095348,
+    "missing_bound_cm3": 0.0,
+    "observed_cells": 282792,
+    "warnings": [],
+    "signal_quality": {},
+    "channel_agreement": {
+      "channels": [
+        "A",
+        "B"
+      ],
+      "cell_mm": 0.8,
+      "common_body_cells": 8792,
+      "paired_tangent_cells": 8599,
+      "observed_body_cells": [
+        9233,
+        9224
+      ],
+      "common_plate_cells": 8559,
+      "supported_body_cells": [
+        8806,
+        8804
+      ],
+      "bias_mm": -0.00014383086542935075,
+      "median_abs_mm": 0.0010160142330875033,
+      "p95_abs_mm": 0.0035190685022257638,
+      "over_half_mm_fraction": 0.0,
+      "plate_medians_mm": [
+        0.0005329741987742372,
+        0.0003312458440670322
+      ]
+    },
+    "repeatability": {
+      "labels": [
+        "A",
+        "B"
+      ],
+      "cell_mm": 0.8,
+      "threshold_mm": 0.5,
+      "min_area_mm2": 12.0,
+      "channels": {
+        "stable_cells": 8792,
+        "discrepant_cells": 0,
+        "median_mm": -0.00014383086542935075,
+        "regions": []
+      },
+      "half_turns": {
+        "A": {
+          "stable_cells": 8665,
+          "discrepant_cells": 0,
+          "median_mm": -0.0007861526835119992,
+          "regions": []
+        },
+        "B": {
+          "stable_cells": 8661,
+          "discrepant_cells": 0,
+          "median_mm": 0.001289996197015992,
+          "regions": []
+        }
+      }
+    },
+    "assessment": "simulation",
+    "timing_s": {
+      "profiles": 0.804764,
+      "echo": 0.015678,
+      "outliers": 0.10832,
+      "grid": 0.057194,
+      "slice": 0.137946,
+      "mesh": 0.227118,
+      "export": 0.45325
+    },
+    "compute": {
+      "echo": "cuda",
+      "neighbors": "cuda",
+      "surface": "cuda",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    "display_cm3": 319.5071629859385,
+    "correction": {
+      "applied": false,
+      "reason": "未启用"
+    },
+    "truth_mm3": 319484.264906814,
+    "errors_pct": [
+      0.007167200904634186,
+      0.0024093753438148013,
+      0.0014858970750708522
+    ],
+    "elapsed_s": 1.80427,
+    "pdf_available": true
+  },
+  "competition": {
+    "id": "f62f69fc84e9488995ecfc3108c8c15c",
+    "synthetic": true,
+    "elapsed_s": 7.744976043701172,
+    "status": "complete",
+    "limit_s": 600,
+    "remaining_s": 592.2550239562988,
+    "items": [
+      {
+        "number": 1,
+        "start_s": 0.23935770988464355,
+        "retry": false,
+        "finish_s": 2.7303225994110107,
+        "duration_s": 2.490964889526367,
+        "raw_cm3": 326.7517244401819,
+        "value_cm3": 326.7517244401819,
+        "slices_cm3": 326.7336817832427,
+        "mesh_cm3": 326.7394477372542,
+        "corrected": false,
+        "spread_pct": 0.005521824550458874,
+        "missing_pct": 0.0,
+        "warnings": [],
+        "run_id": null,
+        "folder": "$WORK\\比赛记录\\20261227_130656_f62f69_演练\\20261227_130656_503118_模拟1",
+        "source": "A_cylinder"
+      },
+      {
+        "number": 2,
+        "start_s": 3.0303919315338135,
+        "retry": false,
+        "finish_s": 5.277571201324463,
+        "duration_s": 2.2471792697906494,
+        "raw_cm3": 445.9717947519529,
+        "value_cm3": 445.9717947519529,
+        "slices_cm3": 445.96159301899695,
+        "mesh_cm3": 446.0274474407191,
+        "corrected": false,
+        "spread_pct": 0.014766499248847894,
+        "missing_pct": 0.0102548869840731,
+        "warnings": [],
+        "run_id": null,
+        "folder": "$WORK\\比赛记录\\20261227_130656_f62f69_演练\\20261227_130659_238899_模拟2",
+        "source": "B_pockets"
+      },
+      {
+        "number": 3,
+        "start_s": 5.610000000015134,
+        "retry": false,
+        "finish_s": 7.744976043701172,
+        "duration_s": 2.134976043686038,
+        "raw_cm3": 319.5071629859385,
+        "value_cm3": 319.5071629859385,
+        "slices_cm3": 319.49196248192004,
+        "mesh_cm3": 319.4890121141615,
+        "corrected": false,
+        "spread_pct": 0.005680896668295576,
+        "missing_pct": 0.0,
+        "warnings": [],
+        "run_id": null,
+        "folder": "$WORK\\比赛记录\\20261227_130656_f62f69_演练\\20261227_130701_849303_模拟3",
+        "source": "C_freeform"
+      }
+    ],
+    "pending": null,
+    "attempts": 3,
+    "folder": "$WORK\\比赛记录\\20261227_130656_f62f69_演练",
+    "settings": {
+      "step": 0.5,
+      "simulation": true,
+      "algorithm": "E4"
+    },
+    "export_folder": "$WORK\\比赛记录\\20261227_130656_f62f69_演练",
+    "export_note": ""
+  }
+}

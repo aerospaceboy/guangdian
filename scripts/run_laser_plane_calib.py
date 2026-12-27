@@ -24,9 +24,7 @@ from opto3d.utils.logging_setup import setup_logging
 
 def _discover_pairs(pairs_dir: Path) -> list[tuple[str, Path, Path]]:
     pairs: list[tuple[str, Path, Path]] = []
-    for off_path in sorted(pairs_dir.glob("*_off.png")) + sorted(
-        pairs_dir.glob("*_off.bmp")
-    ):
+    for off_path in sorted(pairs_dir.glob("*_off.png")) + sorted(pairs_dir.glob("*_off.bmp")):
         stem_base = off_path.stem[:-4]  # strip "_off"
         on_png = off_path.with_name(f"{stem_base}_on.png")
         on_bmp = off_path.with_name(f"{stem_base}_on.bmp")
@@ -42,9 +40,7 @@ def main() -> int:
     )
     parser.add_argument("--calib-config", default="config/calib_stage2.yaml")
     parser.add_argument("--laser-config", default="config/laser_stage1.yaml")
-    parser.add_argument(
-        "--camera-calib", default=None, help="Path to calib_camera.yaml."
-    )
+    parser.add_argument("--camera-calib", default=None, help="Path to calib_camera.yaml.")
     parser.add_argument(
         "--laser-id", default=None, help="Laser identifier, e.g. laser_a or laser_b."
     )
@@ -86,9 +82,7 @@ def main() -> int:
                 cam_calib=cam_calib,
                 laser_cfg=laser_cfg,
                 board_inner_margin_px=float(lp_cfg.get("board_inner_margin_px", 8.0)),
-                max_pnp_reproj_error_px=float(
-                    lp_cfg.get("max_pnp_reproj_error_px", 0.40)
-                ),
+                max_pnp_reproj_error_px=float(lp_cfg.get("max_pnp_reproj_error_px", 0.40)),
             )
             observations.append(obs)
             logger.info(
@@ -124,6 +118,10 @@ def main() -> int:
     print(f"Stage 2 Laser Plane Calibration Result ({laser_id})")
     print("=" * 72)
     print(f"Poses Used        : {plane_cal.pose_count} / {len(pairs)}")
+    if plane_cal.held_out_rmse_mm:
+        print(
+            f"Max held-out RMS  : {max(plane_cal.held_out_rmse_mm.values()):.5f} mm (90% trimmed support)"
+        )
     print(
         f"Points (Inliers)  : {plane_cal.inlier_count} / {plane_cal.total_points} ({100.0 * plane_cal.inlier_count / max(plane_cal.total_points, 1):.1f}%)"
     )
@@ -131,9 +129,7 @@ def main() -> int:
     print(
         f"Orthogonal RMSE   : {plane_cal.rmse_mm:.4f} mm  (target < {lp_cfg.get('target_plane_rmse_mm', 0.10)} mm)"
     )
-    print(
-        f"P95 / Max Inlier  : {plane_cal.p95_mm:.4f} mm / {plane_cal.max_inlier_mm:.4f} mm"
-    )
+    print(f"P95 / Max Inlier  : {plane_cal.p95_mm:.4f} mm / {plane_cal.max_inlier_mm:.4f} mm")
     print(
         f"Per-Pose RMSE(mm) : { {k: round(v, 4) for k, v in plane_cal.per_pose_rmse_mm.items()} }"
     )

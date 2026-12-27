@@ -1,0 +1,211 @@
+{
+  "synthetic": true,
+  "physical_io": false,
+  "description": "Input is a projected cylinder and a second Gaussian stripe in the image, before Steger and triangulation. Both releases then fuse identical XYZ profiles.",
+  "apparent_height_mm": [
+    83.0,
+    49.0
+  ],
+  "relative_intensity": [
+    0.85,
+    0.72
+  ],
+  "patch_xy_mm": [
+    14.3,
+    -6.8
+  ],
+  "patch_radius_mm": 10.3,
+  "step_deg": 0.5,
+  "profiles": {
+    "control": {
+      "points": 1329120,
+      "digest": "d4e3e45ec0423ceca02b4b357f0874cc2dd511bc2a990988cdfc55b39b373af3",
+      "altered_frames": 0
+    },
+    "high": {
+      "points": 1343282,
+      "digest": "430d40f9fb974d9569fb97904f3b26bc4c4044aaa3800980d1f68067a01f5c7d",
+      "altered_frames": 163
+    },
+    "low": {
+      "points": 1342539,
+      "digest": "cb28f6bd4345c80286deeaff8e3d6863759584603cda32ee6f2d3e146fc3546b",
+      "altered_frames": 163
+    },
+    "both_halves": {
+      "points": 1358856,
+      "digest": "388d9c176701cb596cc42164a3c0dc3581ce273dac11509834e2eb300638c024",
+      "altered_frames": 326
+    }
+  },
+  "runs": {
+    "E3": {
+      "control": {
+        "errors_pct": [
+          0.01437180188403886,
+          0.01934453205671982,
+          0.01818672292510648
+        ],
+        "volume_cm3": 326.772592334445,
+        "points": 1252800,
+        "warnings": [],
+        "height_digest": "5efb92c7b60d61222f64ce1c42211034fe11422611bc7df0d1b9d4a8f51f221e",
+        "input_digest": "d4e3e45ec0423ceca02b4b357f0874cc2dd511bc2a990988cdfc55b39b373af3",
+        "echoes": {}
+      },
+      "high": {
+        "errors_pct": [
+          0.3799645566267662,
+          0.37758259842493036,
+          0.37518578380442147
+        ],
+        "volume_cm3": 327.96707758745055,
+        "points": 1266962,
+        "warnings": [],
+        "height_digest": "7bf2df927cb2636fde6550f2e40c3edb5f57b5b5142200c7873d66122b3b2103",
+        "input_digest": "430d40f9fb974d9569fb97904f3b26bc4c4044aaa3800980d1f68067a01f5c7d",
+        "echoes": {}
+      },
+      "low": {
+        "errors_pct": [
+          -0.24923021582079485,
+          -0.2549555440580997,
+          -0.24974625633975567
+        ],
+        "volume_cm3": 325.91133696566027,
+        "points": 1266148,
+        "warnings": [],
+        "height_digest": "6900aa3244c9ae7966f7bc45887b2066dbc6810aa911d7d02fe524e1c57e5b2f",
+        "input_digest": "cb28f6bd4345c80286deeaff8e3d6863759584603cda32ee6f2d3e146fc3546b",
+        "echoes": {}
+      },
+      "both_halves": {
+        "errors_pct": [
+          0.7410901079084597,
+          0.7331091739440021,
+          0.7415863197377748
+        ],
+        "volume_cm3": 329.14696734153796,
+        "points": 1282536,
+        "warnings": [],
+        "height_digest": "def8a65e200f0ff9606bc4b8b9ab23dc553a1c8f187b00ccede8696d5a721962",
+        "input_digest": "388d9c176701cb596cc42164a3c0dc3581ce273dac11509834e2eb300638c024",
+        "echoes": {}
+      }
+    },
+    "E4": {
+      "control": {
+        "errors_pct": [
+          0.01437180188403886,
+          0.01934453205671982,
+          0.01818672292510648
+        ],
+        "volume_cm3": 326.772592334445,
+        "points": 1252800,
+        "warnings": [],
+        "height_digest": "5efb92c7b60d61222f64ce1c42211034fe11422611bc7df0d1b9d4a8f51f221e",
+        "input_digest": "d4e3e45ec0423ceca02b4b357f0874cc2dd511bc2a990988cdfc55b39b373af3",
+        "echoes": {}
+      },
+      "high": {
+        "errors_pct": [
+          0.025167275845094927,
+          0.028844786882165074,
+          0.025503083114131186
+        ],
+        "volume_cm3": 326.8078639154005,
+        "points": 1253114,
+        "warnings": [
+          "左光疑似多重回波，排除 13719 点，保留待确认 0 点，请复核原图"
+        ],
+        "height_digest": "fa13d53b22c4319c0b7e18d43376d426adc4cf099be9267e6237214cf4f30f2e",
+        "input_digest": "430d40f9fb974d9569fb97904f3b26bc4c4044aaa3800980d1f68067a01f5c7d",
+        "echoes": {
+          "laser_a": {
+            "overlapping_points": 13719,
+            "removed": 13719,
+            "preserved": 0,
+            "affected_profiles": 162,
+            "median_abs_gap_mm": 18.000129613799714,
+            "center_xy_mm": [
+              11.79745560883649,
+              -5.430723684440908
+            ],
+            "bounds_xy_mm": [
+              4.005656873466257,
+              -17.013324592882036,
+              24.50124691635424,
+              3.4459186430427335
+            ]
+          }
+        }
+      },
+      "low": {
+        "errors_pct": [
+          0.004382894295429374,
+          0.008116916355516146,
+          0.0067636184452934955
+        ],
+        "volume_cm3": 326.7399560125993,
+        "points": 1253203,
+        "warnings": [
+          "左光疑似多重回波，排除 12838 点，保留待确认 0 点，请复核原图"
+        ],
+        "height_digest": "852029e146775483ec1ee6f5c9964abfd7eb7563dca2012b1b276d63e318e5a8",
+        "input_digest": "cb28f6bd4345c80286deeaff8e3d6863759584603cda32ee6f2d3e146fc3546b",
+        "echoes": {
+          "laser_a": {
+            "overlapping_points": 12838,
+            "removed": 12838,
+            "preserved": 0,
+            "affected_profiles": 162,
+            "median_abs_gap_mm": 15.996240252622567,
+            "center_xy_mm": [
+              11.786820714523579,
+              -5.456149021301856
+            ],
+            "bounds_xy_mm": [
+              4.035668485948976,
+              -16.973500606017023,
+              24.486157882212147,
+              3.4726162397390317
+            ]
+          }
+        }
+      },
+      "both_halves": {
+        "errors_pct": [
+          0.7410901079084597,
+          0.7331091739440021,
+          0.7415863197377748
+        ],
+        "volume_cm3": 329.14696734153796,
+        "points": 1282536,
+        "warnings": [
+          "左光疑似多重回波，排除 0 点，保留待确认 29204 点，请复核原图"
+        ],
+        "height_digest": "def8a65e200f0ff9606bc4b8b9ab23dc553a1c8f187b00ccede8696d5a721962",
+        "input_digest": "388d9c176701cb596cc42164a3c0dc3581ce273dac11509834e2eb300638c024",
+        "echoes": {
+          "laser_a": {
+            "overlapping_points": 29204,
+            "removed": 0,
+            "preserved": 29204,
+            "affected_profiles": 324,
+            "median_abs_gap_mm": 17.999321387684247,
+            "center_xy_mm": [
+              11.978229643490659,
+              -5.512272879904749
+            ],
+            "bounds_xy_mm": [
+              4.005656873466257,
+              -17.0160042344896,
+              24.542373729561856,
+              3.4966862071011953
+            ]
+          }
+        }
+      }
+    }
+  }
+}

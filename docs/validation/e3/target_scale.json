@@ -1,0 +1,25 @@
+{
+  "renderer": "pdftoppm",
+  "dpi": 254,
+  "page_px": [
+    2101,
+    2971
+  ],
+  "nominal_ruler_mm": 100.0,
+  "ruler_center_spacing_mm": 100.0,
+  "marker_ids": [
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "nominal_tag_side_mm": 30,
+  "detected_sides_mm": [
+    29.9,
+    30.0
+  ],
+  "max_corner_coordinate_error_mm": 0.1,
+  "sha256": "a9330253933454ea56ea57ceddb371ac869521ad97a4670d8487ea998d9ac300",
+  "printed": false
+}

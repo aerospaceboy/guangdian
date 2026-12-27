@@ -1,8 +1,25 @@
-"""Independent polar sampling of raw returns and horizontal section integration."""
+"""Layer-cake integration on independently stratified annular sectors."""
 
+from math import gcd
 import numpy as np
-from scipy.spatial import cKDTree
-from .heightmap import surface_samples
+from .heightmap import SurfaceIndex
+
+
+def _radial_samples(extent, radial_step, n_angles):
+    """One area-uniform sample per sector. Exact area even in the last partial ring.
+
+    A shared midpoint radius in all azimuths aliases a circular edge into an
+    all-or-nothing annulus. The coprime stride visits every subinterval once
+    per ring. No random state and no assumption about the shape of a section.
+    """
+    lo = np.arange(0.0, extent, radial_step)
+    hi = np.minimum(lo + radial_step, extent)
+    area = hi**2 - lo**2
+    stride = max(1, round(n_angles * ((5.0**0.5 - 1) / 2)))
+    while gcd(stride, n_angles) != 1:
+        stride += 1
+    rank = (np.arange(n_angles, dtype=np.int64) * stride) % n_angles
+    return lo**2, area, (rank + 0.5) / n_angles
 
 
 def slice_integral(
@@ -15,38 +32,56 @@ def slice_integral(
     limit_mm=120.0,
     radius=None,
     bounds=None,
-    base_tol=0.05
+    base_tol=0.05,
 ):
-    """Midpoint layer cake rule with annular-sector area weights (mm^3)."""
-    p = surface_samples(points, limit_mm, base_tol)
-    if not 0 < angular_step <= 360 or min(radial_step, dz, support) <= 0:
+    """Integrate horizontal cross sections, using linear fractions for the top layer."""
+    surface = SurfaceIndex.prepare(points, limit_mm, base_tol)
+    if (
+        not np.isfinite([angular_step, radial_step, dz, support]).all()
+        or not 0 < angular_step <= 360
+        or min(radial_step, dz, support) <= 0
+    ):
         raise ValueError("Invalid section resolution")
-    rmax = np.linalg.norm(p[:, :2], axis=1).max()
-    extent = rmax + support if radius is None else min(rmax + support, radius)
-    r = np.arange(radial_step * 0.5, extent, radial_step)
-    angles = np.linspace(0, 2 * np.pi, round(360 / angular_step), endpoint=False)
-    directions = np.stack([np.cos(angles), np.sin(angles)], axis=1)
-    tree = cKDTree(p[:, :2])
+    if radius is not None and not (0 < radius < np.inf):
+        raise ValueError("Invalid section radius")
+    if bounds is not None:
+        left, right, bottom, top = bounds
+        if not np.isfinite(bounds).all() or not (left < right and bottom < top):
+            raise ValueError("Invalid slice bounds")
+    extent = np.sqrt(np.square(surface.points[:, :2]).sum(1).max()) + support
+    if radius is not None:
+        extent = min(extent, radius)
+    if (
+        not 0 < extent < np.inf
+        or np.ceil(360 / angular_step) * np.ceil(extent / radial_step) > 32e6
+        or (limit_mm + base_tol) / dz > 1e6
+    ):
+        raise ValueError("Invalid or oversized slice grid")
+    n = int(np.ceil(360 / angular_step))
+    lo2, area, u = _radial_samples(extent, radial_step, n)
+    phi = (np.arange(n) + 0.5) * (2 * np.pi / n)
+    directions = np.column_stack((np.cos(phi), np.sin(phi)))
     hist = np.zeros(int(np.ceil((limit_mm + base_tol) / dz)) + 2)
-    sector_area = r * radial_step * 2 * np.pi / len(angles)
-    for i in range(0, len(angles), 128):
-        xy = directions[i : i + 128, None, :] * r[None, :, None]
-        dist, index = tree.query(xy, workers=4, distance_upper_bound=support)
-        valid = np.isfinite(dist)
+    sector_area = area * (np.pi / n)
+    chunk = max(1, 360_000 // len(lo2))
+    for first in range(0, n, chunk):
+        ix = slice(first, first + chunk)
+        r = np.sqrt(lo2 + u[ix, None] * area)
+        xy = directions[ix, None, :] * r[..., None]
+        z = surface.sample(xy, support)
+        valid = np.isfinite(z) & (z > 0)
         if bounds is not None:
-            left, right, bottom, top = bounds
             valid &= (
-                (xy[:, :, 0] >= left)
-                & (xy[:, :, 0] < right)
-                & (xy[:, :, 1] >= bottom)
-                & (xy[:, :, 1] < top)
+                (xy[..., 0] >= left)
+                & (xy[..., 0] < right)
+                & (xy[..., 1] >= bottom)
+                & (xy[..., 1] < top)
             )
-        levels = np.floor(p[index[valid], 2] / dz + 0.5).astype(int)
-        hist += np.bincount(
-            levels,
-            weights=np.broadcast_to(sector_area, valid.shape)[valid],
-            minlength=len(hist),
-        )
-    # Cross sectional area at each (k+1/2)*dz. No radial convexity assumption.
-    areas = np.cumsum(hist[:0:-1])[::-1]
-    return float(areas.sum() * dz)
+        layers = z[valid] / dz
+        complete = layers.astype(np.intp)
+        frac = layers - complete
+        weight = np.broadcast_to(sector_area, valid.shape)[valid]
+        hist += np.bincount(complete, weights=weight * (1 - frac), minlength=len(hist))
+        hist += np.bincount(complete + 1, weights=weight * frac, minlength=len(hist))
+    sections = np.cumsum(hist[:0:-1])[::-1]
+    return float(sections.sum() * dz)

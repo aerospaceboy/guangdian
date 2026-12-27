@@ -1,0 +1,3748 @@
+{
+  "offset": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "A_cylinder",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "offset",
+    "sign": 1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 32224342,
+    "virtual_acquisition_and_processing_s": 37.41412999999011,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "A_cylinder",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.008505666511009771,
+      "radial_rmse_mm": 0.058238018482752826,
+      "plane_rmse_mm": {
+        "laser_a": 0.03795724771720571,
+        "laser_b": 0.03789933165934164
+      },
+      "calibration_s": 3.739099600003101,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 326303.4854769769,
+      "slices_mm3": 326319.5446539796,
+      "mesh_mm3": 326314.2326485716,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.004921546265195508,
+      "points": 1251360,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 326.3034854769769,
+      "peak_height_mm": 65.01583779786135,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [
+        "双光共同表面的中位高差 +0.362 mm，复查光平面与装夹",
+        "空盘附近回波偏离基准面，请清理盘面并复核转轴标定"
+      ],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 666720,
+          "median_points": 926.0,
+          "minimum_points": 926,
+          "weakest_angle_deg": 0.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 662400,
+          "median_points": 920.0,
+          "minimum_points": 920,
+          "weakest_angle_deg": 0.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 7651,
+        "paired_tangent_cells": 7476,
+        "observed_body_cells": [
+          7907,
+          7998
+        ],
+        "common_plate_cells": 31825,
+        "supported_body_cells": [
+          7756,
+          7780
+        ],
+        "bias_mm": 0.3624468205166096,
+        "median_abs_mm": 0.3624468205166096,
+        "p95_abs_mm": 0.36552600001250113,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0033006166103990487,
+          -0.5108615789727579
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 7651,
+          "discrepant_cells": 0,
+          "median_mm": 0.3624468205166096,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 7756,
+            "discrepant_cells": 0,
+            "median_mm": 6.601121835534195e-07,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 7780,
+            "discrepant_cells": 0,
+            "median_mm": -6.998753705190723e-06,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.256808,
+        "echo": 0.210351,
+        "outliers": 0.117957,
+        "grid": 0.076335,
+        "slice": 0.127888,
+        "mesh": 0.171363,
+        "export": 0.140235
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "ad48fdac7e554e71992e16f6b5d864ae",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T12:59:34",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "A_cylinder",
+        "calibration_id": "2a92eb054f67a8141f1b0affd1b3285fbcfdd5bed7e43381d15d88991d3e69df",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "ed22cd18c96bc4ec71b064fc8be3cb56e43840a357de997091ecee52a11f6e3d",
+        "manifest_sha256": "93f46b4195e91093c646f264e4a089951a90d1331484578976d53fb3ca65d2b0",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 666720,
+            "median_points": 926.0,
+            "minimum_points": 926,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 662400,
+            "median_points": 920.0,
+            "minimum_points": 920,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 33.1892,
+        "frame_time_s": 25.5958,
+        "write_and_queue_s": 7.4637,
+        "motion_time_s": 0.0709,
+        "analysis_error": null
+      },
+      "display_cm3": 326.3034854769769,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.100937,
+      "pdf_available": true
+    },
+    "replay_s": 1.002495,
+    "truth_mm3": 326725.6359733385,
+    "errors_pct": [
+      -0.12920641966278623,
+      -0.12429123235130346,
+      -0.12591706296364302
+    ],
+    "replay_identical": true,
+    "run": "offset",
+    "pixel_backend": "ssse3"
+  },
+  "free": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "C_freeform",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": 1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 32290342,
+    "virtual_acquisition_and_processing_s": 34.16989259998081,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "C_freeform",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.008532863878984668,
+      "radial_rmse_mm": 0.05823895345634805,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.26223370002117,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 319719.5590301294,
+      "slices_mm3": 319661.4327289979,
+      "mesh_mm3": 319688.6737604409,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.018180402008506652,
+      "points": 1254751,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 319.7195590301294,
+      "peak_height_mm": 75.00660844972579,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 668947,
+          "median_points": 926.0,
+          "minimum_points": 863,
+          "weakest_angle_deg": 61.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 664587,
+          "median_points": 920.0,
+          "minimum_points": 859,
+          "weakest_angle_deg": 149.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 8659,
+        "paired_tangent_cells": 8578,
+        "observed_body_cells": [
+          9207,
+          9219
+        ],
+        "common_plate_cells": 30627,
+        "supported_body_cells": [
+          8726,
+          8704
+        ],
+        "bias_mm": -0.0009971645510589155,
+        "median_abs_mm": 0.004819734210848026,
+        "p95_abs_mm": 0.016555694626384832,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0032602677691253817,
+          -0.006061834333011095
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 8659,
+          "discrepant_cells": 0,
+          "median_mm": -0.0009971645510589155,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 8664,
+            "discrepant_cells": 0,
+            "median_mm": -0.003917983425527784,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 8636,
+            "discrepant_cells": 0,
+            "median_mm": 0.0076028150213995685,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.267837,
+        "echo": 0.197137,
+        "outliers": 0.165542,
+        "grid": 0.086017,
+        "slice": 0.149341,
+        "mesh": 0.200783,
+        "export": 0.129722
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "046937fe56174aa6a2b37995d75afc92",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:00:17",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "C_freeform",
+        "calibration_id": "f19cf56a3c6739b2922565bb75c22170ed4cd10da69dc7a2b70d06fddf027389",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "a586de3a9955f2def84c48a3b3ac6e0aadb5c8cc516f49f31ea9cfc484eb2ea1",
+        "manifest_sha256": "319f0fca5476828533a60974ba31fe2cc25e2aa33d1ddc4b2dd1142d7e3ac671",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 668947,
+            "median_points": 926.0,
+            "minimum_points": 863,
+            "weakest_angle_deg": 61.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 664587,
+            "median_points": 920.0,
+            "minimum_points": 859,
+            "weakest_angle_deg": 149.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 32.8508,
+        "frame_time_s": 25.4361,
+        "write_and_queue_s": 7.2908,
+        "motion_time_s": 0.0712,
+        "analysis_error": null
+      },
+      "display_cm3": 319.7195590301294,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.196378,
+      "pdf_available": true
+    },
+    "replay_s": 1.052956,
+    "truth_mm3": 319484.264906814,
+    "errors_pct": [
+      0.07364811014529682,
+      0.05545431861428973,
+      0.06398088296666327
+    ],
+    "replay_identical": true,
+    "run": "free",
+    "pixel_backend": "ssse3"
+  },
+  "through": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "B_through",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": 1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 32420398,
+    "virtual_acquisition_and_processing_s": 35.06323459997657,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "B_through",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.008532863878984668,
+      "radial_rmse_mm": 0.05823895345634805,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.161851500015473,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 323490.5292113488,
+      "slices_mm3": 323474.1421175988,
+      "mesh_mm3": 323404.52701145125,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.026585693283574942,
+      "points": 1261564,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 323.4905292113488,
+      "peak_height_mm": 55.044684317940245,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 671499,
+          "median_points": 925.0,
+          "minimum_points": 925,
+          "weakest_angle_deg": 0.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 665803,
+          "median_points": 917.0,
+          "minimum_points": 917,
+          "weakest_angle_deg": 7.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 9025,
+        "paired_tangent_cells": 8657,
+        "observed_body_cells": [
+          9332,
+          9360
+        ],
+        "common_plate_cells": 30880,
+        "supported_body_cells": [
+          9063,
+          9032
+        ],
+        "bias_mm": 0.0025500792210451095,
+        "median_abs_mm": 0.0025897452714218616,
+        "p95_abs_mm": 0.006706922218562276,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0034431162993537956,
+          -0.0055712009353954175
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 9025,
+          "discrepant_cells": 0,
+          "median_mm": 0.0025500792210451095,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 9063,
+            "discrepant_cells": 0,
+            "median_mm": 5.552851980535825e-05,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 9032,
+            "discrepant_cells": 0,
+            "median_mm": 0.003219762912139617,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.257305,
+        "echo": 0.182357,
+        "outliers": 0.219606,
+        "grid": 0.08793,
+        "slice": 0.143113,
+        "mesh": 0.200821,
+        "export": 0.138663
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "e35c2851742f48c391ec64468cedebbf",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:00:55",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "B_through",
+        "calibration_id": "50c47bbaf325f1b3596e782df3956706931b3e8ed8e30fb12d5f2616bc91fe7a",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "79df9c8fc1a28829c0d7ae9e71329da485323153b0a31532211585d9a9936e3b",
+        "manifest_sha256": "95bdadb87bef692538ae68f687a2174eeaf2400e2ead3b27ebb90cfa36146f62",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 671499,
+            "median_points": 925.0,
+            "minimum_points": 925,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 665803,
+            "median_points": 917.0,
+            "minimum_points": 917,
+            "weakest_angle_deg": 7.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 33.7572,
+        "frame_time_s": 25.3922,
+        "write_and_queue_s": 8.2408,
+        "motion_time_s": 0.0751,
+        "analysis_error": null
+      },
+      "display_cm3": 323.4905292113488,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.229795,
+      "pdf_available": true
+    },
+    "replay_s": 1.086776,
+    "truth_mm3": 323458.3796136051,
+    "errors_pct": [
+      0.009939330612529496,
+      0.004873116600823124,
+      -0.016649005111002424
+    ],
+    "replay_identical": true,
+    "run": "through",
+    "pixel_backend": "ssse3"
+  },
+  "gauge": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "X02_HoleSlotGauge",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": 1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 25957894,
+    "virtual_acquisition_and_processing_s": 34.40024849999463,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "X02_HoleSlotGauge",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.008532863878984668,
+      "radial_rmse_mm": 0.05823895345634805,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.244615400006296,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 599216.6192623066,
+      "slices_mm3": 599127.9028201433,
+      "mesh_mm3": 599150.9238960692,
+      "missing_fraction": 0.0002845196177062374,
+      "missing_bound_mm3": 868.8000000000002,
+      "spread_pct": 0.014805404141252565,
+      "points": 1021473,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 599.2166192623066,
+      "peak_height_mm": 120.02103348398934,
+      "missing_bound_cm3": 0.8688000000000001,
+      "observed_cells": 635979,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 535768,
+          "median_points": 746.0,
+          "minimum_points": 682,
+          "weakest_angle_deg": 29.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 533961,
+          "median_points": 743.0,
+          "minimum_points": 677,
+          "weakest_angle_deg": 150.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 7275,
+        "paired_tangent_cells": 6622,
+        "observed_body_cells": [
+          7881,
+          7939
+        ],
+        "common_plate_cells": 32032,
+        "supported_body_cells": [
+          7518,
+          7627
+        ],
+        "bias_mm": -0.00034732535146986265,
+        "median_abs_mm": 0.0009222629150826833,
+        "p95_abs_mm": 0.005733153398165304,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.006515284424262071,
+          -0.01967550773718084
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 7275,
+          "discrepant_cells": 0,
+          "median_mm": -0.00034732535146986265,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 6773,
+            "discrepant_cells": 14,
+            "median_mm": -0.0021924460828588706,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 6862,
+            "discrepant_cells": 4,
+            "median_mm": 0.005215713716623957,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.200098,
+        "echo": 0.209995,
+        "outliers": 0.147197,
+        "grid": 0.080626,
+        "slice": 0.160903,
+        "mesh": 0.181077,
+        "export": 0.328941
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "253baa1549304f59afa990f332eaaa3d",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:01:35",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "X02_HoleSlotGauge",
+        "calibration_id": "dd4f69f1c849ebfe7ceb0845655c87397e81cf95d155b9d5ffc13bdfe9077b7d",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "09db8e34212fb330ff705b5e8430db5179b3452b7416972154ba357a9a225b5d",
+        "manifest_sha256": "fd5fb516c5ecabb946a3b2773ae8b3256c32cb3ff5ff5ed536277c57fee58d56",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 535768,
+            "median_points": 746.0,
+            "minimum_points": 682,
+            "weakest_angle_deg": 29.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 533961,
+            "median_points": 743.0,
+            "minimum_points": 677,
+            "weakest_angle_deg": 150.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 33.0011,
+        "frame_time_s": 25.0723,
+        "write_and_queue_s": 7.8149,
+        "motion_time_s": 0.0675,
+        "analysis_error": null
+      },
+      "display_cm3": 599.2166192623066,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.308837,
+      "pdf_available": true
+    },
+    "replay_s": 0.999585,
+    "truth_mm3": 598793.643621596,
+    "errors_pct": [
+      0.07063796438324665,
+      0.05582210200589799,
+      0.05966667787458135
+    ],
+    "replay_identical": true,
+    "run": "gauge",
+    "pixel_backend": "ssse3"
+  },
+  "overhang": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "X03_FreeformTest",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": -1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 23069014,
+    "virtual_acquisition_and_processing_s": 33.87267609999981,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "X03_FreeformTest",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.0085328618933428,
+      "radial_rmse_mm": 0.058238955470171584,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.0684876999875996,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 391707.17910872743,
+      "slices_mm3": 391648.9517620573,
+      "mesh_mm3": 391728.6260462949,
+      "missing_fraction": 0.003896818410462777,
+      "missing_bound_mm3": 11899.200000000003,
+      "spread_pct": 0.020340266527383744,
+      "points": 877065,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 391.7071791087274,
+      "peak_height_mm": 100.01856549113329,
+      "missing_bound_cm3": 11.899200000000002,
+      "observed_cells": 633681,
+      "warnings": [
+        "缺测超过测量区域的 0.2%，检查暗部、遮挡及曝光",
+        "X03 存在局部倒扣，单高度场无法测到悬空区，仅供遮挡复核"
+      ],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 473490,
+          "median_points": 680.0,
+          "minimum_points": 555,
+          "weakest_angle_deg": 252.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 474302,
+          "median_points": 680.0,
+          "minimum_points": 567,
+          "weakest_angle_deg": 288.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 8915,
+        "paired_tangent_cells": 8139,
+        "observed_body_cells": [
+          9776,
+          9847
+        ],
+        "common_plate_cells": 29917,
+        "supported_body_cells": [
+          9480,
+          9310
+        ],
+        "bias_mm": 0.009039762197744494,
+        "median_abs_mm": 0.009063005014240844,
+        "p95_abs_mm": 0.016828816285630665,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.005172701272836007,
+          -0.014875041388157135
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 8915,
+          "discrepant_cells": 0,
+          "median_mm": 0.009039762197744494,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 2308,
+            "discrepant_cells": 4,
+            "median_mm": -0.0007485848291735177,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 2327,
+            "discrepant_cells": 1,
+            "median_mm": -0.004672042463209906,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.194999,
+        "echo": 0.160733,
+        "outliers": 0.22329,
+        "grid": 0.07329,
+        "slice": 0.082927,
+        "mesh": 0.21478,
+        "export": 0.146188
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "dacf0541c4c34be3a56c2d0b3cb360bb",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:02:14",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "X03_FreeformTest",
+        "calibration_id": "8e8b46ef1afcd919d5d13e68fa2ddf48a4a829a940d3c1b3938bc12874e09a10",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "82c860a16457286f74981723afe25605711b9a9ccf445494b8ab82f915abc5c8",
+        "manifest_sha256": "35d7b1ad2c5484efcc4c6a3d9664b2502fb1d344ebc9c8574e01bb3231cb0b4a",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 473490,
+            "median_points": 680.0,
+            "minimum_points": 555,
+            "weakest_angle_deg": 252.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 474302,
+            "median_points": 680.0,
+            "minimum_points": 567,
+            "weakest_angle_deg": 288.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 32.6942,
+        "frame_time_s": 25.4565,
+        "write_and_queue_s": 7.1275,
+        "motion_time_s": 0.0665,
+        "analysis_error": null
+      },
+      "display_cm3": 391.7071791087274,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.096207,
+      "pdf_available": true
+    },
+    "replay_s": 1.080972,
+    "truth_mm3": 395202.9310436352,
+    "errors_pct": [
+      -0.8845460547765471,
+      -0.8992795858554614,
+      -0.8791192383531765
+    ],
+    "replay_identical": true,
+    "run": "overhang",
+    "pixel_backend": "ssse3"
+  },
+  "cube": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "A_cube",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": -1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 32793526,
+    "virtual_acquisition_and_processing_s": 34.182364300009795,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "A_cube",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.0085328618933428,
+      "radial_rmse_mm": 0.058238955470171584,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.2562869999965187,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 512177.7622079362,
+      "slices_mm3": 512418.91062529694,
+      "mesh_mm3": 512343.3632974067,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.047082953449827616,
+      "points": 1276864,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 512.1777622079362,
+      "peak_height_mm": 80.0468630826624,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 678064,
+          "median_points": 940.0,
+          "minimum_points": 933,
+          "weakest_angle_deg": 33.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 674772,
+          "median_points": 935.0,
+          "minimum_points": 930,
+          "weakest_angle_deg": 27.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 9973,
+        "paired_tangent_cells": 9604,
+        "observed_body_cells": [
+          10001,
+          10001
+        ],
+        "common_plate_cells": 29964,
+        "supported_body_cells": [
+          10000,
+          9996
+        ],
+        "bias_mm": 0.0011995689310424495,
+        "median_abs_mm": 0.0015048548185632171,
+        "p95_abs_mm": 0.004594186970894043,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0033230157182606965,
+          -0.006137137342139139
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 9973,
+          "discrepant_cells": 0,
+          "median_mm": 0.0011995689310424495,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 10000,
+            "discrepant_cells": 0,
+            "median_mm": 1.414950036192343e-05,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 9996,
+            "discrepant_cells": 0,
+            "median_mm": 1.5127153936103648e-05,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.28694,
+        "echo": 0.040168,
+        "outliers": 0.10223,
+        "grid": 0.087426,
+        "slice": 0.134854,
+        "mesh": 0.256987,
+        "export": 0.172068
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "d4d9e7ee62784236b1dc1035be80ac1a",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:02:53",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "A_cube",
+        "calibration_id": "aa846e0b077209aac897650b6ce6f272c5739bca3b1acce34886b45481531c6b",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "f22e9ae94f6736974a8d5f3ccf5113c179c1b76f094c5b62d43cc3cb8ccda983",
+        "manifest_sha256": "1e541e818df9f85b1a23b55b38eca9604423b34c3c9d302adf38a4b3b7b41900",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 678064,
+            "median_points": 940.0,
+            "minimum_points": 933,
+            "weakest_angle_deg": 33.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 674772,
+            "median_points": 935.0,
+            "minimum_points": 930,
+            "weakest_angle_deg": 27.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 33.0179,
+        "frame_time_s": 24.9307,
+        "write_and_queue_s": 7.9556,
+        "motion_time_s": 0.0666,
+        "analysis_error": null
+      },
+      "display_cm3": 512.1777622079362,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.080674,
+      "pdf_available": true
+    },
+    "replay_s": 1.206776,
+    "truth_mm3": 512000,
+    "errors_pct": [
+      0.03471918123754136,
+      0.08181848150330406,
+      0.06706314402473712
+    ],
+    "replay_identical": true,
+    "run": "cube",
+    "pixel_backend": "ssse3"
+  },
+  "disc": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "A_cylinder",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": 1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 32224342,
+    "virtual_acquisition_and_processing_s": 36.192801500001224,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "A_cylinder",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.008532863878984668,
+      "radial_rmse_mm": 0.05823895345634805,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.2662219000048935,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 326771.1815094713,
+      "slices_mm3": 326787.4379884844,
+      "mesh_mm3": 326783.6557736813,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.004974881486787336,
+      "points": 1252800,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 326.7711815094713,
+      "peak_height_mm": 65.0391296431431,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 666720,
+          "median_points": 926.0,
+          "minimum_points": 926,
+          "weakest_angle_deg": 0.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 662400,
+          "median_points": 920.0,
+          "minimum_points": 920,
+          "weakest_angle_deg": 0.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 7698,
+        "paired_tangent_cells": 7476,
+        "observed_body_cells": [
+          7907,
+          7970
+        ],
+        "common_plate_cells": 31930,
+        "supported_body_cells": [
+          7760,
+          7768
+        ],
+        "bias_mm": 0.0018725276879791863,
+        "median_abs_mm": 0.0020391957254091153,
+        "p95_abs_mm": 0.005223439624554513,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.003260412510690235,
+          -0.00588947538435156
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 7698,
+          "discrepant_cells": 0,
+          "median_mm": 0.0018725276879791863,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 7760,
+            "discrepant_cells": 0,
+            "median_mm": 4.2244778867964335e-07,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 7768,
+            "discrepant_cells": 0,
+            "median_mm": -3.438699575270606e-05,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.294669,
+        "echo": 0.042592,
+        "outliers": 0.138752,
+        "grid": 0.101209,
+        "slice": 0.14489,
+        "mesh": 0.218128,
+        "export": 0.162297
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "602ea467f07244cf9127edd72b08d496",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:03:33",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "A_cylinder",
+        "calibration_id": "a6cf6b1367b963ddea742d503cd52527ae79d187743d586a90dba3562932097b",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "c09c52ae7d31df4eb57bccbb286639518f678b47ef9c3ab0be0f9d9414472d46",
+        "manifest_sha256": "b6a49e7dcb1df72c4d3f268053da80153fa8584617ea024fe383046563a87e45",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 666720,
+            "median_points": 926.0,
+            "minimum_points": 926,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 662400,
+            "median_points": 920.0,
+            "minimum_points": 920,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 34.9901,
+        "frame_time_s": 26.0685,
+        "write_and_queue_s": 8.7792,
+        "motion_time_s": 0.0772,
+        "analysis_error": null
+      },
+      "display_cm3": 326.7711815094713,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.102538,
+      "pdf_available": true
+    },
+    "replay_s": 1.193848,
+    "truth_mm3": 326725.6359733385,
+    "errors_pct": [
+      0.013939994637124364,
+      0.018915569622124373,
+      0.017757957734154672
+    ],
+    "replay_identical": true,
+    "run": "disc",
+    "pixel_backend": "ssse3"
+  },
+  "cone": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "A_cone",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": 1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 36924502,
+    "virtual_acquisition_and_processing_s": 34.81015710000065,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "A_cone",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.008532863878984668,
+      "radial_rmse_mm": 0.05823895345634805,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.574040100007551,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 190874.17674263072,
+      "slices_mm3": 190872.98870969474,
+      "mesh_mm3": 190873.36629336208,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.0006224167963729191,
+      "points": 1449360,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 190.8741767426307,
+      "peak_height_mm": 91.77130509012456,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 763200,
+          "median_points": 1060.0,
+          "minimum_points": 1060,
+          "weakest_angle_deg": 0.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 761760,
+          "median_points": 1058.0,
+          "minimum_points": 1058,
+          "weakest_angle_deg": 0.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 9430,
+        "paired_tangent_cells": 9430,
+        "observed_body_cells": [
+          9668,
+          9644
+        ],
+        "common_plate_cells": 30176,
+        "supported_body_cells": [
+          9442,
+          9500
+        ],
+        "bias_mm": 0.007295821343053177,
+        "median_abs_mm": 0.00767292148257237,
+        "p95_abs_mm": 0.018987409158641447,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.003412719268533155,
+          -0.00625979628460805
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 9430,
+          "discrepant_cells": 0,
+          "median_mm": 0.007295821343053177,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 9442,
+            "discrepant_cells": 0,
+            "median_mm": -1.46211911999981e-05,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 9494,
+            "discrepant_cells": 0,
+            "median_mm": -6.0691789047913446e-05,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.286706,
+        "echo": 0.184904,
+        "outliers": 0.215196,
+        "grid": 0.097793,
+        "slice": 0.233728,
+        "mesh": 0.218698,
+        "export": 0.136367
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "153716cf5b4f42f6bd59b697fd4edd64",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:04:14",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "A_cone",
+        "calibration_id": "907b7a34cec21cb310f46d0e89b023991fd2303f70344a266ce6e02ed3fe84c7",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "6c02539c5697e40a02bba98693ca5b8af91e8f0ab5708ee3b6c0b3eeebabc5a5",
+        "manifest_sha256": "17b2773d6a3cd9290222b74a56794261b6b1cbbe69e012242ac186f4108c5218",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 763200,
+            "median_points": 1060.0,
+            "minimum_points": 1060,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 761760,
+            "median_points": 1058.0,
+            "minimum_points": 1058,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 33.2981,
+        "frame_time_s": 25.1199,
+        "write_and_queue_s": 8.0474,
+        "motion_time_s": 0.0716,
+        "analysis_error": null
+      },
+      "display_cm3": 190.8741767426307,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.373392,
+      "pdf_available": true
+    },
+    "replay_s": 1.239047,
+    "truth_mm3": 190851.7537055799,
+    "errors_pct": [
+      0.011748929006660802,
+      0.011126439082964623,
+      0.011324280423186117
+    ],
+    "replay_identical": true,
+    "run": "cone",
+    "pixel_backend": "ssse3"
+  },
+  "pockets": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "B_pockets",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": -1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 33273286,
+    "virtual_acquisition_and_processing_s": 34.23317500000121,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "B_pockets",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.0085328618933428,
+      "radial_rmse_mm": 0.058238955470171584,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.258381499996176,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 446161.41673554113,
+      "slices_mm3": 446243.8081386854,
+      "mesh_mm3": 446137.83145337575,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.02375299192948437,
+      "points": 1296577,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 446.16141673554114,
+      "peak_height_mm": 70.04905633015187,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 691637,
+          "median_points": 940.0,
+          "minimum_points": 928,
+          "weakest_angle_deg": 32.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 684755,
+          "median_points": 930.0,
+          "minimum_points": 919,
+          "weakest_angle_deg": 27.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 9785,
+        "paired_tangent_cells": 9231,
+        "observed_body_cells": [
+          10001,
+          10000
+        ],
+        "common_plate_cells": 29935,
+        "supported_body_cells": [
+          9849,
+          9850
+        ],
+        "bias_mm": 0.0018690720934984029,
+        "median_abs_mm": 0.002019904647610815,
+        "p95_abs_mm": 0.005348850475414223,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0033296848223087743,
+          -0.006136467282967383
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 9785,
+          "discrepant_cells": 0,
+          "median_mm": 0.0018690720934984029,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 9825,
+            "discrepant_cells": 0,
+            "median_mm": 2.156485167380302e-06,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 9813,
+            "discrepant_cells": 0,
+            "median_mm": 0.00040809524535161644,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.267595,
+        "echo": 0.069546,
+        "outliers": 0.240049,
+        "grid": 0.098014,
+        "slice": 0.15393,
+        "mesh": 0.249364,
+        "export": 0.165217
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "553be9d652534c75954a54f1f8571453",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:04:55",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "B_pockets",
+        "calibration_id": "028c1cd238066b7ef0179421c5eac80789bd004cbca021f50bd31623f3b9375f",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "6e14c7eb94d7bc9e112ffe05b9071f11cac01f3b01670b67293b98480f5ec83a",
+        "manifest_sha256": "6c85b4e1ba868ea8ce3f8a5a6dd0a3b8ef42cd3b69c7f5b5a353a522c70be5e0",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 691637,
+            "median_points": 940.0,
+            "minimum_points": 928,
+            "weakest_angle_deg": 32.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 684755,
+            "median_points": 930.0,
+            "minimum_points": 919,
+            "weakest_angle_deg": 27.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 32.908,
+        "frame_time_s": 24.7751,
+        "write_and_queue_s": 8.017,
+        "motion_time_s": 0.0645,
+        "analysis_error": null
+      },
+      "display_cm3": 446.16141673554114,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.243715,
+      "pdf_available": true
+    },
+    "replay_s": 1.216946,
+    "truth_mm3": 445991.4270661779,
+    "errors_pct": [
+      0.038115008281991436,
+      0.0565887721581948,
+      0.03282672677387133
+    ],
+    "replay_identical": true,
+    "run": "pockets",
+    "pixel_backend": "ssse3"
+  },
+  "noise": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "C_freeform",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "noise",
+    "sign": -1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 32289886,
+    "virtual_acquisition_and_processing_s": 57.10847959999228,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "C_freeform",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.0085328618933428,
+      "radial_rmse_mm": 0.058238955470171584,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.472246899997117,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 319710.9303110684,
+      "slices_mm3": 319663.1675619905,
+      "mesh_mm3": 319688.44642859616,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.014939354444796504,
+      "points": 1254937,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 319.7109303110684,
+      "peak_height_mm": 75.00600648742338,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 669392,
+          "median_points": 926.5,
+          "minimum_points": 864,
+          "weakest_angle_deg": 296.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 664149,
+          "median_points": 920.0,
+          "minimum_points": 857,
+          "weakest_angle_deg": 207.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 8663,
+        "paired_tangent_cells": 8583,
+        "observed_body_cells": [
+          9207,
+          9218
+        ],
+        "common_plate_cells": 30674,
+        "supported_body_cells": [
+          8729,
+          8705
+        ],
+        "bias_mm": -0.000991876818083881,
+        "median_abs_mm": 0.004832665608674347,
+        "p95_abs_mm": 0.017133648343092032,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0032333062032933466,
+          -0.00608901100871153
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 8663,
+          "discrepant_cells": 0,
+          "median_mm": -0.000991876818083881,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 8666,
+            "discrepant_cells": 0,
+            "median_mm": 0.004340590838334301,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 8638,
+            "discrepant_cells": 0,
+            "median_mm": -0.007399476788637095,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.31472,
+        "echo": 0.210683,
+        "outliers": 0.135257,
+        "grid": 0.113183,
+        "slice": 0.176397,
+        "mesh": 0.272898,
+        "export": 0.156177
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "cbd4660b94c64895b2346d149b1b5923",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:05:34",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "C_freeform",
+        "calibration_id": "f4eea4548de03f1f0f1804393b0ca90b246beb7b36825e87c7ffe51effb93658",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "9f84a85eb83b403b8162cfcfd9755c4842f7cde710dbe671d02b0451c5dd707c",
+        "manifest_sha256": "63c3c0c6b40a01a92ad36698fce3f063b6add285abcbb59b5152d5e82cb5849b",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 669392,
+            "median_points": 926.5,
+            "minimum_points": 864,
+            "weakest_angle_deg": 296.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 664149,
+            "median_points": 920.0,
+            "minimum_points": 857,
+            "weakest_angle_deg": 207.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 55.5783,
+        "frame_time_s": 47.5305,
+        "write_and_queue_s": 7.9021,
+        "motion_time_s": 0.0708,
+        "analysis_error": null
+      },
+      "display_cm3": 319.7109303110684,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.379315,
+      "pdf_available": true
+    },
+    "replay_s": 1.350931,
+    "truth_mm3": 319484.264906814,
+    "errors_pct": [
+      0.07094728259013916,
+      0.055997329079326974,
+      0.0639097270852318
+    ],
+    "replay_identical": true,
+    "run": "noise",
+    "pixel_backend": "ssse3"
+  },
+  "glare": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "B_pockets",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "glare",
+    "sign": 1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 33281302,
+    "virtual_acquisition_and_processing_s": 39.220047699986026,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "B_pockets",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.008532863878984668,
+      "radial_rmse_mm": 0.05823895345634805,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.787621199997375,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 446215.60287882516,
+      "slices_mm3": 446239.59875621175,
+      "mesh_mm3": 446164.2651924511,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.0168827722012978,
+      "points": 1296642,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 446.21560287882517,
+      "peak_height_mm": 71.54184396637397,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [
+        "左光条饱和，检查 60.5° 附近曝光和反射"
+      ],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 691870,
+          "median_points": 941.0,
+          "minimum_points": 928,
+          "weakest_angle_deg": 122.5,
+          "saturated_fraction": 0.10629453510052467,
+          "worst_saturated_fraction": 0.9721925133689839,
+          "worst_saturated_angle_deg": 60.5,
+          "clipped_frames": 80,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 684755,
+          "median_points": 930.0,
+          "minimum_points": 919,
+          "weakest_angle_deg": 27.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 9666,
+        "paired_tangent_cells": 9159,
+        "observed_body_cells": [
+          10025,
+          10000
+        ],
+        "common_plate_cells": 29866,
+        "supported_body_cells": [
+          9708,
+          9850
+        ],
+        "bias_mm": 0.0018542373973033932,
+        "median_abs_mm": 0.0020441543169908982,
+        "p95_abs_mm": 0.0056225070600532945,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.003297388165044936,
+          -0.00615782100451948
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 9666,
+          "discrepant_cells": 0,
+          "median_mm": 0.0018542373973033932,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 9670,
+            "discrepant_cells": 0,
+            "median_mm": 3.3522726568613015e-05,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 9813,
+            "discrepant_cells": 0,
+            "median_mm": -0.0004081753932915688,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.354362,
+        "echo": 0.065341,
+        "outliers": 0.163005,
+        "grid": 0.1351,
+        "slice": 0.191051,
+        "mesh": 0.339245,
+        "export": 0.19375
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "bad46d615dbb41aba731b5220c06b216",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:06:37",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "B_pockets",
+        "calibration_id": "60eb1caee3b764d71a0f0056d635973665a9e4f0997f37a14cb44ac8e9e01cab",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "3545b788d6db7d9d1e15e189d2cfdf0bdec11ac4ad137ae6c1b860a5708855c0",
+        "manifest_sha256": "b7e57c4902fcce0b44913a25020ab7436f182103dac5578bc9e68d8d76ddd33f",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 691870,
+            "median_points": 941.0,
+            "minimum_points": 928,
+            "weakest_angle_deg": 122.5,
+            "saturated_fraction": 0.10629453510052467,
+            "worst_saturated_fraction": 0.9721925133689839,
+            "worst_saturated_angle_deg": 60.5,
+            "clipped_frames": 80,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 684755,
+            "median_points": 930.0,
+            "minimum_points": 919,
+            "weakest_angle_deg": 27.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 37.2472,
+        "frame_time_s": 27.3163,
+        "write_and_queue_s": 9.7828,
+        "motion_time_s": 0.0766,
+        "analysis_error": null
+      },
+      "display_cm3": 446.21560287882517,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.441854,
+      "pdf_available": true
+    },
+    "replay_s": 1.376325,
+    "truth_mm3": 445991.4270661779,
+    "errors_pct": [
+      0.05026460130006516,
+      0.05564494628660377,
+      0.03875368802717105
+    ],
+    "replay_identical": true,
+    "run": "glare",
+    "pixel_backend": "ssse3"
+  },
+  "shadow": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "A_cylinder",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "dark_patch",
+    "sign": 1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 31657534,
+    "virtual_acquisition_and_processing_s": 37.96006399998441,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "A_cylinder",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.008532863878984668,
+      "radial_rmse_mm": 0.05823895345634805,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 4.174243300018134,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 316499.52102739515,
+      "slices_mm3": 316514.8918274703,
+      "mesh_mm3": 316496.46737489826,
+      "missing_fraction": 0.006216989436619719,
+      "missing_bound_mm3": 18984.000000000004,
+      "spread_pct": 0.005821320838718897,
+      "points": 1229147,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 316.49952102739513,
+      "peak_height_mm": 66.6170251493931,
+      "missing_bound_cm3": 18.984000000000005,
+      "observed_cells": 632205,
+      "warnings": [
+        "缺测超过测量区域的 0.2%，检查暗部、遮挡及曝光"
+      ],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 654928,
+          "median_points": 926.0,
+          "minimum_points": 863,
+          "weakest_angle_deg": 239.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 650577,
+          "median_points": 920.0,
+          "minimum_points": 855,
+          "weakest_angle_deg": 338.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 7321,
+        "paired_tangent_cells": 7074,
+        "observed_body_cells": [
+          7651,
+          7720
+        ],
+        "common_plate_cells": 31923,
+        "supported_body_cells": [
+          7395,
+          7413
+        ],
+        "bias_mm": 0.0018876800338034627,
+        "median_abs_mm": 0.002069076583964602,
+        "p95_abs_mm": 0.005411409128512901,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.003260286724523589,
+          -0.005889877425712591
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 7321,
+          "discrepant_cells": 0,
+          "median_mm": 0.0018876800338034627,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 7371,
+            "discrepant_cells": 4,
+            "median_mm": 5.3678731294149555e-05,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 7380,
+            "discrepant_cells": 1,
+            "median_mm": 0.004305667417252421,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.311176,
+        "echo": 0.232153,
+        "outliers": 0.198452,
+        "grid": 0.101361,
+        "slice": 0.15688,
+        "mesh": 0.227041,
+        "export": 0.163807
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "53de1811999a4862ae5d7745df9d4f5d",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:07:23",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "A_cylinder",
+        "calibration_id": "e69907c5a20b06e7538f78674eeb27c5eb2bb6820120691fbf2590199141379b",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "3b2c84e15e7d06225dede55d7ea324e16bbcc2325e531ac4ee477e3c61d7ebd5",
+        "manifest_sha256": "bedd4751ddbfb673963cfb9b117dfee86baddf00a23a01ac94d4bb40dbf399be",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 654928,
+            "median_points": 926.0,
+            "minimum_points": 863,
+            "weakest_angle_deg": 239.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 650577,
+            "median_points": 920.0,
+            "minimum_points": 855,
+            "weakest_angle_deg": 338.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 36.4804,
+        "frame_time_s": 26.7583,
+        "write_and_queue_s": 9.5705,
+        "motion_time_s": 0.078,
+        "analysis_error": null
+      },
+      "display_cm3": 316.49952102739513,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.390869,
+      "pdf_available": true
+    },
+    "replay_s": 1.23757,
+    "truth_mm3": 326725.6359733385,
+    "errors_pct": [
+      -3.1298783505246064,
+      -3.125173852810692,
+      -3.1308129733887635
+    ],
+    "replay_identical": true,
+    "run": "shadow",
+    "pixel_backend": "ssse3"
+  },
+  "csv": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "B_pockets",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": -1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 79136240,
+    "virtual_acquisition_and_processing_s": 45.24761829999625,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "B_pockets",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.0085328618933428,
+      "radial_rmse_mm": 0.058238955470171584,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 4.002200599992648,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 446161.41673554113,
+      "slices_mm3": 446243.8081386854,
+      "mesh_mm3": 446137.83145337575,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.02375299192948437,
+      "points": 1296577,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 446.16141673554114,
+      "peak_height_mm": 70.04905633015187,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 691637,
+          "median_points": 940.0,
+          "minimum_points": 928,
+          "weakest_angle_deg": 32.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 684755,
+          "median_points": 930.0,
+          "minimum_points": 919,
+          "weakest_angle_deg": 27.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 9785,
+        "paired_tangent_cells": 9231,
+        "observed_body_cells": [
+          10001,
+          10000
+        ],
+        "common_plate_cells": 29935,
+        "supported_body_cells": [
+          9849,
+          9850
+        ],
+        "bias_mm": 0.0018690720934984029,
+        "median_abs_mm": 0.002019904647610815,
+        "p95_abs_mm": 0.005348850475414223,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0033296848223087743,
+          -0.006136467282967383
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 9785,
+          "discrepant_cells": 0,
+          "median_mm": 0.0018690720934984029,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 9825,
+            "discrepant_cells": 0,
+            "median_mm": 2.156485167380302e-06,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 9813,
+            "discrepant_cells": 0,
+            "median_mm": 0.00040809524535161644,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.34319,
+        "echo": 0.175129,
+        "outliers": 0.273177,
+        "grid": 0.120478,
+        "slice": 0.174944,
+        "mesh": 0.316668,
+        "export": 0.20141
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "e47254a3013f4b44accea23852af35d4",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:08:06",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "csv",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "B_pockets",
+        "calibration_id": "c77ff2086ef7d8f6de736db485321d483d747618dc277ee5ca1b294bfca90029",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 691637,
+            "median_points": 940.0,
+            "minimum_points": 928,
+            "weakest_angle_deg": 32.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 684755,
+            "median_points": 930.0,
+            "minimum_points": 919,
+            "weakest_angle_deg": 27.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 43.5367,
+        "frame_time_s": 29.0273,
+        "write_and_queue_s": 14.3997,
+        "motion_time_s": 0.0772,
+        "analysis_error": null
+      },
+      "display_cm3": 446.16141673554114,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.604996,
+      "pdf_available": true
+    },
+    "replay_s": 3.516916,
+    "truth_mm3": 445991.4270661779,
+    "errors_pct": [
+      0.038115008281991436,
+      0.0565887721581948,
+      0.03282672677387133
+    ],
+    "replay_identical": true,
+    "run": "csv",
+    "pixel_backend": "ssse3"
+  },
+  "preview": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "A_cone",
+    "step": 1.0,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": -1,
+    "frames": 1080,
+    "total_pulses": 14400,
+    "raw_bytes": 40956840,
+    "virtual_acquisition_and_processing_s": 30.10210139999981,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "A_cone",
+      "step": 1.0,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.0085328618933428,
+      "radial_rmse_mm": 0.058238955470171584,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 4.263153100007912,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 190877.47327807132,
+      "slices_mm3": 190877.7022722174,
+      "mesh_mm3": 190877.49436858715,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.00011996918344739907,
+      "points": 726120,
+      "positions": 360,
+      "step_deg": 1.0,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 190.87747327807134,
+      "peak_height_mm": 91.77130509187533,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [
+        "1° 仅供预览，请改用 0.5° 或 0.25° 复测"
+      ],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 360,
+          "points": 381600,
+          "median_points": 1060.0,
+          "minimum_points": 1060,
+          "weakest_angle_deg": 0.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 360,
+          "points": 380880,
+          "median_points": 1058.0,
+          "minimum_points": 1058,
+          "weakest_angle_deg": 0.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 9397,
+        "paired_tangent_cells": 9375,
+        "observed_body_cells": [
+          9650,
+          9621
+        ],
+        "common_plate_cells": 20048,
+        "supported_body_cells": [
+          9421,
+          9520
+        ],
+        "bias_mm": 0.007184867471355716,
+        "median_abs_mm": 0.0076092797927742595,
+        "p95_abs_mm": 0.019138626710754635,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.003344561694981019,
+          -0.0059951939252430465
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 9397,
+          "discrepant_cells": 0,
+          "median_mm": 0.007184867471355716,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 9359,
+            "discrepant_cells": 0,
+            "median_mm": 6.888761284182138e-05,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 9438,
+            "discrepant_cells": 0,
+            "median_mm": 1.2551511518640867e-05,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.214947,
+        "echo": 0.025793,
+        "outliers": 0.105474,
+        "grid": 0.146325,
+        "slice": 0.300147,
+        "mesh": 0.391962,
+        "export": 0.177416
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "cca9dcf14ab64c58be110dfd357d6a0e",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:09:00",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 1.0,
+        "positions": 360,
+        "completed": 360,
+        "format": "png",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "A_cone",
+        "calibration_id": "16eda83cce80e13e40a329b911fcf77dc869556be058e245cdeaab15cf07cdc3",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "signal_quality": {
+          "laser_a": {
+            "frames": 360,
+            "points": 381600,
+            "median_points": 1060.0,
+            "minimum_points": 1060,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 360,
+            "points": 380880,
+            "median_points": 1058.0,
+            "minimum_points": 1058,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 28.5606,
+        "frame_time_s": 14.1226,
+        "write_and_queue_s": 14.3677,
+        "motion_time_s": 0.0375,
+        "analysis_error": null
+      },
+      "display_cm3": 190.87747327807134,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.362064,
+      "pdf_available": true
+    },
+    "replay_s": 11.299945,
+    "truth_mm3": 190851.7537055799,
+    "errors_pct": [
+      0.01347620443199471,
+      0.013596189782738577,
+      0.013487255164013057
+    ],
+    "replay_identical": true,
+    "run": "preview",
+    "pixel_backend": "ssse3"
+  },
+  "dense": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "B_pockets",
+    "step": 0.25,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": 1,
+    "frames": 4320,
+    "total_pulses": 14400,
+    "raw_bytes": 66547630,
+    "virtual_acquisition_and_processing_s": 74.98677280000993,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "B_pockets",
+      "step": 0.25,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.008532863878984668,
+      "radial_rmse_mm": 0.05823895345634805,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 4.654805199999828,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 445954.0752001899,
+      "slices_mm3": 446411.1994315969,
+      "mesh_mm3": 445875.9501523593,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.12002340801512137,
+      "points": 2587917,
+      "positions": 1440,
+      "step_deg": 0.25,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 445.9540752001899,
+      "peak_height_mm": 70.04933830137836,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 1440,
+          "points": 1383192,
+          "median_points": 940.0,
+          "minimum_points": 928,
+          "weakest_angle_deg": 56.25,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 1440,
+          "points": 1369660,
+          "median_points": 930.0,
+          "minimum_points": 919,
+          "weakest_angle_deg": 27.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 9811,
+        "paired_tangent_cells": 9231,
+        "observed_body_cells": [
+          10001,
+          10000
+        ],
+        "common_plate_cells": 29844,
+        "supported_body_cells": [
+          9847,
+          9845
+        ],
+        "bias_mm": 0.001892487673217147,
+        "median_abs_mm": 0.0020198276050393815,
+        "p95_abs_mm": 0.005137409525730163,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0032762293402065442,
+          -0.006244165346048191
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 9811,
+          "discrepant_cells": 0,
+          "median_mm": 0.001892487673217147,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 9815,
+            "discrepant_cells": 0,
+            "median_mm": -1.1485020818050589e-05,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 9809,
+            "discrepant_cells": 0,
+            "median_mm": -0.00034631225419839474,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.543542,
+        "echo": 0.32958,
+        "outliers": 0.260983,
+        "grid": 0.12503,
+        "slice": 0.217308,
+        "mesh": 0.237029,
+        "export": 0.17792
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "87d406ef7090484eb46da3c26ac89dbf",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:09:47",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.25,
+        "positions": 1440,
+        "completed": 1440,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "B_pockets",
+        "calibration_id": "dd54a76616ca2a3c9e191a42583b1b0e04cb5ff2d65159ef0ab4fc466c639e78",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "b02d442dbacb424ff661d59530cba9c067e4c1af4bc2a9f82159a51662706f2b",
+        "manifest_sha256": "eb8a00a076e61e6ca60be15cf45eeee95b009f4c8b3ba2d2cfef5a7508bcd3f5",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 1440,
+            "points": 1383192,
+            "median_points": 940.0,
+            "minimum_points": 928,
+            "weakest_angle_deg": 56.25,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 1440,
+            "points": 1369660,
+            "median_points": 930.0,
+            "minimum_points": 919,
+            "weakest_angle_deg": 27.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 72.9987,
+        "frame_time_s": 53.9905,
+        "write_and_queue_s": 18.7543,
+        "motion_time_s": 0.153,
+        "analysis_error": null
+      },
+      "display_cm3": 445.9540752001899,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.891393,
+      "pdf_available": true
+    },
+    "replay_s": 1.866568,
+    "truth_mm3": 445991.4270661779,
+    "errors_pct": [
+      -0.008375018827988523,
+      0.09412117362441741,
+      -0.025892182407671882
+    ],
+    "replay_identical": true,
+    "run": "dense",
+    "pixel_backend": "ssse3"
+  },
+  "dense_free": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "C_freeform",
+    "step": 0.25,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": -1,
+    "frames": 4320,
+    "total_pulses": 14400,
+    "raw_bytes": 64583542,
+    "virtual_acquisition_and_processing_s": 68.44086299999617,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "C_freeform",
+      "step": 0.25,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.0085328618933428,
+      "radial_rmse_mm": 0.058238955470171584,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 3.3410319999966305,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 319763.52107811416,
+      "slices_mm3": 319761.5225653688,
+      "mesh_mm3": 319711.23228646826,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.016352331707382862,
+      "points": 2505913,
+      "positions": 1440,
+      "step_deg": 0.25,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 319.76352107811414,
+      "peak_height_mm": 75.00311835628149,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 1440,
+          "points": 1337789,
+          "median_points": 926.0,
+          "minimum_points": 863,
+          "weakest_angle_deg": 294.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 1440,
+          "points": 1329369,
+          "median_points": 920.0,
+          "minimum_points": 859,
+          "weakest_angle_deg": 206.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 8650,
+        "paired_tangent_cells": 8571,
+        "observed_body_cells": [
+          9215,
+          9213
+        ],
+        "common_plate_cells": 30565,
+        "supported_body_cells": [
+          8709,
+          8690
+        ],
+        "bias_mm": -0.0010911068540622182,
+        "median_abs_mm": 0.004831528762533566,
+        "p95_abs_mm": 0.016108242822530983,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0032230085484821498,
+          -0.0061454877877373006
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 8650,
+          "discrepant_cells": 0,
+          "median_mm": -0.0010911068540622182,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 8647,
+            "discrepant_cells": 0,
+            "median_mm": 0.0041190628591557185,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 8628,
+            "discrepant_cells": 0,
+            "median_mm": -0.007296279299852377,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.489895,
+        "echo": 0.314948,
+        "outliers": 0.260119,
+        "grid": 0.111687,
+        "slice": 0.189517,
+        "mesh": 0.209185,
+        "export": 0.143325
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "9a2ebdbb48824098af83d9482ea5b099",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:11:08",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.25,
+        "positions": 1440,
+        "completed": 1440,
+        "format": "npz",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "C_freeform",
+        "calibration_id": "92433466eea3cc539dd122c8f6bd32c15d0f1d35613228d21dfa05478ae1e82b",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "profiles_sha256": "059a8bb3e797e55ab12afff3bade4dff2f2d1ad60638aa09dfab9d79b80f2bc8",
+        "manifest_sha256": "544d94105d73f2fe905d74e84015a509d560acbb7e0df377f0e27b98e8dcf73a",
+        "signal_quality": {
+          "laser_a": {
+            "frames": 1440,
+            "points": 1337789,
+            "median_points": 926.0,
+            "minimum_points": 863,
+            "weakest_angle_deg": 294.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 1440,
+            "points": 1329369,
+            "median_points": 920.0,
+            "minimum_points": 859,
+            "weakest_angle_deg": 206.5,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 66.5928,
+        "frame_time_s": 51.3421,
+        "write_and_queue_s": 15.0296,
+        "motion_time_s": 0.1292,
+        "analysis_error": null
+      },
+      "display_cm3": 319.76352107811414,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.718677,
+      "pdf_available": true
+    },
+    "replay_s": 1.57346,
+    "truth_mm3": 319484.264906814,
+    "errors_pct": [
+      0.08740842726062681,
+      0.08678288385679522,
+      0.07104180223727052
+    ],
+    "replay_identical": true,
+    "run": "dense_free",
+    "pixel_backend": "ssse3"
+  },
+  "bmp": {
+    "simulation": true,
+    "physical_devices": false,
+    "case": "B_through",
+    "step": 0.5,
+    "source": "Production controller.h and sequence.h with mock I/O and projected synthetic BGR frames",
+    "stress": "none",
+    "sign": -1,
+    "frames": 2160,
+    "total_pulses": 14400,
+    "raw_bytes": 10077812640,
+    "virtual_acquisition_and_processing_s": 34.04603530000895,
+    "calibration": {
+      "synthetic": true,
+      "description": "Synthetic images, not physical measurements",
+      "case": "B_through",
+      "step": 0.5,
+      "return_radius_mm": 95.0,
+      "axis_center_error_mm": 0.0085328618933428,
+      "radial_rmse_mm": 0.058238955470171584,
+      "plane_rmse_mm": {
+        "laser_a": 0.03796347765200768,
+        "laser_b": 0.03789450084262718
+      },
+      "calibration_s": 2.9611532999842893,
+      "detected_positions": 36
+    },
+    "live": {
+      "algorithm": "E4",
+      "replayed": false,
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 323490.5272564079,
+      "slices_mm3": 323474.1364406395,
+      "mesh_mm3": 323404.5242726038,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.026585935771752982,
+      "points": 1261564,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90.0,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.05,
+      "volume_cm3": 323.4905272564079,
+      "peak_height_mm": 55.04468385719706,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 671499,
+          "median_points": 925.0,
+          "minimum_points": 925,
+          "weakest_angle_deg": 0.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 665803,
+          "median_points": 917.0,
+          "minimum_points": 917,
+          "weakest_angle_deg": 58.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 9025,
+        "paired_tangent_cells": 8657,
+        "observed_body_cells": [
+          9332,
+          9360
+        ],
+        "common_plate_cells": 30880,
+        "supported_body_cells": [
+          9063,
+          9032
+        ],
+        "bias_mm": 0.002550072583218821,
+        "median_abs_mm": 0.002589743654908716,
+        "p95_abs_mm": 0.006706893091296699,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.003443123131994806,
+          -0.005571130641725623
+        ]
+      },
+      "repeatability": {
+        "labels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "threshold_mm": 0.5,
+        "min_area_mm2": 12.0,
+        "channels": {
+          "stable_cells": 9025,
+          "discrepant_cells": 0,
+          "median_mm": 0.002550072583218821,
+          "regions": []
+        },
+        "half_turns": {
+          "laser_a": {
+            "stable_cells": 9063,
+            "discrepant_cells": 0,
+            "median_mm": -5.417353073375711e-05,
+            "regions": []
+          },
+          "laser_b": {
+            "stable_cells": 9032,
+            "discrepant_cells": 0,
+            "median_mm": -0.003268358962067914,
+            "regions": []
+          }
+        }
+      },
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 0.283748,
+        "echo": 0.231853,
+        "outliers": 0.155172,
+        "grid": 0.086027,
+        "slice": 0.132622,
+        "mesh": 0.209331,
+        "export": 0.131177
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "acquisition": {
+        "run_id": "243971061c964460b47467dccecc88a5",
+        "acquisition_algorithm": "E4",
+        "started_at": "2026-12-27T13:12:21",
+        "status": "complete",
+        "serial": "SIMULATOR",
+        "controller": "E2",
+        "motor_mv": 11999,
+        "step_deg": 0.5,
+        "positions": 720,
+        "completed": 720,
+        "format": "bmp",
+        "mode": "measure",
+        "angle_source": "relative_commands",
+        "synthetic": true,
+        "case": "B_through",
+        "calibration_id": "840e103fade642459f42bbd55974f8710c20e738c8952020caebc33c5b9ca9b9",
+        "exposure_us": 2000.0,
+        "gain_db": 0.0,
+        "signal_quality": {
+          "laser_a": {
+            "frames": 720,
+            "points": 671499,
+            "median_points": 925.0,
+            "minimum_points": 925,
+            "weakest_angle_deg": 0.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          },
+          "laser_b": {
+            "frames": 720,
+            "points": 665803,
+            "median_points": 917.0,
+            "minimum_points": 917,
+            "weakest_angle_deg": 58.0,
+            "saturated_fraction": 0.0,
+            "worst_saturated_fraction": 0.0,
+            "worst_saturated_angle_deg": 0.0,
+            "clipped_frames": 0,
+            "weak_frames": 0
+          }
+        },
+        "elapsed_s": 32.7329,
+        "frame_time_s": 25.7069,
+        "write_and_queue_s": 6.9371,
+        "motion_time_s": 0.0594,
+        "analysis_error": null
+      },
+      "display_cm3": 323.4905272564079,
+      "correction": {
+        "applied": false,
+        "reason": "未启用"
+      },
+      "elapsed_s": 1.229931,
+      "pdf_available": true
+    },
+    "replay_s": 15.030705,
+    "truth_mm3": 323458.3796136051,
+    "errors_pct": [
+      0.009938726225366956,
+      0.004871361518987705,
+      -0.016649851849759312
+    ],
+    "replay_identical": true,
+    "run": "bmp",
+    "pixel_backend": "ssse3"
+  }
+}

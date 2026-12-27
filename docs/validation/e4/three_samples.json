@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "physical_io": false,
+  "source": "Win64 packaged --contest-test then archive extraction and replay",
+  "format": "NPZ",
+  "step_deg": 0.5,
+  "rows": [
+    {
+      "case": "A_cylinder",
+      "truth_cm3": 326.7256359733385,
+      "volume_cm3": 326.89886027986313,
+      "points": 1252800,
+      "errors_pct": [
+        0.053018278167416,
+        0.0763384153307678,
+        0.06885157007903153
+      ],
+      "verified": true
+    },
+    {
+      "case": "B_pockets",
+      "truth_cm3": 445.9914270661779,
+      "volume_cm3": 446.17108626020644,
+      "points": 1296573,
+      "errors_pct": [
+        0.04028310481445363,
+        0.05961678022685657,
+        0.03845312454244798
+      ],
+      "verified": true
+    },
+    {
+      "case": "C_freeform",
+      "truth_cm3": 319.48426490681396,
+      "volume_cm3": 319.64713446328744,
+      "points": 1254720,
+      "errors_pct": [
+        0.05097889766838559,
+        0.04201797110661154,
+        0.05028685296462054
+      ],
+      "verified": true
+    }
+  ]
+}

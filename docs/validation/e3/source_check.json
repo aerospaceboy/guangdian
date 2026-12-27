@@ -1,0 +1,11 @@
+{
+  "tests": 311,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "fallback": "numpy",
+  "rebuilt": "ssse3",
+  "runtime_s": 103.326,
+  "library_sha256": "a9b80f491ee3ff8fd20fd511a73adcc83608e002b1f38d6ca5a3083f17d4c1e3",
+  "file_count": 147
+}

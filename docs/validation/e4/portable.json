@@ -1,0 +1,119 @@
+{
+  "package": "Opto3D_E4_Win64.zip",
+  "sha256": "0020f2ad90b1668eb0badd6ae933cf8fc565d3648f75f3c52a487a5b96951527",
+  "files_checked": 395,
+  "chinese_path": true,
+  "system_path_only": true,
+  "hardware": false,
+  "runs": [
+    {
+      "group": "smoke",
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "verified_pixels": {
+        "base": "ssse3",
+        "strips": true,
+        "sparse_derivatives": true,
+        "components": true
+      },
+      "mode": "--self-test",
+      "process_exit": 0,
+      "pixel_backend": "ssse3",
+      "elapsed_s": 3.821,
+      "pdf_files": 1,
+      "peak_preview_points": null,
+      "virtual_round_s": null
+    },
+    {
+      "group": "cpu",
+      "compute": {
+        "echo": "cpu",
+        "neighbors": "cpu",
+        "surface": "cpu"
+      },
+      "verified_pixels": {
+        "base": "ssse3",
+        "strips": true,
+        "sparse_derivatives": true,
+        "components": true
+      },
+      "mode": "--self-test",
+      "process_exit": 0,
+      "pixel_backend": "ssse3",
+      "elapsed_s": 4.153,
+      "pdf_files": 1,
+      "peak_preview_points": null,
+      "virtual_round_s": null
+    },
+    {
+      "group": "offline",
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "verified_pixels": {
+        "base": "ssse3",
+        "strips": true,
+        "sparse_derivatives": true,
+        "components": true
+      },
+      "mode": "--acceptance",
+      "process_exit": 0,
+      "pixel_backend": "ssse3",
+      "elapsed_s": 16.445,
+      "pdf_files": 6,
+      "peak_preview_points": 90000,
+      "virtual_round_s": 7.744976043701172
+    },
+    {
+      "group": "virtual",
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "verified_pixels": {
+        "base": "ssse3",
+        "strips": true,
+        "sparse_derivatives": true,
+        "components": true
+      },
+      "mode": "--virtual-test",
+      "process_exit": 0,
+      "pixel_backend": "ssse3",
+      "elapsed_s": 89.998,
+      "pdf_files": 2,
+      "peak_preview_points": 90000,
+      "virtual_round_s": null
+    },
+    {
+      "group": "contest",
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "verified_pixels": {
+        "base": "ssse3",
+        "strips": true,
+        "sparse_derivatives": true,
+        "components": true
+      },
+      "mode": "--contest-test",
+      "process_exit": 0,
+      "pixel_backend": "ssse3",
+      "elapsed_s": 176.209,
+      "pdf_files": 7,
+      "peak_preview_points": 90000,
+      "virtual_round_s": 125.60900000002584
+    }
+  ]
+}

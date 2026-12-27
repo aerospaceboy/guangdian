@@ -1,9 +1,14 @@
 """Rewind synchronized metric profiles into one stationary object frame."""
 
-from dataclasses import dataclass
+from __future__ import annotations
+
+from dataclasses import dataclass, field
 import numpy as np
 from scipy.spatial.transform import Rotation
-from scipy.spatial import cKDTree
+from opto3d.utils.spatial import index, workers
+from opto3d.utils import cuda_spatial
+from .agreement import compare_channels, moments, lattice
+from . import multipath
 
 
 @dataclass
@@ -11,6 +16,9 @@ class Profile:
     angle_deg: float
     laser_id: str
     points_mm: np.ndarray
+    # Only the small counts survive the image pipeline. Metric-only imports
+    # carry no pixel evidence and must not be presented as zero saturation.
+    signal_counts: tuple[int, int] | None = field(default=None, kw_only=True)
 
 
 def rewind(points, angle_deg, axis):
@@ -21,61 +29,150 @@ def rewind(points, angle_deg, axis):
     if p.ndim != 2 or p.shape[1] != 3:
         raise ValueError("Expected N by 3 profile")
     return (p - axis.c) @ Rotation.from_rotvec(
-        -np.deg2rad(angle_deg) * axis.n
+        -np.deg2rad(angle_deg) * getattr(axis, "rotation_sign", 1) * axis.n
     ).as_matrix().T
 
 
-def denoise(points, k=8, sigma=4.0, min_radius=0.6):
+def denoise(points, k=8, sigma=4.0, min_radius=0.6, *, compute=None):
     """Robust mean-neighbor-distance gate with an absolute floor for sparse sidewalls."""
     if len(points) <= k:
         return points
-    tree = cKDTree(points)
-    avg = tree.query(points, k=k + 1, workers=4)[0][:, 1:].mean(axis=1)
+    avg = cuda_spatial.means(points, compute) if k == 8 else None
+    # Points whose eighth neighbour was not proved inside the search
+    # square are resolved by the original tree, not treated as outliers.
+    unresolved = None if avg is None else np.flatnonzero(avg < 0)
+    if unresolved is None or len(unresolved):
+        tree = index(points)
+        if avg is None:
+            avg = np.empty(len(points))
+        if compute is not None and unresolved is not None:
+            compute["neighbors_cpu_tail"] = len(unresolved)
+        block = 224000
+        for start in range(0, len(points) if unresolved is None else len(unresolved), block):
+            sl = slice(start, start + block)
+            if unresolved is not None:
+                sl = unresolved[sl]
+            query = points[sl]
+            avg[sl] = tree.query(query, k=k + 1, workers=workers(len(query)))[0][:, 1:].mean(
+                axis=1
+            )
+        del tree
     med = np.median(avg)
     limit = max(min_radius, med + sigma * 1.4826 * np.median(np.abs(avg - med)))
     return points[avg <= limit]
 
 
-def fuse(profiles, axis, *, filter_outliers=True, xy_radius=0.22, echo_gap=1.0):
+def fuse(
+    profiles,
+    axis,
+    *,
+    filter_outliers=True,
+    xy_radius=0.22,
+    echo_gap=1.0,
+    checkpoint=None,
+    radius=None,
+    require_both=False,
+    on_agreement=None,
+    compute=None,
+    review=None,
+):
     """Return platform coordinates (Z=0 on platen).
 
     Suppress an isolated secondary echo only where the same laser has a second
     return corroborated by the other channel. Do not require both views everywhere.
     """
-    channels = {}
+    channels, groups = {}, {}
     basis = axis.basis()
     for frame in profiles:
         p = rewind(frame.points_mm, frame.angle_deg, axis) @ basis.T
-        channels.setdefault(frame.laser_id, []).append(p[np.isfinite(p).all(axis=1)])
-    data = [
-        np.vstack(group) for group in channels.values() if any(len(p) for p in group)
-    ]
+        valid = np.isfinite(p).all(axis=1)
+        if radius is not None:
+            valid &= np.square(p[:, 0]) + np.square(p[:, 1]) <= radius**2
+        channels.setdefault(frame.laser_id, []).append(p[valid])
+        groups.setdefault(frame.laser_id, []).append(frame.angle_deg % 360.0)
+    names = sorted(key for key, group in channels.items() if any(len(p) for p in group))
+    data = [np.vstack(channels[key]) for key in names]
+    halves = [None, None]
+    ends = [None, None]
+    if len(names) == 2:
+        for i, key in enumerate(names):
+            angles = np.asarray(groups[key])
+            # Do not call a short arc or a sparse imported profile a full turn.
+            if (
+                len(angles) >= 180
+                and np.max(np.diff(np.r_[np.sort(angles), np.min(angles) + 360])) <= 2.01
+            ):
+                lengths = [len(p) for p in channels[key]]
+                halves[i] = np.repeat(angles >= 180, lengths)
+                ends[i] = np.cumsum(lengths)
+    del channels
     if not data:
         raise ValueError("No finite profile points")
+    if require_both and len(data) != 2:
+        raise ValueError("测量区域内没有完整双路回波，请检查左右光平面和轴心")
+    observations = [] if filter_outliers and all(h is not None for h in halves) else None
+    if on_agreement is not None and len(data) == 2:
+        on_agreement(
+            compare_channels(
+                *data, labels=names, halves=halves, review=review, observations=observations
+            )
+        )
     if not filter_outliers:
         return np.vstack(data)
+    if checkpoint:
+        checkpoint("echo")
     if len(data) == 2:
+        if observations is not None:
+            if not observations:
+                width, cell = lattice(*data)
+                observations = [moments(p, width, cell) for p in data]
+            data = multipath.suppress(data, names, ends, halves, observations, echo_gap, review)
+        del observations, halves
         kept = []
-        for a, b in (data, data[::-1]):
+        masks = cuda_spatial.conflicts(data, xy_radius, echo_gap, compute)
+        trees = [index(d) for d in data] if masks is None else None
+        for i, a in enumerate(data):
+            if masks is not None:
+                drop = masks[i]
+                kept.append(a[~drop] if drop.any() else a)
+                continue
             # Match in 3D first; nearby points on opposite sides of a step survive.
             close = (
-                cKDTree(b).query(a, distance_upper_bound=xy_radius, workers=4)[0]
+                trees[1 - i].query(a, distance_upper_bound=xy_radius, workers=workers(len(a)))[
+                    0
+                ]
                 < np.inf
             )
-            good = a[close]
-            other = a[~close]
-            if len(good) and len(other):
-                dist, idx = cKDTree(good[:, :2]).query(other[:, :2], workers=4)
-                conflict = (dist < xy_radius) & (
-                    np.abs(good[idx, 2] - other[:, 2]) > echo_gap
+            if np.all(close) or not close.any():
+                kept.append(a)
+                continue
+            # Isolate unsupported returns first. Reuse the same-channel XYZ
+            # index and avoid building an XY tree unless a candidate remains.
+            unpaired = np.flatnonzero(~close)
+            isolated = (
+                trees[i].query_ball_point(
+                    a[unpaired], 0.4, return_length=True, workers=workers(len(unpaired))
                 )
-                # Never remove a coherent cluster (e.g. a partially shadowed groove floor).
-                if conflict.any():
-                    support = cKDTree(a).query_ball_point(
-                        other[conflict], 0.4, return_length=True, workers=4
-                    )
-                    conflict[conflict] = support < 4
-                other = other[~conflict]
-            kept.extend([good, other])
+                < 4
+            )
+            suspect = unpaired[isolated]
+            if len(suspect):
+                good = a[close]
+                dist, idx = index(good[:, :2], dimensions=2).query(
+                    a[suspect, :2],
+                    distance_upper_bound=xy_radius,
+                    workers=workers(len(suspect)),
+                )
+                found = dist < xy_radius
+                conflict = suspect[found]
+                drop = conflict[np.abs(good[idx[found], 2] - a[conflict, 2]) > echo_gap]
+                if len(drop):
+                    mask = np.ones(len(a), bool)
+                    mask[drop] = False
+                    a = a[mask]
+            kept.append(a)
+        del trees, masks
         data = kept
-    return denoise(np.vstack(data))
+    if checkpoint:
+        checkpoint("outliers")
+    return denoise(np.vstack(data), compute=compute)

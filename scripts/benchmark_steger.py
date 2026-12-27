@@ -16,8 +16,10 @@ from opto3d.utils.config_loader import load_yaml_config
 from opto3d.utils.image_io import load_image
 
 
-def benchmark():
-    ref = "948cb81:src/opto3d/laser/extractor.py"
+def benchmark(baseline="948cb81"):
+    if baseline not in ("948cb81", "d808ba6"):
+        raise ValueError("Unknown frozen baseline")
+    ref = f"{baseline}:src/opto3d/laser/extractor.py"
     code = subprocess.check_output(["git", "show", ref], cwd=ROOT)
     old = types.ModuleType("frozen_extractor")
     sys.modules[old.__name__] = old
@@ -34,18 +36,32 @@ def benchmark():
         times = {"baseline": [], "new": []}
         models = {"baseline": old, "new": extractor}
         results = {}
-        for i in range(12):
+        warmup = 3 if baseline == "d808ba6" else 1
+        error = 0.0
+        for i in range(warmup + 11):
             for name in list(models)[:: (-1 if i % 2 else 1)]:
                 start = time.perf_counter_ns()
                 result = models[name].extract_laser_centerline(*pair, cfg)
                 elapsed = (time.perf_counter_ns() - start) * 1e-6
-                if i:
+                if i >= warmup:
                     times[name].append(round(elapsed, 4))
-                results[name] = result.points_xy
-            a, b = (results["baseline"], results["new"])
+                results[name] = result
+            a, b = (results[k].points_xy for k in ("baseline", "new"))
             assert len(a) == len(b) > 0, (exposure, len(a), len(b))
-            error = np.linalg.norm(a - b, axis=1).max()
+            error = max(error, float(np.linalg.norm(a - b, axis=1).max()))
             assert error < 1e-3, (exposure, error)
+            if baseline == "d808ba6":
+                for field in (
+                    "points_xy",
+                    "mask",
+                    "diff_map",
+                    "threshold_used",
+                    "intensities",
+                ):
+                    assert np.array_equal(
+                        getattr(results["baseline"], field),
+                        getattr(results["new"], field),
+                    ), field
         orig, current = (float(np.median(t)) for t in times.values())
         row = dict(
             points=len(a),
@@ -56,7 +72,8 @@ def benchmark():
         )
         print(exposure, row, flush=True)
         report[exposure] = {**row, "samples_ms": times}
-    assert all(r["median_ms"] < 40 and r["speedup"] >= 4 for r in report.values())
+    if baseline == "948cb81":
+        assert all(r["median_ms"] < 40 and r["speedup"] >= 4 for r in report.values())
     return report
 
 
@@ -65,8 +82,10 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path)
-    out = parser.parse_args().output
-    text = json.dumps(benchmark(), indent=2) + "\n"
+    parser.add_argument("--baseline", choices=["948cb81", "d808ba6"], default="948cb81")
+    args = parser.parse_args()
+    out = args.output
+    text = json.dumps(benchmark(args.baseline), indent=2) + "\n"
     if out:
         out.write_text(text, "utf8")
     else:

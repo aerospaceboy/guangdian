@@ -1,0 +1,18 @@
+{
+  "numpy": "numpy",
+  "native": "ssse3",
+  "same": {
+    "height_mm3": true,
+    "slices_mm3": true,
+    "mesh_mm3": true,
+    "points": true,
+    "missing_fraction": true,
+    "channel_agreement": true,
+    "signal_quality": true
+  },
+  "seconds": 137.61,
+  "volumes_cm3": [
+    446.17108626020644,
+    446.17108626020644
+  ]
+}
