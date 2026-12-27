@@ -32,3 +32,7 @@
 /firmware/bluepill/test_sequence.c    -text whitespace=cr-at-eol
 # Keep vendor license spacing intact. The source manifest checks the raw bytes.
 /firmware/bluepill/notices/*          -text -whitespace
+# Keep manufacturing archives, native CAD and order tables byte-identical.
+/hardware/RevF_*/**                  -text -whitespace
+/docs/E5_QUICKSTART.md              text eol=lf
+/docs/validation/e5/*.json          text eol=lf
