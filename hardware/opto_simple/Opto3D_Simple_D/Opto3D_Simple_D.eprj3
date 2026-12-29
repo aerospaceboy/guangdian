@@ -1,0 +1,106 @@
+{
+  "name": "Opto3D_Simple_D",
+  "content": "Opto3D | Blue Pill F103C8 / CB | V3.5 | 12 V | X42S TTL | Rev D",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "profile": {
+    "boards": {
+      "da91c277ef7bf270": {
+        "uuid": "da91c277ef7bf270",
+        "title": "Opto3D",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "c98c902cc3bb2b38": {
+        "uuid": "c98c902cc3bb2b38",
+        "name": "Control",
+        "board": "da91c277ef7bf270",
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      }
+    },
+    "sheets": {
+      "5d4f9de966d092a6": {
+        "uuid": "5d4f9de966d092a6",
+        "title": "01 Master switch",
+        "schematic_uuid": "c98c902cc3bb2b38",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "5bfb6d879e0aa895": {
+        "uuid": "5bfb6d879e0aa895",
+        "title": "02 Power",
+        "schematic_uuid": "c98c902cc3bb2b38",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "062e586a471da487": {
+        "uuid": "062e586a471da487",
+        "title": "03 Laser pair",
+        "schematic_uuid": "c98c902cc3bb2b38",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "9f543aa9ab24600d": {
+        "uuid": "9f543aa9ab24600d",
+        "title": "04 Blue Pill",
+        "schematic_uuid": "c98c902cc3bb2b38",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      }
+    },
+    "pcbs": {
+      "ec45090ac619dbf8": {
+        "uuid": "ec45090ac619dbf8",
+        "title": "Opto3D_D",
+        "board": "da91c277ef7bf270",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798271833485",
+        "updateTime": 1798271833485
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "default_sheet": ""
+}

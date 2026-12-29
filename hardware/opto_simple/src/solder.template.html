@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opto3D Rev D · 手焊定位</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#edf3f4;color:#103345;font:15px/1.5 "Microsoft YaHei",sans-serif}
+main{max-width:1540px;padding:18px 25px;margin:auto}header,nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:18px;color:#006055}small,header p{color:#486575}
+header{margin-bottom:14px}progress{accent-color:#087d68;width:190px}
+article{display:grid;grid-template-columns:minmax(0,1fr) 385px;gap:14px}aside,section{background:white;border:1px solid #d9e4e5;border-radius:12px;padding:14px}
+section{align-self:start;position:sticky;top:10px}#map{position:relative;display:block;width:100%;margin:9px 0}img{display:block;width:100%}
+#items{max-height:calc(100vh - 204px);overflow:auto}button,input,select{font:inherit;color:inherit;border-radius:6px;border:1px solid #b7cbce;background:white;padding:6px 9px}
+nav{gap:6px;flex-wrap:nowrap;margin-bottom:8px}nav input{width:60%}select{width:40%}
+.item{width:100%;display:flex;align-items:center;border-bottom:1px solid #dfe9ec;gap:6px}button{cursor:pointer}
+.item button{border:none;background:none;text-align:left;flex:1;padding:8px 5px;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.item button small{display:block;margin-top:2px}.item input{height:18px;width:18px;accent-color:#087d68;flex:none;margin:0 8px}
+.item.cur{background:#fff1cc}.item:hover{background:#dff2ea}#marks b{position:absolute;border:2px solid #ffdf2c;background:#ffb50044;border-radius:5px;outline:1px solid #532a0a;pointer-events:none}
+#marks i{position:absolute;background:#ffc821;border:1px solid white;box-shadow:0 1px 3px #0006;border-radius:4px;font:bold 13px/1.25 Consolas;color:#252708;transform:translate(-50%,-100%);padding:0 3px}
+.tip{padding:8px 10px;background:#f1f6f7;font-size:13px;margin-top:8px;border-left:4px solid #0b7b68}
+@media(max-width:880px){article{grid-template-columns:1fr}section{position:relative;top:auto}main{padding:10px}#items{height:56vh}h1{font-size:21px}}
+</style>
+<main>
+<header><div><h1>光电三维测量　/　D 版手焊定位</h1><p>从元件面看，DC5521 插座在左上。点选右侧物料可标出同一料号的全部位置。</p></div><div><div id="count"></div><progress value="0" max="47"></progress></div></header>
+<article><section>
+<h2 id="title"></h2><p id="refs"></p>
+<div id="map"><img src="data:image/png;base64,%%IMAGE%%" alt="嘉立创 EDA 制造层顶视图"><div id="marks"></div></div>
+<div class="tip" id="tip"></div><div class="tip">拔电池和 USB 后再焊接，先贴片后插件，最后插最小系统板。图中高亮框只用于定位，极性以丝印和器件手册为准。标记按料号整组记录。</div>
+</section><aside><nav><input type="search" id="q" placeholder="搜索位号、阻值或料号"><select id="mode"><option>全部</option><option>贴片</option><option>直插</option><option>未完成</option></select></nav><div id="items"></div><small id="memo">本机勾选记录不外传。</small></aside></article></main>
+<script>
+const data=%%LIST%%, $=id=>document.getElementById(id), key='opto_rev_c_%%KEY%%';
+let done=new Set(),current=data[0];
+try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch(e){$('memo').textContent='记录仅在本次打开时有效。'}
+function show(r){
+ current=r;
+ $('title').textContent=r.info+'   ·   '+r.type+'   × '+r.parts.length;
+ $('refs').textContent=r.parts.map(p=>p.r).join('、');
+ $('tip').textContent=r.tip+'    '+r.cid+'   /   '+r.mpn+'   /   '+r.pkg;
+ $('marks').replaceChildren();
+ for(const p of r.parts){const [x,y,u,v]=p.b,b=document.createElement('b'),t=document.createElement('i');
+ Object.assign(b.style,{left:x/102*100+'%',top:y/74*100+'%',width:(u-x+2)/102*100+'%',height:(v-y+2)/74*100+'%'});
+ t.textContent=p.r;Object.assign(t.style,{left:((x+u)/2+1)/102*100+'%',top:(y<3?v+5:y)/74*100+'%'});
+ $('marks').append(b,t)}
+ for(const a of document.querySelectorAll('.item'))a.classList.toggle('cur',a.dataset.cid===r.cid)
+}
+function update(){
+ const mode=$('mode').value,q=$('q').value.trim().toLowerCase();$('items').replaceChildren();
+ const n=data.reduce((s,r)=>s+(done.has(r.cid)?r.parts.length:0),0);
+ $('count').textContent='已完成 '+n+' / 47 件';document.querySelector('progress').value=n;
+ for(const r of data){
+ const refs=r.parts.map(p=>p.r).join(' ');
+ if((mode==='未完成'&&done.has(r.cid))||(!['全部','未完成'].includes(mode)&&r.type!==mode)||!(r.cid+refs+r.mpn+r.info+r.pkg).toLowerCase().includes(q))continue;
+ const row=document.createElement('div'),check=document.createElement('input'),btn=document.createElement('button'),muted=document.createElement('small');
+ row.className='item';row.dataset.cid=r.cid;check.type='checkbox';check.setAttribute('aria-label','完成 '+r.cid);check.checked=done.has(r.cid);
+ btn.textContent=r.info+' × '+r.parts.length;muted.textContent=refs+'  ·  '+r.cid;btn.append(muted);
+ btn.onclick=()=>show(r);check.onchange=()=>{if(check.checked)done.add(r.cid);else done.delete(r.cid);try{localStorage.setItem(key,JSON.stringify([...done]))}catch(e){$('memo').textContent='记录仅本次有效。'}update()};
+ row.append(check,btn);$('items').append(row)}
+ const list=$('items').children;
+ if(list.length&&!Array.from(list).some(i=>i.dataset.cid===current.cid))current=data.find(r=>r.cid===list[0].dataset.cid);
+ show(current)
+}
+$('q').oninput=update;$('mode').onchange=update;update()
+</script></html>

@@ -170,7 +170,8 @@ def exercise(app, w, folder, full):
             require(abs(b - truth) < abs(a - truth) and result.shifts > 0, "独立成像样例未改善")
             info["precision"] = {
                 "baseline_cm3": a,
-                "p1_cm3": b,
+                "p1_cm3": result.boundary.previous_cm3,
+                "candidate_cm3": b,
                 "truth": truth,
                 "method": result.selected,
                 "compute": result.optical.report["compute"],

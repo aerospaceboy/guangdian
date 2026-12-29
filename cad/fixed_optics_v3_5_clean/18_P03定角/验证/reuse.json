@@ -1,0 +1,26 @@
+{
+  "revision": "32.5.0",
+  "records": {
+    "P03_reuse_Optics": {
+      "features": 123,
+      "warnings": [],
+      "top": 108,
+      "interferences": [],
+      "unresolved": 0,
+      "transforms_verified": 108,
+      "reopened": true,
+      "tool_count": 0
+    },
+    "P03_reuse_Full": {
+      "features": 499,
+      "warnings": [],
+      "top": 484,
+      "interferences": [],
+      "unresolved": 0,
+      "transforms_verified": 483,
+      "leaf_parts": 502,
+      "reopened": true,
+      "tool_count": 0
+    }
+  }
+}

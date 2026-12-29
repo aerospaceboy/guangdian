@@ -1,0 +1,223 @@
+{
+  "synthetic": true,
+  "devices": false,
+  "archives": [
+    {
+      "case": "A_cylinder",
+      "base_cm3": 326.89886027986313,
+      "candidate_cm3": 326.89886027986313,
+      "reason": "轮廓附近的截面间隙过大",
+      "unchanged": true
+    },
+    {
+      "case": "B_pockets",
+      "base_cm3": 446.17108626020644,
+      "candidate_cm3": 446.17108626020644,
+      "reason": "轮廓附近的截面间隙过大",
+      "unchanged": true
+    },
+    {
+      "case": "C_freeform",
+      "base_cm3": 319.64713446328744,
+      "candidate_cm3": 319.64713446328744,
+      "reason": "轮廓附近的截面间隙过大",
+      "unchanged": true
+    }
+  ],
+  "png_frames": 2160,
+  "baseline_matches": true,
+  "manifest_unchanged": true,
+  "comparison": {
+    "schema": "optolab-p2",
+    "optolab_version": "1.2",
+    "synthetic": true,
+    "comparison_only": true,
+    "source_unchanged": true,
+    "images": true,
+    "positions": 720,
+    "step_deg": 0.5,
+    "reference": {
+      "points": 1220898,
+      "height_mm3": 272384.2992914049,
+      "slices_mm3": 272413.11839360907,
+      "mesh_mm3": 272378.6594747292,
+      "volume_cm3": 272.3842992914049,
+      "missing_fraction": 0.0,
+      "spread_pct": 0.012650846238017254,
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 7828,
+        "paired_tangent_cells": 7585,
+        "observed_body_cells": [
+          8315,
+          8317
+        ],
+        "common_plate_cells": 31917,
+        "supported_body_cells": [
+          7855,
+          7865
+        ],
+        "bias_mm": 0.002274793922850904,
+        "median_abs_mm": 0.005521050376227521,
+        "p95_abs_mm": 0.01789351036107902,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.0037565775786134563,
+          -0.005137595605865862
+        ]
+      },
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 658084,
+          "median_points": 913.0,
+          "minimum_points": 841,
+          "weakest_angle_deg": 188.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 657218,
+          "median_points": 913.0,
+          "minimum_points": 837,
+          "weakest_angle_deg": 284.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "warnings": []
+    },
+    "optical": {
+      "points": 1219018,
+      "height_mm3": 271869.3442527028,
+      "slices_mm3": 271890.28839586437,
+      "mesh_mm3": 271871.7812038879,
+      "volume_cm3": 271.8693442527028,
+      "missing_fraction": 0.0,
+      "spread_pct": 0.0077037531462603925,
+      "channel_agreement": {
+        "channels": [
+          "laser_a",
+          "laser_b"
+        ],
+        "cell_mm": 0.8,
+        "common_body_cells": 7828,
+        "paired_tangent_cells": 7585,
+        "observed_body_cells": [
+          8245,
+          8249
+        ],
+        "common_plate_cells": 32006,
+        "supported_body_cells": [
+          7855,
+          7865
+        ],
+        "bias_mm": 0.002277207163267292,
+        "median_abs_mm": 0.005521050376227521,
+        "p95_abs_mm": 0.017886721038248152,
+        "over_half_mm_fraction": 0.0,
+        "plate_medians_mm": [
+          0.003719184859349853,
+          -0.0051708213873373566
+        ]
+      },
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 658084,
+          "median_points": 913.0,
+          "minimum_points": 841,
+          "weakest_angle_deg": 188.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 657218,
+          "median_points": 913.0,
+          "minimum_points": 837,
+          "weakest_angle_deg": 284.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "warnings": []
+    },
+    "radial": {
+      "value_cm3": 271.68266095896104,
+      "status": "得到径向对照值",
+      "results_cm3": [
+        271.6139810293965,
+        271.72981620473865
+      ],
+      "channel_difference_pct": 0.04263789369891515,
+      "unsupported_area_mm2": 3.362654099374468,
+      "boundary_gap_mm2": 1.7726675680171238,
+      "boundary_gap_pct": 0.0343596160618613,
+      "axis_p99_mm": 0.03356153811765001,
+      "radial_limit_mm": 55.20900305502799,
+      "outer_grid_cm3": 0.010762341893500485
+    },
+    "contour": {
+      "previous_cm3": 271.68266095896104,
+      "previous_method": "P1 · 径向",
+      "value_cm3": 271.6161709319939,
+      "method": "P2 · 径向边界",
+      "status": "双光外缘一致，按两侧实测间距修正边界",
+      "footprint_mm2": 5157.621219604454,
+      "grid_footprint_mm2": 5159.360000000001,
+      "channel_delta_pct": 0.04500388442503253,
+      "exterior_noise_cm3": 0.007614789241874716,
+      "edge_delta_cm3": -0.05887523772526265,
+      "missing_cells": 0,
+      "transitions": 3286,
+      "grid_crossings": 0
+    },
+    "adjusted_endpoints": 676,
+    "adjusted_profiles": 560,
+    "method": "P2 · 径向边界",
+    "candidate_cm3": 271.6161709319939,
+    "change_pct": -0.2820017017901688,
+    "warnings": [],
+    "selection": "双光外缘一致，按两侧实测间距修正边界",
+    "elapsed_s": 20.22489149996545
+  },
+  "truth_cm3": 271.5567517751881,
+  "angle_count": 720,
+  "baseline_error_pct": 0.3047420146275348,
+  "candidate_error_pct": 0.021880935170037752,
+  "altered_frame_refused": true
+}

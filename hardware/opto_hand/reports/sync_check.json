@@ -1,0 +1,12 @@
+{
+  "sync": true,
+  "sp": true,
+  "pp": true,
+  "erc": [],
+  "drc": [],
+  "rp": [
+    true,
+    true
+  ],
+  "saved": true
+}

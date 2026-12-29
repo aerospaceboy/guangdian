@@ -1,0 +1,79 @@
+{
+  "01 Battery.esch2": {
+    "records": 1254,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "02 Safety.esch2": {
+    "records": 1140,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "03 Lasers.esch2": {
+    "records": 770,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "04 Blue Pill.esch2": {
+    "records": 1071,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "05 X42S IO.esch2": {
+    "records": 786,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "Control.ecfg": {
+    "records": 2,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "Opto3D_C.epcb2": {
+    "records": 3755,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  }
+}

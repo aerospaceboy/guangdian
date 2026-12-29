@@ -1,0 +1,46 @@
+[
+  {
+    "mode": "auto",
+    "hardware": false,
+    "ok": true,
+    "unchanged": true,
+    "precision": {
+      "baseline_cm3": 272.3940573767464,
+      "p1_cm3": 271.7259734956104,
+      "truth": 271.5567517751881,
+      "method": "P1 · 径向",
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "changed": 658
+    }
+  },
+  {
+    "mode": "cpu",
+    "hardware": false,
+    "ok": true,
+    "unchanged": true,
+    "precision": {
+      "baseline_cm3": 272.3940573767464,
+      "p1_cm3": 271.7259734956104,
+      "truth": 271.5567517751881,
+      "method": "P1 · 径向",
+      "compute": {
+        "echo": "cpu",
+        "neighbors": "cpu",
+        "surface": "cpu",
+        "cpu_echo_index": "grid",
+        "cpu_neighbors_index": "grid",
+        "cpu_surface_index": "grid",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "changed": 658
+    }
+  }
+]

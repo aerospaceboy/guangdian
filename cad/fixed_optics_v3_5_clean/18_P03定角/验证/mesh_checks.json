@@ -1,0 +1,360 @@
+{
+  "fit": {
+    "camera_N": {
+      "original_slot_radial_gaps_mm": {
+        "pivot_m4": 0.17335,
+        "camera_m4": 0.2234,
+        "laser_m4": 0.17507,
+        "peg": 0.42048
+      },
+      "overlap_mm3": 3.56e-05,
+      "reversed_top_front_overlap_mm3": 8.97339,
+      "washer_edge_min_mm": 5.18933
+    },
+    "camera_P": {
+      "original_slot_radial_gaps_mm": {
+        "pivot_m4": 0.17335,
+        "camera_m4": 0.2234,
+        "laser_m4": 0.17507,
+        "peg": 0.42048
+      },
+      "overlap_mm3": 3.56e-05,
+      "reversed_top_front_overlap_mm3": 8.97339,
+      "washer_edge_min_mm": 5.18933
+    },
+    "A_N": {
+      "original_slot_radial_gaps_mm": {
+        "pivot_m4": 0.17335,
+        "camera_m4": 0.2234,
+        "laser_m4": 0.17507,
+        "peg": 0.42048
+      },
+      "overlap_mm3": 3.56e-05,
+      "reversed_top_front_overlap_mm3": 8.97339,
+      "washer_edge_min_mm": 2.33418
+    },
+    "A_P": {
+      "original_slot_radial_gaps_mm": {
+        "pivot_m4": 0.17335,
+        "camera_m4": 0.2234,
+        "laser_m4": 0.17507,
+        "peg": 0.42048
+      },
+      "overlap_mm3": 3.56e-05,
+      "reversed_top_front_overlap_mm3": 8.97339,
+      "washer_edge_min_mm": 2.33418
+    },
+    "B_N": {
+      "original_slot_radial_gaps_mm": {
+        "pivot_m4": 0.17335,
+        "camera_m4": 0.2234,
+        "laser_m4": 0.17507,
+        "peg": 0.42048
+      },
+      "overlap_mm3": 3.56e-05,
+      "reversed_top_front_overlap_mm3": 8.97339,
+      "washer_edge_min_mm": 2.33418
+    },
+    "B_P": {
+      "original_slot_radial_gaps_mm": {
+        "pivot_m4": 0.17335,
+        "camera_m4": 0.2234,
+        "laser_m4": 0.17507,
+        "peg": 0.42048
+      },
+      "overlap_mm3": 3.56e-05,
+      "reversed_top_front_overlap_mm3": 8.97339,
+      "washer_edge_min_mm": 2.33418
+    }
+  },
+  "direct": {
+    "fasteners": [
+      {
+        "station": "camera",
+        "ear": -1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 0.0
+      },
+      {
+        "station": "camera",
+        "ear": -1,
+        "index": true,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 1.4210854715202004e-14
+      },
+      {
+        "station": "camera",
+        "ear": 1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 0.0
+      },
+      {
+        "station": "camera",
+        "ear": 1,
+        "index": true,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 1.4210854715202004e-14
+      },
+      {
+        "station": "A",
+        "ear": -1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 5.686947742235006e-15
+      },
+      {
+        "station": "A",
+        "ear": -1,
+        "index": true,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 8.881784197001252e-15
+      },
+      {
+        "station": "A",
+        "ear": 1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 6.442775483154077e-15
+      },
+      {
+        "station": "A",
+        "ear": 1,
+        "index": true,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 8.881784197001252e-15
+      },
+      {
+        "station": "B",
+        "ear": -1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 6.442775483154077e-15
+      },
+      {
+        "station": "B",
+        "ear": -1,
+        "index": true,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 8.881784197001252e-15
+      },
+      {
+        "station": "B",
+        "ear": 1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 5.686947742235006e-15
+      },
+      {
+        "station": "B",
+        "ear": 1,
+        "index": true,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 8.881784197001252e-15
+      }
+    ],
+    "wire": {
+      "A": {
+        "gap_mm": 1.33583,
+        "nearest": "G04_Roof"
+      },
+      "B": {
+        "gap_mm": 0.53405,
+        "nearest": "G04_Roof"
+      }
+    },
+    "rays": {
+      "counts": {
+        "camera": 600,
+        "A": 175,
+        "B": 175
+      },
+      "hits": []
+    },
+    "insertion": {
+      "camera": {
+        "samples": 151,
+        "closest": {
+          "gap_mm": 0.3,
+          "nearest": "P03F_Cam_R",
+          "at_mm": 52.0
+        }
+      },
+      "A": {
+        "samples": 151,
+        "closest": {
+          "gap_mm": 0.3,
+          "nearest": "P03F_LaserA_L",
+          "at_mm": 41.0
+        }
+      },
+      "B": {
+        "samples": 151,
+        "closest": {
+          "gap_mm": 0.3,
+          "nearest": "P03F_LaserB_R",
+          "at_mm": 41.0
+        }
+      }
+    }
+  },
+  "reuse": {
+    "fasteners": [
+      {
+        "station": "camera",
+        "ear": -1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 0.0
+      },
+      {
+        "station": "camera",
+        "ear": -1,
+        "index": true,
+        "engagement_mm": 5.1,
+        "blind_remaining_mm": 3.1,
+        "axis_error_mm": 1.4210854715202004e-14
+      },
+      {
+        "station": "camera",
+        "ear": 1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 0.0
+      },
+      {
+        "station": "camera",
+        "ear": 1,
+        "index": true,
+        "engagement_mm": 5.1,
+        "blind_remaining_mm": 3.1,
+        "axis_error_mm": 1.4210854715202004e-14
+      },
+      {
+        "station": "A",
+        "ear": -1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 5.686947742235006e-15
+      },
+      {
+        "station": "A",
+        "ear": -1,
+        "index": true,
+        "engagement_mm": 5.1,
+        "blind_remaining_mm": 3.1,
+        "axis_error_mm": 8.881784197001252e-15
+      },
+      {
+        "station": "A",
+        "ear": 1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 6.442775483154077e-15
+      },
+      {
+        "station": "A",
+        "ear": 1,
+        "index": true,
+        "engagement_mm": 5.1,
+        "blind_remaining_mm": 3.1,
+        "axis_error_mm": 8.881784197001252e-15
+      },
+      {
+        "station": "B",
+        "ear": -1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 6.442775483154077e-15
+      },
+      {
+        "station": "B",
+        "ear": -1,
+        "index": true,
+        "engagement_mm": 5.1,
+        "blind_remaining_mm": 3.1,
+        "axis_error_mm": 8.881784197001252e-15
+      },
+      {
+        "station": "B",
+        "ear": 1,
+        "index": false,
+        "engagement_mm": 6.7,
+        "blind_remaining_mm": 1.5,
+        "axis_error_mm": 5.686947742235006e-15
+      },
+      {
+        "station": "B",
+        "ear": 1,
+        "index": true,
+        "engagement_mm": 5.1,
+        "blind_remaining_mm": 3.1,
+        "axis_error_mm": 8.881784197001252e-15
+      }
+    ],
+    "wire": {
+      "A": {
+        "gap_mm": 1.33583,
+        "nearest": "G04_Roof"
+      },
+      "B": {
+        "gap_mm": 0.53405,
+        "nearest": "G04_Roof"
+      }
+    },
+    "rays": {
+      "counts": {
+        "camera": 600,
+        "A": 175,
+        "B": 175
+      },
+      "hits": []
+    },
+    "insertion": {
+      "camera": {
+        "samples": 151,
+        "closest": {
+          "gap_mm": 0.3,
+          "nearest": "P03_Fork2020_R",
+          "at_mm": 52.0
+        }
+      },
+      "A": {
+        "samples": 151,
+        "closest": {
+          "gap_mm": 0.3,
+          "nearest": "P03_Fork2020_L",
+          "at_mm": 41.0
+        }
+      },
+      "B": {
+        "samples": 151,
+        "closest": {
+          "gap_mm": 0.3,
+          "nearest": "P03_Fork2020_R",
+          "at_mm": 41.0
+        }
+      }
+    }
+  },
+  "split_kit_matches": true,
+  "unmodified_optical_plate_sha256": "809b54a48422c14020dc902e4a1fae279761379977cebaa3e53940cb9e9c9e45"
+}

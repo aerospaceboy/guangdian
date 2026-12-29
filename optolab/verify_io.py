@@ -85,7 +85,7 @@ def check(out, archived):
         assert np.array_equal(old.grid.values, result.base.grid.values, equal_nan=True)
         assert original == digest(rec.path)
         truth = OBJECTS["ellipse"][0] / 1000
-        print("Compared P1", result.candidate_cm3, flush=True)
+        print("Compared P1 and P2", result.boundary.previous_cm3, result.candidate_cm3, flush=True)
         rows, advice = measure_folder(rec.path)
         assert len(rows) == 720 and advice.index is None
         report.update(

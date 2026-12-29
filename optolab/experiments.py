@@ -49,6 +49,11 @@ class PrecisionPage(QWidget):
                 ("block", "旋转方体"),
                 ("recesses", "旋转孔槽件"),
                 ("annulus", "偏心通孔"),
+                ("feature_blind", "偏心盲孔 Ø15×5"),
+                ("feature_slot", "方槽 15×15×5"),
+                ("feature_through", "通孔 · 理想可见"),
+                ("shadow_through", "通孔 · 孔底遮挡"),
+                ("feature_free", "弯曲起伏面"),
             ]
         )
         self.shape.setMinimumWidth(134)
@@ -72,7 +77,7 @@ class PrecisionPage(QWidget):
             None,
             self.exporter,
         )
-        self.meters = metrics(v, "P1 实验值 / cm³", "E6 原始主值 / cm³", "相对变化", "调整端点数")
+        self.meters = metrics(v, "实验值 / cm³", "E6 原始主值 / cm³", "相对变化", "调整端点数")
         f, g = card()
         self.figure = Canvas(
             "选择 E6 工件扫描，或运行独立成像演练。\n重建使用整圈数据，原文件保持不变。"
@@ -108,9 +113,7 @@ class PrecisionPage(QWidget):
         b.addWidget(self.accuracy)
         b.addWidget(self.warning)
         b.addStretch()
-        b.addWidget(
-            label("取值单位为 cm³。P1 结果单独导出，不写入比赛记录或补偿系数。", "sub", True)
-        )
+        b.addWidget(label("体积单位为 cm³。P2 仅修正积分，不改原始高度图或比赛记录。", "sub", True))
         row(v, (f, 1), box, gap=12)
         v.setStretch(2, 1)
 
@@ -123,7 +126,7 @@ class PrecisionPage(QWidget):
         self.choose_job.setVisible(bool(scans))
 
     def clear(self):
-        self.meters[0].title.setText("P1 实验值 / cm³")
+        self.meters[0].title.setText("实验值 / cm³")
         self.result = None
         self.truth = None
         self.exporter.setEnabled(False)
@@ -134,7 +137,7 @@ class PrecisionPage(QWidget):
         for val in self.vals:
             val.setText("—")
         self.warning.setText("终止后不会发布本次结果。")
-        self.reason.setText("按同一组图像分别检查 E6 和 P1。")
+        self.reason.setText("按同组数据检查 E6、P1 和 P2。")
         populate(self.meters, ["—"] * 4)
 
     def unload(self):
@@ -165,6 +168,10 @@ class PrecisionPage(QWidget):
         self.tip.setText("成像演练 · " + self.shape.currentText())
 
         def job(check, progress):
+            if kind.startswith(("feature_", "shadow_")):
+                from .validate_features import demonstration
+
+                return demonstration(kind, check, progress)
             from .validation import simulation
 
             return simulation(kind, check=check, progress=progress)
@@ -184,8 +191,8 @@ class PrecisionPage(QWidget):
         self.tip.setText(
             ("模拟" if base["synthetic"] else "采集") + " · " + ("原图" if r.images else "截面")
         )
-        if r.selected == "E6":
-            self.meters[0].title.setText("沿用 E6 / cm³")
+        title = "沿用 E6" if r.selected == "E6" else r.selected.split()[0] + " 实验值"
+        self.meters[0].title.setText(title + " / cm³")
         change = (r.candidate_cm3 / base["volume_cm3"] - 1) * 100
         populate(
             self.meters,
@@ -211,7 +218,13 @@ class PrecisionPage(QWidget):
             ),
         ):
             label_.setText(fmt(val, 5))
-        self.reason.setText(r.reason)
+        detail = r.reason
+        if r.boundary:
+            if r.boundary.value_cm3 is not None:
+                detail += f"。P1 对照 {r.boundary.previous_cm3:.5f} cm³"
+            elif not r.notes:
+                detail += "。P2 未采用，" + r.boundary.status
+        self.reason.setText(detail)
         self.warning.setText(
             (
                 "；".join(r.notes)[:115]
@@ -220,18 +233,23 @@ class PrecisionPage(QWidget):
             )
             + ("。此记录没有保存原图。" if not r.images else "")
         )
-        self.warning.setToolTip("\n".join(r.notes))
+        bound = base.get("missing_bound_cm3", 0)
+        self.warning.setToolTip(
+            "\n".join([*r.notes, f"E6 缺测体积上界 {bound:.4f} cm³，仅计未观测面积。"])
+        )
         if self.truth is not None:
             ae = lambda v: abs(v / self.truth - 1) * 100
+            previous = r.boundary.previous_cm3 if r.boundary else r.candidate_cm3
             self.accuracy.setText(
-                f"合成真值 {self.truth:.5f} cm³\n绝对相对误差　{ae(base['volume_cm3']):.4f}% → {ae(r.candidate_cm3):.4f}%"
+                f"合成真值 {self.truth:.5f} cm³\n"
+                f"P1 误差 {ae(previous):.4f}%　当前 {ae(r.candidate_cm3):.4f}%"
             )
             self.accuracy.show()
         self.mode.setEnabled(r.images)
         self.exporter.setEnabled(True)
         self.mode.setCurrentIndex(0 if r.images else 1)
         self.paint(True)
-        self.w.message("复算完成。P1 为单独的实验值，未覆盖工作站报告。")
+        self.w.message("复算完成。实验值单独保存，未覆盖工作站报告。")
 
     def on_hover(self, i, j):
         if not self.result:
@@ -586,7 +604,6 @@ class LogPage(QWidget):
         self.example()
 
     def clear(self):
-        self.meters[0].title.setText("P1 实验值 / cm³")
         self.tag.setText("待解读")
         self.info.setText("请粘贴或选择一条记录。")
         populate(self.meters, ["—"] * 4)

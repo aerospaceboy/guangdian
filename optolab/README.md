@@ -1,8 +1,8 @@
-# 光测实验室 1.0 · 源码与构建
+# 光测实验室 1.2 · 源码与构建
 
-本工具与 Opto3D E6 工作站独立运行。支持 Windows x64 的测量报告归档、独立复测统计、同一物体的刚性对齐、P1 精度复算、光条诊断和 E6 历史记录解读。双光扫描实验台及三维复核报告在浏览器本地运行。请从项目根目录执行命令。
+本工具与 Opto3D E6 工作站独立运行。支持 Windows x64 的测量报告归档、独立复测统计、同一物体的刚性对齐、P1 与 P2 精度复算、光条诊断和 E6 历史记录解读。双光扫描实验台及三维复核报告在浏览器本地运行。请从项目根目录执行命令。
 
-- 日常操作见 [中文使用指南](../docs/OptoLab_使用指南.md)。验收口径、软件局限和模拟误差见 [测试记录](../docs/validation/lab1/README.md)。
+- 日常操作见 [中文使用指南](../docs/OptoLab_使用指南.md)。验收口径、软件局限和模拟误差见 [1.2 体积验证](../docs/validation/lab1_2/README.md)、[1.1 测试记录](../docs/validation/lab1_1/README.md) 和 [1.0 历史记录](../docs/validation/lab1/README.md)。
 - Windows 独立版解压后双击 OptoLab.exe，开发环境仅供构建与复验。三维显示优先用 WebGL 2，不支持时保留二维对照。导出的网页内含所选测量数据。
 - 已有 E6 的报告和扫描可直接读取，无需改硬件、重新烧录或替换采集程序。所有分析在本地运行。模拟标定和模拟真值不能作为实测输入。
 
@@ -28,7 +28,7 @@ $py = 'D:\anaconda\anaco\envs\yolov8\python.exe'
 & $py -B scripts/build_cuda.py
 & $py -B -m optolab.build_examples --out build/lab1/examples
 npm.cmd install --no-save --ignore-scripts --prefix build/lab1/web three@0.170.0 esbuild@0.24.2
-& $py -B -m optolab.build_optics_page --output dist/Lab1/双光扫描实验台.html
+& $py -B -m optolab.build_optics_page --output dist/Lab1.2/双光扫描实验台.html
 & $py -B -m optolab.build_optics_page --output build/lab1/surface-template.html --surface
 ```
 
@@ -40,14 +40,15 @@ npm.cmd install --no-save --ignore-scripts --prefix build/lab1/web three@0.170.0
 $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
 $env:QT_QPA_PLATFORM='offscreen'
 & $py -B -m pytest optolab/tests -q
-& $py -B -m optolab --self-test build/lab1/桌面验证 --full
+& $py -B -m optolab.benchmark_replay --out build/lab1/复算耗时.json --repeats 5
+& $py -B -m optolab --self-test build/lab1/桌面验证12 --full
 & $py -B -m optolab.validation --group all --out build/lab1/精度验证
 & $py -B -m optolab.verify_io --out build/lab1/存档验证
 & $py -B -m optolab.verify_surfaces --root build/lab1/示例复核 --examples build/lab1/examples
 & $py -m pip install "pyinstaller>=6,<7"
 & $py -B -m optolab.build_app
 & $py -B -m optolab.release app
-& $py -B -m optolab.release verify --check build/lab1/便携验证
+& $py -B -m optolab.release verify --check build/lab1/便携验证12
 ```
 
 仅 CPU 的便携包使用 build_app --cpu。执行上面的离屏检查后，请在重新启动交互窗口前移除该 PowerShell 会话中的 QT_QPA_PLATFORM 设置或换一个终端。verify_io 会在临时目录写出 2,160 张合成 PNG，测试后自动清理。要附加验证 E6 历史截面，可用 --samples 指向独立的三件回放包。完整源码包不包含用户照片、交付程序、旧版控制板或采集会话。
@@ -56,7 +57,7 @@ $env:QT_QPA_PLATFORM='offscreen'
 
 ```powershell
 $browser = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
-node optolab/optics/check.cjs dist/Lab1/双光扫描实验台.html build/lab1/光路验证 $browser
+node optolab/optics/check.cjs dist/Lab1.2/双光扫描实验台.html build/lab1/光路验证 $browser
 & $py -B -m optolab.verify_projection build/lab1/光路验证
 node optolab/optics/check_surface.cjs build/lab1/示例复核 build/lab1/页面验证 $browser
 & $py -B -m optolab.verify_surfaces --root build/lab1/示例复核 --browser build/lab1/页面验证
@@ -66,6 +67,7 @@ node optolab/optics/check_surface.cjs build/lab1/示例复核 build/lab1/页面�
 
 | 模块 | 作用 |
 |---|---|
+| contour.py、validate_features.py | 台阶边界修正、平边轮廓复核、独立成像和遮挡压力测试 |
 | catalog.py | 只读索引、来源与重复检查、组内统计和方案恢复 |
 | alignment.py | 位姿候选、歧义拒判、原高度最近邻对照 |
 | endpoints.py、polar.py、precision.py | P1 像素端点判断、径向面积权重、选择与拒判 |

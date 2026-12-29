@@ -22,7 +22,7 @@ from PyQt5.QtWidgets import (
     QScrollArea,
 )
 
-from . import ROOT, VERSION
+from . import LAB_DIST, ROOT, VERSION
 from .catalog import Catalog
 from .pages import LibraryPage, PairPage
 from .experiments import PrecisionPage, SignalPage, LogPage
@@ -31,7 +31,7 @@ from .widgets import label, row, layout, button, icon, STYLE, TEAL, RED
 PAGES = [
     ("复测统计", "stats", "筛选同一工件的独立首测，查看离散程度与偏差"),
     ("高度对照", "pair", "比较同一工件的两次高度场，定位观测变化"),
-    ("精度复算", "precision", "使用同一圈数据复核光条端点与径向截面"),
+    ("精度复算", "precision", "用同一圈数据复核光条端点、径向截面与轮廓体积"),
     ("光条诊断", "laser", "检查曝光、断续及各路饱和，仅读取已保存照片"),
     ("停机记录", "log", "解读 E6 任务记录，核查中断采集和异常提示"),
 ]
@@ -76,7 +76,7 @@ class Job(QThread):
 def default_examples():
     if getattr(sys, "frozen", False):
         return Path(sys.executable).parent / "演示数据"
-    for folder in [ROOT / "build/lab1/examples", ROOT / "dist/Lab1/OptoLab/演示数据"]:
+    for folder in [ROOT / "build/lab1/examples", LAB_DIST / "OptoLab/演示数据"]:
         if folder.is_dir():
             return folder
     return ROOT / "build/lab1/examples"
@@ -98,7 +98,7 @@ class Window(QMainWindow):
             else (
                 Path(sys.executable).parent / "双光扫描实验台.html"
                 if getattr(sys, "frozen", False)
-                else ROOT / "dist/Lab1/双光扫描实验台.html"
+                else LAB_DIST / "双光扫描实验台.html"
             )
         )
         self.job = None

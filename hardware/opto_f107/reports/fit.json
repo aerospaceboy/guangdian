@@ -1,0 +1,166 @@
+{
+  "units": "mm",
+  "mounts": [
+    [
+      -143,
+      -201
+    ],
+    [
+      -143,
+      -143
+    ],
+    [
+      -57,
+      -201
+    ],
+    [
+      -57,
+      -143
+    ]
+  ],
+  "scope": "V3.5 static STL only. Solid plugs include assumed mating height. Cable bends, manufacturing tolerances and strain relief require trial fitting.",
+  "U1": {
+    "box_xyz": [
+      12,
+      9.5,
+      17.5
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 10.6,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 63.4,
+      "nearest": "A02_Deck_RL"
+    }
+  },
+  "J2": {
+    "box_xyz": [
+      24,
+      9,
+      36
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 1.60702,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 36.86099,
+      "nearest": "T14_Tension"
+    }
+  },
+  "J1": {
+    "box_xyz": [
+      12,
+      12,
+      40
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 1.0,
+      "nearest": "S24_PCB"
+    },
+    "upper": {
+      "gap_mm": 40.9,
+      "nearest": "A02_Deck_RL"
+    }
+  },
+  "J3": {
+    "box_xyz": [
+      8,
+      16,
+      30
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 8.92861,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 50.9,
+      "nearest": "A02_Deck_RL"
+    }
+  },
+  "J4 J5": {
+    "box_xyz": [
+      7,
+      16,
+      30
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 1.61245,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 50.9,
+      "nearest": "A02_Deck_RL"
+    }
+  },
+  "J8": {
+    "box_xyz": [
+      7,
+      10,
+      30
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 9.01388,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 33.46247,
+      "nearest": "T11_Emm42"
+    }
+  },
+  "J9": {
+    "box_xyz": [
+      7,
+      11,
+      30
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 8.15843,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 37.83398,
+      "nearest": "T14_Tension"
+    }
+  },
+  "J6": {
+    "box_xyz": [
+      13,
+      7,
+      30
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 3.4,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 50.9,
+      "nearest": "A02_Deck_RL"
+    }
+  },
+  "J7": {
+    "box_xyz": [
+      18,
+      30,
+      10.2
+    ],
+    "base_z": -99.0,
+    "all": {
+      "gap_mm": 4.0,
+      "nearest": "P12_Corner"
+    },
+    "upper": {
+      "gap_mm": 73.3,
+      "nearest": "A02_Deck_RL"
+    }
+  }
+}

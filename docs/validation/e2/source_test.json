@@ -1,0 +1,13 @@
+{
+  "tests": 222,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "time_s": 96.539,
+  "import_path": "unpacked code plus offline ReportLab",
+  "firmware_sha256": "6c8847889b3103c6bde0887984c3ed0a5c416d75924098bb414ce66523c526ee",
+  "app_smoke": true,
+  "rebuild_identical": true,
+  "hardware": false,
+  "checked_count": 129
+}

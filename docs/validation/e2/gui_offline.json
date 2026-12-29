@@ -1,0 +1,176 @@
+{
+  "ok": true,
+  "mode": "offline",
+  "hardware": false,
+  "elapsed_s": 22.641,
+  "steps": [
+    {
+      "button": "裸板通信",
+      "at_s": 0.125
+    },
+    {
+      "button": "电机状态",
+      "at_s": 0.188
+    },
+    {
+      "button": "反向一次",
+      "at_s": 0.25
+    },
+    {
+      "button": "正向一次",
+      "at_s": 0.313
+    },
+    {
+      "button": "检查标靶",
+      "at_s": 0.375
+    },
+    {
+      "button": "模拟测角 · 正反各 2 圈",
+      "at_s": 0.485
+    },
+    {
+      "button": "模拟测角 · 8 步往返 × 2",
+      "at_s": 4.907
+    },
+    {
+      "button": "演练补偿验证",
+      "at_s": 6.704
+    },
+    {
+      "button": "开始 600 秒计时",
+      "at_s": 7.329
+    },
+    {
+      "button": "演练剩余工件",
+      "at_s": 7.954
+    },
+    {
+      "button": "三维点云",
+      "at_s": 22.375
+    }
+  ],
+  "error": null,
+  "cloud_updates": 10,
+  "peak_preview_points": 90000,
+  "report": {
+    "algorithm": "E2",
+    "replayed": false,
+    "source": "C_freeform",
+    "synthetic": true,
+    "height_mm3": 319507.11920744367,
+    "slices_mm3": 319991.6666410723,
+    "mesh_mm3": 319488.95803325763,
+    "missing_fraction": 0.0,
+    "missing_bound_mm3": 0.0,
+    "spread_pct": 0.15733878138981086,
+    "points": 864000,
+    "positions": 720,
+    "step_deg": 0.5,
+    "pitch_mm": 0.2,
+    "radius_mm": 60.0,
+    "support_mm": 0.26,
+    "angular_support": true,
+    "base_tolerance_mm": 0.05,
+    "volume_cm3": 319.5071192074437,
+    "peak_height_mm": 75.00374038087476,
+    "missing_bound_cm3": 0.0,
+    "observed_cells": 282792,
+    "warnings": [],
+    "signal_quality": {},
+    "assessment": "simulation",
+    "timing_s": {
+      "profiles": 0.669021,
+      "echo": 0.664134,
+      "outliers": 0.700251,
+      "grid": 0.288237,
+      "slice": 0.182365,
+      "mesh": 0.315548,
+      "export": 0.583228
+    },
+    "display_cm3": 319.5071192074437,
+    "correction": {
+      "applied": false,
+      "reason": "未启用"
+    },
+    "truth_mm3": 319484.264906814,
+    "errors_pct": [
+      0.007153498040457507,
+      0.15881900612737532,
+      0.0014689695109204592
+    ],
+    "elapsed_s": 3.402784,
+    "pdf_available": true
+  },
+  "competition": {
+    "id": "4d766fc98578429f9cee29f77cec0f3f",
+    "synthetic": true,
+    "elapsed_s": 14.234000000011292,
+    "status": "complete",
+    "limit_s": 600,
+    "remaining_s": 585.7659999999887,
+    "items": [
+      {
+        "number": 1,
+        "start_s": 0.4220000000059372,
+        "retry": false,
+        "finish_s": 4.9060000000026776,
+        "duration_s": 4.48399999999674,
+        "raw_cm3": 326.7517091552605,
+        "value_cm3": 326.7517091552605,
+        "slices_cm3": 327.24875115638486,
+        "mesh_cm3": 326.73943068729864,
+        "corrected": false,
+        "spread_pct": 0.1558738500260522,
+        "missing_pct": 0.0,
+        "warnings": [],
+        "run_id": null,
+        "folder": "20261227_004202_359721_模拟1",
+        "source": "A_cylinder"
+      },
+      {
+        "number": 2,
+        "start_s": 5.375,
+        "retry": false,
+        "finish_s": 9.923994541168213,
+        "duration_s": 4.548994541168213,
+        "raw_cm3": 445.971779463311,
+        "value_cm3": 445.971779463311,
+        "slices_cm3": 446.1997551632657,
+        "mesh_cm3": 446.0274371811205,
+        "corrected": false,
+        "spread_pct": 0.05111886232555241,
+        "missing_pct": 0.0102548869840731,
+        "warnings": [],
+        "run_id": null,
+        "folder": "20261227_004207_243122_模拟2",
+        "source": "B_pockets"
+      },
+      {
+        "number": 3,
+        "start_s": 10.359000000011292,
+        "retry": false,
+        "finish_s": 14.234000000011292,
+        "duration_s": 3.875,
+        "raw_cm3": 319.5071192074437,
+        "value_cm3": 319.5071192074437,
+        "slices_cm3": 319.9916666410723,
+        "mesh_cm3": 319.48895803325763,
+        "corrected": false,
+        "spread_pct": 0.15733878138981086,
+        "missing_pct": 0.0,
+        "warnings": [],
+        "run_id": null,
+        "folder": "20261227_004212_194990_模拟3",
+        "source": "C_freeform"
+      }
+    ],
+    "pending": null,
+    "attempts": 3,
+    "folder": "20261227_004201_4d766f_演练",
+    "settings": {
+      "step": 0.5,
+      "simulation": true
+    },
+    "export_note": ""
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "synthetic": true,
+  "hardware": false,
+  "version": "1.1",
+  "base_commit": "f74c6c8",
+  "python": "3.10.19",
+  "order": "alternating per case and round, one unmeasured warmup then five paired rounds",
+  "scope": "precision.analyse on pre-extracted profile pairs, excluding image generation and extraction",
+  "before_ms": [
+    17117.856,
+    17144.293,
+    17003.223,
+    17438.239,
+    17208.313
+  ],
+  "after_ms": [
+    8723.082,
+    8027.584,
+    8464.705,
+    8146.762,
+    8338.298
+  ],
+  "runs": [
+    {
+      "case": "block",
+      "name": "旋转方体",
+      "phase_deg": 0,
+      "seed": 61125,
+      "step_deg": 0.5,
+      "retained_points": 1216034,
+      "baseline_grid_sha256": "3cac3a4b3f217f1181682e09e04d6c4ecf66687ec1df3c15acd66d705b3017b9",
+      "optical_grid_sha256": "3cac3a4b3f217f1181682e09e04d6c4ecf66687ec1df3c15acd66d705b3017b9",
+      "method": "P1 · 径向",
+      "warnings": [],
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "truth_cm3": 232.2096085,
+      "old_cm3": 232.31292299998725,
+      "new_cm3": 232.31292222405293,
+      "old_abs_error_pct": 0.04449191429012345,
+      "new_abs_error_pct": 0.04449158013757337,
+      "median_speedup": 1.6344772819069917,
+      "old_ms": [
+        1762.65,
+        1671.271,
+        1639.77,
+        1656.753,
+        1680.513
+      ],
+      "new_ms": [
+        1070.801,
+        885.026,
+        1022.511,
+        873.768,
+        1030.089
+      ],
+      "old_radial_ms": [
+        1152.745,
+        1132.382,
+        1130.896,
+        1135.64,
+        1135.802
+      ],
+      "new_radial_ms": [
+        279.498,
+        273.998,
+        276.54,
+        274.411,
+        285.531
+      ],
+      "radial_status": "得到径向对照值"
+    },
+    {
+      "case": "ellipse",
+      "name": "椭圆起伏面",
+      "phase_deg": 0,
+      "seed": 61125,
+      "step_deg": 0.5,
+      "retained_points": 1219381,
+      "baseline_grid_sha256": "c8f90e1b502277c202f711950b27f22b1a0f50d9823b8bdbc14c81a3df43f72d",
+      "optical_grid_sha256": "6809e048ec6ad6f9acd1393efc68c0c66122d2445e5888bcb62b1b41ba0005d7",
+      "method": "P1 · 径向",
+      "warnings": [],
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "truth_cm3": 271.5567517751881,
+      "old_cm3": 271.72597635199327,
+      "new_cm3": 271.7259734956104,
+      "old_abs_error_pct": 0.062316468177980866,
+      "new_abs_error_pct": 0.0623154163231332,
+      "median_speedup": 2.056700625736941,
+      "old_ms": [
+        3334.425,
+        3296.706,
+        3264.715,
+        3316.901,
+        3231.068
+      ],
+      "new_ms": [
+        1702.875,
+        1541.1,
+        1602.91,
+        1481.921,
+        1633.28
+      ],
+      "old_radial_ms": [
+        2147.133,
+        2109.216,
+        2088.333,
+        2132.002,
+        2078.841
+      ],
+      "new_radial_ms": [
+        280.778,
+        274.704,
+        275.016,
+        276.853,
+        281.786
+      ],
+      "radial_status": "得到径向对照值"
+    },
+    {
+      "case": "annulus",
+      "name": "偏心通孔",
+      "phase_deg": 0,
+      "seed": 61125,
+      "step_deg": 0.5,
+      "retained_points": 1251852,
+      "baseline_grid_sha256": "26191c9254bf70368d7baee234cde9ad32ee1f5a7a9406cb0435cbd16e035070",
+      "optical_grid_sha256": "26191c9254bf70368d7baee234cde9ad32ee1f5a7a9406cb0435cbd16e035070",
+      "method": "P1 · 径向",
+      "warnings": [],
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "truth_cm3": 395.00310729401,
+      "old_cm3": 395.1714956653262,
+      "new_cm3": 395.1714951753984,
+      "old_abs_error_pct": 0.04262963207295467,
+      "new_abs_error_pct": 0.04262950804156951,
+      "median_speedup": 2.9913090239669917,
+      "old_ms": [
+        2656.24,
+        2885.221,
+        2679.889,
+        2962.724,
+        2720.099
+      ],
+      "new_ms": [
+        909.334,
+        1120.17,
+        905.701,
+        1073.362,
+        876.871
+      ],
+      "old_radial_ms": [
+        2081.593,
+        2152.997,
+        2103.082,
+        2178.543,
+        2147.031
+      ],
+      "new_radial_ms": [
+        282.05,
+        304.965,
+        278.618,
+        277.363,
+        283.145
+      ],
+      "radial_status": "得到径向对照值"
+    },
+    {
+      "case": "slot",
+      "name": "旋转孔槽件",
+      "phase_deg": 48.125,
+      "seed": 61125,
+      "step_deg": 0.5,
+      "retained_points": 1220093,
+      "baseline_grid_sha256": "91cd27069d7778ae683531489211aced17525dbf0e199ae0feedec477abe3768",
+      "optical_grid_sha256": "119ecf19b9864e7fc9806a24e26a561d94ab3094daa1182b70bc15f45185db5a",
+      "method": "P1 · 端点",
+      "warnings": [],
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "truth_cm3": 299.0193058144469,
+      "old_cm3": 299.3151594827173,
+      "new_cm3": 299.3151594827173,
+      "old_abs_error_pct": 0.09894132670282829,
+      "new_abs_error_pct": 0.09894132670282829,
+      "median_speedup": 1.1788743487465037,
+      "old_ms": [
+        1438.4,
+        1215.605,
+        1467.539,
+        1218.132,
+        1481.356
+      ],
+      "new_ms": [
+        1315.592,
+        1213.812,
+        1243.401,
+        1200.093,
+        1220.147
+      ],
+      "old_radial_ms": [
+        1.024,
+        1.057,
+        1.17,
+        0.86,
+        0.843
+      ],
+      "new_radial_ms": [
+        3.36,
+        3.414,
+        3.438,
+        3.347,
+        3.445
+      ],
+      "radial_status": "原图或高度场需复核，保留缺测，不计算径向值"
+    },
+    {
+      "case": "disc",
+      "name": "偏心圆盘",
+      "phase_deg": 73.77,
+      "seed": 65438,
+      "step_deg": 0.5,
+      "retained_points": 1227924,
+      "baseline_grid_sha256": "6a78d45ba67abe3179e8dc53937e94ebadc328f8fdb6b1be6bf423d5401821ca",
+      "optical_grid_sha256": "6a78d45ba67abe3179e8dc53937e94ebadc328f8fdb6b1be6bf423d5401821ca",
+      "method": "P1 · 径向",
+      "warnings": [],
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "truth_cm3": 259.0277511908415,
+      "old_cm3": 259.1987351553944,
+      "new_cm3": 259.1987365666467,
+      "old_abs_error_pct": 0.06600990193783574,
+      "new_abs_error_pct": 0.0660104467645306,
+      "median_speedup": 2.0080792352636583,
+      "old_ms": [
+        1622.387,
+        1637.111,
+        1640.418,
+        1673.294,
+        1759.209
+      ],
+      "new_ms": [
+        810.786,
+        782.357,
+        816.909,
+        905.595,
+        818.247
+      ],
+      "old_radial_ms": [
+        1092.313,
+        1101.393,
+        1117.562,
+        1131.096,
+        1184.063
+      ],
+      "new_radial_ms": [
+        263.431,
+        264.562,
+        270.447,
+        276.7,
+        271.853
+      ],
+      "radial_status": "得到径向对照值"
+    },
+    {
+      "case": "dense",
+      "name": "椭圆起伏面（密采）",
+      "phase_deg": 25.123,
+      "seed": 63765,
+      "step_deg": 0.25,
+      "retained_points": 2432345,
+      "baseline_grid_sha256": "ad48825d117ca8c8bbc1dfe4c170acc1476977ed44587f14be8bff34a0e3962f",
+      "optical_grid_sha256": "62c2a1ef7512d3bfa837a81049ccf83f7fc1dcaffd8ff666a5186cb0fa354f21",
+      "method": "P1 · 端点",
+      "warnings": [],
+      "compute": {
+        "echo": "cuda",
+        "neighbors": "cuda",
+        "surface": "cuda",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "surface_grid": "implicit",
+        "mesh": "streamed"
+      },
+      "truth_cm3": 271.5567517751881,
+      "old_cm3": 271.84013824012237,
+      "new_cm3": 271.84013824012237,
+      "old_abs_error_pct": 0.10435625816032079,
+      "new_abs_error_pct": 0.10435625816032079,
+      "median_speedup": 2.295956319320033,
+      "old_ms": [
+        6303.754,
+        6438.379,
+        6310.892,
+        6610.435,
+        6336.068
+      ],
+      "new_ms": [
+        2913.694,
+        2485.119,
+        2873.273,
+        2612.023,
+        2759.664
+      ],
+      "old_radial_ms": [
+        4370.441,
+        4486.634,
+        4378.825,
+        4600.083,
+        4405.018
+      ],
+      "new_radial_ms": [
+        558.504,
+        513.581,
+        524.626,
+        539.594,
+        517.813
+      ],
+      "radial_status": "得到径向对照值"
+    }
+  ]
+}

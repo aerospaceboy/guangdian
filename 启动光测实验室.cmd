@@ -1,7 +1,7 @@
 @echo off
 setlocal
-if exist "%~dp0dist\Lab1\OptoLab\OptoLab.exe" (
-    start "" "%~dp0dist\Lab1\OptoLab\OptoLab.exe"
+if exist "%~dp0dist\Lab1.2\OptoLab\OptoLab.exe" (
+    start "" "%~dp0dist\Lab1.2\OptoLab\OptoLab.exe"
     exit /b
 )
 pushd "%~dp0" || exit /b 1

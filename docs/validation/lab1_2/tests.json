@@ -1,0 +1,123 @@
+{
+  "hardware": false,
+  "crosscheck": [
+    {
+      "case": "reserve_blind_41",
+      "cpu_cm3": 218.06490311409453,
+      "cuda_cm3": 218.06490311409453,
+      "chosen": "E6"
+    },
+    {
+      "case": "reserve_through_41",
+      "cpu_cm3": 218.22993601224277,
+      "cuda_cm3": 218.22993601224277,
+      "chosen": "P2 · 径向边界"
+    },
+    {
+      "case": "reserve_slot_41",
+      "cpu_cm3": 217.26521252543793,
+      "cuda_cm3": 217.26521252543793,
+      "chosen": "E6"
+    },
+    {
+      "case": "reserve_free_41",
+      "cpu_cm3": 175.2882416294546,
+      "cuda_cm3": 175.2882416294546,
+      "chosen": "P1 · 端点"
+    },
+    {
+      "case": "reserve_blind_57",
+      "cpu_cm3": 259.579604557461,
+      "cuda_cm3": 259.579604557461,
+      "chosen": "P2 · 平边轮廓"
+    },
+    {
+      "case": "reserve_through_57",
+      "cpu_cm3": 316.618099255227,
+      "cuda_cm3": 316.618099255227,
+      "chosen": "P2 · 径向边界"
+    },
+    {
+      "case": "reserve_slot_57",
+      "cpu_cm3": 303.7845949203343,
+      "cuda_cm3": 303.7845949203343,
+      "chosen": "P2 · 平边轮廓"
+    },
+    {
+      "case": "reserve_free_57",
+      "cpu_cm3": 293.11680446073314,
+      "cuda_cm3": 293.11680446073314,
+      "chosen": "P2 · 径向边界"
+    }
+  ],
+  "portable": {
+    "sha256": "3b0d42e59771077e9d91bc5852a7181d451cab644af51c178480569512c3ef8e",
+    "files": 433,
+    "modes": [
+      {
+        "mode": "auto",
+        "hardware": false,
+        "ok": true,
+        "unchanged": true,
+        "precision": {
+          "baseline_cm3": 272.3940573767464,
+          "p1_cm3": 271.7259734956104,
+          "candidate_cm3": 271.6529000362099,
+          "truth": 271.5567517751881,
+          "method": "P2 · 径向边界",
+          "compute": {
+            "echo": "cuda",
+            "neighbors": "cuda",
+            "surface": "cuda",
+            "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "surface_grid": "implicit",
+            "mesh": "streamed"
+          },
+          "changed": 658
+        }
+      },
+      {
+        "mode": "cpu",
+        "hardware": false,
+        "ok": true,
+        "unchanged": true,
+        "precision": {
+          "baseline_cm3": 272.3940573767464,
+          "p1_cm3": 271.7259734956104,
+          "candidate_cm3": 271.6529000362099,
+          "truth": 271.5567517751881,
+          "method": "P2 · 径向边界",
+          "compute": {
+            "echo": "cpu",
+            "neighbors": "cpu",
+            "surface": "cpu",
+            "cpu_echo_index": "grid",
+            "cpu_neighbors_index": "grid",
+            "cpu_surface_index": "grid",
+            "surface_grid": "implicit",
+            "mesh": "streamed"
+          },
+          "changed": 658
+        }
+      }
+    ]
+  },
+  "optolab": {
+    "tests": 124,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "e6": {
+    "tests": 501,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "excluded": [
+    "test_camera_sdk_probe.py",
+    "test_solidworks_parametric.py",
+    "test_v35_release.py",
+    "test_rev_f_board.py"
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "version": "Opto3D Rev C / V3.5",
+  "scope": "Digital checks only. No fabrication or physical tests. Static pin and connectivity checks only.",
+  "package": "嘉立创EDA专业版 4.1.128",
+  "sheet_count": 5,
+  "parts": 62,
+  "types": 32,
+  "nets": 43,
+  "pads": 209,
+  "flying_probe_distinct_pads": 209,
+  "nc": 31,
+  "pcb_lines": 340,
+  "vias": 49,
+  "NPTH": [
+    [
+      18.0,
+      2.00009,
+      1.8
+    ],
+    [
+      7.0,
+      7.0,
+      3.5
+    ],
+    [
+      93.0,
+      7.0,
+      3.5
+    ],
+    [
+      93.0,
+      65.0,
+      3.5
+    ],
+    [
+      7.0,
+      65.0,
+      3.5
+    ]
+  ],
+  "dc_slots_mm": [
+    [
+      18.0,
+      5.4,
+      2.0,
+      0.8
+    ],
+    [
+      23.065,
+      4.8,
+      1.2,
+      2.1
+    ],
+    [
+      12.935,
+      4.8,
+      1.2,
+      2.1
+    ],
+    [
+      12.935,
+      9.6,
+      1.2,
+      2.1
+    ],
+    [
+      23.065,
+      9.6,
+      1.2,
+      2.1
+    ]
+  ],
+  "smd": 45,
+  "tht": 17,
+  "passives_0805": 28,
+  "adc_nominal_v_at_full": 2.2721,
+  "headers": {
+    "H1": {
+      "y_mm": 32.68,
+      "x_mm": [
+        33.47,
+        36.01,
+        38.55,
+        41.09,
+        43.63,
+        46.17,
+        48.71,
+        51.25,
+        53.79,
+        56.33,
+        58.87,
+        61.41,
+        63.95,
+        66.49,
+        69.03,
+        71.57,
+        74.11,
+        76.65,
+        79.19,
+        81.73
+      ]
+    },
+    "H2": {
+      "y_mm": 47.92,
+      "x_mm": [
+        33.47,
+        36.01,
+        38.55,
+        41.09,
+        43.63,
+        46.17,
+        48.71,
+        51.25,
+        53.79,
+        56.33,
+        58.87,
+        61.41,
+        63.95,
+        66.49,
+        69.03,
+        71.57,
+        74.11,
+        76.65,
+        79.19,
+        81.73
+      ]
+    }
+  },
+  "board_mm": [
+    100,
+    72
+  ],
+  "motor_x_mm": [
+    67.59995,
+    70.09995,
+    72.59994,
+    75.09994,
+    77.59993,
+    80.09993,
+    82.59992,
+    85.09992
+  ],
+  "motor_pitch_mm": 2.5,
+  "pcb_erc": {
+    "sp": true,
+    "pp": true,
+    "erc": [],
+    "drc": []
+  },
+  "model_logic": [
+    {
+      "armed": 0,
+      "LA": 0,
+      "LB": 0,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "armed": 0,
+      "LA": 0,
+      "LB": 1,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "armed": 0,
+      "LA": 1,
+      "LB": 0,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "armed": 0,
+      "LA": 1,
+      "LB": 1,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "armed": 1,
+      "LA": 0,
+      "LB": 0,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "armed": 1,
+      "LA": 0,
+      "LB": 1,
+      "outputs": [
+        false,
+        true
+      ]
+    },
+    {
+      "armed": 1,
+      "LA": 1,
+      "LB": 0,
+      "outputs": [
+        true,
+        false
+      ]
+    },
+    {
+      "armed": 1,
+      "LA": 1,
+      "LB": 1,
+      "outputs": [
+        false,
+        false
+      ]
+    }
+  ]
+}

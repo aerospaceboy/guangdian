@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "source": "synthetic",
+  "message": "模拟结果已保存 · 720 个角度，844,131 个点。点击“打开结果”查看高度场、点云和报告。",
+  "report": {
+    "source": "B_pockets",
+    "synthetic": true,
+    "height_mm3": 445971.779463311,
+    "slices_mm3": 446199.7551632657,
+    "mesh_mm3": 446027.4371811205,
+    "missing_fraction": 0.000102548869840731,
+    "missing_bound_mm3": 139.20000000000002,
+    "spread_pct": 0.05111886232555241,
+    "points": 844131,
+    "positions": 720,
+    "step_deg": 0.5,
+    "pitch_mm": 0.2,
+    "radius_mm": 60.0,
+    "support_mm": 0.26,
+    "angular_support": true,
+    "base_tolerance_mm": 0.05,
+    "volume_cm3": 445.971779463311,
+    "peak_height_mm": 70.0241500546402,
+    "missing_bound_cm3": 0.13920000000000002,
+    "observed_cells": 282763,
+    "warnings": [],
+    "assessment": "simulation",
+    "timing_s": {
+      "profiles": 0.647639,
+      "echo": 0.902999,
+      "outliers": 1.006857,
+      "grid": 0.341499,
+      "slice": 0.178263,
+      "mesh": 0.284766,
+      "export": 0.151457
+    },
+    "truth_mm3": 445991.4270661779,
+    "errors_pct": [
+      0.00440537680199693,
+      0.04671123354504925,
+      0.008074172003591507
+    ],
+    "elapsed_s": 3.513481
+  }
+}

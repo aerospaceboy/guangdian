@@ -1,0 +1,85 @@
+{
+  "revision": "32.5.0",
+  "records": {
+    "direct_empty_forks": {
+      "features": 48,
+      "warnings": [],
+      "interferences": [],
+      "top": 33,
+      "reopened": false,
+      "tool_count": 6
+    },
+    "direct_approach_camera_8mm": {
+      "features": 51,
+      "warnings": [],
+      "interferences": [],
+      "top": 36,
+      "reopened": false,
+      "tool_count": 0
+    },
+    "direct_approach_A_8mm": {
+      "features": 67,
+      "warnings": [],
+      "interferences": [],
+      "top": 52,
+      "reopened": false,
+      "tool_count": 0
+    },
+    "direct_approach_B_8mm": {
+      "features": 83,
+      "warnings": [],
+      "interferences": [],
+      "top": 68,
+      "reopened": false,
+      "tool_count": 0
+    },
+    "direct_left_laser_wire": {
+      "features": 34,
+      "warnings": [],
+      "interferences": [],
+      "top": 19,
+      "reopened": false,
+      "tool_count": 1
+    },
+    "direct_right_laser_wire": {
+      "features": 49,
+      "warnings": [],
+      "interferences": [],
+      "top": 34,
+      "reopened": false,
+      "tool_count": 2
+    },
+    "direct_pivot_before_top": {
+      "features": 129,
+      "warnings": [],
+      "interferences": [],
+      "top": 114,
+      "reopened": false,
+      "tool_count": 12
+    },
+    "reuse_left_laser_wire": {
+      "features": 40,
+      "warnings": [],
+      "interferences": [],
+      "top": 25,
+      "reopened": false,
+      "tool_count": 1
+    },
+    "reuse_right_laser_wire": {
+      "features": 55,
+      "warnings": [],
+      "interferences": [],
+      "top": 40,
+      "reopened": false,
+      "tool_count": 2
+    },
+    "reuse_pivot_before_top": {
+      "features": 135,
+      "warnings": [],
+      "interferences": [],
+      "top": 120,
+      "reopened": false,
+      "tool_count": 12
+    }
+  }
+}

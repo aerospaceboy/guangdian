@@ -1,0 +1,283 @@
+{
+  "revision": "32.5.0",
+  "parts": {
+    "P03F_Cam_R": {
+      "title": "FX35_P03F_Cam_R.SLDPRT",
+      "solid_body_count": 1,
+      "bbox_min_mm": [
+        -33.300000000000004,
+        -31.0,
+        -42.0
+      ],
+      "bbox_max_mm": [
+        40.3,
+        27.0,
+        24.0
+      ],
+      "size_xyz_mm": [
+        73.6,
+        58.0,
+        66.0
+      ],
+      "volume_mm3": 72993.18766146463,
+      "surface_area_mm2": 23920.33907181442,
+      "center_of_mass_mm": [
+        2.6085425827872535,
+        -5.736947854660486,
+        -11.80520182968266
+      ],
+      "feature_error_count": 0,
+      "feature_errors": [],
+      "features": 44,
+      "warnings": [],
+      "index_holes_yz_mm": [
+        [
+          17.310674916254996,
+          13.577206411620178
+        ],
+        [
+          17.310674916254996,
+          13.577206411620178
+        ]
+      ],
+      "pitch_deg": 51.892,
+      "pitch_error_deg": 0.0
+    },
+    "P03F_LaserA_L": {
+      "title": "FX35_P03F_LaserA_L.SLDPRT",
+      "solid_body_count": 1,
+      "bbox_min_mm": [
+        -40.3,
+        -31.0,
+        -42.0
+      ],
+      "bbox_max_mm": [
+        33.300000000000004,
+        27.0,
+        24.000000000000004
+      ],
+      "size_xyz_mm": [
+        73.6,
+        58.0,
+        66.0
+      ],
+      "volume_mm3": 72961.8276614646,
+      "surface_area_mm2": 23931.05583940873,
+      "center_of_mass_mm": [
+        -2.609663770372844,
+        -5.746784830872645,
+        -11.804442650359928
+      ],
+      "feature_error_count": 0,
+      "feature_errors": [],
+      "features": 46,
+      "warnings": [],
+      "index_holes_yz_mm": [
+        [
+          20.165817089816773,
+          8.794306175023346
+        ],
+        [
+          20.165817089816773,
+          8.794306175023346
+        ]
+      ],
+      "pitch_deg": 66.438,
+      "pitch_error_deg": 0.0
+    },
+    "P03F_LaserB_R": {
+      "title": "FX35_P03F_LaserB_R.SLDPRT",
+      "solid_body_count": 1,
+      "bbox_min_mm": [
+        -33.300000000000004,
+        -31.0,
+        -42.0
+      ],
+      "bbox_max_mm": [
+        40.3,
+        27.0,
+        24.000000000000007
+      ],
+      "size_xyz_mm": [
+        73.6,
+        58.0,
+        66.0
+      ],
+      "volume_mm3": 72961.82766146454,
+      "surface_area_mm2": 23931.05583940873,
+      "center_of_mass_mm": [
+        2.609663770372851,
+        -5.746784830872647,
+        -11.804442650359931
+      ],
+      "feature_error_count": 0,
+      "feature_errors": [],
+      "features": 46,
+      "warnings": [],
+      "index_holes_yz_mm": [
+        [
+          20.165817089816773,
+          8.794306175023346
+        ],
+        [
+          20.165817089816773,
+          8.794306175023346
+        ]
+      ],
+      "pitch_deg": 66.438,
+      "pitch_error_deg": 0.0
+    },
+    "P03K_Cam_N": {
+      "title": "FX35_P03K_Cam_N.SLDPRT",
+      "solid_body_count": 1,
+      "bbox_min_mm": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        29.4,
+        26.4,
+        5.6
+      ],
+      "size_xyz_mm": [
+        28.4,
+        25.4,
+        5.6
+      ],
+      "volume_mm3": 1445.759787083493,
+      "surface_area_mm2": 1838.178482716643,
+      "center_of_mass_mm": [
+        17.705300694617023,
+        16.346442942680135,
+        1.7149801074715172
+      ],
+      "feature_error_count": 0,
+      "feature_errors": [],
+      "features": 30,
+      "warnings": [],
+      "index_holes_yz_mm": [
+        [
+          17.310674916254996,
+          13.577206411620178
+        ]
+      ],
+      "pitch_deg": 51.892,
+      "pitch_error_deg": 0.0
+    },
+    "P03K_Cam_P": {
+      "title": "FX35_P03K_Cam_P.SLDPRT",
+      "solid_body_count": 1,
+      "bbox_min_mm": [
+        -29.400000000000002,
+        1.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        -0.9999999999999991,
+        26.4,
+        5.6
+      ],
+      "size_xyz_mm": [
+        28.400000000000002,
+        25.4,
+        5.6
+      ],
+      "volume_mm3": 1445.7597870834932,
+      "surface_area_mm2": 1838.178482716643,
+      "center_of_mass_mm": [
+        -17.705300694617023,
+        16.34644294268013,
+        1.714980107471518
+      ],
+      "feature_error_count": 0,
+      "feature_errors": [],
+      "features": 30,
+      "warnings": [],
+      "index_holes_yz_mm": [
+        [
+          17.310674916254996,
+          13.577206411620178
+        ]
+      ],
+      "pitch_deg": 51.892,
+      "pitch_error_deg": 0.0
+    },
+    "P03K_Laser_N": {
+      "title": "FX35_P03K_Laser_N.SLDPRT",
+      "solid_body_count": 1,
+      "bbox_min_mm": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        29.4,
+        26.4,
+        5.6
+      ],
+      "size_xyz_mm": [
+        28.4,
+        25.4,
+        5.6
+      ],
+      "volume_mm3": 1440.5757870834927,
+      "surface_area_mm2": 1833.7631855828363,
+      "center_of_mass_mm": [
+        17.69056864842598,
+        16.45581248712873,
+        1.718272719300524
+      ],
+      "feature_error_count": 0,
+      "feature_errors": [],
+      "features": 30,
+      "warnings": [],
+      "index_holes_yz_mm": [
+        [
+          20.165817089816773,
+          8.794306175023346
+        ]
+      ],
+      "pitch_deg": 66.438,
+      "pitch_error_deg": 0.0
+    },
+    "P03K_Laser_P": {
+      "title": "FX35_P03K_Laser_P.SLDPRT",
+      "solid_body_count": 1,
+      "bbox_min_mm": [
+        -29.400000000000002,
+        1.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        -0.9999999999999991,
+        26.4,
+        5.6
+      ],
+      "size_xyz_mm": [
+        28.400000000000002,
+        25.4,
+        5.6
+      ],
+      "volume_mm3": 1440.5757870834925,
+      "surface_area_mm2": 1833.763185582836,
+      "center_of_mass_mm": [
+        -17.69056864842598,
+        16.455812487128732,
+        1.7182727193005243
+      ],
+      "feature_error_count": 0,
+      "feature_errors": [],
+      "features": 30,
+      "warnings": [],
+      "index_holes_yz_mm": [
+        [
+          20.165817089816773,
+          8.794306175023346
+        ]
+      ],
+      "pitch_deg": 66.438,
+      "pitch_error_deg": 0.0
+    }
+  }
+}

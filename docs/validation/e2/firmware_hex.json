@@ -1,0 +1,13 @@
+{
+  "revision": "E2",
+  "flash_address": "0x08000000",
+  "image_bytes": 18548,
+  "free_flash_bytes": 46988,
+  "stack": "0x20005000",
+  "entry": "0x080010D1",
+  "usb_handler": "0x08000589",
+  "usb_vid_pid": "0483:5740",
+  "hex_sha256": "6c8847889b3103c6bde0887984c3ed0a5c416d75924098bb414ce66523c526ee",
+  "binary_sha256": "715ffdefc20028bc2b7cdc17dedaedbb125b7a831e1711eddfc9340439bb1a43",
+  "hardware_io": false
+}

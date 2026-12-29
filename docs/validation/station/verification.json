@@ -1,0 +1,48 @@
+{
+  "platform": "Windows x64",
+  "python": "3.10.19",
+  "software_tests": [
+    "SKIPPED [1] tests\\test_solidworks_parametric.py:14: Run CAD tests with the separate SolidWorks Python environment",
+    "SKIPPED [1] tests\\test_camera_sdk_probe.py:34: No physical Hikrobot camera connected; real hardware capture not executed.",
+    "================== 87 passed, 2 skipped in 76.08s (0:01:16) ==================="
+  ],
+  "legacy_pc_test": "13 passed in 24.16s",
+  "mvs": {
+    "ok": true,
+    "sdk": "4.9.1.2"
+  },
+  "physical_sensor": false,
+  "flashed": false,
+  "hardware_E_files_unchanged": true,
+  "real_camera_refit": {
+    "same_except_timestamp": true,
+    "images": 21,
+    "rms_px": 0.103114
+  },
+  "firmware_test": [
+    "360 angles, 14400 pulses, no duplicate endpoint",
+    "720 angles, 14400 pulses, no duplicate endpoint",
+    "1440 angles, 14400 pulses, no duplicate endpoint",
+    "Stationary pair, invalid movement and status tests passed.",
+    "Order, stop, voltage, frames, status and timer checks passed."
+  ],
+  "firmware_build": [
+    "   text\t   data\t    bss\t    dec\t    hex\tfilename",
+    "  17452\t    384\t   4072\t  21908\t   5594\tcheck.elf",
+    "",
+    "Vector and 64 KiB Flash checks passed. 17836 image bytes"
+  ],
+  "archive_verification": "Unpacked in a separate path, 344 payload hashes, self-test and MVS SDK version read",
+  "files": [
+    {
+      "name": "Opto3D_E1_Win64.zip",
+      "bytes": 121597637,
+      "sha256": "ac3c7a8d0dd312c9d74dfcc4207c5573f784cb33543a444a59b8555bbca5be44"
+    },
+    {
+      "name": "Opto3D_E1.hex",
+      "bytes": 50244,
+      "sha256": "db864b324a6a4f9b6c3a03565bb544f15fd316e370fe7e27841670d25e4c0e2d"
+    }
+  ]
+}

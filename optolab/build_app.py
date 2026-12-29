@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 
-from . import ROOT
+from . import LAB_DIST, ROOT
 
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "firmware/bluepill")]
 from build_optics import build as cpu
@@ -76,7 +76,7 @@ def licenses(dest):
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("--dist", type=Path, default=ROOT / "dist/Lab1")
+    cli.add_argument("--dist", type=Path, default=LAB_DIST)
     cli.add_argument("--examples", type=Path, default=ROOT / "build/lab1/examples")
     cli.add_argument("--optics", type=Path)
     cli.add_argument("--cpu", action="store_true")

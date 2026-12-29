@@ -1,0 +1,42 @@
+{
+  "package": "Opto3D_E2_Win64.zip",
+  "sha256": "45205cf980fe4a2dbfc0bc897e69ba044e27ff0a98c368be0f129906202bcc50",
+  "files_checked": 392,
+  "chinese_path": true,
+  "system_path_only": true,
+  "hardware": false,
+  "runs": [
+    {
+      "mode": "--self-test",
+      "process_exit": 0,
+      "elapsed_s": 5.912,
+      "pdf_files": 1,
+      "peak_preview_points": null,
+      "virtual_round_s": null
+    },
+    {
+      "mode": "--acceptance",
+      "process_exit": 0,
+      "elapsed_s": 23.946,
+      "pdf_files": 6,
+      "peak_preview_points": 90000,
+      "virtual_round_s": 14.234000000011292
+    },
+    {
+      "mode": "--virtual-test",
+      "process_exit": 0,
+      "elapsed_s": 119.01,
+      "pdf_files": 2,
+      "peak_preview_points": 90000,
+      "virtual_round_s": null
+    },
+    {
+      "mode": "--contest-test",
+      "process_exit": 0,
+      "elapsed_s": 231.404,
+      "pdf_files": 7,
+      "peak_preview_points": 90000,
+      "virtual_round_s": 176.15926384925842
+    }
+  ]
+}

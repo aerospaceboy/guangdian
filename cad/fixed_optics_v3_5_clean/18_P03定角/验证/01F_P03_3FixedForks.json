@@ -1,0 +1,312 @@
+{
+  "models": {
+    "P03F_Cam_R": {
+      "volume_mm3": 72993.59578,
+      "delta_pct": 0.0005591,
+      "triangles": 3612,
+      "closed": true,
+      "holes": [
+        {
+          "x_mm": -33.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398946,
+            "edges": 144,
+            "center_mm": [
+              17.310675,
+              13.577207
+            ]
+          },
+          "pitch_deg": 51.891999
+        },
+        {
+          "x_mm": -25.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398946,
+            "edges": 144,
+            "center_mm": [
+              17.310675,
+              13.577207
+            ]
+          },
+          "pitch_deg": 51.891999
+        },
+        {
+          "x_mm": 25.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398946,
+            "edges": 144,
+            "center_mm": [
+              17.310675,
+              13.577207
+            ]
+          },
+          "pitch_deg": 51.891999
+        },
+        {
+          "x_mm": 33.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398946,
+            "edges": 144,
+            "center_mm": [
+              17.310675,
+              13.577207
+            ]
+          },
+          "pitch_deg": 51.891999
+        }
+      ]
+    },
+    "P03F_LaserA_L": {
+      "volume_mm3": 72962.23574,
+      "delta_pct": 0.0005593,
+      "triangles": 3636,
+      "closed": true,
+      "holes": [
+        {
+          "x_mm": -33.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398944,
+            "edges": 144,
+            "center_mm": [
+              20.165816,
+              8.794306
+            ]
+          },
+          "pitch_deg": 66.437999
+        },
+        {
+          "x_mm": -25.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398944,
+            "edges": 144,
+            "center_mm": [
+              20.165816,
+              8.794306
+            ]
+          },
+          "pitch_deg": 66.437999
+        },
+        {
+          "x_mm": 25.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398944,
+            "edges": 144,
+            "center_mm": [
+              20.165816,
+              8.794306
+            ]
+          },
+          "pitch_deg": 66.437999
+        },
+        {
+          "x_mm": 33.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398944,
+            "edges": 144,
+            "center_mm": [
+              20.165816,
+              8.794306
+            ]
+          },
+          "pitch_deg": 66.437999
+        }
+      ]
+    },
+    "P03F_LaserB_R": {
+      "volume_mm3": 72962.23574,
+      "delta_pct": 0.0005593,
+      "triangles": 3636,
+      "closed": true,
+      "holes": [
+        {
+          "x_mm": -33.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398944,
+            "edges": 144,
+            "center_mm": [
+              20.165816,
+              8.794306
+            ]
+          },
+          "pitch_deg": 66.437999
+        },
+        {
+          "x_mm": -25.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398944,
+            "edges": 144,
+            "center_mm": [
+              20.165816,
+              8.794306
+            ]
+          },
+          "pitch_deg": 66.437999
+        },
+        {
+          "x_mm": 25.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398944,
+            "edges": 144,
+            "center_mm": [
+              20.165816,
+              8.794306
+            ]
+          },
+          "pitch_deg": 66.437999
+        },
+        {
+          "x_mm": 33.3,
+          "pivot": {
+            "inscribed_mm": 4.498921,
+            "edges": 144,
+            "center_mm": [
+              -0.0,
+              0.0
+            ]
+          },
+          "lock": {
+            "inscribed_mm": 4.398944,
+            "edges": 144,
+            "center_mm": [
+              20.165816,
+              8.794306
+            ]
+          },
+          "pitch_deg": 66.437999
+        }
+      ]
+    }
+  },
+  "items": [
+    [
+      "P03F_Cam_R",
+      128.0,
+      76.0
+    ],
+    [
+      "P03F_LaserA_L",
+      77.0,
+      170.0
+    ],
+    [
+      "P03F_LaserB_R",
+      179.0,
+      170.0
+    ]
+  ],
+  "rotation_x": 90.0,
+  "slice": {
+    "file": "01F_P03_3FixedForks.3mf",
+    "sha256": "cf1c7cfd93cbe64040daa516d61607399ed6187e1f008578e37d1f8f86adf898",
+    "version": "BambuStudio 02.08.02.61",
+    "count": 3,
+    "heights_mm": [
+      58.0,
+      58.0,
+      58.0
+    ],
+    "layer_mm": 0.1,
+    "first_layer_mm": 0.2,
+    "walls": 4,
+    "infill": "35%",
+    "support": true,
+    "brim": "auto_brim",
+    "support_seconds": 1474.97,
+    "seconds": 34701.05,
+    "grams": 190.802,
+    "first_layer_mm2": [
+      1308.0,
+      1308.0,
+      1308.0
+    ],
+    "warning": ""
+  }
+}

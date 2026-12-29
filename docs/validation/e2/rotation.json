@@ -1,0 +1,238 @@
+{
+  "backlash": {
+    "synthetic": true,
+    "status": "complete",
+    "step_deg": 15,
+    "cycles_per_direction": 2,
+    "method": "independent five-tag optical observation",
+    "camera": "SIMULATED-OPTICS",
+    "test": "full_turn",
+    "command_rotation_sign": 1,
+    "stations": 96,
+    "closure_deg": [
+      [
+        0.001984957423189826,
+        0.0004604300239066106
+      ],
+      [
+        0.6427896849128842,
+        -0.0009107646554866733
+      ]
+    ],
+    "peak_closure_deg": 0.6427896849128842,
+    "peak_step_error_deg": 0.6331538202741012,
+    "peak_position_error_deg": 0.6474693211976046,
+    "position_rms_deg": 0.44976779551054247,
+    "repeatability_range_deg": 0.005013562981659447,
+    "directional_difference_deg": 0.6571014550006993,
+    "peak_fit_px": 0.1838952534028521,
+    "warnings": [
+      "单圈闭合超过试用复核值 0.20°",
+      "步进偏差超过试用复核值 0.25°",
+      "正反向差异超过试用复核值 0.30°"
+    ],
+    "elapsed_s": 2.8439999999973224
+  },
+  "fine": {
+    "synthetic": true,
+    "status": "complete",
+    "step_deg": 5,
+    "cycles_per_direction": 2,
+    "method": "independent five-tag optical observation",
+    "camera": "SIMULATED-OPTICS",
+    "test": "full_turn",
+    "command_rotation_sign": -1,
+    "stations": 288,
+    "closure_deg": [
+      [
+        -0.0006393494603003091,
+        -0.0010846679546716587
+      ],
+      [
+        -0.0004513197789606238,
+        -0.001413367637326246
+      ]
+    ],
+    "peak_closure_deg": 0.001413367637326246,
+    "peak_step_error_deg": 0.016943614131871065,
+    "peak_position_error_deg": 0.029817488261926428,
+    "position_rms_deg": 0.01615599105767337,
+    "repeatability_range_deg": 0.005768270703526923,
+    "directional_difference_deg": 0.0033791981605020283,
+    "peak_fit_px": 0.18674866329920844,
+    "warnings": [],
+    "elapsed_s": 8.389999999999418
+  },
+  "half": {
+    "synthetic": true,
+    "status": "complete",
+    "step_deg": 0.5,
+    "cycles_per_direction": 2,
+    "method": "independent five-tag optical observation",
+    "camera": "SIMULATED-OPTICS",
+    "test": "short_return",
+    "command_rotation_sign": -1,
+    "stations": 32,
+    "closure_deg": [
+      [
+        -0.0015480838985028967,
+        -0.0030215467784484255
+      ]
+    ],
+    "peak_closure_deg": 0.0030215467784484255,
+    "peak_step_error_deg": 0.011550793088318523,
+    "peak_position_error_deg": 0.012089947973559667,
+    "position_rms_deg": 0.00505451566187338,
+    "repeatability_range_deg": 0.004179590961135293,
+    "directional_difference_deg": 0.0026433676857193222,
+    "peak_fit_px": 0.18321063440912513,
+    "warnings": [],
+    "elapsed_s": 1.062000000005355
+  },
+  "micro": {
+    "synthetic": true,
+    "status": "complete",
+    "step_deg": 0.25,
+    "cycles_per_direction": 2,
+    "method": "independent five-tag optical observation",
+    "camera": "SIMULATED-OPTICS",
+    "test": "short_return",
+    "command_rotation_sign": 1,
+    "stations": 32,
+    "closure_deg": [
+      [
+        0.0020350539403008686,
+        0.0008838885123733477
+      ]
+    ],
+    "peak_closure_deg": 0.0020350539403008686,
+    "peak_step_error_deg": 0.00924073646757606,
+    "peak_position_error_deg": 0.009216731836345415,
+    "position_rms_deg": 0.005217235363354509,
+    "repeatability_range_deg": 0.003470814903770547,
+    "directional_difference_deg": 0.00232828387335432,
+    "peak_fit_px": 0.1903716289731361,
+    "warnings": [],
+    "elapsed_s": 1.0780000000086147
+  },
+  "nominal": {
+    "synthetic": true,
+    "status": "complete",
+    "step_deg": 15,
+    "cycles_per_direction": 2,
+    "method": "independent five-tag optical observation",
+    "camera": "SIMULATED-OPTICS",
+    "test": "full_turn",
+    "command_rotation_sign": 1,
+    "stations": 96,
+    "closure_deg": [
+      [
+        0.001984957423189826,
+        0.0004604300239066106
+      ],
+      [
+        -0.0024648309995995987,
+        -0.0013708731420933873
+      ]
+    ],
+    "peak_closure_deg": 0.0024648309995995987,
+    "peak_step_error_deg": 0.02044092531783015,
+    "peak_position_error_deg": 0.030081409085312316,
+    "position_rms_deg": 0.018168778388366183,
+    "repeatability_range_deg": 0.005433202364571343,
+    "directional_difference_deg": 0.002920052558685598,
+    "peak_fit_px": 0.1782771649512723,
+    "warnings": [],
+    "elapsed_s": 3.139999999999418
+  },
+  "one": {
+    "synthetic": true,
+    "status": "complete",
+    "step_deg": 1.0,
+    "cycles_per_direction": 2,
+    "method": "independent five-tag optical observation",
+    "camera": "SIMULATED-OPTICS",
+    "test": "short_return",
+    "command_rotation_sign": 1,
+    "stations": 32,
+    "closure_deg": [
+      [
+        0.002175543148526009,
+        0.003828833881903296
+      ]
+    ],
+    "peak_closure_deg": 0.003828833881903296,
+    "peak_step_error_deg": 0.011050287882775622,
+    "peak_position_error_deg": 0.009654584533544508,
+    "position_rms_deg": 0.00539659772106981,
+    "repeatability_range_deg": 0.003506855352727989,
+    "directional_difference_deg": 0.002663015316523465,
+    "peak_fit_px": 0.193003686266346,
+    "warnings": [],
+    "elapsed_s": 1.1410000000032596
+  },
+  "reverse": {
+    "synthetic": true,
+    "status": "complete",
+    "step_deg": 15,
+    "cycles_per_direction": 2,
+    "method": "independent five-tag optical observation",
+    "camera": "SIMULATED-OPTICS",
+    "test": "full_turn",
+    "command_rotation_sign": -1,
+    "stations": 96,
+    "closure_deg": [
+      [
+        -0.001984957423189826,
+        -0.0004604300239066106
+      ],
+      [
+        0.037072650194772905,
+        0.0003528634337612857
+      ]
+    ],
+    "peak_closure_deg": 0.037072650194772905,
+    "peak_step_error_deg": 0.04534404021756444,
+    "peak_position_error_deg": 0.06501935469668751,
+    "position_rms_deg": 0.038483903408061744,
+    "repeatability_range_deg": 0.005658933661308652,
+    "directional_difference_deg": 0.037520114034805374,
+    "peak_fit_px": 0.1815422615965004,
+    "warnings": [],
+    "elapsed_s": 2.8589999999967404
+  },
+  "slip": {
+    "synthetic": true,
+    "status": "complete",
+    "step_deg": 15,
+    "cycles_per_direction": 2,
+    "method": "independent five-tag optical observation",
+    "camera": "SIMULATED-OPTICS",
+    "test": "full_turn",
+    "command_rotation_sign": 1,
+    "stations": 96,
+    "closure_deg": [
+      [
+        -1.8024149090819037,
+        -1.8010787530116659
+      ],
+      [
+        1.801474715578081,
+        1.8039703917726797
+      ]
+    ],
+    "peak_closure_deg": 1.8039703917726797,
+    "peak_step_error_deg": 0.09063882403873791,
+    "peak_position_error_deg": 3.6034936620935696,
+    "position_rms_deg": 2.090741545264163,
+    "repeatability_range_deg": 1.8121706184488033,
+    "directional_difference_deg": 1.8029205349585873,
+    "peak_fit_px": 0.1844388323986209,
+    "warnings": [
+      "单圈闭合超过试用复核值 0.20°",
+      "同向重复性超过试用复核值 0.20°",
+      "正反向差异超过试用复核值 0.30°"
+    ],
+    "elapsed_s": 2.922000000005937
+  }
+}

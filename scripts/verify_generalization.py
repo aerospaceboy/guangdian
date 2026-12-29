@@ -103,6 +103,10 @@ class Frames:
                     self.phase,
                 )
                 visible &= (~pits) | (edge == z)
+        return self.render(X, Y, z, visible, a, channel, rng)
+
+    def render(self, X, Y, z, visible, a, channel, rng, *, gain=1.0, noise_level=3):
+        """Project a sampled profile without joining gaps or depth discontinuities."""
         world = np.column_stack((X, Y, z))
         cam = (world - self.origin) @ self.rotation.T
         uv = cv2.projectPoints(
@@ -122,17 +126,17 @@ class Frames:
         fx, fy = px - j, py - i
         base = i * w + j
         raster = np.zeros(h * w, np.float32)
-        for delta, gain in (
+        for delta, weight in (
             (0, (1 - fx) * (1 - fy)),
             (1, fx * (1 - fy)),
             (w, (1 - fx) * fy),
             (w + 1, fx * fy),
         ):
-            np.add.at(raster, base + delta, (weights * gain).astype(np.float32))
+            np.add.at(raster, base + delta, (weights * weight).astype(np.float32))
         sigma = 1.94 + 0.30 * np.cos(2 * a + 0.4 * channel + self.phase)
         signal = cv2.GaussianBlur(raster.reshape(h, w), (0, 0), sigma)
-        signal *= np.float32(np.sqrt(2 * np.pi) * sigma * (167 + 7 * np.sin(a)))
-        noise = rng.integers(-3, 4, signal.shape, dtype=np.int16)
+        signal *= np.float32(np.sqrt(2 * np.pi) * sigma * (167 + 7 * np.sin(a)) * gain)
+        noise = rng.integers(-noise_level, noise_level + 1, signal.shape, dtype=np.int16)
         frame = self.dark.copy()
         channel = frame[v0 : v0 + h, u0 : u0 + w, 2]
         channel[:] = np.clip(channel + signal + noise, 0.0, 255.0).round().astype(np.uint8)

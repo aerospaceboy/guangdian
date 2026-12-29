@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opto3D 控制板 · 端口、线束与试装</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#edf2f1;color:#122f3f;font:14px/1.6 "Microsoft YaHei",Arial,sans-serif}section{position:relative;width:210mm;margin:18px auto;min-height:296mm;padding:13mm 14mm 17mm;background:white}
+h1,h2,h3,p,ul{margin:0}header,footer{display:flex;align-items:center;justify-content:space-between;color:#25625d;font-size:12px;letter-spacing:.8px}
+header{border-bottom:2px solid #12635b;padding-bottom:8px}footer{position:absolute;bottom:9mm;left:14mm;right:14mm;padding-top:6px;border-top:1px solid #c7dbd8;font-size:11px}
+h1{font-size:26px;line-height:1.4;margin:13px 0 4px}h2{font-size:16px;color:#03655b;margin:14px 0 5px}h3{font-size:14px;color:#1d524f}
+small,.small{font-size:12px;line-height:1.6;color:#4a6269}p{margin:4px 0 7px}ul{padding-left:19px}li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:12.7px;margin:8px 0 10px}td,th{padding:6px 8px;border-bottom:1px solid #d3e3e1;text-align:left;line-height:1.45}
+th{white-space:nowrap;background:#173f4c;color:white}td:first-child{font:bold 13px Consolas;color:#0f6157;white-space:nowrap}tbody tr:nth-child(even){background:#f0f6f5}
+.info,.warn{background:#e5f5ef;border-left:4px solid #0c735e;padding:9px 12px;margin:10px 0;font-size:13px}.warn{background:#fff3df;border-color:#b56716;color:#67411e}
+.board{position:relative;width:80%;margin:9px auto 0}.board img{display:block;width:100%}.marker{position:absolute;border:3px solid #f3861d;outline:1.3px solid white;background:#fbc24838;border-radius:6px;pointer-events:none;display:none}
+#sockets tr{cursor:pointer}#sockets tr.selected{background:#ffebc7}#sockets td{padding-block:5px}
+.row{display:flex;gap:14px;align-items:center;margin:10px 0}.row div{flex:1}
+.pitch{display:grid;grid-template-columns:repeat(8,1fr);border-radius:8px;padding:7px;background:#0f4650;gap:5px;margin:13px 0 6px}
+.pitch b{background:#f4f7f5;text-align:center;border-radius:4px;padding:5px 0;font:600 14px/1.7 Consolas;color:#173948}.pitch b:first-child{background:#ffdfae}.pitch b:nth-child(n+7){background:#a9eddb}
+.pitch i{font-size:11px;display:block;font-style:normal}
+.tag{font:600 13px/1.5 Consolas;color:#0c7167}a{color:#12615e} .bench li{margin-bottom:9px}
+@media(max-width:805px){section{margin:0 auto 15px;min-height:0;width:100%;padding:16px 12px 50px}h1{font-size:22px}td,th{font-size:12px;padding:4px}footer{left:12px;right:12px;letter-spacing:0}.board{width:100%}.pitch{gap:3px}.pitch b{font-size:11px}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white}section{margin:0;width:210mm;height:296mm;padding:13mm 14mm 17mm;break-after:page}section:last-child{break-after:auto}.marker,.screen{display:none!important}#sockets tr.selected{background:inherit}.board{width:80%}h1{font-size:26px}td,th{padding:6px 8px;font-size:12.7px}footer{left:14mm;right:14mm}}
+</style></head><body>
+<section>
+<header><b>OPTO3D　 /　 V3.5</b><span>CONTROL　 ·　 REV A　 /　 01</span></header>
+<h1>控制板接口定位</h1>
+<p class="small">元件面朝上，USB-C 朝下。标注的方向从 1 脚开始。<span class="screen">点击下表可在图中定位插座。</span></p>
+<div class="board"><img src="PCB_Top.svg" alt="按生产层绘制的顶视接线定位图"><div class="marker"></div></div>
+<table><thead><tr><th>接口</th><th>插座</th><th>1 脚起序</th><th>线束定义</th></tr></thead>
+<tbody id="sockets">
+<tr data-box="11,0.2,12,11"><td>J1</td><td>VH 3.96 / 2P</td><td>右 → 左</td><td>① +12 V　② GND。稳压直流电源</td></tr>
+<tr data-box="64,1,25,7.5"><td>J2</td><td>XH / 8P</td><td>左 → 右</td><td>张大头原配同向排线。详见下一页</td></tr>
+<tr data-box="0.5,23,8,16"><td>J3</td><td>PH 2.0 / 6P</td><td>上 → 下</td><td>①② 急停常闭　③④ 门闭合时导通　⑤⑥ 复位常开</td></tr>
+<tr data-box="0.6,44.5,7,7"><td>J4</td><td>PH 2.0 / 2P</td><td>上 → 下</td><td>① 受控 +5 V　② GND。左激光 A</td></tr>
+<tr data-box="0.6,53,7,7"><td>J5</td><td>PH 2.0 / 2P</td><td>上 → 下</td><td>① 受控 +5 V　② GND。右激光 B</td></tr>
+<tr data-box="72,64,14,7"><td>J6</td><td>PH 2.0 / 5P</td><td>左 → 右</td><td>① VTref 3.3 V　② SWDIO　③ GND　④ SWCLK　⑤ NRST</td></tr>
+<tr data-box="54.5,64,11,8.5"><td>J7</td><td>USB-C</td><td>正反插</td><td>PC 数据口。主板由 J1 供电，USB 不为电机供电</td></tr>
+<tr data-box="92,23.5,7,10"><td>J8</td><td>PH 2.0 / 3P</td><td>下 → 上</td><td>① +5 V　② GND　③ 霍尔信号。建议开集电极输出</td></tr>
+<tr data-box="92,41.5,7,11"><td>J9</td><td>PH 2.0 / 4P</td><td>下 → 上</td><td>① +5 V　② 触发负端　③ GND　④ 曝光反馈，可空置</td></tr>
+<tr data-box="77,18.5,8,11"><td>SW1</td><td>双位拨码</td><td>均拨 ON</td><td>已确认 TTL 版本。断电拨动，接通收发两条信号线</td></tr>
+</tbody></table>
+<div class="warn"><b>先核对线序。</b> 面向线端插头时左右可能反转。用通断档核对两端脚号与设备丝印，禁止只按线色判断。J3 只接无源触点，严禁外送电压。</div>
+<footer><span>100 × 72 mm　 ·　 双层板　 ·　 STM32F107RCT6</span><span>样板待实测　　 01 / 03</span></footer>
+</section>
+<section>
+<header><b>OPTO3D　 /　 V3.5</b><span>HARNESS　 ·　 REV A　 /　 02</span></header>
+<h1>张大头 X42S · 8 芯线束</h1>
+<p>控制板 J2 以方焊盘为 1 脚。从元件面看，按上页方向摆放。下图标的是<b>电机驱动板一侧的信号名</b>，TX 和 RX 已在控制板内交叉。</p>
+<div class="pitch"><b><i>1</i>V+</b><b><i>2</i>GND</b><b><i>3</i>COM</b><b><i>4</i>EN</b><b><i>5</i>STP</b><b><i>6</i>DIR</b><b><i>7</i>RX</b><b><i>8</i>TX</b></div>
+<p class="small">接驱动板侧面长插座。顶部 A+、A−、B+、B− 只接原装短电机相线。左侧小座勿接本板。</p>
+<table><thead><tr><th>J2</th><th>板上网络</th><th>用途与实测点</th></tr></thead><tbody>
+<tr><td>1</td><td>VM</td><td>联锁允许后输出 12 V。Q2 控制，F2 为 1.5 A 保持电流的自恢复保险丝</td></tr>
+<tr><td>2</td><td>GND</td><td>12 V 回路与 TTL 共地。先核对线束 1、2 脚无反接</td></tr>
+<tr><td>3</td><td>COM</td><td>R35 默认 0 Ω 接地。按脉冲共阴极接法，切勿再把 COM 接正电源</td></tr>
+<tr><td>4</td><td>X_EN</td><td>PB8 → 5 V 缓冲。使能极性按驱动器实际菜单设置</td></tr>
+<tr><td>5</td><td>X_STEP</td><td>PB6 / TIM4_CH1 → 5 V 脉冲。TTL 模式下保持无脉冲</td></tr>
+<tr><td>6</td><td>X_DIR</td><td>PB7 → 5 V 方向信号</td></tr>
+<tr><td>7</td><td>X_RX</td><td>PC10 / USART3_TX → U9 → SW1 → 电机 RX，3.3 V TTL</td></tr>
+<tr><td>8</td><td>X_TX</td><td>电机 TX → SW1 → U10 → PC11 / USART3_RX，输入限 0–5 V</td></tr>
+</tbody></table>
+<div class="info"><b>原线试配。</b> 厂家清单写作 XH2.54 × 8P 同向，长度 50 cm。板端实际选用首韩 SH-XH2.54-8PZZ（C42376907），厂家图纸的相邻焊脚间距为 2.50 mm，首末跨距 17.50 mm。先用原线和样座断电试插，逐芯查通断。若方向不符，换正确线束，不硬插、不带电调针。</div>
+<h2>其余设备按整束线准备</h2>
+<table><thead><tr><th>位置</th><th>线端建议</th><th>说明</th></tr></thead><tbody>
+<tr><td>J1</td><td>VHR-2N × 1</td><td>匹配 VH 压接端子，使用带限流保护的 12 V 适配器</td></tr>
+<tr><td>J3</td><td>PHR-6 × 1</td><td>一根面板线分三对，分别接急停、门开关、瞬时复位按钮</td></tr>
+<tr><td>J4 / J5</td><td>PHR-2 × 2</td><td>只接带恒流驱动的 5 V 激光模组，不直接接裸激光二极管</td></tr>
+<tr><td>J6 / J8</td><td>PHR-5、PHR-3 各一</td><td>SWD 线和霍尔线。调试器不能向 VTref 回灌电源</td></tr>
+<tr><td>J9</td><td>PHR-4 × 1</td><td>相机专用 I/O 线转 PH。相机 USB3.0 数据线仍直连电脑</td></tr>
+</tbody></table>
+<p class="small">PH 端共 22 个压接端子，按线径采购并留备件。相机端接头、霍尔线色和激光极性以到货件为准。整束线做好后可整插整拔。</p>
+<footer><span>8P 排线只适用于已确认的 TTL 接法</span><span>样板待实测　　 02 / 03</span></footer>
+</section>
+<section>
+<header><b>OPTO3D　 /　 V3.5</b><span>BENCH　 ·　 REV A　 /　 03</span></header>
+<h1>首次上电与联锁验收</h1>
+<div class="warn"><b>首次验证使用假负载，先拔掉激光和电机。</b> 板上为单通道继电器联锁，无法检测触点焊死、复位按钮粘连或 MOS 击穿。不能代替经过评估的安全继电器、遮光外壳和独立断能措施。</div>
+<h2>断电接线和装配</h2>
+<ul class="bench">
+<li>□ 复核 J1 极性、D1 至 D4 方向、Q1 / Q2 的源漏、K1 底视图与实际焊脚。确认 12 V、5 V、3.3 V 对地无短路。控制板四角孔 Ø3.5，孔距 86 × 58，USB-C 朝后板。</li>
+<li>□ J3 的急停和门开关用安全状态导通的触点串联。复位用瞬时常开按钮。禁止短接 J3。确认释放急停或重新关门后仍需按复位才能吸合，另测复位粘连风险。</li>
+<li>□ 12 V 首次限流供电。检查 U1 输出 5 V、U2 输出 3.3 V，J2 的 1 脚和 J4 / J5 的 1 脚上电默认无驱动。SW1 在断电时设置为双 ON。确认 TTL 模块和驱动固件，不能接 485、CAN 或 RS-232 电平。</li>
+</ul>
+<h2>硬件时序与固件引脚</h2>
+<table><thead><tr><th>引脚</th><th>功能</th><th>联调要求</th></tr></thead><tbody>
+<tr><td>PA0</td><td>联锁反馈</td><td>低电平表示 K1 线圈两端有电压，不能据此判定触点或激光实际状态</td></tr>
+<tr><td>PB12 / PB13</td><td>激光 A / B</td><td>00、11 两路关闭，10 仅 A，01 仅 B。交替时先回 00 并留关断时间</td></tr>
+<tr><td>PC6</td><td>霍尔回零</td><td>U6 施密特缓冲，验证极性与单圈触发次数。回零动作必须设超时</td></tr>
+<tr><td>PA8 / PC7</td><td>触发 / 曝光</td><td>PA8 高使 Q7 下拉 J9.2。PC7 经 U7 读曝光反馈，禁止输入 12 / 24 V</td></tr>
+<tr><td>PA11 / PA12</td><td>USB FS</td><td>PA9 检测 VBUS，外部晶振 8 MHz。需要正确配置 USB 48 MHz 时钟及固件</td></tr>
+<tr><td>PC10 / PC11</td><td>X42S TTL</td><td>USART3 部分重映射。按实际固件确认协议、地址、波特率、应答和到位状态</td></tr>
+<tr><td>PA13 / PA14</td><td>SWD</td><td>3.3 V 调试。PB9 为运行灯。上电先将激光请求、脉冲和相机触发置低</td></tr>
+</tbody></table>
+<h2>断能、切换和负载检查</h2>
+<ul class="bench">
+<li>□ 保持激光断开，用示波器和假负载测试所有输入组合、MCU 重启、上位机掉线、开门、急停、断电恢复及复位。测量实际断能时间，确认无自动再启动。</li>
+<li>□ 拔除假负载后先单独接电机，低速空载验证方向、回零与停止。测 12 V 母线峰值、连续电流、再生电压、端子和保险丝温升。2 A 相电流不能替代母线实测。</li>
+<li>□ U1 标称 5 V / 1 A，合计考虑主控和外设，激光与传感器各有 0.5 A 保持电流支路。PTC 不是精密限流器。相机光耦输入对 5 V 的响应和端子定义须实测。防护验收通过后才接入光源。</li>
+</ul>
+<p class="small">空间复核采用 V3.5 网格。U1 带板总高约 19.1 mm，超出原占位高度 1.1 mm，局部上方仍余 63.4 mm。USB-C 按宽 18、长 30 的直头估算，距后连接块 4 mm，另核线缆弯曲空间。</p><footer><span>记录人 ______________　　 日期 ______________</span><span>样板待实测　　 03 / 03</span></footer>
+</section>
+<script>
+const marker=document.querySelector('.marker');
+for(const row of document.querySelectorAll('#sockets tr')){
+ row.tabIndex=0;
+ row.onclick=()=>{
+  document.querySelectorAll('#sockets tr').forEach(r=>r.classList.remove('selected'));
+  row.classList.add('selected');
+  const [x,y,w,h]=row.dataset.box.split(',').map(Number);
+  Object.assign(marker.style,{display:'block',left:(x+1)/102*100+'%',top:(y+1)/74*100+'%',width:w/102*100+'%',height:h/74*100+'%'});
+ };
+ row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();row.click()}};
+}
+</script></body></html>

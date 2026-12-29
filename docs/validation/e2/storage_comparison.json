@@ -1,0 +1,44 @@
+[
+  {
+    "before": "e2_bmp",
+    "after": "e2_npz_hole",
+    "equal": {
+      "height_mm3": true,
+      "slices_mm3": true,
+      "mesh_mm3": true,
+      "points": true,
+      "signal_quality": true,
+      "missing_fraction": true
+    },
+    "before_bytes": 10077812640,
+    "after_bytes": 32420710
+  },
+  {
+    "before": "e2_b",
+    "after": "e2_npz_standard",
+    "equal": {
+      "height_mm3": true,
+      "slices_mm3": true,
+      "mesh_mm3": true,
+      "points": true,
+      "signal_quality": true,
+      "missing_fraction": true
+    },
+    "before_bytes": 79338725,
+    "after_bytes": 33358870
+  },
+  {
+    "before": "e2_b_dense",
+    "after": "e2_npz_dense",
+    "equal": {
+      "height_mm3": true,
+      "slices_mm3": true,
+      "mesh_mm3": true,
+      "points": true,
+      "signal_quality": true,
+      "missing_fraction": true
+    },
+    "before_bytes": 158681240,
+    "after_bytes": 66719350
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "visible_designators": 47,
+  "method": "Gerber Text sections only. Ignore clear interiors. Bound rounded pads by rectangles. No physical print assessment.",
+  "GTO": {
+    "legends": [
+      "三串锂电   12.6V",
+      "电源开关",
+      "开",
+      "关",
+      "电机",
+      "内正外负",
+      "左激光",
+      "右激光",
+      "光电三维测量",
+      "板载开关版    E",
+      "激光接口    1 正  2 负      仅接 5V 驱动模块",
+      "← 电脑通信",
+      "断开 USB 供电",
+      "调试 SWD →",
+      "STM32F103    最小系统板"
+    ],
+    "mask_openings": 165,
+    "filled_contours": 186,
+    "text_mask_gap_mm": 0.2561,
+    "filled_mask_gap_mm": 0.2561
+  },
+  "GBO": {
+    "legends": [
+      "正面朝上时  最小系统板 USB 口朝左",
+      "由电池供电   连接电脑前断开 USB 电源线  保留数据与地线",
+      "J2 电机    1 电源正    2 地    3 至 6 空置    7 电机收    8 电机发",
+      "SW1 板载电源开关    1 与 2 接通时上电",
+      "J4 左激光    J5 右激光      1 正 5V    2 地"
+    ],
+    "mask_openings": 82,
+    "filled_contours": 194,
+    "text_mask_gap_mm": 3.1132,
+    "filled_mask_gap_mm": 3.1132
+  }
+}

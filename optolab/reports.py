@@ -318,7 +318,11 @@ def save_precision(parent, result, truth=None):
         cards = [
             ("E6 / cm³", fmt(data["reference"]["volume_cm3"], 6)),
             (
-                "沿用 E6 / cm³" if result.selected == "E6" else "P1 实验 / cm³",
+                (
+                    "沿用 E6 / cm³"
+                    if result.selected == "E6"
+                    else result.selected.split()[0] + " 实验 / cm³"
+                ),
                 fmt(result.candidate_cm3, 6),
             ),
             ("相对变化", fmt(data["change_pct"], 4, True) + "%"),
@@ -350,6 +354,24 @@ def save_precision(parent, result, truth=None):
             "实验结果与正式测量分开保存。相对变化不能代替实际误差。",
             *result.notes,
         ]
+        boundary = result.boundary
+        if boundary:
+            notes.append(
+                f"P1 阶段采用 {boundary.previous_method}，体积 {boundary.previous_cm3:.6f} cm³。"
+                f"P2 复核结果为“{boundary.status}”。"
+            )
+            if boundary.value_cm3 is not None:
+                notes.append(
+                    f"外缘面积双光差 {boundary.channel_delta_pct:.4f}%，"
+                    f"轮廓积分变化 {boundary.edge_delta_cm3:+.6f} cm³，"
+                    f"外部盘面噪声扣除 {boundary.exterior_noise_cm3:.6f} cm³。"
+                    "三维页按已有高度图显示，保留缺测。"
+                )
+        if data["reference"]["missing_bound_cm3"]:
+            bound = data["reference"]["missing_bound_cm3"]
+            notes.append(
+                f"E6 缺测格可能遗漏至多 {bound:.5f} cm³。此上界只计缺测，不含标定或轮廓偏差。"
+            )
         if truth is not None:
             notes.append(
                 f"合成真值 {truth:.6f} cm³。E6 绝对相对误差 {100*abs(data['reference']['volume_cm3']/truth-1):.5f}%，实验值 {100*abs(result.candidate_cm3/truth-1):.5f}%。"

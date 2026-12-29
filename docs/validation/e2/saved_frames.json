@@ -1,0 +1,168 @@
+{
+  "real_saved_images": true,
+  "live_io": false,
+  "limits": "Repeated single-stripe processing; no physical dual-laser volume claim",
+  "camera": {
+    "total_files": 21,
+    "valid_views": 21,
+    "active_yaml_sha256": "67a33bc90afbba9459569401d2cf6e650bc2907a1388cc7d68e7a4fea308a803",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "fit_rms_px": 0.10311395724424788,
+    "fit_focal_mm": 4.1959666452465765,
+    "max_K_delta_px": 0.0,
+    "flagged_views": [],
+    "heldout_pnp_median_px": 0.1023071041694443,
+    "heldout_pnp_max_px": 0.13418743138651348,
+    "heldout_focal_range_mm": [
+      4.191788095422224,
+      4.197822312897632
+    ],
+    "folds": [
+      {
+        "file": "cam_001.png",
+        "excluded_view_pnp_rmse_px": 0.10200207091626257,
+        "estimated_focal_mm": 4.195975491922613
+      },
+      {
+        "file": "cam_002.png",
+        "excluded_view_pnp_rmse_px": 0.10663059821973478,
+        "estimated_focal_mm": 4.196076853939354
+      },
+      {
+        "file": "cam_003.png",
+        "excluded_view_pnp_rmse_px": 0.13418743138651348,
+        "estimated_focal_mm": 4.195951271429181
+      },
+      {
+        "file": "cam_004.png",
+        "excluded_view_pnp_rmse_px": 0.09469928667389091,
+        "estimated_focal_mm": 4.1960061415398044
+      },
+      {
+        "file": "cam_005.png",
+        "excluded_view_pnp_rmse_px": 0.1023071041694443,
+        "estimated_focal_mm": 4.196079943839769
+      },
+      {
+        "file": "cam_006.png",
+        "excluded_view_pnp_rmse_px": 0.09519798787725825,
+        "estimated_focal_mm": 4.19591283700282
+      },
+      {
+        "file": "cam_007.png",
+        "excluded_view_pnp_rmse_px": 0.08561356000861646,
+        "estimated_focal_mm": 4.195946258454592
+      },
+      {
+        "file": "cam_008.png",
+        "excluded_view_pnp_rmse_px": 0.09371448572599943,
+        "estimated_focal_mm": 4.195895204182965
+      },
+      {
+        "file": "cam_009.png",
+        "excluded_view_pnp_rmse_px": 0.10901329804341375,
+        "estimated_focal_mm": 4.195970693131049
+      },
+      {
+        "file": "cam_010.png",
+        "excluded_view_pnp_rmse_px": 0.09791848372456688,
+        "estimated_focal_mm": 4.195947274795634
+      },
+      {
+        "file": "cam_011.png",
+        "excluded_view_pnp_rmse_px": 0.11032021192264897,
+        "estimated_focal_mm": 4.196030280980886
+      },
+      {
+        "file": "cam_012.png",
+        "excluded_view_pnp_rmse_px": 0.11551505117971068,
+        "estimated_focal_mm": 4.195882715421202
+      },
+      {
+        "file": "cam_013.png",
+        "excluded_view_pnp_rmse_px": 0.10084943107984269,
+        "estimated_focal_mm": 4.196040402479353
+      },
+      {
+        "file": "cam_014.png",
+        "excluded_view_pnp_rmse_px": 0.08200381338109262,
+        "estimated_focal_mm": 4.195827470614927
+      },
+      {
+        "file": "cam_015.png",
+        "excluded_view_pnp_rmse_px": 0.08785779126393857,
+        "estimated_focal_mm": 4.19586014574279
+      },
+      {
+        "file": "cam_016.png",
+        "excluded_view_pnp_rmse_px": 0.11224131754403513,
+        "estimated_focal_mm": 4.195855954940765
+      },
+      {
+        "file": "cam_017.png",
+        "excluded_view_pnp_rmse_px": 0.11127470552842547,
+        "estimated_focal_mm": 4.191788095422224
+      },
+      {
+        "file": "cam_018.png",
+        "excluded_view_pnp_rmse_px": 0.12366964761910115,
+        "estimated_focal_mm": 4.196055500692367
+      },
+      {
+        "file": "cam_019.png",
+        "excluded_view_pnp_rmse_px": 0.1038921101644271,
+        "estimated_focal_mm": 4.197822312897632
+      },
+      {
+        "file": "cam_020.png",
+        "excluded_view_pnp_rmse_px": 0.10360216754137802,
+        "estimated_focal_mm": 4.195906667544638
+      },
+      {
+        "file": "cam_021.png",
+        "excluded_view_pnp_rmse_px": 0.09295497097031954,
+        "estimated_focal_mm": 4.196102218289783
+      }
+    ]
+  },
+  "single_stripe": [
+    {
+      "exposure_us": 1000,
+      "points": 142,
+      "saturated_fraction": 0.0,
+      "empty_channel_points": 0,
+      "max_dual_vs_single_px": 0.0
+    },
+    {
+      "exposure_us": 2000,
+      "points": 1003,
+      "saturated_fraction": 0.0019940179461615153,
+      "empty_channel_points": 0,
+      "max_dual_vs_single_px": 0.0
+    },
+    {
+      "exposure_us": 5000,
+      "points": 1024,
+      "saturated_fraction": 0.1845703125,
+      "empty_channel_points": 0,
+      "max_dual_vs_single_px": 0.0
+    },
+    {
+      "exposure_us": 10000,
+      "points": 998,
+      "saturated_fraction": 0.6472945891783567,
+      "empty_channel_points": 0,
+      "max_dual_vs_single_px": 0.0
+    },
+    {
+      "exposure_us": 20000,
+      "points": 1514,
+      "saturated_fraction": 0.7014531043593131,
+      "empty_channel_points": 0,
+      "max_dual_vs_single_px": 0.0
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 import xml.etree.ElementTree as ET
 
-from . import ROOT
+from . import LAB_DIST, ROOT, VERSION
 from .build_app import digest
 from .build_examples import RUNS
 
@@ -102,6 +102,7 @@ def source_files():
         for k in (
             "verify_image_scan",
             "verify_generalization",
+            "check_hidden_floor",
             "verify_x02_placement",
             "verify_station_loop",
             "verify_offline",
@@ -128,9 +129,9 @@ def source_files():
         "volume",
     ):
         data.update(select(ROOT, "src/opto3d/" + module, {".py", ".html"}))
-    records = ROOT / "docs/validation/lab1"
-    if records.is_dir():
-        data.update(select(ROOT, "docs/validation/lab1", {".md", ".json", ".png",".html"}))
+    for records in ("docs/validation/lab1", "docs/validation/lab1_1", "docs/validation/lab1_2"):
+        if (ROOT / records).is_dir():
+            data.update(select(ROOT, records, {".md", ".json", ".png", ".html"}))
     data["README.md"] = ROOT / "docs/OptoLab_使用指南.md"
     return data
 
@@ -236,7 +237,7 @@ def run_archive(path, out, full=True):
             if name == "cpu":
                 if "device" in precision["compute"]:
                     raise ValueError("Unexpected CUDA")
-                for k in ("baseline_cm3", "p1_cm3", "changed", "method"):
+                for k in ("baseline_cm3", "p1_cm3", "candidate_cm3", "changed", "method"):
                     if precision[k] != status["runs"][0]["precision"][k]:
                         raise ValueError(k)
             result["mode"] = name
@@ -254,22 +255,22 @@ def run_archive(path, out, full=True):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("kind", choices=["app", "source", "web", "verify"])
-    p.add_argument("--dist", type=Path, default=ROOT / "dist/Lab1")
+    p.add_argument("--dist", type=Path, default=LAB_DIST)
     p.add_argument("--out", type=Path, default=ROOT / "dist")
     p.add_argument("--examples", type=Path, default=ROOT / "build/lab1/examples")
     p.add_argument("--check", type=Path)
     args = p.parse_args()
-    app = args.out / "OptoLab_1.0_Win64.zip"
+    app = args.out / f"OptoLab_{VERSION}_Win64.zip"
     if args.kind == "app":
         pack(app, "OptoLab", app_files(args.dist / "OptoLab", args.examples))
     elif args.kind == "source":
-        pack(args.out / "OptoLab_1.0_Source.zip", "OptoLab-1.0", source_files())
+        pack(args.out / f"OptoLab_{VERSION}_Source.zip", f"OptoLab-{VERSION}", source_files())
     elif args.kind == "web":
         pages = select(args.dist, "三维复核示例", {".html"})
         pages["双光扫描实验台.html"] = args.dist / "双光扫描实验台.html"
         if len(pages) != 4:
             raise ValueError("Expected three comparisons and one optics model")
-        pack(args.out / "OptoLab_1.0_Web.zip", "光测实验室_网页", pages)
+        pack(args.out / f"OptoLab_{VERSION}_Web.zip", "光测实验室_网页", pages)
     elif args.check:
         run_archive(app, args.check)
     else:

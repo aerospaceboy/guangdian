@@ -1,0 +1,36 @@
+[
+  {
+    "archive": "Opto3D_E2_OfflineExample.zip",
+    "archive_sha256": "ff15a3c20c9cf813587bbba7628135161b198429b885f8ad37eb2e1ebee8a8de",
+    "replayed": true,
+    "synthetic": true,
+    "diffs": {
+      "points": 0.0,
+      "height_mm3": 0.0,
+      "slices_mm3": 0.0,
+      "mesh_mm3": 0.0,
+      "missing_fraction": 0.0
+    },
+    "profile_count": 1440,
+    "applied": false,
+    "volume_cm3": 446.51100134860803,
+    "warnings": []
+  },
+  {
+    "archive": "Opto3D_E1_OfflineExample.zip",
+    "archive_sha256": "696ddaceb672b04985b30d2412b48482bbc68b21569a7bd6ac1fbb2122c9834d",
+    "replayed": true,
+    "synthetic": true,
+    "diffs": {
+      "points": 0.0,
+      "height_mm3": 0.0,
+      "slices_mm3": 0.0,
+      "mesh_mm3": 0.0,
+      "missing_fraction": 0.0
+    },
+    "profile_count": 1440,
+    "applied": false,
+    "volume_cm3": 446.51100134860803,
+    "warnings": []
+  }
+]

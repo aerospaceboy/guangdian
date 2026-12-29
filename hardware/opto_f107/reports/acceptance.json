@@ -1,0 +1,146 @@
+{
+  "version": "Opto3D Rev A / V3.5",
+  "scope": "Digital checks only. No production order, firmware, or physical tests.",
+  "package": "嘉立创EDA专业版 4.1.128",
+  "sheet_count": 5,
+  "parts": 115,
+  "types": 46,
+  "nets": 77,
+  "pads": 385,
+  "flying_probe_distinct_pads": 385,
+  "nc": 46,
+  "pcb_lines": 682,
+  "vias": 133,
+  "NPTH": [
+    [
+      57.10008,
+      66.64439,
+      0.6
+    ],
+    [
+      62.89992,
+      66.64439,
+      0.6
+    ],
+    [
+      20.47993,
+      9.40004,
+      1.50002
+    ],
+    [
+      7.0,
+      7.0,
+      3.5
+    ],
+    [
+      93.0,
+      7.0,
+      3.5
+    ],
+    [
+      93.0,
+      65.0,
+      3.5
+    ],
+    [
+      7.0,
+      65.0,
+      3.5
+    ]
+  ],
+  "board_mm": [
+    100,
+    72
+  ],
+  "motor_x_mm": [
+    67.59995,
+    70.09995,
+    72.59994,
+    75.09994,
+    77.59993,
+    80.09993,
+    82.59992,
+    85.09992
+  ],
+  "motor_pitch_mm": 2.5,
+  "pcb_erc": {
+    "sp": true,
+    "pp": true,
+    "erc": [],
+    "drc": []
+  },
+  "model_logic": [
+    {
+      "armed": 0,
+      "LA": 0,
+      "LB": 0,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "armed": 0,
+      "LA": 0,
+      "LB": 1,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "armed": 0,
+      "LA": 1,
+      "LB": 0,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "armed": 0,
+      "LA": 1,
+      "LB": 1,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "armed": 1,
+      "LA": 0,
+      "LB": 0,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "armed": 1,
+      "LA": 0,
+      "LB": 1,
+      "outputs": [
+        false,
+        true
+      ]
+    },
+    {
+      "armed": 1,
+      "LA": 1,
+      "LB": 0,
+      "outputs": [
+        true,
+        false
+      ]
+    },
+    {
+      "armed": 1,
+      "LA": 1,
+      "LB": 1,
+      "outputs": [
+        false,
+        false
+      ]
+    }
+  ]
+}

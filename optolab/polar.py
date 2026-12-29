@@ -11,6 +11,8 @@ import numpy as np
 
 from opto3d.reconstruction.fusion import fuse, rewind
 
+MAX_RADIAL_POINTS = 4_000_000
+
 
 @dataclass
 class Polar:
@@ -73,11 +75,64 @@ def _ring_area(left, right):
     return (right * np.abs(right) - left * np.abs(left)) * 0.5
 
 
+def _grid_intervals(start, stop, directions, grid):
+    """Split each signed ray at cell faces. A corner touch has no area."""
+    ids = np.arange(len(start))
+    cuts, owners = [start, stop], [ids, ids]
+    for component, centres in enumerate((grid.x, grid.y)):
+        slope = directions[:, component]
+        edges = centres[:-1] + grid.pitch * 0.5
+        a, b = start * slope, stop * slope
+        first = np.searchsorted(edges, np.minimum(a, b), side="right")
+        last = np.searchsorted(edges, np.maximum(a, b), side="left")
+        count = np.maximum(last - first, 0)
+        owner = np.repeat(ids, count)
+        if owner.size:
+            local = np.arange(owner.size) - (np.cumsum(count) - count)[owner]
+            cuts.append(edges[first[owner] + local] / slope[owner])
+            owners.append(owner)
+    positions, labels = np.concatenate(cuts), np.concatenate(owners)
+    order = np.lexsort((positions, labels))
+    s, labels = positions[order], labels[order]
+    same = (labels[1:] == labels[:-1]) & (np.diff(s) > 1e-12)
+    return labels[:-1][same], s[:-1][same], s[1:][same]
+
+
+def _grid_gaps(blanks, grid, volumes, q, factor, check):
+    """Integrate measured cell heights exactly over the part of each cell crossed."""
+    if not blanks:
+        return
+    start = np.concatenate([b[2] for b in blanks])
+    stop = np.concatenate([b[3] for b in blanks])
+    frame = np.repeat(np.arange(len(blanks)), [len(b[2]) for b in blanks])
+    directions = np.asarray([b[4] for b in blanks])
+    extra = np.zeros(len(blanks))
+    for begin in range(0, len(start), 2048):
+        check()
+        block = slice(begin, begin + 2048)
+        key = frame[block]
+        owner, lo, hi = _grid_intervals(start[block], stop[block], directions[key], grid)
+        group = key[owner]
+        middle = 0.5 * (lo + hi)
+        i = np.rint((middle * directions[group, 0] - grid.x[0]) / grid.pitch).astype(int)
+        j = np.rint((middle * directions[group, 1] - grid.y[0]) / grid.pitch).astype(int)
+        if (i < 0).any() or (i >= len(grid.x)).any() or (j < 0).any() or (j >= len(grid.y)).any():
+            return "间隙位于测量域外"
+        values = grid.values[j, i]
+        if not grid.domain[j, i].all() or not np.isfinite(values).all():
+            return "另一视角也没有足够测量证据"
+        extra += np.bincount(group, weights=values * _ring_area(lo, hi), minlength=len(extra))
+    q.unsupported_area_mm2 = float(_ring_area(start, stop).sum() * factor)
+    for (channel, index, *_), contribution in zip(blanks, extra):
+        volumes[channel][index] += float(contribution)
+
+
 def _integrate(records, grid, *, radius, base_tol, support, check):
     volumes = [[], []]
     blanks = []
     deltas = []
     side_gap = 0.0
+    tally = 0
     times = [[], []]
     for frame, ((channel, angle), p) in enumerate(records):
         if frame % 32 == 0:
@@ -93,27 +148,43 @@ def _integrate(records, grid, *, radius, base_tol, support, check):
         s = side[order]
         z = np.where(p[order, 2] <= base_tol, 0.0, p[order, 2])
         # Signed distance to the ideal radial line bounds axis misplacement.
-        deltas.append(np.percentile(abs(xy[:, 0] * d[1] - xy[:, 1] * d[0]), 99))
+        offsets = abs(xy[:, 0] * d[1] - xy[:, 1] * d[0])
+        # Same linearly interpolated 99th percentile without the generic quantile path.
+        pos = 0.99 * (len(offsets) - 1)
+        k = int(pos)
+        offsets.partition((k, k + 1))
+        deltas.append(offsets[k] + (pos - k) * (offsets[k + 1] - offsets[k]))
         if s[0] > -radius + 2.0 or s[-1] < radius - 2.0:
             return Polar().reject("截面未覆盖测量直径")
-        if any(np.median(end) > max(0.12, base_tol) or end.max() > 0.4 for end in (z[:6], z[-6:])):
+        ends = np.stack((z[:6], z[-6:]))
+        edge_limit = max(0.12, base_tol)
+        peak_end = ends.max()
+        if peak_end > 0.4 or (peak_end > edge_limit and np.median(ends, axis=1).max() > edge_limit):
             return Polar().reject("截面外缘未确认盘面")
         mid = (s[1:] + s[:-1]) * 0.5
-        lo = np.clip(np.maximum(s - support, np.r_[-np.inf, mid]), -radius, radius)
-        hi = np.clip(np.minimum(s + support, np.r_[mid, np.inf]), -radius, radius)
+        lo, hi = s - support, s + support
+        np.maximum(lo[1:], mid, out=lo[1:])
+        np.minimum(hi[:-1], mid, out=hi[:-1])
+        np.clip(lo, -radius, radius, out=lo)
+        np.clip(hi, -radius, radius, out=hi)
         volume = float(z @ _ring_area(lo, hi))
         frame_no = len(volumes[channel])
         times[channel].append(angle)
         volumes[channel].append(volume)
         # A gap longer than two footprints is never bridged by the endpoints.
         # Count omitted intervals explicitly even if both ends are at the base.
-        u, v = np.r_[-radius, hi], np.r_[lo, radius]
+        u, v = np.empty(len(s) + 1), np.empty(len(s) + 1)
+        u[0], u[1:] = -radius, hi
+        v[:-1], v[-1] = lo, radius
         gap = np.flatnonzero(v > u + 1.0e-9)
         if gap.size:
             start, stop = u[gap], v[gap]
             if np.max(stop - start) > 6.0:
                 return Polar().reject("存在过长的未观测截面")
-            near = np.maximum(np.r_[0.0, z][gap], np.r_[z, 0.0][gap]) > 0.4
+            tally += int(np.ceil((stop - start) / (grid.pitch * 0.5)).sum())
+            if tally > 2_000_000:
+                return Polar().reject("截面缺测范围过大")
+            near = np.maximum(z[np.maximum(gap - 1, 0)], z[np.minimum(gap, len(z) - 1)]) > 0.4
             side_gap += _ring_area(start[near], stop[near]).sum()
             blanks.append((channel, frame_no, start, stop, d))
     total = len(volumes[0])
@@ -140,28 +211,9 @@ def _integrate(records, grid, *, radius, base_tol, support, check):
         return q.reject("轮廓附近的截面间隙过大")
     # Each short break requires independent coverage from the fused grid.
     # One cell of missing evidence invalidates this optional cross-check.
-    tally = 0
-    for n, (channel, index, start, stop, d) in enumerate(blanks):
-        if n % 64 == 0:
-            check()
-        width = stop - start
-        count = np.maximum(1, np.ceil(width / (grid.pitch * 0.5)).astype(int))
-        tally += count.sum()
-        if tally > 2_000_000:
-            return q.reject("截面缺测范围过大")
-        step = np.repeat(width / count, count)
-        idx = np.arange(count.sum()) - np.repeat(np.cumsum(count) - count, count)
-        x = np.repeat(start, count) + step * (idx + 0.5)
-        i = np.rint((x * d[0] - grid.x[0]) / grid.pitch).astype(int)
-        j = np.rint((x * d[1] - grid.y[0]) / grid.pitch).astype(int)
-        if (i < 0).any() or (i >= len(grid.x)).any() or (j < 0).any() or (j >= len(grid.y)).any():
-            return q.reject("间隙位于测量域外")
-        values = grid.values[j, i]
-        if not np.isfinite(values).all():
-            return q.reject("另一视角也没有足够测量证据")
-        areas = _ring_area(x - step / 2, x + step / 2)
-        q.unsupported_area_mm2 += float(areas.sum() * factor)
-        volumes[channel][index] += float(values @ areas)
+    rejected = _grid_gaps(blanks, grid, volumes, q, factor, check)
+    if rejected:
+        return q.reject(rejected)
     a, b = [float(np.mean(v) * np.pi / 1000) for v in volumes]
     q.results_cm3 = (a, b)
     estimate = 0.5 * (a + b)
@@ -175,24 +227,27 @@ def _integrate(records, grid, *, radius, base_tol, support, check):
     return q
 
 
-def radial_trial(profiles, axis, result, check=lambda: None):
+def radial_trial(profiles, axis, result, check=lambda: None, *, records=None):
     report = result.report
     if report["warnings"] or report["step_deg"] > 0.501 or report["missing_fraction"] > 0:
         return Polar().reject("原图或高度场需复核，保留缺测，不计算径向值")
-    if sum(len(q.points_mm) for q in profiles) > 4_000_000:
+    if sum(len(q.points_mm) for q in profiles) > MAX_RADIAL_POINTS:
         return Polar().reject("原始点数超过径向复核的内存预算")
     radius = report["radius_mm"]
     support = report["support_mm"]
     margin = max(support, float(np.hypot(0.16, 90 * np.sin(np.deg2rad(report["step_deg"] / 2)))))
-    filtered = fuse(
-        profiles, axis, radius=radius + margin, require_both=True, checkpoint=lambda *_: check()
-    )
-    if len(filtered) != report["points"]:
-        return Polar().reject("两次点云筛选不一致")
-    try:
-        records = ordered_profiles(profiles, axis, radius + margin, filtered, check)
-    except ValueError as exc:
-        return Polar().reject(str(exc))
+    if records is None:
+        records = []
+        fuse(
+            profiles,
+            axis,
+            radius=radius + margin,
+            require_both=True,
+            checkpoint=lambda *_: check(),
+            on_profiles=records.extend,
+        )
+    if len(records) != len(profiles) or sum(len(p) for _, p in records) != report["points"]:
+        return Polar().reject("截面与融合点云数量不一致")
     # Keep the original measured outer annulus. Its discrete grid cells
     # may be clipped by the circular domain, so no polar sample can prove
     # support there by rounding to the nearest grid centre.

@@ -12,12 +12,12 @@ from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ElementTree
 from zipfile import ZipFile
 
-from . import ROOT
+from . import LAB_DIST, ROOT, VERSION
 from .release import check, digest
 
 
 def run(archive, output=None, previous=None):
-    hashes = check(archive, "OptoLab-1.0")
+    hashes = check(archive, f"OptoLab-{VERSION}")
     tested = {k: v for k, v in hashes.items() if not k.startswith("docs/") and k != "README.md"}
     if previous:
         prior = json.loads(previous.read_text("utf8"))
@@ -27,7 +27,7 @@ def run(archive, output=None, previous=None):
         return
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    app = ROOT / "dist/Lab1/OptoLab"
+    app = LAB_DIST / "OptoLab"
     env = dict(
         os.environ,
         OPTO3D_COMPUTE="auto",
@@ -43,7 +43,7 @@ def run(archive, output=None, previous=None):
         folder = Path(tmp) / "实验室 代码"
         with ZipFile(archive) as z:
             z.extractall(folder)
-        base = folder / "OptoLab-1.0"
+        base = folder / f"OptoLab-{VERSION}"
         if any(digest(base / name) != ref for name, ref in hashes.items()):
             raise ValueError("Extraction mismatch")
 
@@ -55,7 +55,7 @@ def run(archive, output=None, previous=None):
         invoke("scripts/build_optics.py")
         invoke("scripts/build_cuda.py")
         modules = ROOT / "build/lab1/web/node_modules"
-        page = "dist/Lab1/双光扫描实验台.html"
+        page = str(LAB_DIST.relative_to(ROOT) / "双光扫描实验台.html")
         template = "build/lab1/surface-template.html"
         invoke("-m", "optolab.build_optics_page", "--modules", modules, "--output", page)
         invoke(
@@ -116,7 +116,7 @@ def run(archive, output=None, previous=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--archive", type=Path, default=ROOT / "dist/OptoLab_1.0_Source.zip")
+    p.add_argument("--archive", type=Path, default=ROOT / f"dist/OptoLab_{VERSION}_Source.zip")
     s = p.add_mutually_exclusive_group(required=True)
     s.add_argument("--out", type=Path)
     s.add_argument("--match", type=Path)

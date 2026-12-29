@@ -192,3 +192,60 @@
 - [交互误差对照](validation/lab1/精度对照.html)汇总 48 组模拟图像。25 组独立成像的平均绝对相对误差由 0.15073% 降至 0.06871%，15 组新摆位与亮度由 0.14402% 降至 0.05791%。原有八件保持 E6。一次孔槽结果略有变差，X03 倒扣仍需复核。P1 仅用于独立实验，不改变正式体积。
 - 新增双光扫描模型和基于保存高度图的交互三维复核。八种模型共核对 14,400 个投影点，三份表面示例逐格对比。另有 2,160 张合成 PNG 的文件读写、帧序、校验和试算检查。Windows 包在独立目录中分别通过自动加速和纯 CPU 演练。
 - 独立源码 93 项与 E6 原工程 523 项离线测试通过。见 [使用指南](OptoLab_使用指南.md) 与 [详细记录](validation/lab1/README.md)。本机发行目录 dist/Lab1，程序、网页及源码包位于 dist。原 E6 仍是现场采集入口。实物精度尚未验证。
+
+---
+
+## Agent 2 工作记录（2026-12-29 · 光测实验室 1.1/1.2、P03 定角选件与全量交接）
+
+### 接手时的状态
+- 本地分支为 `main`，领先远端 `origin/main`（`4a2c333`）共 4 个未推送提交（`0712fe3` RevF 底板、`5a5e1ee` E5、`ec7b041` E6、`f74c6c8` OptoLab 1.0）。
+- 工作区存在 23 个已修改跟踪文件及一批未跟踪目录：包括光测实验室 1.1/1.2（径向复核帧复用加速与 P2 双光轮廓修正）的代码与 95 组验证记录、V3.5 P03 光学定角叉选件（`cad/fixed_optics_v3_5_clean/18_P03定角/`）、本地修改后的 RevF PCB 工程文件（`Opto3D_F.epcb2` / `Opto3D_Switch_F.eprj3`）与 `pcb/Gerber_Opto3D_F.zip`，以及历史 E1/E2 验证目录与多代硬件归档。
+- 根目录尚无 `AGENTS.md`，`PROJECT_HANDOFF.md` 仍停留在简版条目状态，尚未整理成包含完整测试结果、风险与接手说明的最新快照，且本轮修改与前置 4 个提交均未推送到 GitHub。
+
+### 本轮完成内容
+1. **全面核查代码、目录结构与 Git 状态**：逐项核对了 `src/opto3d/`、`optolab/`、`firmware/bluepill/`、`cad/fixed_optics_v3_5_clean/`、`hardware/`、`docs/` 的最新内容、未推送提交链与工作区 diff。
+2. **执行全量离线软件、机械交付、固件及 PCB 回归测试**：在 `yolov8` 环境下实跑全部离线回归套件、固件主机覆盖率及镜像校验、V3.5 交付检验和 RevF PCB 校验，确认实际运行状态。
+3. **定位 RevF PCB 校验失败根因与电气层风险**：对比 `Opto3D_F.epcb2` diff 发现用户在嘉立创 EDA 中本地新增了文字 `"半截的诗"` 与两处 `IMAGE` 图样并微调了 `"调试 SWD →"`，未同步更新 `SHA256SUMS.txt` 与下单归档，且新增图样/文字位于 `layerId: 1`（顶层铜皮层）而非 `layerId: 3`（顶层丝印层），已在交接文档中标红预警。
+4. **重写 `PROJECT_HANDOFF.md` 为 17 节完整当前状态快照**，统一收口 V3.5 + P03、RevF、E6 工作站/固件与 OptoLab 1.1/1.2（P1+P2）的最新信息，移除过时和矛盾表述。
+5. **追加本条 `docs/AGENT_HISTORY.md` 记录**，并将全量工作区修改、未跟踪项目资产与交接文档统一提交并推送至 `origin/main`。
+
+### 修改的文件
+- **核心交接文档（本轮更新）**：
+  - 修改 `PROJECT_HANDOFF.md`：重构为覆盖 17 项必选内容的最新项目状态快照。
+  - 修改 `docs/AGENT_HISTORY.md`：在末尾追加本轮交接工作记录（未删除任何历史内容）。
+- **随本轮一并纳入提交的工作区代码与工程文件**：
+  - 修改 `src/opto3d/reconstruction/fusion.py`、`src/opto3d/reconstruction/multipath.py`、`src/opto3d/scanning/analysis.py`：引入 `_FrameLayout` 帧边界保活与 `on_profiles` 回调，支撑 OptoLab 1.1/1.2 复用筛选后点云。
+  - 新增 `optolab/contour.py`、`optolab/benchmark_replay.py`、`optolab/validate_features.py`、`optolab/tests/test_contour.py`、`optolab/tests/test_radial_replay.py`、`scripts/check_hidden_floor.py`；修改 `optolab/` 相关界面、报告、构建与发布脚本、`scripts/verify_generalization.py`、`README.md`、`docs/OptoLab_使用指南.md`、`启动光测实验室.cmd`：完成 OptoLab 1.1 径向复核加速（6 组配对 `17.144 s → 8.338 s`）与 1.2 P2 轮廓修正（95 组均值 `0.08839% → 0.06624%`）及同图异体积遮挡反例。
+  - 新增 `docs/validation/lab1_1/`、`docs/validation/lab1_2/`（及归档 `docs/validation/e2/`、`docs/validation/station/`、`docs/E1_QUICKSTART.md`、`docs/V35_E版*`）：补齐离线验证与操作记录。
+  - 新增 `cad/fixed_optics_v3_5_clean/18_P03定角/`、`cad/fixed_optics_v3_5_clean/scripts/p03_*.py` 及修改 `cad/fixed_optics_v3_5_clean/README.md`：纳入 V3.5 P03 光学定角叉与旧叉定角盖选件。
+  - 纳入 `hardware/RevF_精简版/工程/Opto3D_Switch_F/{Opto3D_Switch_F.eprj3, pcb/Opto3D_F.epcb2}` 本地修改、`pcb/Gerber_Opto3D_F.zip` 及 `hardware/` 历史板卡归档。
+
+### 测试结果
+- `D:\anaconda\anaco\envs\yolov8\python.exe -B -m pytest optolab/tests -q`：**124 passed**（12.28 s，退出码 0）。
+- `D:\anaconda\anaco\envs\yolov8\python.exe -B scripts/verify_offline.py --software-only`：**500 passed, 1 skipped**（85.13 s，退出码 0；跳过项为 `tests/test_e2_reporting.py:21`，缺少 Poppler）。
+- `D:\anaconda\anaco\envs\yolov8\python.exe -B -m pytest tests/test_v35_release.py -q`：**5 passed**（8.46 s，退出码 0）。
+- `D:\anaconda\anaco\envs\yolov8\python.exe -B firmware/bluepill/check_host.py --coverage`：**PASS**（退出码 0；`controller.h` 200/200 行、246/246 分支 100%，`sequence.h` 75/75 行、91/91 分支 100%，10,000 回环 / 100,000 碎片 / 120 圈 / 100,800 步全通过）。
+- `D:\anaconda\anaco\envs\yolov8\python.exe -B firmware/bluepill/verify_image.py firmware/bluepill/Opto3D_E6_USB_NoSerial.hex`：**PASS**（退出码 0；E6 镜像 19,728 B，`usb_serial_index=0`，SHA256 `f56eb2f47433f6a274f0b3036716b20f72eb8db5dea41e13f25c25e2ddfe2dc2`）。
+- `D:\anaconda\anaco\envs\yolov8\python.exe -B -m pytest tests/test_rev_f_board.py -q`：**3 passed, 1 failed**（0.45 s，退出码 1；`test_manifest_and_order_archive` 因 `Opto3D_Switch_F.eprj3` / `Opto3D_F.epcb2` 本地修改未同步刷新 `SHA256SUMS.txt` 而失败，其余 3 项 BOM/CPL/电气真值表均通过）。
+
+### 遇到的问题
+1. **`tests/test_rev_f_board.py::test_manifest_and_order_archive` 哈希校验失败**：经排查，`Opto3D_F.epcb2` 相比 `0712fe3` 增加了文字 `"半截的诗"`、两处 `IMAGE` 图样及 `"调试 SWD →"` 位置微调，且新增元素 `layerId` 为 `1`（顶层铜皮层）。因属于用户主动编辑且需在嘉立创 EDA 中核查 DRC 与层归属，本轮未擅自回滚或改写 `SHA256SUMS.txt`，已在 `PROJECT_HANDOFF.md` 标红留交下一位 Agent 优先处理。
+2. **远程分支核对**：交接指令模板中写有 `git push origin aerospaceboy`，经 `git ls-remote --heads origin` 核实，远程仓库 `https://github.com/aerospaceboy/guangdian.git` 仅存在 `main` 分支（`aerospaceboy` 为账号名），因此按项目约定推送至 `origin main`。
+3. **环境缺少 Poppler**：导致 `tests/test_e2_reporting.py` 跳过 1 项打印比例回归测试，不影响其余 500 项软件回归通过。
+
+### 未完成内容
+- RevF PCB 新增图样/文字层归属核查、DRC 复核及下单归档/SHA256 同步；
+- V3.5 整机物理装配、P03 `01T` 试装、RevF 底板打样与假负载上电测试、蓝板刷写 E6 固件；
+- 实机双光平面与回转轴标定、五标记靶测角验证、标准件排水真值对比及三件 600 s 实机计时；
+- 根目录补建 `AGENTS.md` 与 `pytest.ini`，以及安装 Poppler 补齐打印比例回归。
+
+### 交给下一位 Agent 的任务
+1. **【P0】优先与用户确认并修复 `tests/test_rev_f_board.py` 失败项**：核查 `Opto3D_F.epcb2` 中 `layerId: 1` 新增图样/文字是否误放至顶层铜皮层，并决定同步重新导出下单包与 `SHA256SUMS.txt`，或回退至原已验证版本。
+2. **【P1】推进整机装机与安全上电验收**：协助完成 V3.5 装机前实测（电机尾板、联锁孔、P03 `01T` 试装）、F 版假负载测试（确认 USB 隔断 VBUS、互斥选通、消光与 `PB14` 锁存）并刷写 `Opto3D_E6_USB_NoSerial.hex`。
+3. **【P1】开展实机标定与真值验证**：完成真实双光平面与转轴标定、五标记靶转角核查，保留 `0.5°` 原始 BMP 对规则体、浅盲孔、窄槽、可见通孔与自由曲面开展独立真值对标及三件 600 s 计时。
+4. **【P2】补齐工程规范文件**：按需创建根目录 `AGENTS.md` 与 `pytest.ini`，并清理/归档不再需要的历史旧版硬件包。
+
+### 本轮提交信息
+- **目标分支**：`main`（远程仓库 `origin = https://github.com/aerospaceboy/guangdian.git`）
+- **基线提交**：`f74c6c8`（同时随本轮一并推送领先 `origin/main` `4a2c333` 的 4 个前置提交）
+- **本轮提交说明**：`chore: update project progress and handoff`（提交 ID 见 Git 历史中本条记录对应提交）

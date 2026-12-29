@@ -1,0 +1,37 @@
+{
+  "revision": "32.5.0",
+  "records": {
+    "comparison_camera": {
+      "features": 20,
+      "warnings": [],
+      "interferences": [],
+      "top": 5,
+      "reopened": false,
+      "tool_count": 0
+    },
+    "heads_direct": {
+      "features": 60,
+      "warnings": [],
+      "interferences": [],
+      "top": 45,
+      "reopened": false,
+      "tool_count": 0
+    },
+    "comparison_B": {
+      "features": 20,
+      "warnings": [],
+      "interferences": [],
+      "top": 5,
+      "reopened": false,
+      "tool_count": 0
+    },
+    "heads_reuse": {
+      "features": 66,
+      "warnings": [],
+      "interferences": [],
+      "top": 51,
+      "reopened": false,
+      "tool_count": 0
+    }
+  }
+}

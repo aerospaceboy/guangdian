@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opto3D 手焊版控制板 · 端口、线束与试装</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#edf2f1;color:#122f3f;font:14px/1.6 "Microsoft YaHei",Arial,sans-serif}section{position:relative;width:210mm;margin:18px auto;min-height:296mm;padding:13mm 14mm 17mm;background:white}
+h1,h2,h3,p,ul{margin:0}header,footer{display:flex;align-items:center;justify-content:space-between;color:#25625d;font-size:12px;letter-spacing:.8px}
+header{border-bottom:2px solid #12635b;padding-bottom:8px}footer{position:absolute;bottom:9mm;left:14mm;right:14mm;padding-top:6px;border-top:1px solid #c7dbd8;font-size:11px}
+h1{font-size:26px;line-height:1.4;margin:13px 0 4px}h2{font-size:16px;color:#03655b;margin:14px 0 5px}h3{font-size:14px;color:#1d524f}
+small,.small{font-size:12px;line-height:1.6;color:#4a6269}p{margin:4px 0 7px}ul{padding-left:19px}li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:12.7px;margin:8px 0 10px}td,th{padding:6px 8px;border-bottom:1px solid #d3e3e1;text-align:left;line-height:1.45}
+th{white-space:nowrap;background:#173f4c;color:white}td:first-child{font:bold 13px Consolas;color:#0f6157;white-space:nowrap}tbody tr:nth-child(even){background:#f0f6f5}
+.info,.warn{background:#e5f5ef;border-left:4px solid #0c735e;padding:9px 12px;margin:10px 0;font-size:13px}.warn{background:#fff3df;border-color:#b56716;color:#67411e}
+.board{position:relative;width:80%;margin:9px auto 0}.board img{display:block;width:100%}.marker{position:absolute;border:3px solid #f3861d;outline:1.3px solid white;background:#fbc24838;border-radius:6px;pointer-events:none;display:none}
+#sockets tr{cursor:pointer}#sockets tr.selected{background:#ffebc7}#sockets td{padding-block:5px}
+.row{display:flex;gap:14px;align-items:center;margin:10px 0}.row div{flex:1}
+.pitch{display:grid;grid-template-columns:repeat(8,1fr);border-radius:8px;padding:7px;background:#0f4650;gap:5px;margin:13px 0 6px}
+.pitch b{background:#f4f7f5;text-align:center;border-radius:4px;padding:5px 0;font:600 14px/1.7 Consolas;color:#173948}.pitch b:first-child{background:#ffdfae}.pitch b:nth-child(n+7){background:#a9eddb}
+.pitch i{font-size:11px;display:block;font-style:normal}
+.tag{font:600 13px/1.5 Consolas;color:#0c7167}a{color:#12615e} .bench li{margin-bottom:9px}
+@media(max-width:805px){section{margin:0 auto 15px;min-height:0;width:100%;padding:16px 12px 50px}h1{font-size:22px}td,th{font-size:12px;padding:4px}footer{left:12px;right:12px;letter-spacing:0}.board{width:100%}.pitch{gap:3px}.pitch b{font-size:11px}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white}section{margin:0;width:210mm;height:296mm;padding:13mm 14mm 17mm;break-after:page}section:last-child{break-after:auto}.marker,.screen{display:none!important}#sockets tr.selected{background:inherit}.board{width:80%}h1{font-size:26px}td,th{padding:6px 8px;font-size:12.7px}footer{left:14mm;right:14mm}}
+</style></head><body>
+<section>
+<header><b>OPTO3D　 /　 V3.5</b><span>HAND SOLDER　 ·　 REV C　 /　 01</span></header>
+<h1>手焊版控制底板 · 插座定位</h1>
+<p class="small">元件面朝上，DC 母座位于左上角。箭头从插座 1 脚指向末脚。<span class="screen">点击下表可在图中定位。</span></p>
+<div class="board"><img src="PCB_Top.svg" alt="由生产文件绘制的底板正面图"><div class="marker"></div></div>
+<table><thead><tr><th>接口</th><th>规格</th><th>方向</th><th>线束定义</th></tr></thead>
+<tbody id="sockets">
+<tr data-box="12,0,12,12.4"><td>J1</td><td>DC5521 母座</td><td>内正外负</td><td>3 串锂电，满电 12.6 V。中心 4 脚为正，2、3 脚接地</td></tr>
+<tr data-box="64,1,25,7.5"><td>J2</td><td>XH 8P</td><td>左 → 右</td><td>张大头原配同向线，TTL 串口。线序见第 2 页</td></tr>
+<tr data-box="0.5,13.5,8,16"><td>J3</td><td>PH 2.0 / 6P</td><td>上 → 下</td><td>①② 急停常闭　③④ 关门时导通　⑤⑥ 复位常开</td></tr>
+<tr data-box="14.5,64.1,7,7"><td>J4</td><td>PH 2.0 / 2P</td><td>左 → 右</td><td>① 受控 +5 V　② GND。左激光 A</td></tr>
+<tr data-box="23.8,64.1,7,7"><td>J5</td><td>PH 2.0 / 2P</td><td>左 → 右</td><td>① 受控 +5 V　② GND。右激光 B</td></tr>
+<tr data-box="30.6,28.8,54,23"><td>H1 / H2</td><td>两条 1×20 排母</td><td>左 → 右</td><td>Blue Pill 元件朝上，USB 朝左，SWD 朝右。见第 4 页</td></tr>
+<tr data-box="1,33,29,14"><td>USB</td><td>小板数据口</td><td>左侧</td><td>电脑直连小板 USB，给主控及 3.3 V 逻辑供电</td></tr>
+<tr data-box="92,19.8,7,10"><td>J8</td><td>PH 2.0 / 3P</td><td>下 → 上</td><td>① +5 V　② GND　③ 霍尔信号。推荐 5 V 开集电极</td></tr>
+<tr data-box="92,48.3,7,11"><td>J9</td><td>PH 2.0 / 4P</td><td>下 → 上</td><td>① +5 V　② 触发负端　③ GND　④ 曝光反馈，可空</td></tr>
+<tr data-box="85,34.3,14,12"><td>SWD</td><td>小板 4 针口</td><td>右侧</td><td>按小板引脚丝印接整壳调试线，不从调试器送电</td></tr>
+</tbody></table>
+<div class="warn"><b>与 Rev B 供电方式不同。</b> 电池给外设供电，主控由 USB 供电，两路共地。H2.18 在底板悬空。禁止把电池或外部 5 V 接入小板侧排。断电核对线序，勿按线色猜极性。</div>
+<footer><span>100 × 72 mm　 ·　 45 个贴片件　 ·　 17 个直插件</span><span>试制版　　 01 / 04</span></footer>
+</section>
+<section>
+<header><b>OPTO3D　 /　 V3.5</b><span>POWER &amp; TTL　 ·　 REV C　 /　 02</span></header>
+<h1>电池和张大头接线</h1>
+<div class="warn"><b>J1 只接受 3S 成品锂电池组，最高 12.6 V。</b> 确认电池组带有适用的 BMS 和短路保护，靠近正极串接与线材、电池及负载匹配的保险丝。用万用表红笔接公头内孔，黑笔接外筒，必须读到正电压。禁止经 J1 给电池充电。</div>
+<h2>张大头 X42S · 固定 TTL 通信</h2>
+<p>按元件面从左向右排列。下面使用电机驱动板上的信号名称。收发已在底板交叉，线束不再交换 TX/RX。</p>
+<div class="pitch"><b><i>1</i>V+</b><b><i>2</i>GND</b><b><i>3</i>NC</b><b><i>4</i>NC</b><b><i>5</i>NC</b><b><i>6</i>NC</b><b><i>7</i>RX</b><b><i>8</i>TX</b></div>
+<table><thead><tr><th>J2</th><th>网络</th><th>功能</th></tr></thead><tbody>
+<tr><td>1 / 2</td><td>VM / GND</td><td>K2 常开触点接通后输出电机电源。F2 保持电流为 1.5 A</td></tr>
+<tr><td>3–6</td><td>NC</td><td>驱动板的 COM、EN、STEP、DIR 在底板留空，按串口控制配置使能方式</td></tr>
+<tr><td>7</td><td>X_RX</td><td>PA2 / USART2_TX 经 U5 发送至电机 RX，3.3 V TTL</td></tr>
+<tr><td>8</td><td>X_TX</td><td>电机 TX 经 U5 接 PA3 / USART2_RX，输入限 0–5 V</td></tr>
+</tbody></table>
+<p class="small">使用原配 XH 8P 同向线。首韩 SH-XH2.54-8PZZ（C42376907）厂家图纸规定实际焊脚间距 2.50 mm，首末跨距 17.50 mm。先用原线试插并逐芯测通断，1 脚应接 V+，2 脚接 GND。驱动板顶部 4 芯相线保持原接法。禁止接入 RS-232、RS-485 或 CAN 电平。</p>
+<h2>线束和插接件</h2>
+<table><thead><tr><th>设备</th><th>线端</th><th>装配要点</th></tr></thead><tbody>
+<tr><td>J1</td><td>DC 5.5 × 2.1 mm 公头</td><td>内正外负。板上为金航标 KH-DC-007B-2.1G 母座</td></tr>
+<tr><td>J3</td><td>PHR-6 × 1</td><td>三对无源触点组合成一束。不得接入外部电压</td></tr>
+<tr><td>J4 / J5</td><td>PHR-2 × 2</td><td>只接带驱动的 5 V 激光模组，标记左右和极性</td></tr>
+<tr><td>J8</td><td>PHR-3 × 1</td><td>霍尔传感器，信号端上拉至受保护的 5 V</td></tr>
+<tr><td>J9</td><td>PHR-4 × 1</td><td>根据相机 I/O 图核线，USB3 视频直连电脑</td></tr>
+</tbody></table>
+<div class="info"><b>低压注意。</b> X42S 标称最低输入为 10 V。带载电压还会受到线束和保护器件压降影响。建议按实测留量，例如 VM 降至 10.8 V 时停扫。板上只有电压采样，不会自动执行欠压切断。</div>
+<footer><span>PH2.0 共 17 个压接端子，另留备件</span><span>试制版　　 02 / 04</span></footer>
+</section>
+<section>
+<header><b>OPTO3D　 /　 V3.5</b><span>BENCH　 ·　 REV C　 /　 03</span></header>
+<h1>首次上电与只读验板</h1>
+<div class="warn"><b>拔掉电机和两路激光，先接假负载。</b> 联锁采用单通道自保持接线。触点焊死、复位按钮粘连、线路短接和 MOS 击穿可能导致意外输出。需独立的紧急断能和遮光防护。开门、急停、断电及复位试验未通过前，保持真实激光断开。</div>
+<h2>从断电到手动使能</h2>
+<ul class="bench">
+<li>□ 先量 J1 中心正极与电池极性。确认两根 5 V 母线不相连，USB 电源不会从 H2.18 进入底板。按第 4 页核对方向后插上小板。</li>
+<li>□ 只接小板 USB。H1.3 应为约 3.3 V，母座 J1 和电机侧不得出现外设电源。验板固件可通过 SWD 下载，写入前备份原固件。</li>
+<li>□ 用限流电源从 J1 输入 12 V。U1 输出约 5 V。关门、释放急停后按瞬时复位，K1 和 K2 吸合，D7 指示激光电源已接通。开门或急停后应掉电，恢复后应保持断开，直至重新按复位。</li>
+</ul>
+<h2>固件接口与测试点</h2>
+<table><thead><tr><th>主控引脚</th><th>功能</th><th>说明</th></tr></thead><tbody>
+<tr><td>PA11 / PA12</td><td>USB CDC</td><td>Blue Pill 自带 USB，需 USB 固件和可传数据的线。无 CH340</td></tr>
+<tr><td>PA2 / PA3</td><td>USART2</td><td>张大头 TTL，U5 的串口通道仅在联锁允许时工作</td></tr>
+<tr><td>PB1</td><td>联锁反馈</td><td>低电平表示 L_SAFE 有电。不能据此判断光束或电机已可靠断能</td></tr>
+<tr><td>PB12 / PB13</td><td>激光 A / B</td><td>10 选 A，01 选 B，00 或 11 均关。切换先回 00，实测关断死区</td></tr>
+<tr><td>PA0</td><td>霍尔信号</td><td>确认有效电平及每圈脉冲数，采用固件消抖和回零超时</td></tr>
+<tr><td>PA8 / PA1</td><td>触发 / 曝光</td><td>PA8 高时 J9.2 下拉。PA1 接曝光反馈，核实相机支持 5 V 输入输出</td></tr>
+<tr><td>PA4</td><td>电机端电压</td><td>100 kΩ / 22 kΩ 分压。VM 为 12.6 V 时 ADC 端约 2.27 V</td></tr>
+</tbody></table>
+<div class="info"><b>验板固件测试。</b> USB 虚拟串口发送一个半角问号 <b>?</b>，返回 ARM、HALL、EXP、ADC 和 VM_mV。按 3.300 V 参考换算，测量值需用万用表校准。仅验板，电机串口保持空闲，激光和相机触发保持关闭。</div>
+<p class="small">K2 断开时 PA4 测的是电机端残压，不能推算电池电量。关掉电机时仍要考虑转台惯性。用示波器核对光耦释放、继电器动作和断能时间。USB 通信中断与 USB 断电是两种情况，程序失联时 3.3 V 可能仍在。</p>
+<footer><span>记录人 ______________　　 日期 ______________</span><span>试制版　　 03 / 04</span></footer>
+</section>
+<section>
+<header><b>OPTO3D　 /　 V3.5</b><span>BLUE PILL　 ·　 REV C　 /　 04</span></header>
+<h1>手焊顺序与 1∶1 插座孔位</h1>
+<p>以 A4、实际尺寸、100% 打印，关闭适应纸张。先量 50 mm 线段，再对照两排孔。蓝绿色框按小板 54 × 23 mm 预留，图中只标安装和定位基准，不作制板底片。</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 72" style="width:100mm;height:72mm;margin:3mm auto;display:block;max-width:100%" font-family="Consolas,monospace" fill="#143c4a" text-anchor="middle">
+<rect x=".09" y=".09" width="99.82" height="71.82" rx="1.5" fill="white" stroke="#244957" stroke-width=".18"/>
+<path stroke="#739e95" stroke-dasharray="1 .8" stroke-width=".16" fill="none" d="M7 7H93V65H7Z"/>
+<g font-size="2.5"><text x="50" y="5.5">86 mm</text><text x="50" y="13">OPTO3D    /    REV C     100 x 72 mm</text><text x="50" y="17.5">BLUE PILL    2 x 20     15.24 mm</text></g>
+<line x1="25" y1="22" x2="75" y2="22" stroke="#19473c" stroke-width=".23"/>
+<path d="M25 20v4M75 20v4" stroke="#19473c" stroke-width=".23"/><text x="50" y="25" font-size="1.9">50.00 mm</text>
+<rect x="30.6" y="28.8" width="54" height="23" fill="#e9f8f2" stroke="#01796e" stroke-width=".20"/>
+<g font-size="2.2"><text x="24" y="33.3">H1</text><text x="24" y="48.6">H2</text><text x="19" y="41" fill="#913d19">USB &lt;-</text><text x="91" y="41">-&gt; SWD</text>
+<text x="57.6" y="41" font-size="2.6">STM32F103C8T6 / CBT6</text><text x="23" y="64">J4  /  J5     LASER</text></g>
+<circle cx="7" cy="7" r="1.75" stroke="#164459" stroke-width=".15" fill="white"/><circle cx="7" cy="65" r="1.75" stroke="#164459" stroke-width=".15" fill="white"/><circle cx="93" cy="7" r="1.75" stroke="#164459" stroke-width=".15" fill="white"/><circle cx="93" cy="65" r="1.75" stroke="#164459" stroke-width=".15" fill="white"/>
+<g fill="#153f4c"><circle cx="33.47" cy="32.68" r=".87"/><circle cx="33.47" cy="32.68" r=".6" fill="white"/><text x="33.47" y="35.38" font-size="1.14">G</text><text x="33.47" y="30.85" font-size="1.25">1</text></g><g fill="#153f4c"><circle cx="36.01" cy="32.68" r=".87"/><circle cx="36.01" cy="32.68" r=".6" fill="white"/><text x="36.01" y="35.38" font-size="1.14">G</text><text x="36.01" y="30.85" font-size="1.25">2</text></g><g fill="#025b96"><circle cx="38.55" cy="32.68" r=".87"/><circle cx="38.55" cy="32.68" r=".6" fill="white"/><text x="38.55" y="35.38" font-size="1.14">3V3</text><text x="38.55" y="30.85" font-size="1.25">3</text></g><g fill="#153f4c"><circle cx="41.09" cy="32.68" r=".87"/><circle cx="41.09" cy="32.68" r=".6" fill="white"/><text x="41.09" y="35.38" font-size="1.14">R</text><text x="41.09" y="30.85" font-size="1.25">4</text></g><g fill="#153f4c"><circle cx="43.63" cy="32.68" r=".87"/><circle cx="43.63" cy="32.68" r=".6" fill="white"/><text x="43.63" y="35.38" font-size="1.14">B11</text><text x="43.63" y="30.85" font-size="1.25">5</text></g><g fill="#153f4c"><circle cx="46.17" cy="32.68" r=".87"/><circle cx="46.17" cy="32.68" r=".6" fill="white"/><text x="46.17" y="35.38" font-size="1.14">B10</text><text x="46.17" y="30.85" font-size="1.25">6</text></g><g fill="#153f4c"><circle cx="48.71" cy="32.68" r=".87"/><circle cx="48.71" cy="32.68" r=".6" fill="white"/><text x="48.71" y="35.38" font-size="1.14">B1</text><text x="48.71" y="30.85" font-size="1.25">7</text></g><g fill="#153f4c"><circle cx="51.25" cy="32.68" r=".87"/><circle cx="51.25" cy="32.68" r=".6" fill="white"/><text x="51.25" y="35.38" font-size="1.14">B0</text><text x="51.25" y="30.85" font-size="1.25">8</text></g><g fill="#153f4c"><circle cx="53.79" cy="32.68" r=".87"/><circle cx="53.79" cy="32.68" r=".6" fill="white"/><text x="53.79" y="35.38" font-size="1.14">A7</text><text x="53.79" y="30.85" font-size="1.25">9</text></g><g fill="#153f4c"><circle cx="56.33" cy="32.68" r=".87"/><circle cx="56.33" cy="32.68" r=".6" fill="white"/><text x="56.33" y="35.38" font-size="1.14">A6</text><text x="56.33" y="30.85" font-size="1.25">10</text></g><g fill="#153f4c"><circle cx="58.87" cy="32.68" r=".87"/><circle cx="58.87" cy="32.68" r=".6" fill="white"/><text x="58.87" y="35.38" font-size="1.14">A5</text><text x="58.87" y="30.85" font-size="1.25">11</text></g><g fill="#153f4c"><circle cx="61.41" cy="32.68" r=".87"/><circle cx="61.41" cy="32.68" r=".6" fill="white"/><text x="61.41" y="35.38" font-size="1.14">A4</text><text x="61.41" y="30.85" font-size="1.25">12</text></g><g fill="#153f4c"><circle cx="63.95" cy="32.68" r=".87"/><circle cx="63.95" cy="32.68" r=".6" fill="white"/><text x="63.95" y="35.38" font-size="1.14">A3</text><text x="63.95" y="30.85" font-size="1.25">13</text></g><g fill="#153f4c"><circle cx="66.49" cy="32.68" r=".87"/><circle cx="66.49" cy="32.68" r=".6" fill="white"/><text x="66.49" y="35.38" font-size="1.14">A2</text><text x="66.49" y="30.85" font-size="1.25">14</text></g><g fill="#153f4c"><circle cx="69.03" cy="32.68" r=".87"/><circle cx="69.03" cy="32.68" r=".6" fill="white"/><text x="69.03" y="35.38" font-size="1.14">A1</text><text x="69.03" y="30.85" font-size="1.25">15</text></g><g fill="#153f4c"><circle cx="71.57" cy="32.68" r=".87"/><circle cx="71.57" cy="32.68" r=".6" fill="white"/><text x="71.57" y="35.38" font-size="1.14">A0</text><text x="71.57" y="30.85" font-size="1.25">16</text></g><g fill="#153f4c"><circle cx="74.11" cy="32.68" r=".87"/><circle cx="74.11" cy="32.68" r=".6" fill="white"/><text x="74.11" y="35.38" font-size="1.14">C15</text><text x="74.11" y="30.85" font-size="1.25">17</text></g><g fill="#153f4c"><circle cx="76.65" cy="32.68" r=".87"/><circle cx="76.65" cy="32.68" r=".6" fill="white"/><text x="76.65" y="35.38" font-size="1.14">C14</text><text x="76.65" y="30.85" font-size="1.25">18</text></g><g fill="#153f4c"><circle cx="79.19" cy="32.68" r=".87"/><circle cx="79.19" cy="32.68" r=".6" fill="white"/><text x="79.19" y="35.38" font-size="1.14">C13</text><text x="79.19" y="30.85" font-size="1.25">19</text></g><g fill="#153f4c"><circle cx="81.73" cy="32.68" r=".87"/><circle cx="81.73" cy="32.68" r=".6" fill="white"/><text x="81.73" y="35.38" font-size="1.14">VB</text><text x="81.73" y="30.85" font-size="1.25">20</text></g><g fill="#153f4c"><circle cx="33.47" cy="47.92" r=".87"/><circle cx="33.47" cy="47.92" r=".6" fill="white"/><text x="33.47" y="46.05" font-size="1.14">B12</text><text x="33.47" y="50.8" font-size="1.25">1</text></g><g fill="#153f4c"><circle cx="36.01" cy="47.92" r=".87"/><circle cx="36.01" cy="47.92" r=".6" fill="white"/><text x="36.01" y="46.05" font-size="1.14">B13</text><text x="36.01" y="50.8" font-size="1.25">2</text></g><g fill="#153f4c"><circle cx="38.55" cy="47.92" r=".87"/><circle cx="38.55" cy="47.92" r=".6" fill="white"/><text x="38.55" y="46.05" font-size="1.14">B14</text><text x="38.55" y="50.8" font-size="1.25">3</text></g><g fill="#153f4c"><circle cx="41.09" cy="47.92" r=".87"/><circle cx="41.09" cy="47.92" r=".6" fill="white"/><text x="41.09" y="46.05" font-size="1.14">B15</text><text x="41.09" y="50.8" font-size="1.25">4</text></g><g fill="#153f4c"><circle cx="43.63" cy="47.92" r=".87"/><circle cx="43.63" cy="47.92" r=".6" fill="white"/><text x="43.63" y="46.05" font-size="1.14">A8</text><text x="43.63" y="50.8" font-size="1.25">5</text></g><g fill="#153f4c"><circle cx="46.17" cy="47.92" r=".87"/><circle cx="46.17" cy="47.92" r=".6" fill="white"/><text x="46.17" y="46.05" font-size="1.14">A9</text><text x="46.17" y="50.8" font-size="1.25">6</text></g><g fill="#153f4c"><circle cx="48.71" cy="47.92" r=".87"/><circle cx="48.71" cy="47.92" r=".6" fill="white"/><text x="48.71" y="46.05" font-size="1.14">A10</text><text x="48.71" y="50.8" font-size="1.25">7</text></g><g fill="#153f4c"><circle cx="51.25" cy="47.92" r=".87"/><circle cx="51.25" cy="47.92" r=".6" fill="white"/><text x="51.25" y="46.05" font-size="1.14">A11</text><text x="51.25" y="50.8" font-size="1.25">8</text></g><g fill="#153f4c"><circle cx="53.79" cy="47.92" r=".87"/><circle cx="53.79" cy="47.92" r=".6" fill="white"/><text x="53.79" y="46.05" font-size="1.14">A12</text><text x="53.79" y="50.8" font-size="1.25">9</text></g><g fill="#153f4c"><circle cx="56.33" cy="47.92" r=".87"/><circle cx="56.33" cy="47.92" r=".6" fill="white"/><text x="56.33" y="46.05" font-size="1.14">A15</text><text x="56.33" y="50.8" font-size="1.25">10</text></g><g fill="#153f4c"><circle cx="58.87" cy="47.92" r=".87"/><circle cx="58.87" cy="47.92" r=".6" fill="white"/><text x="58.87" y="46.05" font-size="1.14">B3</text><text x="58.87" y="50.8" font-size="1.25">11</text></g><g fill="#153f4c"><circle cx="61.41" cy="47.92" r=".87"/><circle cx="61.41" cy="47.92" r=".6" fill="white"/><text x="61.41" y="46.05" font-size="1.14">B4</text><text x="61.41" y="50.8" font-size="1.25">12</text></g><g fill="#153f4c"><circle cx="63.95" cy="47.92" r=".87"/><circle cx="63.95" cy="47.92" r=".6" fill="white"/><text x="63.95" y="46.05" font-size="1.14">B5</text><text x="63.95" y="50.8" font-size="1.25">13</text></g><g fill="#153f4c"><circle cx="66.49" cy="47.92" r=".87"/><circle cx="66.49" cy="47.92" r=".6" fill="white"/><text x="66.49" y="46.05" font-size="1.14">B6</text><text x="66.49" y="50.8" font-size="1.25">14</text></g><g fill="#153f4c"><circle cx="69.03" cy="47.92" r=".87"/><circle cx="69.03" cy="47.92" r=".6" fill="white"/><text x="69.03" y="46.05" font-size="1.14">B7</text><text x="69.03" y="50.8" font-size="1.25">15</text></g><g fill="#153f4c"><circle cx="71.57" cy="47.92" r=".87"/><circle cx="71.57" cy="47.92" r=".6" fill="white"/><text x="71.57" y="46.05" font-size="1.14">B8</text><text x="71.57" y="50.8" font-size="1.25">16</text></g><g fill="#153f4c"><circle cx="74.11" cy="47.92" r=".87"/><circle cx="74.11" cy="47.92" r=".6" fill="white"/><text x="74.11" y="46.05" font-size="1.14">B9</text><text x="74.11" y="50.8" font-size="1.25">17</text></g><g fill="#aa3c14"><circle cx="76.65" cy="47.92" r=".87"/><circle cx="76.65" cy="47.92" r=".6" fill="white"/><text x="76.65" y="46.05" font-size="1.14">5V</text><text x="76.65" y="50.8" font-size="1.25">18</text></g><g fill="#153f4c"><circle cx="79.19" cy="47.92" r=".87"/><circle cx="79.19" cy="47.92" r=".6" fill="white"/><text x="79.19" y="46.05" font-size="1.14">G</text><text x="79.19" y="50.8" font-size="1.25">19</text></g><g fill="#025b96"><circle cx="81.73" cy="47.92" r=".87"/><circle cx="81.73" cy="47.92" r=".6" fill="white"/><text x="81.73" y="46.05" font-size="1.14">3V3</text><text x="81.73" y="50.8" font-size="1.25">20</text></g>
+<text x="50" y="58" font-size="2.1">1:1   /   2.54 mm pitch    /   48.26 mm span</text>
+<rect x="13" y="0" width="10" height="12.1" stroke="#ad5627" fill="white" stroke-width=".19"/><text x="18" y="4" font-size="1.85" fill="#993900">J1</text><text x="18" y="8.5" font-size="2.4">+</text><text x="60" y="68" font-size="1.9">DO NOT FEED H2.18</text></svg>
+<div class="warn"><b>排母没有防反插。</b> 元件面朝上，左上角是 DC 座。小板 USB 向左，SWD 朝右。上排左端 G、G、3V3、R，下排左端 B12、B13，右端 5V、G、3V3。错位、反向或型号不符时禁止通电。</div>
+<h2>由低到高装配</h2>
+<ul class="bench">
+<li>先焊 U5（SOIC-14，间距 1.27 mm），再焊 23 颗 0805 电阻、5 颗 0805 陶瓷电容和 D7。核对 MOS 管、续流二极管和稳压管极性。U5 与光耦按 1 脚标识定位。</li>
+<li>再焊两排 C50984 直插排母。两排中心距 15.24，针距 2.54，每排首末跨距 48.26。先点焊两端并断电试插，取下小板后再焊其余引脚。排母与模块向下排针需配套。</li>
+<li>最后焊 K1/K2、U1、插座和有极性电解电容。DC 母座的外壳焊脚也要焊牢。先断电核对 J1.4 正极、J1.2 / J1.3 接地，检查各电源与地之间无短路。</li>
+</ul>
+<p class="small">使用带保护的电池组。U1 标称 5 V / 1 A，激光和传感器两支路各有 0.5 A PTC，注意总电流及温升。电机支路的保持电流不等于相电流。按实物复核启动峰值、接触电阻及持续满载温度。</p>
+<p class="small">装机前先接小板 USB 和调试线。V3.5 网格按 32 × 16 × 10 mm 的 USB 插头和 14 × 34 × 14 mm 的 DC 插头复核，实际需另留弯线空间。</p>
+<footer><span>100 × 72 mm　 ·　 四孔 Ø3.5　 ·　 中心距 86 × 58 mm</span><span>试制版　　 04 / 04</span></footer>
+</section>
+<script>
+const marker=document.querySelector('.marker');
+for(const row of document.querySelectorAll('#sockets tr')){
+ row.tabIndex=0;
+ row.onclick=()=>{
+  document.querySelectorAll('#sockets tr').forEach(r=>r.classList.remove('selected'));
+  row.classList.add('selected');
+  const [x,y,w,h]=row.dataset.box.split(',').map(Number);
+  Object.assign(marker.style,{display:'block',left:(x+1)/102*100+'%',top:(y+1)/74*100+'%',width:w/102*100+'%',height:h/74*100+'%'});
+ };
+ row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();row.click()}};
+}
+</script></body></html>

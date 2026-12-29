@@ -104,7 +104,9 @@ def _selection(points, ends, late, own, other, width, gap):
     return rows[decided], rows[hit], info
 
 
-def suppress(data, names, ends, halves, observations, gap, review, *, on_disputed=None):
+def suppress(
+    data, names, ends, halves, observations, gap, review, *, on_disputed=None, on_removed=None
+):
     """Decide from unfiltered references. Keep a separate, optional what-if branch.
 
     Index the original rows, never an XY rectangle. Removing every observation
@@ -131,6 +133,8 @@ def suppress(data, names, ends, halves, observations, gap, review, *, on_dispute
             if len(rows):
                 mask = np.ones(len(p), bool)
                 mask[rows] = False
+                if on_removed is not None:
+                    on_removed(j, ~mask)
                 p = p[mask]
         kept.append(p)
         alternate.append(p if other is None else other)

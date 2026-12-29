@@ -1,0 +1,115 @@
+{
+  "name": "Opto3D_F107_A",
+  "content": "Opto3D | STM32F107RCT6 | V3.5 | 12 V | X42S TTL | Rev A",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "profile": {
+    "boards": {
+      "66f4975c54c07bad": {
+        "uuid": "66f4975c54c07bad",
+        "title": "Opto3D",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "e728e9e8e1d9070f": {
+        "uuid": "e728e9e8e1d9070f",
+        "name": "Control",
+        "board": "66f4975c54c07bad",
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      }
+    },
+    "sheets": {
+      "b2916dbb45c7dfc3": {
+        "uuid": "b2916dbb45c7dfc3",
+        "title": "01 Power",
+        "schematic_uuid": "e728e9e8e1d9070f",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "a3591e7a7644b6f4": {
+        "uuid": "a3591e7a7644b6f4",
+        "title": "02 Interlock",
+        "schematic_uuid": "e728e9e8e1d9070f",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "41682868da6773d7": {
+        "uuid": "41682868da6773d7",
+        "title": "03 Controller",
+        "schematic_uuid": "e728e9e8e1d9070f",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "63dded11d1561a6a": {
+        "uuid": "63dded11d1561a6a",
+        "title": "04 Acquisition",
+        "schematic_uuid": "e728e9e8e1d9070f",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "40d17d059775f7de": {
+        "uuid": "40d17d059775f7de",
+        "title": "05 X42S TTL",
+        "schematic_uuid": "e728e9e8e1d9070f",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      }
+    },
+    "pcbs": {
+      "183712bedb014617": {
+        "uuid": "183712bedb014617",
+        "title": "Opto3D_A",
+        "board": "66f4975c54c07bad",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798264740109",
+        "updateTime": 1798264740109
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "default_sheet": ""
+}

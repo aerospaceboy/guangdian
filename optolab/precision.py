@@ -1,4 +1,4 @@
-"""P1 opt-in precision replay. Keep E6 readings intact; write a separate experiment."""
+"""Opt-in P1 and P2 replay. Keep E6 readings intact; write a separate experiment."""
 
 from __future__ import annotations
 from collections import deque
@@ -20,9 +20,9 @@ from opto3d.scanning.manifest import Scan, iter_profiles
 from opto3d.station.correction import fingerprint
 from opto3d.utils.image_io import load_image
 
-from . import endpoints
+from . import VERSION, contour, endpoints
 from .catalog import read_json
-from .polar import radial_trial, Polar
+from .polar import MAX_RADIAL_POINTS, radial_trial, Polar
 
 
 @dataclass
@@ -38,6 +38,7 @@ class PrecisionResult:
     images: bool
     elapsed: float
     reason: str
+    boundary: contour.Contour | None = None
 
     def record(self):
         def brief(result):
@@ -51,6 +52,7 @@ class PrecisionResult:
                     "mesh_mm3",
                     "volume_cm3",
                     "missing_fraction",
+                    "missing_bound_cm3",
                     "spread_pct",
                     "channel_agreement",
                     "signal_quality",
@@ -60,7 +62,8 @@ class PrecisionResult:
             }
 
         return dict(
-            schema="optolab-p1",
+            schema="optolab-p2",
+            optolab_version=VERSION,
             synthetic=self.base.report["synthetic"],
             comparison_only=True,
             source_unchanged=True,
@@ -70,6 +73,7 @@ class PrecisionResult:
             reference=brief(self.base),
             optical=brief(self.optical),
             radial=asdict(self.polar),
+            contour=asdict(self.boundary) if self.boundary else None,
             adjusted_endpoints=self.shifts,
             adjusted_profiles=self.adjusted_frames,
             method=self.selected,
@@ -135,6 +139,12 @@ def analyse(
     if step not in (0.25, 0.5, 1.0) or count != round(360 / step) or len(original) != 2 * count:
         raise ValueError("需要完整 360° 的双光记录")
 
+    # Only retain the exact surviving views of the pass eligible for radial review.
+    # Keeping the two full clouds would defeat the radial point budget.
+    radial_input = accurate if changed >= 3 else original
+    frames = []
+    capture = step <= 0.5 and sum(len(p.points_mm) for p in radial_input) <= MAX_RADIAL_POINTS
+
     def run(profiles):
         return evaluate(
             profiles,
@@ -147,6 +157,7 @@ def analyse(
             position_count=count,
             check=check,
             extra=acquisition,
+            on_profiles=frames.extend if capture and profiles is radial_input else None,
         )
 
     progress("基准复算", 0, 0)
@@ -174,7 +185,7 @@ def analyse(
             value = q["volume_cm3"]
         progress("径向截面复核", 0, 0)
         polar = radial_trial(
-            accurate if changed >= 3 else original, axis, enhanced if changed >= 3 else base, check
+            radial_input, axis, enhanced if changed >= 3 else base, check, records=frames
         )
         if polar.value_cm3 is None:
             reason = polar.status
@@ -188,6 +199,24 @@ def analyse(
             method = "P1 · 径向"
             value = polar.value_cm3
             reason = "完整观测与双路一致性检查通过，列出径向对照"
+    boundary = contour.Contour(value, method)
+    if not notes and frames and len(frames) == len(radial_input):
+        progress("测量轮廓边界", 0, 0)
+        boundary = contour.refine(
+            frames, enhanced if changed >= 3 else base, polar, value, method, check
+        )
+        if boundary.value_cm3 is not None:
+            if abs(boundary.value_cm3 / bv - 1) > 0.005:
+                boundary.reject("轮廓法与原始主值相差超过 0.5%")
+            else:
+                value, method = boundary.value_cm3, boundary.method
+                reason = boundary.status
+    else:
+        if "missing_fraction" in b and b["missing_fraction"] > 0:
+            boundary.missing_cells = int(
+                np.count_nonzero(base.grid.domain & ~np.isfinite(base.grid.values))
+            )
+        boundary.reject("保留原判定，未启用轮廓修正")
     check()
     return PrecisionResult(
         base,
@@ -201,6 +230,7 @@ def analyse(
         images,
         perf_counter() - start,
         reason,
+        boundary,
     )
 
 

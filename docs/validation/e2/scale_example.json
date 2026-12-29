@@ -1,0 +1,73 @@
+{
+  "schema": "opto3d-scale-1",
+  "synthetic": true,
+  "signature": null,
+  "factor": 0.9900992525485866,
+  "min_cm3": 55.605,
+  "max_cm3": 787.4100000000001,
+  "training": {
+    "before_rms_pct": 1.0031201323869392,
+    "after_rms_pct": 0.07827422252869355,
+    "before_max_pct": 1.0999999999999899,
+    "after_max_pct": 0.09903443266210399,
+    "n": 4
+  },
+  "validation": {
+    "before_rms_pct": 1.0151190406384192,
+    "after_rms_pct": 0.06103912249236204,
+    "before_max_pct": 1.0699999999999932,
+    "after_max_pct": 0.06933145508563054,
+    "n": 3
+  },
+  "references": [
+    {
+      "sample_id": "示例1",
+      "split": "train",
+      "truth_cm3": 55,
+      "measured_cm3": 55.605,
+      "run_id": "SIM-0"
+    },
+    {
+      "sample_id": "示例2",
+      "split": "train",
+      "truth_cm3": 115,
+      "measured_cm3": 116.03499999999998,
+      "run_id": "SIM-1"
+    },
+    {
+      "sample_id": "示例3",
+      "split": "train",
+      "truth_cm3": 360,
+      "measured_cm3": 363.78,
+      "run_id": "SIM-2"
+    },
+    {
+      "sample_id": "示例4",
+      "split": "train",
+      "truth_cm3": 780,
+      "measured_cm3": 787.4100000000001,
+      "run_id": "SIM-3"
+    },
+    {
+      "sample_id": "示例5",
+      "split": "check",
+      "truth_cm3": 92,
+      "measured_cm3": 92.9844,
+      "run_id": "SIM-4"
+    },
+    {
+      "sample_id": "示例6",
+      "split": "check",
+      "truth_cm3": 442,
+      "measured_cm3": 446.11060000000003,
+      "run_id": "SIM-5"
+    },
+    {
+      "sample_id": "示例7",
+      "split": "check",
+      "truth_cm3": 680,
+      "measured_cm3": 687.072,
+      "run_id": "SIM-6"
+    }
+  ]
+}

@@ -234,6 +234,7 @@ def evaluate(
     on_cloud=None,
     replayed=False,
     correction=None,
+    on_profiles=None,
 ):
     """Evaluate in mm. Publish report.json last so failed runs are never final readings."""
     start = perf_counter() if started is None else started
@@ -289,6 +290,7 @@ def evaluate(
         review=review,
         compute=compute,
         on_disputed=disputed.append,
+        on_profiles=on_profiles,
     )
     milestone("grid")
     grids = []

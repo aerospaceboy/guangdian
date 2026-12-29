@@ -1,0 +1,26 @@
+{
+  "revision": "32.5.0",
+  "records": {
+    "P03_direct_Optics": {
+      "features": 117,
+      "warnings": [],
+      "top": 102,
+      "interferences": [],
+      "unresolved": 0,
+      "transforms_verified": 102,
+      "reopened": true,
+      "tool_count": 0
+    },
+    "P03_direct_Full": {
+      "features": 493,
+      "warnings": [],
+      "top": 478,
+      "interferences": [],
+      "unresolved": 0,
+      "transforms_verified": 477,
+      "leaf_parts": 496,
+      "reopened": true,
+      "tool_count": 0
+    }
+  }
+}

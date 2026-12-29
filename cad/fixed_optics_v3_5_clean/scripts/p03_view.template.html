@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3.5 · P03 光学定角叉</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193748;font:14px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;background:#f4f7f7}
+header{display:flex;align-items:center;justify-content:space-between;padding:15px 28px;background:white;border-bottom:1px solid #d1dddf}
+h1{margin:0;font-size:21px;letter-spacing:1px}header b{font-family:Consolas;color:#087975;margin-right:15px}
+a{color:#00716e;text-underline-offset:4px}
+main{display:grid;grid-template-columns:1fr 335px;height:calc(100dvh - 66px);min-height:525px}section{padding:25px;background:white;border-left:1px solid #d6e0e2;overflow:auto}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:13px;color:#557282;margin:20px 0 8px}
+button{font:inherit;cursor:pointer;border:1px solid #bbcbce;background:white;border-radius:7px;padding:6px 14px;color:inherit}
+button:hover{background:#f2fbfa;border-color:#1e9b93}button.on{background:#076e6a;border-color:#076e6a;color:white}
+figure{position:relative;margin:0;min-width:0;background:radial-gradient(ellipse at 50% 48%,#fff,#e8f0f1);overflow:hidden}
+nav,.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+nav{position:absolute;top:20px;left:0;right:0;justify-content:center}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+footer{position:absolute;bottom:18px;left:16px;right:16px;display:flex;justify-content:center;gap:7px;align-items:center;flex-wrap:wrap}
+#tag{position:absolute;top:81px;left:0;right:0;text-align:center;font-size:13px;color:#476572;pointer-events:none}
+.row>button{flex:1;white-space:nowrap;font-size:13px;padding:6px 7px}
+.row+div{margin-top:6px}#modes{display:grid;gap:7px}#modes button{text-align:left;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+small{color:#5c757e;font-size:12px;font-weight:400}button.on small{color:#defffa}
+output{font-family:Consolas;font-size:30px;font-weight:600;color:#08766d}
+.data{border-top:1px solid #dae3e4;margin-top:22px;padding-top:14px}.dot{display:inline-block;width:10px;height:10px;background:#eaa047;border-radius:50%;margin-right:6px}
+#tip{background:#edf7f5;padding:13px;margin-top:16px;border-radius:8px;font-size:13px;color:#185152}
+input{width:100%;accent-color:#08766d}
+#files{margin-top:14px;font-size:13px;display:grid;gap:7px}
+@media(max-width:810px){main{grid-template-columns:1fr;height:auto}figure{height:58dvh;min-height:390px}section{border-top:1px solid #d0dbdb;padding:16px}header{padding:12px}h1{font-size:17px}button{font-size:12px;padding:5px 9px}#tag{top:60px}header a{font-size:12px}}
+</style>
+<header><h1><b>V3.5　/　P03</b>光学定角叉</h1><a href="P03_装配与选件.pdf">孔位图与装配说明</a></header>
+<main>
+<figure><canvas id="cv" aria-label="真实几何模型，可旋转、放大或拆分"></canvas>
+<nav id="views"><button data-id="bare" class="on">看孔位</button><button data-id="fitted">装上夹具</button><button data-id="all">整机内部</button></nav>
+<div id="tag">正在读取离线网格</div>
+<footer><button id="iso">立体</button><button id="side">看正侧面</button><button id="back">看另一侧</button><button id="reset">复位</button>
+<small>拖动旋转 · 滚轮缩放 · 右键平移</small></footer>
+</figure>
+<section>
+<h2>选择光学头</h2>
+<div class="row" id="stations"><button data-id="camera" class="on">相机</button><button data-id="A">激光 A</button><button data-id="B">激光 B</button></div>
+<h3>比较结构</h3>
+<div id="modes">
+<button data-id="direct" class="on">一体定角叉<small>固定圆孔</small></button>
+<button data-id="reuse">原叉加定角盖<small>保留已打印件</small></button>
+<button data-id="old">原弧槽叉座<small>可调基准</small></button>
+</div>
+<div class="data"><div id="heading">名义俯角</div><output id="pitch"></output>
+<div id="coords"></div>
+<small>从枢轴起算，局部 +Y 指向叉口，+Z 向上。</small>
+</div>
+<h3>侧向分解 <span id="val">0%</span></h3>
+<input type="range" id="exp" min="0" max="100" value="0" aria-label="分离螺钉和定角盖">
+<div id="tip"></div>
+<div id="files"></div>
+</section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),cv=$("cv"),data=%%COORDS%%;
+let yaw,pitch,zoom,panX,panY,mode="direct",station="camera",view="bare",geometry={},table={},ready=false,draw=()=>{};
+const labels={camera:"相机",A:"激光 A",B:"激光 B"};
+function reset(){
+ yaw=view==="all"?.57:1.12;pitch=view==="all"?.37:.28;zoom=1;panX=panY=0;draw()
+}
+function ui(){
+ const wide=view==="all",active=wide?"all":station;
+ for(const [id,value] of [["modes",mode],["views",view],["stations",station]]){
+   for(const b of $(id).children)b.classList.toggle("on",b.dataset.id===value)
+ }
+ $("pitch").textContent=data[station][0].toFixed(3)+"°";
+ $("coords").innerHTML="孔距 22 mm　"+(mode==="old"?"原弧槽宽 4.6 mm":"定角孔 Ø4.4 mm")+"<br>ΔY +"+data[station][1].toFixed(3)+"　ΔZ +"+data[station][2].toFixed(3)+" mm";
+ $("exp").disabled=wide||(view==="bare"&&mode!=="reuse");
+ if($("exp").disabled)$("exp").value=0;
+ let a=station==="camera"?"一道":"两道";
+ $("tip").innerHTML=mode==="direct"?"每耳保留下方枢轴孔，用上方圆孔配合原 M4 嵌件。顶边"+a+"缺口。<br>"+data[station][3]:mode==="reuse"?"每耳从外侧扣一片，长边搭在上沿，短边靠叉口。选斜边"+a+"缺口。上孔配原垫片和 M4×16，名义旋入 5.1 mm。":"只作对照。若夹具或型材实测存在偏差，保留弧槽可作小幅校准。";
+ $("files").innerHTML=mode==="direct"?'<a href="3MF/01F_P03_3FixedForks.3mf">01F · 三只定角叉，约 190.8 g</a><small>替换三个 P03，夹具和螺钉沿用。需支撑。</small>':mode==="reuse"?'<a href="3MF/01K_P03_Reuse_6Caps.3mf">01K · 全套六片，约 10.5 g</a><small>或先用 01T 试装，合适后只打 01R。</small><a href="3MF/01T_P03_Try_1Cam_1Laser.3mf">01T · 两片试装</a><a href="3MF/01R_P03_AfterTrial_4Caps.3mf">01R · 剩余四片</a>':"";
+ $("heading").textContent=labels[station]+"　/　名义俯角";
+ $("tag").textContent=wide?"外罩已隐藏 · 仅作装配位置核对":(mode==="direct"?"橙色为一体定角叉":mode==="reuse"?"青色为定角盖，米色为旧叉":"米色为原弧槽叉座")+"　·　"+labels[station];
+ draw()
+}
+for(const id of ["modes","stations","views"])for(const b of $(id).children)b.onclick=()=>{
+ if(id==="modes")mode=b.dataset.id;
+ if(id==="stations"){station=b.dataset.id;if(view==="all")view="bare"}
+ if(id==="views")view=b.dataset.id;
+ $("exp").value=0;ui();reset()
+};
+$("iso").onclick=reset;
+$("reset").onclick=()=>{$("exp").value=0;reset()};
+for(const [btn,s] of [["side",1],["back",-1]])$(btn).onclick=()=>{reset();yaw=s*Math.PI/2;pitch=0;draw()};
+$("exp").oninput=()=>draw();
+%%EVENTS%%
+%%RENDER%%
+ draw=()=>{
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ gl.uniformMatrix3fv(loc.view,false,[-cy,-sy*sp,sy*cp,sy,-cy*sp,cy*cp,0,cp,sp]);
+ const wide=view==="all",explode=+$("exp").value/100;
+ const size=Math.max(40,Math.min(W-45,H-172))*zoom/(wide?595:(view==="bare"?102:154)+43*explode);
+ gl.uniform2f(loc.scale,2*size/W,2*size/H);
+ gl.uniform2f(loc.pan,2*panX/W,2*(15-panY)/H);
+ gl.uniform3fv(loc.origin,wide?[0,-64,118]:[0,0,-8]);
+ gl.uniform2f(loc.spin,1,0);
+ $("val").textContent=$("exp").value+"%";
+ let n=0;
+ for(const [k,group,m,shift] of table[mode][wide?"all":station]){
+   if(view==="bare"&&group)continue;
+   const g=gpu[k];gl.uniformMatrix4fv(loc.model,false,m);
+   gl.uniform3fv(loc.shift,[shift*explode,0,0]);gl.uniform3fv(loc.color,g.c);
+   gl.bindVertexArray(g.vao);gl.drawElements(gl.TRIANGLES,g.n,gl.UNSIGNED_SHORT,0);n++
+ }
+ cv.dataset.count=n;cv.dataset.ok=gl.getError()===gl.NO_ERROR?"1":"0"
+ };
+ ready=true;ui();reset();cv.dataset.ready="true";
+}
+(async()=>{
+ try{
+   let bytes=Uint8Array.from(atob("%%DATA%%"),a=>a.charCodeAt(0));
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+   [geometry,table]=JSON.parse(await new Response(stream).text());
+   reset();startRenderer()
+ }catch(e){$("tag").textContent="无法启用三维显示，请查看孔位图。"+e.message;console.error(e)}
+})();
+</script></html>

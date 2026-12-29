@@ -1,0 +1,33 @@
+{
+  "samples": [
+    {
+      "folder": "01_圆柱",
+      "title": "圆柱",
+      "truth": 326.7256359733385,
+      "adopted": 326.87875193643606,
+      "raw_bytes": 32224342,
+      "step": 0.5,
+      "matched": true
+    },
+    {
+      "folder": "02_偏心盲孔与方槽",
+      "title": "偏心盲孔与方槽",
+      "truth": 445.9914270661779,
+      "adopted": 446.267726979546,
+      "raw_bytes": 33358870,
+      "step": 0.5,
+      "matched": true
+    },
+    {
+      "folder": "03_自由曲面",
+      "title": "自由曲面",
+      "truth": 319.48426490681396,
+      "adopted": 320.43126760287544,
+      "raw_bytes": 32330278,
+      "step": 0.5,
+      "matched": true
+    }
+  ],
+  "zip_sha256": "21e2642856eab0688d392555b0e72fc0485cd71ae5dbcbd29750a6988b17af09",
+  "hardware": false
+}

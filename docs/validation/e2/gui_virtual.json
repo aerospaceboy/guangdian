@@ -1,0 +1,191 @@
+{
+  "ok": true,
+  "mode": "virtual",
+  "hardware": false,
+  "elapsed_s": 117.703,
+  "steps": [
+    {
+      "button": "打开相机",
+      "at_s": 0.062
+    },
+    {
+      "button": "整机自检",
+      "at_s": 0.125
+    },
+    {
+      "button": "静止试拍双光",
+      "at_s": 0.187
+    },
+    {
+      "button": "新建一组",
+      "at_s": 1.687
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 1.937
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 3.375
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 4.562
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 5.687
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 6.875
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 8.125
+    },
+    {
+      "button": "静止拍一组",
+      "at_s": 9.75
+    },
+    {
+      "button": "拟合双平面",
+      "at_s": 12.187
+    },
+    {
+      "button": "拍空盘",
+      "at_s": 16.156
+    },
+    {
+      "button": "转一圈标定轴",
+      "at_s": 17.75
+    },
+    {
+      "button": "开始扫描",
+      "at_s": 58.625
+    }
+  ],
+  "error": null,
+  "cloud_updates": 290,
+  "peak_preview_points": 90000,
+  "report": {
+    "algorithm": "E2",
+    "replayed": true,
+    "source": "scan.csv",
+    "synthetic": true,
+    "height_mm3": 446267.726979546,
+    "slices_mm3": 446338.07429189415,
+    "mesh_mm3": 446297.10732011206,
+    "missing_fraction": 0.0,
+    "missing_bound_mm3": 0.0,
+    "spread_pct": 0.015763477413943117,
+    "points": 1298821,
+    "positions": 720,
+    "step_deg": 0.5,
+    "pitch_mm": 0.2,
+    "radius_mm": 90.0,
+    "support_mm": 0.26,
+    "angular_support": true,
+    "base_tolerance_mm": 0.17473544135350752,
+    "volume_cm3": 446.267726979546,
+    "peak_height_mm": 71.60145736908643,
+    "missing_bound_cm3": 0.0,
+    "observed_cells": 636160,
+    "warnings": [],
+    "signal_quality": {
+      "laser_a": {
+        "frames": 720,
+        "points": 691637,
+        "median_points": 940.0,
+        "minimum_points": 928,
+        "weakest_angle_deg": 56.5,
+        "saturated_fraction": 0.0,
+        "worst_saturated_fraction": 0.0,
+        "worst_saturated_angle_deg": 0.0,
+        "clipped_frames": 0,
+        "weak_frames": 0
+      },
+      "laser_b": {
+        "frames": 720,
+        "points": 684755,
+        "median_points": 930.0,
+        "minimum_points": 919,
+        "weakest_angle_deg": 27.0,
+        "saturated_fraction": 0.0,
+        "worst_saturated_fraction": 0.0,
+        "worst_saturated_angle_deg": 0.0,
+        "clipped_frames": 0,
+        "weak_frames": 0
+      }
+    },
+    "assessment": "simulation",
+    "timing_s": {
+      "profiles": 0.290375,
+      "echo": 0.971355,
+      "outliers": 0.967242,
+      "grid": 0.390547,
+      "slice": 0.201081,
+      "mesh": 0.285021,
+      "export": 0.701721
+    },
+    "acquisition": {
+      "run_id": "a9cfd04bb0d04f53a5739954e0c2e4f2",
+      "started_at": "2026-12-27T00:43:17",
+      "status": "complete",
+      "serial": "SIM-E2",
+      "controller": "E2",
+      "motor_mv": 12150,
+      "step_deg": 0.5,
+      "positions": 720,
+      "completed": 720,
+      "format": "npz",
+      "mode": "measure",
+      "angle_source": "relative_commands",
+      "synthetic": true,
+      "calibration_id": "03cb4efc65ba3bbfce18f644d7cd50588dece322b92029002be5689b7f2c7b74",
+      "exposure_us": 2000.0,
+      "gain_db": 0.0,
+      "profiles_sha256": "43f1c19845f57928c15a6913106c5a705016167803845ea24b4fb528cf248b26",
+      "manifest_sha256": "9a9b5ca4f4e1813fc4adaca15c88a0cda35f1e2995903f2521c3da14f1742ea7",
+      "signal_quality": {
+        "laser_a": {
+          "frames": 720,
+          "points": 691637,
+          "median_points": 940.0,
+          "minimum_points": 928,
+          "weakest_angle_deg": 56.5,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        },
+        "laser_b": {
+          "frames": 720,
+          "points": 684755,
+          "median_points": 930.0,
+          "minimum_points": 919,
+          "weakest_angle_deg": 27.0,
+          "saturated_fraction": 0.0,
+          "worst_saturated_fraction": 0.0,
+          "worst_saturated_angle_deg": 0.0,
+          "clipped_frames": 0,
+          "weak_frames": 0
+        }
+      },
+      "elapsed_s": 50.672,
+      "frame_time_s": 31.3165,
+      "write_and_queue_s": 18.5828,
+      "motion_time_s": 0.0157,
+      "analysis_error": null
+    },
+    "display_cm3": 446.267726979546,
+    "correction": {
+      "applied": false,
+      "reason": "未启用"
+    },
+    "elapsed_s": 3.807343,
+    "pdf_available": true
+  },
+  "competition": null
+}

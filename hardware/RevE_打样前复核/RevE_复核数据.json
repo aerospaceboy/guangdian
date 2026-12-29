@@ -1,0 +1,634 @@
+{
+  "design": "Opto3D Rev E · Blue Pill STM32F103 · X42S TTL",
+  "scope": "Pre-fabrication, original files read-only. Copper and signal simulations only. No energized tests.",
+  "hardware_io": false,
+  "manifest_matched": 74,
+  "release_sha256": "90dee07203d8d9722d0e60c66f96ae67b761d806cce65e9d93552e0aae3b5168",
+  "board_file_sha256": "5bca83a98c7b94529ab9d21de7ee14ea7983fbeecbb8bac43babe925ca25bab8",
+  "backup_compare": {
+    "records": 4189,
+    "changed_dochead_fields": {
+      "client": 86,
+      "version": 2,
+      "updateTime": 2
+    }
+  },
+  "gerber_connectivity": {
+    "gerber_sha256": "4c4cf617ee890ee071faf7f1679d0888c8b049ba559ce811f9ee607f73eec924",
+    "pads_checked": 165,
+    "functional_nets": 29,
+    "nc": 35,
+    "via_count": 31,
+    "plated_count": 113,
+    "mechanical_holes": 5,
+    "copper_regions": [
+      {
+        "regions": 6,
+        "segments": 1371,
+        "flashes": 196
+      },
+      {
+        "regions": 1,
+        "segments": 393,
+        "flashes": 113
+      }
+    ],
+    "unmatched_copper_islands": [],
+    "opens": [],
+    "shorts": [],
+    "nominal_min_annulus_mm": [
+      0.19993,
+      12.934989999999999,
+      9.59997,
+      0
+    ],
+    "nearest_distinct_pad_networks_mm": [
+      0.24782,
+      [
+        "GND"
+      ],
+      [
+        "K_ON"
+      ]
+    ],
+    "mount_to_copper_mm": [
+      [
+        7,
+        7,
+        4.0024
+      ],
+      [
+        93,
+        7,
+        4.0024
+      ],
+      [
+        93,
+        65,
+        4.0024
+      ],
+      [
+        7,
+        65,
+        4.0024
+      ]
+    ]
+  },
+  "power_trunk_segments_mm": {
+    "BAT": [
+      [
+        "BAT",
+        0,
+        18.0,
+        11.0,
+        18.0,
+        10.3,
+        1.4
+      ],
+      [
+        "BAT",
+        0,
+        18.0,
+        10.3,
+        21.1,
+        7.2,
+        1.4
+      ],
+      [
+        "BAT",
+        0,
+        21.1,
+        7.2,
+        25.75,
+        7.2,
+        1.4
+      ]
+    ],
+    "FUSED": [
+      [
+        "FUSED",
+        0,
+        32.35,
+        7.0,
+        36.9,
+        7.0,
+        1.4
+      ]
+    ],
+    "V12": [
+      [
+        "V12",
+        0,
+        43.9,
+        4.05,
+        43.9,
+        4.6,
+        1.3
+      ],
+      [
+        "V12",
+        0,
+        43.9,
+        4.6,
+        46.2,
+        6.9,
+        1.3
+      ],
+      [
+        "V12",
+        0,
+        46.2,
+        6.9,
+        56.23,
+        6.9,
+        1.3
+      ],
+      [
+        "V12",
+        0,
+        56.23,
+        6.9,
+        59.98,
+        10.65,
+        1.3
+      ]
+    ],
+    "SW12": [
+      [
+        "SW12",
+        0,
+        62.52,
+        3.05,
+        63.8,
+        4.33,
+        1.3
+      ],
+      [
+        "SW12",
+        0,
+        63.8,
+        4.33,
+        63.8,
+        9.4,
+        1.3
+      ],
+      [
+        "SW12",
+        0,
+        63.8,
+        9.4,
+        65.35,
+        10.95,
+        1.3
+      ],
+      [
+        "SW12",
+        0,
+        65.35,
+        10.95,
+        66.15,
+        10.95,
+        1.3
+      ]
+    ],
+    "VM": [
+      [
+        "VM",
+        0,
+        69.85,
+        10.95,
+        69.85,
+        8.35,
+        1.3
+      ],
+      [
+        "VM",
+        0,
+        69.85,
+        8.35,
+        67.6,
+        6.1,
+        1.3
+      ],
+      [
+        "VM",
+        0,
+        67.6,
+        6.1,
+        67.6,
+        5.1,
+        1.3
+      ]
+    ]
+  },
+  "verified_native_line_count": 204,
+  "native_erc_drc_archive_only": {
+    "sp": true,
+    "pp": true,
+    "erc": [],
+    "drc": []
+  },
+  "rechecked_networks": 29,
+  "verified_parts": 47,
+  "through_hole": 13,
+  "smd": 34,
+  "wire_logic": [
+    {
+      "powered": 0,
+      "LA": 0,
+      "LB": 0,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "powered": 0,
+      "LA": 0,
+      "LB": 1,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "powered": 0,
+      "LA": 1,
+      "LB": 0,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "powered": 0,
+      "LA": 1,
+      "LB": 1,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "powered": 1,
+      "LA": 0,
+      "LB": 0,
+      "outputs": [
+        false,
+        false
+      ]
+    },
+    {
+      "powered": 1,
+      "LA": 0,
+      "LB": 1,
+      "outputs": [
+        false,
+        true
+      ]
+    },
+    {
+      "powered": 1,
+      "LA": 1,
+      "LB": 0,
+      "outputs": [
+        true,
+        false
+      ]
+    },
+    {
+      "powered": 1,
+      "LA": 1,
+      "LB": 1,
+      "outputs": [
+        false,
+        false
+      ]
+    }
+  ],
+  "fit": {
+    "units": "mm",
+    "mounts": [
+      [
+        -143,
+        -201
+      ],
+      [
+        -143,
+        -143
+      ],
+      [
+        -57,
+        -201
+      ],
+      [
+        -57,
+        -143
+      ]
+    ],
+    "scope": "V3.5 static STL only. Solid plugs include assumed mating height. Cable bends, manufacturing tolerances and strain relief require trial fitting.",
+    "U1": {
+      "box_xyz": [
+        12,
+        9.5,
+        17.5
+      ],
+      "base_z": -96.4,
+      "all": {
+        "gap_mm": 10.6,
+        "nearest": "P10_Control"
+      },
+      "upper": {
+        "gap_mm": 63.4,
+        "nearest": "A02_Deck_RL"
+      }
+    },
+    "J2": {
+      "box_xyz": [
+        24,
+        9,
+        36
+      ],
+      "base_z": -96.4,
+      "all": {
+        "gap_mm": 1.60702,
+        "nearest": "P10_Control"
+      },
+      "upper": {
+        "gap_mm": 36.86099,
+        "nearest": "T14_Tension"
+      }
+    },
+    "J1": {
+      "box_xyz": [
+        11.2,
+        13.0,
+        11
+      ],
+      "base_z": -96.4,
+      "all": {
+        "gap_mm": 1.83576,
+        "nearest": "P10_Control"
+      },
+      "upper": {
+        "gap_mm": 69.9,
+        "nearest": "A02_Deck_RL"
+      }
+    },
+    "DC plug": {
+      "box_xyz": [
+        14,
+        34,
+        14
+      ],
+      "base_z": -98.4,
+      "all": {
+        "gap_mm": 4.31071,
+        "nearest": "P10_Control"
+      },
+      "upper": {
+        "gap_mm": 67.80244,
+        "nearest": "B04_M4x12"
+      }
+    },
+    "K2": {
+      "box_xyz": [
+        18.7,
+        10.6,
+        15.8
+      ],
+      "base_z": -96.4,
+      "all": {
+        "gap_mm": 9.3039,
+        "nearest": "P10_Control"
+      },
+      "upper": {
+        "gap_mm": 64.75,
+        "nearest": "T11_Emm42"
+      }
+    },
+    "J4": {
+      "box_xyz": [
+        7,
+        7,
+        30
+      ],
+      "base_z": -96.4,
+      "all": {
+        "gap_mm": 3.4,
+        "nearest": "P10_Control"
+      },
+      "upper": {
+        "gap_mm": 50.9,
+        "nearest": "A02_Deck_RL"
+      }
+    },
+    "J5": {
+      "box_xyz": [
+        7,
+        7,
+        30
+      ],
+      "base_z": -96.4,
+      "all": {
+        "gap_mm": 9.07579,
+        "nearest": "P10_Control"
+      },
+      "upper": {
+        "gap_mm": 50.9,
+        "nearest": "A02_Deck_RL"
+      }
+    },
+    "BluePill": {
+      "box_xyz": [
+        54,
+        23,
+        25
+      ],
+      "base_z": -96.4,
+      "all": {
+        "gap_mm": 10.6,
+        "nearest": "P10_Control"
+      },
+      "upper": {
+        "gap_mm": 47.11909,
+        "nearest": "T14_Tension"
+      },
+      "closest_PCB_body_mm": 0.9964
+    },
+    "SWD plug": {
+      "box_xyz": [
+        30,
+        12,
+        10
+      ],
+      "base_z": -90.4,
+      "all": {
+        "gap_mm": 14.6,
+        "nearest": "P10_Control"
+      },
+      "upper": {
+        "gap_mm": 29.91033,
+        "nearest": "T11_Emm42"
+      },
+      "closest_PCB_body_mm": 1.39975
+    },
+    "USB plug": {
+      "box_xyz": [
+        32,
+        16,
+        10
+      ],
+      "base_z": -90.4,
+      "all": {
+        "gap_mm": 14.27327,
+        "nearest": "S24_PCB"
+      },
+      "upper": {
+        "gap_mm": 64.9,
+        "nearest": "A02_Deck_RL"
+      },
+      "closest_PCB_body_mm": 0.78987
+    },
+    "SW1": {
+      "model": "SS-12F23-G040",
+      "body": {
+        "gap_mm": 4.68188,
+        "nearest": "P10_Control"
+      },
+      "travel_sweep": {
+        "gap_mm": 10.0,
+        "nearest": "P10_Control"
+      },
+      "tip_beyond_card_mm": 3.45,
+      "tip_to_uncut_left_wall_mm": 15.55,
+      "travel_mm": 3,
+      "nearest_component_mm": 4.373428702995787,
+      "center_height_assumption_above_card_mm": 2.9
+    },
+    "optional_cap": {
+      "triangles": 236,
+      "closed": true,
+      "volume_mm3": 1685.8105,
+      "span_mm": [
+        24,
+        18,
+        22.4
+      ],
+      "pocket_mm": [
+        3.4,
+        3.4,
+        3.6
+      ],
+      "assumed_slot_yz_mm": [
+        12,
+        9
+      ],
+      "slot_center_xyz_mm": [
+        -169.25,
+        -158.5,
+        -93.5
+      ],
+      "with_slot": {
+        "gap_mm": 0.85,
+        "nearest": "G01_Side"
+      },
+      "socket_engagement_mm": 3.1,
+      "slot_side_clearance_mm": 1.5,
+      "restriction": "Only with an OPTIONAL sealed access opening. Nominal envelope only. Confirm shaft center and contact direction on the actual part. No physical light-tightness test."
+    }
+  },
+  "mask_clearance": {
+    "visible_designators": 47,
+    "method": "Gerber Text sections only. Ignore clear interiors. Bound rounded pads by rectangles. No physical print assessment.",
+    "GTO": {
+      "legends": [
+        "三串锂电   12.6V",
+        "电源开关",
+        "开",
+        "关",
+        "电机",
+        "内正外负",
+        "左激光",
+        "右激光",
+        "光电三维测量",
+        "板载开关版    E",
+        "激光接口    1 正  2 负      仅接 5V 驱动模块",
+        "← 电脑通信",
+        "断开 USB 供电",
+        "调试 SWD →",
+        "STM32F103    最小系统板"
+      ],
+      "mask_openings": 165,
+      "filled_contours": 186,
+      "text_mask_gap_mm": 0.2561,
+      "filled_mask_gap_mm": 0.2561
+    },
+    "GBO": {
+      "legends": [
+        "正面朝上时  最小系统板 USB 口朝左",
+        "由电池供电   连接电脑前断开 USB 电源线  保留数据与地线",
+        "J2 电机    1 电源正    2 地    3 至 6 空置    7 电机收    8 电机发",
+        "SW1 板载电源开关    1 与 2 接通时上电",
+        "J4 左激光    J5 右激光      1 正 5V    2 地"
+      ],
+      "mask_openings": 82,
+      "filled_contours": 194,
+      "text_mask_gap_mm": 3.1132,
+      "filled_mask_gap_mm": 3.1132
+    }
+  },
+  "calculated_vm": [
+    {
+      "vm_v": 10.8,
+      "pa4_v": 1.947541,
+      "nominal_12bit_code": 2417,
+      "coil_mA_approx": 33.75,
+      "adc_vdda_3_25_R20_minus1_R21_plus1_vm_reading": 11.1471
+    },
+    {
+      "vm_v": 11.1,
+      "pa4_v": 2.001639,
+      "nominal_12bit_code": 2484,
+      "coil_mA_approx": 34.687,
+      "adc_vdda_3_25_R20_minus1_R21_plus1_vm_reading": 11.4567
+    },
+    {
+      "vm_v": 12.0,
+      "pa4_v": 2.163934,
+      "nominal_12bit_code": 2685,
+      "coil_mA_approx": 37.5,
+      "adc_vdda_3_25_R20_minus1_R21_plus1_vm_reading": 12.3856
+    },
+    {
+      "vm_v": 12.6,
+      "pa4_v": 2.272131,
+      "nominal_12bit_code": 2820,
+      "coil_mA_approx": 39.375,
+      "adc_vdda_3_25_R20_minus1_R21_plus1_vm_reading": 13.0049
+    },
+    {
+      "vm_v": 13.0,
+      "pa4_v": 2.344262,
+      "nominal_12bit_code": 2909,
+      "coil_mA_approx": 40.625,
+      "adc_vdda_3_25_R20_minus1_R21_plus1_vm_reading": 13.4178
+    }
+  ],
+  "time_constant_ms": 1.8033,
+  "firmware": {
+    "hex": "Opto3D_E2_USB_NoSerial.hex",
+    "sha256": "5575e9b7f586fafd35c2c73ee0c673bebaf1b15b16a7537d6afeb98c9ad5399e",
+    "current_offline_tests_passed": 59,
+    "historical_bare_board_only": {
+      "port": "COM4",
+      "echoes": 100,
+      "at": "2026-12-27T12:23:10+08:00"
+    }
+  },
+  "limits": [
+    "No loaded current, temperature, battery, module-switching, eye-safety or camera exposure test",
+    "No rerun of live native ERC/DRC. Existing report read, native PCB and saved netlists compared",
+    "Geometric checks use assumed mating envelopes only"
+  ]
+}

@@ -1,0 +1,50 @@
+光电三维测量 V3.5 · 板载开关 E 版
+仅含数字设计与离线测试，未烧录、未操作实物。
+
+独立几何与网络检查
+short/spacing 0 [] 0.2478 broken nets [] groundless [] viaPad []
+top/bottom copper lengths 682.15 73.43
+
+Gerber 文字（层，中文标注数，填充轮廓数，开窗数，全文字间距 mm，填充文字间距 mm）
+GTO 15 186 165 0.2561 0.2561
+GBO 5 194 82 3.1132 3.1132
+
+固件构建
+text	   data	    bss	    dec	    hex	filename
+  17132	    384	   4056	  21572	   5444	check.elf
+
+Vector and 64 KiB Flash checks passed. 17516 image bytes
+
+本机 C 状态机与组帧测试
+360 angles, 14400 pulses, no duplicate endpoint
+720 angles, 14400 pulses, no duplicate endpoint
+1440 angles, 14400 pulses, no duplicate endpoint
+Order, stop, voltage, frames, status and timer checks passed.
+
+电脑端离线测试
+============================= test session starts =============================
+platform win32 -- Python 3.10.19, pytest-9.0.2, pluggy-1.6.0 -- yolov8/python.exe
+rootdir: <project>
+plugins: anyio-4.12.1, Faker-40.1.2, requests-mock-1.12.1
+collecting ... collected 13 items
+
+hardware/opto_switch/pc/test_capture.py::test_complete PASSED            [  7%]
+hardware/opto_switch/pc/test_capture.py::test_abort[stop] PASSED         [ 15%]
+hardware/opto_switch/pc/test_capture.py::test_abort[timeout] PASSED      [ 23%]
+hardware/opto_switch/pc/test_capture.py::test_abort[drive] PASSED        [ 30%]
+hardware/opto_switch/pc/test_capture.py::test_abort[disk] PASSED         [ 38%]
+hardware/opto_switch/pc/test_capture.py::test_abort[bad_id] PASSED       [ 46%]
+hardware/opto_switch/pc/test_capture.py::test_abort[low] PASSED          [ 53%]
+hardware/opto_switch/pc/test_capture.py::test_abort[before] PASSED       [ 61%]
+hardware/opto_switch/pc/test_capture.py::test_abort[bad_finish] PASSED   [ 69%]
+hardware/opto_switch/pc/test_capture.py::test_abort[disconnected] PASSED [ 76%]
+hardware/opto_switch/pc/test_capture.py::test_abort[silence] PASSED      [ 84%]
+hardware/opto_switch/pc/test_capture.py::test_fresh_frame PASSED         [ 92%]
+hardware/opto_switch/pc/test_capture.py::test_ui PASSED                  [100%]
+
+============================= 13 passed in 23.60s =============================
+
+附加复查
+独立临时目录重建器件清单和走线数据，与包内 design.json、tracks.json 逐项一致。
+手焊网页逐项检查 28 个料号和元件定位，接线网页检查 10 个可点击定位区域。
+原生项目同步和重开结果、制造文件检查、文字检查、V3.5 静态网格间隙见本目录 JSON 文件。

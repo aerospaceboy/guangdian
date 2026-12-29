@@ -1,0 +1,232 @@
+{
+  "units": "mm",
+  "mounts": [
+    [
+      -143,
+      -201
+    ],
+    [
+      -143,
+      -143
+    ],
+    [
+      -57,
+      -201
+    ],
+    [
+      -57,
+      -143
+    ]
+  ],
+  "scope": "V3.5 static STL only. Solid plugs include assumed mating height. Cable bends, manufacturing tolerances and strain relief require trial fitting.",
+  "U1": {
+    "box_xyz": [
+      12,
+      9.5,
+      17.5
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 10.6,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 63.4,
+      "nearest": "A02_Deck_RL"
+    }
+  },
+  "J2": {
+    "box_xyz": [
+      24,
+      9,
+      36
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 1.60702,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 36.86099,
+      "nearest": "T14_Tension"
+    }
+  },
+  "J1": {
+    "box_xyz": [
+      11.2,
+      13.0,
+      11
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 1.83576,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 69.9,
+      "nearest": "A02_Deck_RL"
+    }
+  },
+  "DC plug": {
+    "box_xyz": [
+      14,
+      34,
+      14
+    ],
+    "base_z": -98.4,
+    "all": {
+      "gap_mm": 4.31071,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 67.80244,
+      "nearest": "B04_M4x12"
+    }
+  },
+  "K2": {
+    "box_xyz": [
+      18.7,
+      10.6,
+      15.8
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 9.3039,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 64.75,
+      "nearest": "T11_Emm42"
+    }
+  },
+  "J4": {
+    "box_xyz": [
+      7,
+      7,
+      30
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 3.4,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 50.9,
+      "nearest": "A02_Deck_RL"
+    }
+  },
+  "J5": {
+    "box_xyz": [
+      7,
+      7,
+      30
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 9.07579,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 50.9,
+      "nearest": "A02_Deck_RL"
+    }
+  },
+  "BluePill": {
+    "box_xyz": [
+      54,
+      23,
+      25
+    ],
+    "base_z": -96.4,
+    "all": {
+      "gap_mm": 10.6,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 47.11909,
+      "nearest": "T14_Tension"
+    },
+    "closest_PCB_body_mm": 0.9964
+  },
+  "SWD plug": {
+    "box_xyz": [
+      30,
+      12,
+      10
+    ],
+    "base_z": -90.4,
+    "all": {
+      "gap_mm": 14.6,
+      "nearest": "P10_Control"
+    },
+    "upper": {
+      "gap_mm": 29.91033,
+      "nearest": "T11_Emm42"
+    },
+    "closest_PCB_body_mm": 1.39975
+  },
+  "USB plug": {
+    "box_xyz": [
+      32,
+      16,
+      10
+    ],
+    "base_z": -90.4,
+    "all": {
+      "gap_mm": 14.27327,
+      "nearest": "S24_PCB"
+    },
+    "upper": {
+      "gap_mm": 64.9,
+      "nearest": "A02_Deck_RL"
+    },
+    "closest_PCB_body_mm": 0.78987
+  },
+  "SW1": {
+    "model": "SS-12F23-G040",
+    "body": {
+      "gap_mm": 4.68188,
+      "nearest": "P10_Control"
+    },
+    "travel_sweep": {
+      "gap_mm": 10.0,
+      "nearest": "P10_Control"
+    },
+    "tip_beyond_card_mm": 3.45,
+    "tip_to_uncut_left_wall_mm": 15.55,
+    "travel_mm": 3,
+    "nearest_component_mm": 4.373428702995787,
+    "center_height_assumption_above_card_mm": 2.9
+  },
+  "optional_cap": {
+    "triangles": 236,
+    "closed": true,
+    "volume_mm3": 1685.8105,
+    "span_mm": [
+      24,
+      18,
+      22.4
+    ],
+    "pocket_mm": [
+      3.4,
+      3.4,
+      3.6
+    ],
+    "assumed_slot_yz_mm": [
+      12,
+      9
+    ],
+    "slot_center_xyz_mm": [
+      -169.25,
+      -158.5,
+      -93.5
+    ],
+    "with_slot": {
+      "gap_mm": 0.85,
+      "nearest": "G01_Side"
+    },
+    "socket_engagement_mm": 3.1,
+    "slot_side_clearance_mm": 1.5,
+    "restriction": "Only with an OPTIONAL sealed access opening. Nominal envelope only. Confirm shaft center and contact direction on the actual part. No physical light-tightness test."
+  }
+}

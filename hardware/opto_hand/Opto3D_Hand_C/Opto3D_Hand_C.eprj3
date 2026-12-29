@@ -1,0 +1,115 @@
+{
+  "name": "Opto3D_Hand_C",
+  "content": "Opto3D | Blue Pill F103C8 / CB | V3.5 | 12 V | X42S TTL | Rev C",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "profile": {
+    "boards": {
+      "e684322026fb6a4c": {
+        "uuid": "e684322026fb6a4c",
+        "title": "Opto3D",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "d108323956e1e17c": {
+        "uuid": "d108323956e1e17c",
+        "name": "Control",
+        "board": "e684322026fb6a4c",
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      }
+    },
+    "sheets": {
+      "bb80116511758f3d": {
+        "uuid": "bb80116511758f3d",
+        "title": "01 Battery",
+        "schematic_uuid": "d108323956e1e17c",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "964613c92cf4053a": {
+        "uuid": "964613c92cf4053a",
+        "title": "02 Safety",
+        "schematic_uuid": "d108323956e1e17c",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "8668dee71006a46f": {
+        "uuid": "8668dee71006a46f",
+        "title": "03 Lasers",
+        "schematic_uuid": "d108323956e1e17c",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "67ae01a2a2e12166": {
+        "uuid": "67ae01a2a2e12166",
+        "title": "04 Blue Pill",
+        "schematic_uuid": "d108323956e1e17c",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      },
+      "2a419e6435364ba6": {
+        "uuid": "2a419e6435364ba6",
+        "title": "05 X42S IO",
+        "schematic_uuid": "d108323956e1e17c",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798262400000",
+        "updateTime": 1798262400000
+      }
+    },
+    "pcbs": {
+      "d532b830b865c57c": {
+        "uuid": "d532b830b865c57c",
+        "title": "Opto3D_C",
+        "board": "e684322026fb6a4c",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798267803997",
+        "updateTime": 1798267803997
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "default_sheet": ""
+}

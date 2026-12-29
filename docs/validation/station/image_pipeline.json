@@ -1,0 +1,307 @@
+[
+  {
+    "synthetic": true,
+    "description": "Synthetic images, not physical measurements",
+    "case": "A_cylinder",
+    "step": 0.5,
+    "return_radius_mm": 95.0,
+    "axis_center_error_mm": 0.025692185880846236,
+    "radial_rmse_mm": 0.05689337744475456,
+    "plane_rmse_mm": {
+      "laser_a": 0.032064227707862256,
+      "laser_b": 0.03206579462675061
+    },
+    "calibration_s": 4.299652400004561,
+    "detected_positions": 36,
+    "projection_and_storage_s": 45.10015509999357,
+    "truth_mm3": 326725.6359733385,
+    "errors_pct": [
+      0.07980285270881016,
+      -0.03727654071378206,
+      0.058768915709372926
+    ],
+    "result": {
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 326986.3723513762,
+      "slices_mm3": 326603.84395862254,
+      "mesh_mm3": 326917.6490869446,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.11698603522920495,
+      "points": 1252800,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.1747191057214066,
+      "volume_cm3": 326.98637235137625,
+      "peak_height_mm": 66.43565176436763,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 20.571755,
+        "echo": 0.926741,
+        "outliers": 1.122478,
+        "grid": 0.415765,
+        "slice": 0.184391,
+        "mesh": 0.272604,
+        "export": 0.126285
+      },
+      "acquisition": {
+        "status": "complete",
+        "synthetic": true,
+        "step_deg": 0.5
+      },
+      "elapsed_s": 23.620019
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Synthetic images, not physical measurements",
+    "case": "A_cube",
+    "step": 0.5,
+    "return_radius_mm": 95.0,
+    "axis_center_error_mm": 0.025692185880846236,
+    "radial_rmse_mm": 0.05689337744475456,
+    "plane_rmse_mm": {
+      "laser_a": 0.032064227707862256,
+      "laser_b": 0.03206579462675061
+    },
+    "calibration_s": 4.423868099998799,
+    "detected_positions": 36,
+    "projection_and_storage_s": 43.473219100007555,
+    "truth_mm3": 512000.0,
+    "errors_pct": [
+      0.12896617928674914,
+      0.13472850319959928,
+      0.11631860239516012
+    ],
+    "result": {
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 512660.30683794816,
+      "slices_mm3": 512689.809936382,
+      "mesh_mm3": 512595.55124426325,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.018386188839180376,
+      "points": 1275856,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.1747191057214066,
+      "volume_cm3": 512.6603068379482,
+      "peak_height_mm": 81.5102735109283,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 19.566406,
+        "echo": 1.23128,
+        "outliers": 1.02429,
+        "grid": 0.478595,
+        "slice": 0.190514,
+        "mesh": 0.366079,
+        "export": 0.140689
+      },
+      "acquisition": {
+        "status": "complete",
+        "synthetic": true,
+        "step_deg": 0.5
+      },
+      "elapsed_s": 22.997854
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Synthetic images, not physical measurements",
+    "case": "A_cone",
+    "step": 0.5,
+    "return_radius_mm": 95.0,
+    "axis_center_error_mm": 0.025692185880846236,
+    "radial_rmse_mm": 0.05689337744475456,
+    "plane_rmse_mm": {
+      "laser_a": 0.032064227707862256,
+      "laser_b": 0.03206579462675061
+    },
+    "calibration_s": 4.624132400000235,
+    "detected_positions": 36,
+    "projection_and_storage_s": 46.41364800000156,
+    "truth_mm3": 190851.7537055799,
+    "errors_pct": [
+      0.1120688641569112,
+      0.09496188014397333,
+      0.1118220228737199
+    ],
+    "result": {
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 191065.63909818127,
+      "slices_mm3": 191032.99011918646,
+      "mesh_mm3": 191065.16799726346,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.01708783387160104,
+      "points": 1447200,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.1747191057214066,
+      "volume_cm3": 191.06563909818126,
+      "peak_height_mm": 91.74620227533543,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 21.16575,
+        "echo": 1.321207,
+        "outliers": 1.004908,
+        "grid": 0.521925,
+        "slice": 0.192813,
+        "mesh": 0.305116,
+        "export": 0.099101
+      },
+      "acquisition": {
+        "status": "complete",
+        "synthetic": true,
+        "step_deg": 0.5
+      },
+      "elapsed_s": 24.610821
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Synthetic images, not physical measurements",
+    "case": "B_pockets",
+    "step": 0.5,
+    "return_radius_mm": 95.0,
+    "axis_center_error_mm": 0.025692185880846236,
+    "radial_rmse_mm": 0.05689337744475456,
+    "plane_rmse_mm": {
+      "laser_a": 0.032064227707862256,
+      "laser_b": 0.03206579462675061
+    },
+    "calibration_s": 4.752391900008661,
+    "detected_positions": 36,
+    "projection_and_storage_s": 52.05573839999852,
+    "truth_mm3": 445991.4270661779,
+    "errors_pct": [
+      0.11649867016436666,
+      0.11230582380454823,
+      0.09765820518490287
+    ],
+    "result": {
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 446511.0011477571,
+      "slices_mm3": 446492.3014124422,
+      "mesh_mm3": 446426.97428912926,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.018818541628731034,
+      "points": 1298787,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.1747191057214066,
+      "volume_cm3": 446.5110011477571,
+      "peak_height_mm": 71.60988894825945,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 32.158989,
+        "echo": 1.779935,
+        "outliers": 1.527592,
+        "grid": 0.648899,
+        "slice": 0.408861,
+        "mesh": 0.46602,
+        "export": 0.168816
+      },
+      "acquisition": {
+        "status": "complete",
+        "synthetic": true,
+        "step_deg": 0.5
+      },
+      "elapsed_s": 37.159111
+    }
+  },
+  {
+    "synthetic": true,
+    "description": "Synthetic images, not physical measurements",
+    "case": "C_freeform",
+    "step": 0.5,
+    "return_radius_mm": 95.0,
+    "axis_center_error_mm": 0.025692185880846236,
+    "radial_rmse_mm": 0.05689337744475456,
+    "plane_rmse_mm": {
+      "laser_a": 0.032064227707862256,
+      "laser_b": 0.03206579462675061
+    },
+    "calibration_s": 5.956356099995901,
+    "detected_positions": 36,
+    "projection_and_storage_s": 63.52321520000987,
+    "truth_mm3": 319484.264906814,
+    "errors_pct": [
+      0.3681833096120579,
+      0.2342373057918845,
+      0.3679736466712047
+    ],
+    "result": {
+      "source": "scan.csv",
+      "synthetic": true,
+      "height_mm3": 320660.5526470376,
+      "slices_mm3": 320232.6162413607,
+      "mesh_mm3": 320659.88280693226,
+      "missing_fraction": 0.0,
+      "missing_bound_mm3": 0.0,
+      "spread_pct": 0.13345464608736188,
+      "points": 1256280,
+      "positions": 720,
+      "step_deg": 0.5,
+      "pitch_mm": 0.2,
+      "radius_mm": 90,
+      "support_mm": 0.26,
+      "angular_support": true,
+      "base_tolerance_mm": 0.1747191057214066,
+      "volume_cm3": 320.6605526470376,
+      "peak_height_mm": 76.15681558685264,
+      "missing_bound_cm3": 0.0,
+      "observed_cells": 636160,
+      "warnings": [],
+      "assessment": "simulation",
+      "timing_s": {
+        "profiles": 26.54358,
+        "echo": 1.432888,
+        "outliers": 1.288149,
+        "grid": 0.696234,
+        "slice": 0.365847,
+        "mesh": 0.444675,
+        "export": 0.151043
+      },
+      "acquisition": {
+        "status": "complete",
+        "synthetic": true,
+        "step_deg": 0.5
+      },
+      "elapsed_s": 30.922416
+    }
+  }
+]

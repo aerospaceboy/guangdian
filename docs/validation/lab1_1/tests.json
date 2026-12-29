@@ -1,0 +1,21 @@
+{
+  "optolab": {
+    "tests": 103,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "software": {
+    "tests": 501,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "excluded": [
+    "test_camera_sdk_probe.py",
+    "test_solidworks_parametric.py",
+    "test_v35_release.py",
+    "test_rev_f_board.py"
+  ],
+  "hardware": false
+}
